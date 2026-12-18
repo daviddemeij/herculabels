@@ -1,4 +1,6 @@
-# First Letters label library
+# Herculabel
+
+Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D.
 
 Ink labels for Herculaneum scroll CT scans, gathered from every zone awarded a First Letters Prize and from the public
 hand-labelled sources, in one format, with the provenance of every label point marked.
