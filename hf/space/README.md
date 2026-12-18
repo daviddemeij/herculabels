@@ -1,0 +1,13 @@
+---
+title: Herculabel viewer
+emoji: 📜
+colorFrom: gray
+colorTo: yellow
+sdk: static
+pinned: false
+license: cc-by-nc-4.0
+---
+
+One page per annotated canvas of [Herculabel](https://huggingface.co/datasets/Dreamskid/herculabel): the CT under each
+annotated zone at seven depths, the ink and blank layers with sliders, a cut in the scan through the thickest stroke,
+and the measured depth of the ink.

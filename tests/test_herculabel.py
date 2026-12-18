@@ -1,0 +1,123 @@
+"""Tests of the public package: catalogue rules, row checks, queries, contributions."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from herculabel import catalogue as C  # noqa: E402
+from herculabel import contribute as N  # noqa: E402
+from herculabel import query as Q  # noqa: E402
+from herculabel import records as R  # noqa: E402
+
+CAT = {
+    "categories": {"hand_strokes": {"labels": ["ink", "no_ink"], "what": "drawn"},
+                   "halo": {"labels": ["unlabelled"], "what": "band"}},
+    "volumes": {"PHercA": {"volume": "111", "um": 8.64, "kev": 116, "z_size": 300, "gp": True},
+                "PHercB": {"volume": "222", "um": 9.362, "kev": 113, "z_size": None, "gp": False}},
+    "prize_guard_margin_vx": 10,
+    "zones": [
+        {"id": "za", "scroll": "PHercA", "categories": ["hand_strokes"], "reserved_model": "no", "held_out_by": None,
+         "team_split": None},
+        {"id": "zb", "scroll": "PHercB", "categories": ["hand_strokes", "halo"], "reserved_model": "no",
+         "held_out_by": "someone: their evaluation sheet", "team_split": "validation"},
+        {"id": "zc", "scroll": "PHercB", "categories": ["hand_strokes"], "reserved_model": "not recorded",
+         "held_out_by": None, "team_split": None}],
+    "files": [],
+}
+
+
+def row(scroll, zone, z, label="ink", category="hand_strokes", sid="s"):
+    return {"scroll": scroll, "volume": CAT["volumes"][scroll]["volume"], "scribble_id": sid, "label": label,
+            "grown": False, "parent_id": None, "points_zyx": [[z, 1.0, 1.0], [z, 2.0, 1.0]],
+            "normals_zyx": [[1.0, 0.0, 0.0], [1.0, 0.0, 0.0]], "canvas": "c", "category": category, "zone": zone,
+            "ink_depth_vx": None}
+
+
+class Rules(unittest.TestCase):
+    def test_floor_and_guard(self):
+        self.assertEqual(C.reserved_floor(CAT, "PHercA"), 200)
+        self.assertEqual(C.prize_guard_z(CAT, "PHercA"), 190)
+        self.assertIsNone(C.prize_guard_z(CAT, "PHercB"))
+
+    def test_flags(self):
+        t = R.from_rows(CAT, [row("PHercA", "za", 100.0), row("PHercA", "za", 195.0), row("PHercB", "zc", 5.0),
+                              row("PHercB", "zb", 5.0)])
+        self.assertEqual(t.column("prize_3d").to_pylist(), [True, False, False, True])
+        why = t.column("prize_3d_reason").to_pylist()
+        self.assertIn("reserved top third", why[1])
+        self.assertIn("not recorded", why[2])
+
+    def test_nan_point_never_allowed(self):
+        r = row("PHercA", "za", 100.0)
+        r["points_zyx"][1][0] = float("nan")
+        t = R.from_rows(CAT, [r])
+        self.assertFalse(t.column("prize_3d")[0].as_py())
+
+    def test_check(self):
+        good = R.from_rows(CAT, [row("PHercB", "zb", 5.0)])
+        self.assertEqual(R.check(CAT, good), [])
+        bad = R.from_rows(CAT, [row("PHercB", "zb", 5.0, label="air")])
+        self.assertTrue(any("not allowed" in b for b in R.check(CAT, bad)))
+        forged = good.set_column(good.schema.get_field_index("prize_3d"), "prize_3d", pa.array([False]))
+        self.assertTrue(any("3D-prize flag" in b for b in R.check(CAT, forged)))
+
+
+class Query(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.TemporaryDirectory()
+        root = Path(self.d.name)
+        files = []
+        for zone, scroll, rows in (("za", "PHercA", [row("PHercA", "za", 100.0), row("PHercA", "za", 195.0)]),
+                                   ("zb", "PHercB", [row("PHercB", "zb", 5.0)]),
+                                   ("zc", "PHercB", [row("PHercB", "zc", 5.0)])):
+            p = root / "3d" / scroll / zone / "c.parquet"
+            p.parent.mkdir(parents=True)
+            pq.write_table(R.from_rows(CAT, rows), p)
+            files.append({"path": str(p.relative_to(root)), "zone": zone, "overlaps": []})
+        files[0]["overlaps"] = [{"zone": "zb", "share_of_points_within_4vx": 0.3, "opposite_label_points_within_1vx": 0}]
+        cat = dict(CAT, files=files)
+        (root / "catalogue.json").write_text(json.dumps(cat))
+        self.root = root
+
+    def tearDown(self):
+        self.d.cleanup()
+
+    def test_prize_rows(self):
+        t = Q.load(self.root, prize_3d=True)
+        self.assertEqual(sorted(t.column("zone").to_pylist()), ["za", "zb"])
+
+    def test_scroll_and_held_out(self):
+        t = Q.load(self.root, scroll="PHercB", exclude_held_out=True)
+        self.assertEqual(t.column("zone").to_pylist(), ["zc"])
+
+    def test_exclude_files_overlapping_zones(self):
+        t = Q.load(self.root, exclude_overlapping=["zb"])
+        self.assertNotIn("za", t.column("zone").to_pylist())
+
+    def test_stos_columns(self):
+        out = Path(self.d.name) / "stos.parquet"
+        Q.to_stos(Q.load(self.root, prize_3d=True), out)
+        self.assertEqual(pq.read_table(out).column_names,
+                         ["scroll", "scribble_id", "label", "grown", "parent_id", "points_zyx"])
+
+
+class Contribute(unittest.TestCase):
+    def test_new_rows_checked_and_flagged(self):
+        rows = [row("PHercB", "zb", 5.0, sid="new1"), row("PHercA", "za", 250.0, sid="new2")]
+        t, problems = N.prepare(CAT, rows)
+        self.assertEqual(problems, [])
+        self.assertEqual(t.column("prize_3d").to_pylist(), [True, False])
+
+    def test_unknown_zone_refused(self):
+        t, problems = N.prepare(CAT, [row("PHercB", "nope", 5.0)])
+        self.assertTrue(problems)
+
+
+if __name__ == "__main__":
+    unittest.main()

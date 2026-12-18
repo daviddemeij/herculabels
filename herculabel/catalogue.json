@@ -1,0 +1,4371 @@
+{
+ "title": "Herculaneum ink labels at 9 um",
+ "format": "records.SCHEMA (stos label rows + library columns)",
+ "schema": [
+  {
+   "name": "scroll",
+   "type": "string"
+  },
+  {
+   "name": "volume",
+   "type": "string"
+  },
+  {
+   "name": "scribble_id",
+   "type": "string"
+  },
+  {
+   "name": "label",
+   "type": "string"
+  },
+  {
+   "name": "grown",
+   "type": "bool"
+  },
+  {
+   "name": "parent_id",
+   "type": "string"
+  },
+  {
+   "name": "points_zyx",
+   "type": "list<item: fixed_size_list<item: float>[3]>"
+  },
+  {
+   "name": "normals_zyx",
+   "type": "list<item: fixed_size_list<item: float>[3]>"
+  },
+  {
+   "name": "canvas",
+   "type": "string"
+  },
+  {
+   "name": "category",
+   "type": "string"
+  },
+  {
+   "name": "zone",
+   "type": "string"
+  },
+  {
+   "name": "prize_3d",
+   "type": "bool"
+  },
+  {
+   "name": "prize_3d_reason",
+   "type": "string"
+  },
+  {
+   "name": "ink_depth_vx",
+   "type": "float"
+  }
+ ],
+ "categories": {
+  "hand_strokes": {
+   "labels": [
+    "ink",
+    "no_ink"
+   ],
+   "what": "strokes drawn by a person on the surface, and the blank that person vouched for"
+  },
+  "model_assisted_strokes": {
+   "labels": [
+    "ink",
+    "no_ink"
+   ],
+   "what": "strokes painted with a model's help and approved by a person (e.g. the Studio training labels)"
+  },
+  "read_letters": {
+   "labels": [
+    "ink"
+   ],
+   "what": "the winners' ink map kept only inside letters the papyrologists read (traces or letter boxes)"
+  },
+  "raw_winner_map": {
+   "labels": [
+    "ink"
+   ],
+   "what": "the winners' ink map over their whole surface, no reading applied"
+  },
+  "model_labels": {
+   "labels": [
+    "ink",
+    "no_ink"
+   ],
+   "what": "ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them"
+  },
+  "halo": {
+   "labels": [
+    "unlabelled"
+   ],
+   "what": "the band around a drawn stroke where nobody said ink or blank; never a negative"
+  },
+  "depth_negatives": {
+   "labels": [
+    "no_ink",
+    "air"
+   ],
+   "what": "papyrus behind and air in front of the written face, where the CT shows the face"
+  },
+  "fine_scan_transfer": {
+   "labels": [
+    "ink",
+    "no_ink",
+    "verso",
+    "verso_fibre",
+    "air"
+   ],
+   "what": "labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration"
+  },
+  "surface": {
+   "labels": [],
+   "what": "the traced surface itself (tifxyz), as reference geometry; no label points"
+  }
+ },
+ "volumes": {
+  "PHerc0009B": {
+   "volume": "20250521125136",
+   "um": 8.64,
+   "kev": 116,
+   "z_size": null,
+   "gp": false
+  },
+  "PHerc0139": {
+   "volume": "20250728140407",
+   "um": 9.362,
+   "kev": 113,
+   "z_size": null,
+   "gp": false
+  },
+  "PHerc0211": {
+   "volume": "20250821151803",
+   "um": 9.362,
+   "kev": 113,
+   "z_size": 19416,
+   "gp": true
+  },
+  "PHerc0306B": {
+   "volume": "20250521133212",
+   "um": 8.64,
+   "kev": 116,
+   "z_size": 15898,
+   "gp": false
+  },
+  "PHerc0343": {
+   "volume": "20250521140437",
+   "um": 8.64,
+   "kev": 116,
+   "z_size": 17998,
+   "gp": false
+  },
+  "PHerc0358": {
+   "volume": "20250821151737",
+   "um": 9.362,
+   "kev": 113,
+   "z_size": 14744,
+   "gp": true
+  },
+  "PHerc0500P2": {
+   "volume": "20250820143440",
+   "um": 9.362,
+   "kev": 113,
+   "z_size": null,
+   "gp": false
+  },
+  "PHerc0814": {
+   "volume": "20250804134230",
+   "um": 9.362,
+   "kev": 113,
+   "z_size": null,
+   "gp": false
+  },
+  "PHerc0841": {
+   "volume": "20250821151531",
+   "um": 9.366,
+   "kev": 113,
+   "z_size": null,
+   "gp": false
+  },
+  "PHerc0846A": {
+   "volume": "20250728152254",
+   "um": 9.362,
+   "kev": 113,
+   "z_size": 14019,
+   "gp": false
+  },
+  "PHerc0846B": {
+   "volume": "20250804142305",
+   "um": 9.362,
+   "kev": 113,
+   "z_size": 13926,
+   "gp": false
+  },
+  "PHerc1447": {
+   "volume": "20250521151220",
+   "um": 8.64,
+   "kev": 116,
+   "z_size": 24297,
+   "gp": true
+  }
+ },
+ "grand_prize_scrolls": [
+  "PHerc0125",
+  "PHerc0191",
+  "PHerc0211",
+  "PHerc0257",
+  "PHerc0268",
+  "PHerc0358",
+  "PHerc0800",
+  "PHerc0813",
+  "PHerc0826",
+  "PHerc1203",
+  "PHerc1218",
+  "PHerc1447",
+  "PHerc1545"
+ ],
+ "prize_guard_margin_vx": 512,
+ "zones": [
+  {
+   "id": "pherc0343_nieuwlaar",
+   "scroll": "PHerc0343",
+   "kind": "first_letters",
+   "winners": "Erwin Nieuwlaar",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "read_letters",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://github.com/Nieuwlaar/pherc343-first-letters"
+   ],
+   "status": "built",
+   "note": "mesh concat_w047-w048_R5B2 (z 9500-11000); hand strokes by the Chens; letter boxes by the winner",
+   "credits": {
+    "hand_strokes": "Jeff Chen, David Chen",
+    "read_letters": "Erwin Nieuwlaar",
+    "halo": "Jeff Chen, David Chen (strokes); halo built by this library",
+    "depth_negatives": "built by this library on the CT",
+    "surface": "Erwin Nieuwlaar"
+   },
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": "strokes drawn by the Chens: the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "files_in_build": 1
+  },
+  {
+   "id": "pherc0306b_warner_bodill",
+   "scroll": "PHerc0306B",
+   "kind": "first_letters",
+   "winners": "Liam Warner, Nicola Bodill",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "read_letters",
+    "raw_winner_map",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://huggingface.co/datasets/Prodigle/pherc0306b-first-letters"
+   ],
+   "status": "to_fetch",
+   "note": "papyrologist traces",
+   "credits": {
+    "read_letters": "Liam Warner, Nicola Bodill",
+    "raw_winner_map": "Liam Warner, Nicola Bodill",
+    "halo": "Liam Warner, Nicola Bodill",
+    "depth_negatives": "Liam Warner, Nicola Bodill",
+    "surface": "Liam Warner, Nicola Bodill"
+   },
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": null,
+   "files_in_build": 0
+  },
+  {
+   "id": "pherc0306b_warner_bodill_machine_labels",
+   "scroll": "PHerc0306B",
+   "kind": "first_letters",
+   "winners": "Liam Warner, Nicola Bodill",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "model_labels"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://huggingface.co/datasets/Prodigle/pherc0306b-first-letters (rev f435998b, data/3_machine_labels, label 'main'; meshes data/0_inputs/meshes)"
+   ],
+   "status": "built",
+   "note": "the machine labels their reader trained on: four teachers' z-scores averaged (v8-in, Reader V3, TRACE v3B, Reader v2), ink at z >= 2.5 in blobs of 0.3-6 mm2, blank at z <= 0.3, on five other 0306B surfaces kept >= 2.9 mm from the claimed line; A6, w052, w053, w059 here; w109 is a crop whose origin is not published",
+   "credits": {
+    "model_labels": "Liam Warner, Nicola Bodill"
+   },
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": "teachers v8-in (clean: model card), Reader V3 (named allowed on the prize page), Reader v2 (its labels' teacher is the team's ink_canonical recipe) and TRACE v3B (Jashann): the training data of TRACE v3B is not recorded here",
+   "files_in_build": 4
+  },
+  {
+   "id": "pherc0211_aranke",
+   "scroll": "PHerc0211",
+   "kind": "first_letters",
+   "winners": "Priyank Aranke",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "read_letters",
+    "raw_winner_map",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt",
+    "https://scrollprize.substack.com/p/first-letters-emerge-from-pherc-211"
+   ],
+   "status": "not_located",
+   "note": "segment ID and z not published in the post; outputs on the winner's Drive folder",
+   "credits": {
+    "read_letters": "Priyank Aranke",
+    "raw_winner_map": "Priyank Aranke",
+    "halo": "Priyank Aranke",
+    "depth_negatives": "Priyank Aranke",
+    "surface": "Priyank Aranke"
+   },
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": null,
+   "files_in_build": 0
+  },
+  {
+   "id": "pherc0846a_chen",
+   "scroll": "PHerc0846A",
+   "kind": "first_letters",
+   "winners": "Jeff Chen, David Chen",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://github.com/jeff-j-chen/HercUeNet"
+   ],
+   "status": "built",
+   "note": "14 hand-labelled sheets; 62 % packed; surfaces snapped with github.com/jeff-j-chen/fiber-sheet (licence not stated)",
+   "credits": {
+    "hand_strokes": "Jeff Chen, David Chen",
+    "halo": "Jeff Chen, David Chen",
+    "depth_negatives": "Jeff Chen, David Chen",
+    "surface": "Jeff Chen, David Chen"
+   },
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "files_in_build": 15
+  },
+  {
+   "id": "pherc0846a_chen_prize_sheet",
+   "scroll": "PHerc0846A",
+   "kind": "first_letters",
+   "winners": "Jeff Chen, David Chen",
+   "held_out_by": "Jeff Chen, David Chen: their judged sheet, kept out of their own training (HercUeNet)",
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "surface"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://github.com/jeff-j-chen/HercUeNet"
+   ],
+   "status": "built",
+   "note": "the judged sheet PRIZESHEET_11_19_flatboi",
+   "credits": {
+    "hand_strokes": "Jeff Chen, David Chen",
+    "surface": "Jeff Chen, David Chen"
+   },
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "files_in_build": 1
+  },
+  {
+   "id": "pherc0846b_koenders",
+   "scroll": "PHerc0846B",
+   "kind": "first_letters",
+   "winners": "Brian Koenders",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "raw_winner_map",
+    "surface"
+   ],
+   "licence": "not stated; published under the First Letters open-source rule",
+   "urls": [
+    "https://github.com/brkzak/Pherc0846B_submission"
+   ],
+   "status": "built",
+   "note": "one grown surface + its raw Reader V3 map (domenicor046/reader-v3 @ 39f626e5); ink where reader-v3 itself says ink (p >= 0.5), no other threshold; no letter boxes or traces published, so no read_letters",
+   "credits": {
+    "raw_winner_map": "Brian Koenders",
+    "surface": "Brian Koenders"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the map of reader-v3 alone (README of the repository: domenicor046/reader-v3 @ 39f626e5), named allowed on the prize page (« reader-v3, reader-v4, ink_9um and the m7 surface prediction model »); 0846B is not a Grand Prize scroll",
+   "files_in_build": 1
+  },
+  {
+   "id": "pherc0358_siteB_X5c",
+   "scroll": "PHerc0358",
+   "kind": "first_letters",
+   "winners": "Jules Deret, Thibault Wagret, Luc Pommeret",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "read_letters",
+    "raw_winner_map",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://github.com/l-pommeret/PHerc0358-first-letters"
+   ],
+   "status": "to_fetch",
+   "note": "region siteB X5c; spans z 8,434-11,229 across the reserved floor 9,829",
+   "credits": {
+    "read_letters": "Jules Deret, Thibault Wagret, Luc Pommeret",
+    "raw_winner_map": "Jules Deret, Thibault Wagret, Luc Pommeret",
+    "halo": "Jules Deret, Thibault Wagret, Luc Pommeret",
+    "depth_negatives": "Jules Deret, Thibault Wagret, Luc Pommeret",
+    "surface": "Jules Deret, Thibault Wagret, Luc Pommeret"
+   },
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": null,
+   "files_in_build": 0
+  },
+  {
+   "id": "chen_pherc0846b_hand",
+   "scroll": "PHerc0846B",
+   "kind": "hand_labels",
+   "winners": "Jeff Chen, David Chen",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://github.com/jeff-j-chen/HercUeNet"
+   ],
+   "status": "built",
+   "note": "2 hand-labelled sheets",
+   "credits": {
+    "hand_strokes": "Jeff Chen, David Chen",
+    "halo": "Jeff Chen, David Chen",
+    "depth_negatives": "Jeff Chen, David Chen",
+    "surface": "Jeff Chen, David Chen"
+   },
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "files_in_build": 2
+  },
+  {
+   "id": "studio_pherc0814",
+   "scroll": "PHerc0814",
+   "kind": "hand_labels",
+   "winners": "Priyank Aranke (Studio training data)",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "model_assisted_strokes",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://huggingface.co/datasets/paranke/vesuvius-814-841-9b-studio-training-data"
+   ],
+   "status": "built",
+   "note": "",
+   "credits": {
+    "model_assisted_strokes": "Priyank Aranke (Studio training data)",
+    "halo": "Priyank Aranke (Studio training data)",
+    "depth_negatives": "Priyank Aranke (Studio training data)",
+    "surface": "Priyank Aranke (Studio training data)"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published]",
+   "files_in_build": 65
+  },
+  {
+   "id": "studio_pherc0841",
+   "scroll": "PHerc0841",
+   "kind": "hand_labels",
+   "winners": "Priyank Aranke (Studio training data)",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "model_assisted_strokes",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://huggingface.co/datasets/paranke/vesuvius-814-841-9b-studio-training-data"
+   ],
+   "status": "built",
+   "note": "",
+   "credits": {
+    "model_assisted_strokes": "Priyank Aranke (Studio training data)",
+    "halo": "Priyank Aranke (Studio training data)",
+    "depth_negatives": "Priyank Aranke (Studio training data)",
+    "surface": "Priyank Aranke (Studio training data)"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "same as studio_pherc0814",
+   "files_in_build": 70
+  },
+  {
+   "id": "studio_pherc0009b",
+   "scroll": "PHerc0009B",
+   "kind": "hand_labels",
+   "winners": "Priyank Aranke (Studio training data)",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "model_assisted_strokes",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://huggingface.co/datasets/paranke/vesuvius-814-841-9b-studio-training-data"
+   ],
+   "status": "built",
+   "note": "",
+   "credits": {
+    "model_assisted_strokes": "Priyank Aranke (Studio training data)",
+    "halo": "Priyank Aranke (Studio training data)",
+    "depth_negatives": "Priyank Aranke (Studio training data)",
+    "surface": "Priyank Aranke (Studio training data)"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "same as studio_pherc0814",
+   "files_in_build": 49
+  },
+  {
+   "id": "organisers_pherc0139",
+   "scroll": "PHerc0139",
+   "kind": "hand_labels",
+   "winners": "Vesuvius Challenge annotation team",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/"
+   ],
+   "status": "built",
+   "note": "windings w035, w039, w040, w041, w044 (the native 9.36 um labels of the bucket)",
+   "credits": {
+    "hand_strokes": "Vesuvius Challenge annotation team",
+    "halo": "Vesuvius Challenge annotation team",
+    "depth_negatives": "Vesuvius Challenge annotation team",
+    "surface": "Vesuvius Challenge annotation team"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a non-Grand-Prize scroll, drawn at 9.36 um; the readers the team used (reader-v3 / v4, ink_9um) are named allowed on the prize page [inferred: the model each annotator looked at is not recorded]",
+   "files_in_build": 5
+  },
+  {
+   "id": "nader_pherc1447_w058",
+   "scroll": "PHerc1447",
+   "kind": "hand_labels",
+   "winners": "Youssef Nader",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces"
+   ],
+   "status": "built",
+   "note": "z 11,000-14,500, below the reserved floor 16,198",
+   "credits": {
+    "hand_strokes": "Youssef Nader",
+    "halo": "Youssef Nader",
+    "depth_negatives": "Youssef Nader",
+    "surface": "Youssef Nader"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "drawn on Nader's v8-in (taught on Scroll 1, Scroll 5, 1667, 0139, 0814, 0500P2 and a fragment; model card read 2026-12-18) and its fine-tune on 1447 w058 / w060 / w062 (z 11,000-14,500, under the 15,686 guard)",
+   "files_in_build": 1
+  },
+  {
+   "id": "nader_pherc1447_w060",
+   "scroll": "PHerc1447",
+   "kind": "hand_labels",
+   "winners": "Youssef Nader",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://huggingface.co/datasets/YoussefMoNader/ink-8um-pherc1447-surfaces"
+   ],
+   "status": "built",
+   "note": "z 11,000-14,500, below the reserved floor 16,198; a donor sheet of the Chens' label models (HercUeNet)",
+   "credits": {
+    "hand_strokes": "Youssef Nader",
+    "surface": "Youssef Nader"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "same as nader_pherc1447_w058 (the same author, models and band z 11,000-14,500; its ink lies at z 11,160-13,957, under the 15,686 guard)",
+   "files_in_build": 1
+  },
+  {
+   "id": "jonathan8520_pherc0846a_prize_sheet",
+   "scroll": "PHerc0846A",
+   "kind": "community_3d",
+   "winners": "Jonathan8520",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "model_labels"
+   ],
+   "licence": "CC BY-NC 4.0 (labels; tools MIT)",
+   "urls": [
+    "https://github.com/Jonathan8520/vesuvius-3d-ink-labels (labels/PHerc0846A_prizesheet)"
+   ],
+   "status": "built",
+   "note": "3D scribbles lifted automatically from the Chens' prize-sheet ensemble map (reader-v3 finetune, v8-in finetune, HercUeNet) onto mesh PRIZESHEET_11_16, depth measured on the CT per tile; his train file",
+   "credits": {
+    "model_labels": "Jeff Chen, David Chen (ink map and surface); lifted to 3D by Jonathan8520"
+   },
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": "lifted from the Chens' ensemble map, one of whose three models is HercUeNet: the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "files_in_build": 1
+  },
+  {
+   "id": "jonathan8520_pherc0846a_prize_sheet_eval",
+   "scroll": "PHerc0846A",
+   "kind": "community_3d",
+   "winners": "Jonathan8520",
+   "held_out_by": "Jonathan8520: his eval file (columns >= 4250 of the sheet), kept out of his own training",
+   "team_split": null,
+   "categories": [
+    "model_labels"
+   ],
+   "licence": "CC BY-NC 4.0 (labels; tools MIT)",
+   "urls": [
+    "https://github.com/Jonathan8520/vesuvius-3d-ink-labels (labels/PHerc0846A_prizesheet)"
+   ],
+   "status": "built",
+   "note": "the same lift, the part of the sheet he holds out (a 1.4 mm gap separates it from the train file)",
+   "credits": {
+    "model_labels": "Jeff Chen, David Chen (ink map and surface); lifted to 3D by Jonathan8520"
+   },
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": "lifted from the Chens' ensemble map, one of whose three models is HercUeNet: the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "files_in_build": 1
+  },
+  {
+   "id": "stos_pherc0139",
+   "scroll": "PHerc0139",
+   "kind": "fine_scan_transfer",
+   "winners": "Vesuvius Challenge team (stos labels)",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://github.com/ScrollPrize/villa (stos ink labels, MIT; team's 3D scribbles on fine scans)",
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/transforms/20260102150214-to-20250728140407-r2/"
+   ],
+   "status": "built",
+   "note": "seed and grown scribbles of the 2.4 um set carried to the 9 um scan",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "fine_volume": "20260102150214-2.399um-0.2m-78keV-masked.zarr",
+   "transform": "20260102150214-to-20250728140407-r2",
+   "fine_is_moving": true,
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's stos scribbles, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
+   "files_in_build": 1
+  },
+  {
+   "id": "stos_pherc0814",
+   "scroll": "PHerc0814",
+   "kind": "fine_scan_transfer",
+   "winners": "Vesuvius Challenge team (stos labels)",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://github.com/ScrollPrize/villa (stos ink labels, MIT; team's 3D scribbles on fine scans)",
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/transforms/20260309142202-to-20250804134230-r2/"
+   ],
+   "status": "built",
+   "note": "seed and grown scribbles of the 2.4 um set carried to the 9 um scan",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "fine_volume": "20260309142202-2.399um-0.2m-78keV-masked.zarr",
+   "transform": "20260309142202-to-20250804134230-r2",
+   "fine_is_moving": true,
+   "reserved_model": "no",
+   "reserved_model_evidence": "same ruling as stos_pherc0139",
+   "files_in_build": 1
+  },
+  {
+   "id": "stos_pherc0009b",
+   "scroll": "PHerc0009B",
+   "kind": "fine_scan_transfer",
+   "winners": "Vesuvius Challenge team (stos labels)",
+   "held_out_by": "segment 20250919125754 excluded from reader-v2-labels, so never seen by Reader v2 / V3 / V4, Argus V2 / V3 and Rectina m4 (hf.co/datasets/domenicor046/reader-v2-labels, its segment list, checked 2026-12-15)",
+   "team_split": null,
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://github.com/ScrollPrize/villa (stos ink labels, MIT; team's 3D scribbles on fine scans)",
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/transforms/20250521125136-to-20250820154339-r2/"
+   ],
+   "status": "built",
+   "note": "seed and grown scribbles of the 2.4 um set carried to the 9 um scan; every scribble lies on segment 20250919125754 (all points within 20 voxels of its 8.64 um mesh)",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "fine_volume": "20250820154339-2.401um-0.3m-77keV-masked.zarr",
+   "transform": "20250521125136-to-20250820154339-r2",
+   "fine_is_moving": false,
+   "reserved_model": "no",
+   "reserved_model_evidence": "same ruling as stos_pherc0139",
+   "files_in_build": 1
+  },
+  {
+   "id": "stos_pherc0500p2",
+   "scroll": "PHerc0500P2",
+   "kind": "fine_scan_transfer",
+   "winners": "Vesuvius Challenge team (stos labels)",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://github.com/ScrollPrize/villa (stos ink labels, MIT; team's 3D scribbles on fine scans)",
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/transforms/20250526151718-to-20250820143440-r2/"
+   ],
+   "status": "built",
+   "note": "seed and grown scribbles of the 2.4 um set carried to the 9 um scan",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "fine_volume": "20250526151718-2.215um-0.4m-111keV-masked.zarr",
+   "transform": "20250526151718-to-20250820143440-r2",
+   "fine_is_moving": true,
+   "reserved_model": "no",
+   "reserved_model_evidence": "same ruling as stos_pherc0139",
+   "files_in_build": 1
+  },
+  {
+   "id": "organisers_fine_pherc0139",
+   "scroll": "PHerc0139",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": null,
+   "team_split": "training",
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/"
+   ],
+   "status": "built",
+   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 3
+  },
+  {
+   "id": "organisers_fine_pherc0139_validation",
+   "scroll": "PHerc0139",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": null,
+   "team_split": "validation",
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/"
+   ],
+   "status": "built",
+   "note": "the pixels the organisers' label files mark for validation, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 1
+  },
+  {
+   "id": "organisers_fine_pherc0139_heldout",
+   "scroll": "PHerc0139",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": "the segment excluded from reader-v2-labels, so never seen by Reader v2 / V3 / V4, Argus V2 / V3 and Rectina m4 (hf.co/datasets/domenicor046/reader-v2-labels, its segment list, checked 2026-12-15)",
+   "team_split": null,
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/"
+   ],
+   "status": "empty: no labels of this part were published",
+   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 0
+  },
+  {
+   "id": "organisers_fine_pherc0009b",
+   "scroll": "PHerc0009B",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": null,
+   "team_split": "training",
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/"
+   ],
+   "status": "empty: no labels of this part were published",
+   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 0
+  },
+  {
+   "id": "organisers_fine_pherc0009b_validation",
+   "scroll": "PHerc0009B",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": null,
+   "team_split": "validation",
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/"
+   ],
+   "status": "empty: no labels of this part were published",
+   "note": "the pixels the organisers' label files mark for validation, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 0
+  },
+  {
+   "id": "organisers_fine_pherc0009b_heldout",
+   "scroll": "PHerc0009B",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": "the segment excluded from reader-v2-labels, so never seen by Reader v2 / V3 / V4, Argus V2 / V3 and Rectina m4 (hf.co/datasets/domenicor046/reader-v2-labels, its segment list, checked 2026-12-15)",
+   "team_split": null,
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/"
+   ],
+   "status": "built",
+   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 2
+  },
+  {
+   "id": "organisers_fine_pherc0500p2",
+   "scroll": "PHerc0500P2",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": null,
+   "team_split": "training",
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/"
+   ],
+   "status": "empty: no labels of this part were published",
+   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 0
+  },
+  {
+   "id": "organisers_fine_pherc0500p2_validation",
+   "scroll": "PHerc0500P2",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": null,
+   "team_split": "validation",
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/"
+   ],
+   "status": "built",
+   "note": "the pixels the organisers' label files mark for validation, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 1
+  },
+  {
+   "id": "organisers_fine_pherc0500p2_heldout",
+   "scroll": "PHerc0500P2",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": "the segment excluded from reader-v2-labels, so never seen by Reader v2 / V3 / V4, Argus V2 / V3 and Rectina m4 (hf.co/datasets/domenicor046/reader-v2-labels, its segment list, checked 2026-12-15)",
+   "team_split": null,
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/"
+   ],
+   "status": "empty: no labels of this part were published",
+   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 0
+  },
+  {
+   "id": "organisers_fine_pherc0814",
+   "scroll": "PHerc0814",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": null,
+   "team_split": "training",
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/segments/"
+   ],
+   "status": "built",
+   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 1
+  },
+  {
+   "id": "organisers_fine_pherc0814_validation",
+   "scroll": "PHerc0814",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": null,
+   "team_split": "validation",
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/segments/"
+   ],
+   "status": "built",
+   "note": "the pixels the organisers' label files mark for validation, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 1
+  },
+  {
+   "id": "organisers_fine_pherc0814_heldout",
+   "scroll": "PHerc0814",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": "the segment excluded from reader-v2-labels, so never seen by Reader v2 / V3 / V4, Argus V2 / V3 and Rectina m4 (hf.co/datasets/domenicor046/reader-v2-labels, its segment list, checked 2026-12-15)",
+   "team_split": null,
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/segments/"
+   ],
+   "status": "empty: no labels of this part were published",
+   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 0
+  },
+  {
+   "id": "organisers_fine_pherc0841",
+   "scroll": "PHerc0841",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": null,
+   "team_split": "training",
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/"
+   ],
+   "status": "empty: no labels of this part were published",
+   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 0
+  },
+  {
+   "id": "organisers_fine_pherc0841_validation",
+   "scroll": "PHerc0841",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": null,
+   "team_split": "validation",
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/"
+   ],
+   "status": "built",
+   "note": "the pixels the organisers' label files mark for validation, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 3
+  },
+  {
+   "id": "organisers_fine_pherc0841_heldout",
+   "scroll": "PHerc0841",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": "the segment excluded from reader-v2-labels, so never seen by Reader v2 / V3 / V4, Argus V2 / V3 and Rectina m4 (hf.co/datasets/domenicor046/reader-v2-labels, its segment list, checked 2026-12-15)",
+   "team_split": null,
+   "categories": [
+    "fine_scan_transfer"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/"
+   ],
+   "status": "empty: no labels of this part were published",
+   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um",
+   "credits": {
+    "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "files_in_build": 0
+  }
+ ],
+ "files": [
+  {
+   "path": "3d/9.36um/PHerc0846B/chen_pherc0846b_hand/chen-20261118030001.parquet",
+   "rows": 401,
+   "sha256": "68c2804b9aac8b9129cadd43639bd402c280a5dcf03425d75ef6091e09b3ceeb",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": {
+    "previous_rows": 401,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 401
+   },
+   "zone": "chen_pherc0846b_hand"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846B/chen_pherc0846b_hand/chen-20261118030002.parquet",
+   "rows": 481,
+   "sha256": "d60c452f0676fa6041f8a4101b54631f36d74694f9130fa7a2ed9c7011e28906",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": 4.0,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": {
+    "previous_rows": 481,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 481
+   },
+   "zone": "chen_pherc0846b_hand"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/jonathan8520_pherc0846a_prize_sheet/j8520-PHerc0846A_prizesheet_train.parquet",
+   "rows": 936,
+   "sha256": "9645768319f47bf05bad2e948cc3832dac95d933747aff9e8b94fb7491470b97",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": false,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "pherc0846a_chen_prize_sheet",
+     "share_of_points_within_4vx": 0.3225125156445557,
+     "opposite_label_points_within_1vx": 41
+    },
+    {
+     "zone": "pherc0846a_chen",
+     "share_of_points_within_4vx": 0.04403942428035044,
+     "opposite_label_points_within_1vx": 5
+    }
+   ],
+   "version": null,
+   "zone": "jonathan8520_pherc0846a_prize_sheet"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/jonathan8520_pherc0846a_prize_sheet_eval/j8520-PHerc0846A_prizesheet_eval.parquet",
+   "rows": 284,
+   "sha256": "7d9883a34eecfc06ff125eee471adaa415dd9c3601f06b33ad469cd7614a4829",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": false,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "pherc0846a_chen_prize_sheet",
+     "share_of_points_within_4vx": 0.22192017793154578,
+     "opposite_label_points_within_1vx": 2
+    },
+    {
+     "zone": "pherc0846a_chen",
+     "share_of_points_within_4vx": 0.0002471271469170888,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "jonathan8520_pherc0846a_prize_sheet_eval"
+  },
+  {
+   "path": "3d/8.64um/PHerc1447/nader_pherc1447_w058/nader-w058.parquet",
+   "rows": 1147,
+   "sha256": "dceaa88e59f5be3dcbd812c83601bad6ad2063310ee40f055f55509a418eab5e",
+   "prize_3d_rows": 1147,
+   "ink_depth_vx": -2.0,
+   "has_normals": true,
+   "duplicates_removed": 5,
+   "overlaps": [],
+   "version": null,
+   "zone": "nader_pherc1447_w058"
+  },
+  {
+   "path": "3d/8.64um/PHerc1447/nader_pherc1447_w060/nader-w060.parquet",
+   "rows": 953,
+   "sha256": "86e56df3ad8e0d3f133d91500f7f94162dc2be1e2a7a11d14188153107e9b7d4",
+   "prize_3d_rows": 953,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "nader_pherc1447_w060"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/organisers_fine_pherc0009b_heldout/20250919125754-2.401um-20260918-validation.parquet",
+   "rows": 349,
+   "sha256": "ca322f49f5388a1c3c6951c230feb840963d28cd94fed0d3b42d8f456af0137f",
+   "prize_3d_rows": 349,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "studio_pherc0009b",
+     "share_of_points_within_4vx": 0.37287132618844104,
+     "opposite_label_points_within_1vx": 2
+    }
+   ],
+   "version": null,
+   "zone": "organisers_fine_pherc0009b_heldout"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/organisers_fine_pherc0009b_heldout/20250919125754-2.401um-20260918.parquet",
+   "rows": 902,
+   "sha256": "e9eb6d521d8b2da58c9d51fa3a3c45cdf55f14dda686332fd3b29a34c1878587",
+   "prize_3d_rows": 902,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "studio_pherc0009b",
+     "share_of_points_within_4vx": 0.2932398649519342,
+     "opposite_label_points_within_1vx": 11
+    },
+    {
+     "zone": "stos_pherc0009b",
+     "share_of_points_within_4vx": 0.00239684544212778,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "organisers_fine_pherc0009b_heldout"
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/organisers_fine_pherc0139/20250108000005-2.399um-20260918.parquet",
+   "rows": 527,
+   "sha256": "e852ff177b04ada526d9f8512f9fb2951adb3a519e77fe80b67b5751ad320630",
+   "prize_3d_rows": 527,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "organisers_fine_pherc0139"
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/organisers_fine_pherc0139/20260112000000-2.399um-20260918.parquet",
+   "rows": 226,
+   "sha256": "69c171e28d0a3019a224d4e355f3d0a74c21d6fcf3790764c6652f02fdc227c1",
+   "prize_3d_rows": 226,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "organisers_fine_pherc0139"
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/organisers_fine_pherc0139/20260126000000-2.399um-20260918.parquet",
+   "rows": 248,
+   "sha256": "1995681d11ebbee1be77e3e6b32d25da6b292f3aa48454a59434c8c537f04209",
+   "prize_3d_rows": 248,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "organisers_fine_pherc0139"
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/organisers_fine_pherc0139_validation/20260126000000-2.399um-20260918-validation.parquet",
+   "rows": 53,
+   "sha256": "6d6ba2e41815a7b6f271118cf1d9f609d98140365751a2c5d5545cb17be22612",
+   "prize_3d_rows": 53,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "organisers_fine_pherc0139_validation"
+  },
+  {
+   "path": "3d/9.36um/PHerc0500P2/organisers_fine_pherc0500p2_validation/20250825181859-2.215um-20260918-validation.parquet",
+   "rows": 2110,
+   "sha256": "54ead7cf4c882232bc3c8d3727704b8b32be7485875e4a492e9be74aae697adb",
+   "prize_3d_rows": 2110,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "organisers_fine_pherc0500p2_validation"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/organisers_fine_pherc0814/20260226000000-2.399um-20260918.parquet",
+   "rows": 378,
+   "sha256": "eb44b7294a3a0767f09dcdfc12e9db9aaf7a8bd4116ccdce0b38453a08736d48",
+   "prize_3d_rows": 378,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0814_validation",
+     "share_of_points_within_4vx": 0.0014500395465330872,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "organisers_fine_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/organisers_fine_pherc0814_validation/20260226000000-2.399um-20260918-validation.parquet",
+   "rows": 153,
+   "sha256": "6730735dbdd27b55920d0b0bb5a65d5d541bd36b0e27588b96b35f08265f89a6",
+   "prize_3d_rows": 153,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "studio_pherc0814",
+     "share_of_points_within_4vx": 0.08179315768777035,
+     "opposite_label_points_within_1vx": 0
+    },
+    {
+     "zone": "organisers_fine_pherc0814",
+     "share_of_points_within_4vx": 0.003539127015336217,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "organisers_fine_pherc0814_validation"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260220213127-2.403um-20260918-validation.parquet",
+   "rows": 627,
+   "sha256": "b40e541e47506067aeb394eb9d57e85864cd9506b5eb0a5c9b77eaf154996530",
+   "prize_3d_rows": 627,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "studio_pherc0841",
+     "share_of_points_within_4vx": 0.3430478234623382,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "organisers_fine_pherc0841_validation"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260220214732-2.403um-20260918-validation.parquet",
+   "rows": 654,
+   "sha256": "93f26bc97586b19bf2e555a873b333b6e5c13d062164dd169a254ffc9d7d5924",
+   "prize_3d_rows": 654,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "studio_pherc0841",
+     "share_of_points_within_4vx": 0.3577437858508604,
+     "opposite_label_points_within_1vx": 5
+    }
+   ],
+   "version": null,
+   "zone": "organisers_fine_pherc0841_validation"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260221022814-2.403um-20260918-validation.parquet",
+   "rows": 677,
+   "sha256": "73546b08d6a8f126e9f04b3b6cde12e1435541fcd5c7e1ce2d8cd6e77b272aab",
+   "prize_3d_rows": 677,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "studio_pherc0841",
+     "share_of_points_within_4vx": 0.22424318447900987,
+     "opposite_label_points_within_1vx": 3
+    }
+   ],
+   "version": null,
+   "zone": "organisers_fine_pherc0841_validation"
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w035.parquet",
+   "rows": 453,
+   "sha256": "6398586ede9ee08728003da5a8c184d76f6df45e9ff6187882bf161012508339",
+   "prize_3d_rows": 453,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "organisers_pherc0139"
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w039.parquet",
+   "rows": 246,
+   "sha256": "9ef1fd1f52de86857e11684785510486e991ed90fdf102caebe2fe76f168cf80",
+   "prize_3d_rows": 246,
+   "ink_depth_vx": -4.0,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [
+    {
+     "zone": "stos_pherc0139",
+     "share_of_points_within_4vx": 0.015756064384493312,
+     "opposite_label_points_within_1vx": 11
+    }
+   ],
+   "version": null,
+   "zone": "organisers_pherc0139"
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w040.parquet",
+   "rows": 744,
+   "sha256": "77696b58387822fe801b0a65e12066df0ed7b3c61f7bf2e3cb95408923cb3c73",
+   "prize_3d_rows": 744,
+   "ink_depth_vx": 4.0,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "stos_pherc0139",
+     "share_of_points_within_4vx": 0.031189374720191017,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "organisers_pherc0139"
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w041.parquet",
+   "rows": 241,
+   "sha256": "f6f15ac18d028db8f1e8a0d0221689fd1fe84b655dbcdfb2c4ccf9f21a0c0631",
+   "prize_3d_rows": 241,
+   "ink_depth_vx": 4.0,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [
+    {
+     "zone": "stos_pherc0139",
+     "share_of_points_within_4vx": 0.06221610461114935,
+     "opposite_label_points_within_1vx": 7
+    }
+   ],
+   "version": null,
+   "zone": "organisers_pherc0139"
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w044.parquet",
+   "rows": 602,
+   "sha256": "c14e666dd7cf967c589580e8fadfe3fbc0e8892d1cf115c69e5bd68fa5032316",
+   "prize_3d_rows": 602,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 12,
+   "overlaps": [],
+   "version": null,
+   "zone": "organisers_pherc0139"
+  },
+  {
+   "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-A6.parquet",
+   "rows": 7441,
+   "sha256": "67642b922bcefe41416912ceb72aa4a70ab320841597992967a2f8c925c3b8cb",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "pherc0306b_warner_bodill_machine_labels"
+  },
+  {
+   "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w052.parquet",
+   "rows": 1729,
+   "sha256": "4c441091e9dc323ac6baa4ba3f4eefe3ce31a29b0af435dda7dfa6269ab6bcd6",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "pherc0306b_warner_bodill_machine_labels"
+  },
+  {
+   "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w053.parquet",
+   "rows": 1434,
+   "sha256": "591c59eb74d7bdb645484de05c44c5fe5a985695ee9806734137359d25520801",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "pherc0306b_warner_bodill_machine_labels"
+  },
+  {
+   "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w059.parquet",
+   "rows": 875,
+   "sha256": "2cf3d72ee029a2e412afd55f4867480b0f5d84bf227e91d11f680000b08d3d09",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "pherc0306b_warner_bodill_machine_labels"
+  },
+  {
+   "path": "3d/8.64um/PHerc0343/pherc0343_nieuwlaar/chen-343-20261007000000.parquet",
+   "rows": 1023,
+   "sha256": "78675e7b24225cadff619737b16a1e7cf0f7aa9b5616dbdfb23e8d41ea431bda",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": {
+    "previous_rows": 1001,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 1023
+   },
+   "zone": "pherc0343_nieuwlaar"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20260921094413.parquet",
+   "rows": 1679,
+   "sha256": "3d10c107c83ecbe8627a680ece534d583c6639ba6783677436682d3740fe4531",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": {
+    "previous_rows": 1675,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 1679
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20260927134928.parquet",
+   "rows": 1559,
+   "sha256": "ba7b3836310d678f3ffe8a61350f85743a25e19c55c963de2aea4956618a43fd",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [
+    {
+     "zone": "pherc0846a_chen_prize_sheet",
+     "share_of_points_within_4vx": 0.0005547293628874253,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": {
+    "previous_rows": 1187,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 1559
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065813.parquet",
+   "rows": 1251,
+   "sha256": "6f42d30fe7106736c74ca263bd1094e0c9fe90af73fa2e1b663c27ee05128f07",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [
+    {
+     "zone": "pherc0846a_chen_prize_sheet",
+     "share_of_points_within_4vx": 0.00520074890784273,
+     "opposite_label_points_within_1vx": 1
+    },
+    {
+     "zone": "jonathan8520_pherc0846a_prize_sheet",
+     "share_of_points_within_4vx": 0.00013373354334452733,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": {
+    "previous_rows": 1010,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 1251
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065817.parquet",
+   "rows": 1728,
+   "sha256": "555e04c4bae9f3e866eb5f15bc03072bb92f51ea572d06fed33f92de92637983",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [
+    {
+     "zone": "pherc0846a_chen_prize_sheet",
+     "share_of_points_within_4vx": 0.05222792273876596,
+     "opposite_label_points_within_1vx": 7
+    },
+    {
+     "zone": "jonathan8520_pherc0846a_prize_sheet",
+     "share_of_points_within_4vx": 0.004973088665764376,
+     "opposite_label_points_within_1vx": 3
+    }
+   ],
+   "version": {
+    "previous_rows": 1440,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 1728
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065819.parquet",
+   "rows": 1539,
+   "sha256": "1605593b2401e2fa077d8980098427bfc3dd900060b4e8750cccb2b00cd8442b",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [
+    {
+     "zone": "pherc0846a_chen_prize_sheet",
+     "share_of_points_within_4vx": 0.03257730060643721,
+     "opposite_label_points_within_1vx": 8
+    },
+    {
+     "zone": "jonathan8520_pherc0846a_prize_sheet",
+     "share_of_points_within_4vx": 0.0032565793258995867,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": {
+    "previous_rows": 959,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 1539
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065821.parquet",
+   "rows": 1337,
+   "sha256": "65c484cea6416c1e8c79131032e9f1743f95c31f73a4111eb039964c03ecdfb7",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [
+    {
+     "zone": "pherc0846a_chen_prize_sheet",
+     "share_of_points_within_4vx": 0.0015261921505842922,
+     "opposite_label_points_within_1vx": 0
+    },
+    {
+     "zone": "jonathan8520_pherc0846a_prize_sheet",
+     "share_of_points_within_4vx": 0.00017955201771579907,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": {
+    "previous_rows": 1235,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 1337
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065823.parquet",
+   "rows": 1184,
+   "sha256": "430e576a4df2c9401a6564f65f9d8374188db657e768965458bd92664df8d275",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "pherc0846a_chen_prize_sheet",
+     "share_of_points_within_4vx": 4.75224939804841e-05,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": {
+    "previous_rows": 866,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 1184
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012073244.parquet",
+   "rows": 1752,
+   "sha256": "2a88d48e9166ffb66c6e427261b0d5d2969d9e2c87332f869b30c9d2b750fd6a",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [
+    {
+     "zone": "pherc0846a_chen_prize_sheet",
+     "share_of_points_within_4vx": 0.005437272810581299,
+     "opposite_label_points_within_1vx": 3
+    },
+    {
+     "zone": "jonathan8520_pherc0846a_prize_sheet",
+     "share_of_points_within_4vx": 0.0013236806467707284,
+     "opposite_label_points_within_1vx": 2
+    }
+   ],
+   "version": {
+    "previous_rows": 538,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 1752
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261014084611.parquet",
+   "rows": 656,
+   "sha256": "e31e79111ae250e44a4983a1d23d2249ef7649ed67ceddd42b2f81df8b300628",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "pherc0846a_chen_prize_sheet",
+     "share_of_points_within_4vx": 0.013659184878913173,
+     "opposite_label_points_within_1vx": 5
+    },
+    {
+     "zone": "jonathan8520_pherc0846a_prize_sheet_eval",
+     "share_of_points_within_4vx": 7.383343177790904e-05,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": {
+    "previous_rows": 0,
+    "rows": 656,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67"
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_in_1.parquet",
+   "rows": 1852,
+   "sha256": "2f623422333303171609a8089e68d502a894eff218c7f8eed9aea98787dc45d2",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": {
+    "previous_rows": 1094,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 1852
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_in_2.parquet",
+   "rows": 1232,
+   "sha256": "98b950f84e66120e0a1b9ea1e8e70989c5c01a404342b945eebe4bbfc81668ca",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": {
+    "previous_rows": 837,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 1232
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_out_1.parquet",
+   "rows": 2420,
+   "sha256": "e8ffaae39239240cc48c559d2cac1711d34f34f9b243ff5b1216caacb7845738",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [
+    {
+     "zone": "pherc0846a_chen_prize_sheet",
+     "share_of_points_within_4vx": 0.002298652189603502,
+     "opposite_label_points_within_1vx": 0
+    },
+    {
+     "zone": "jonathan8520_pherc0846a_prize_sheet",
+     "share_of_points_within_4vx": 3.1380917264211636e-05,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": {
+    "previous_rows": 1521,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 2420
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_out_2.parquet",
+   "rows": 1366,
+   "sha256": "f6acc71dfd517555e9b838d72c4cb6ba6defede20001a30ef9e97aee97eab90a",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": {
+    "previous_rows": 569,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 1366
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_abf2_20261029c_flatboi.parquet",
+   "rows": 1443,
+   "sha256": "674f0ec6ba7d20ada330361b21fec6c718c47f5ef4c8d4fd8ef628ddc1ff37cc",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": {
+    "previous_rows": 654,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 1443
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_abf2_20261029c_flatboi_p28.parquet",
+   "rows": 888,
+   "sha256": "3a7f127a87367d35e040cce92b25a4fd3adbf31b1611c42ceb90d49190eefedf",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": {
+    "previous_rows": 690,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67",
+    "rows": 888
+   },
+   "zone": "pherc0846a_chen"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846A/pherc0846a_chen_prize_sheet/chen-20261119120000.parquet",
+   "rows": 2551,
+   "sha256": "ca39c69b97c816c0c5faa4310a5e94a6396d33a136c834a184191e2b73253707",
+   "prize_3d_rows": 0,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [
+    {
+     "zone": "pherc0846a_chen",
+     "share_of_points_within_4vx": 0.06029226207865343,
+     "opposite_label_points_within_1vx": 25
+    },
+    {
+     "zone": "jonathan8520_pherc0846a_prize_sheet",
+     "share_of_points_within_4vx": 0.041831641627766765,
+     "opposite_label_points_within_1vx": 40
+    },
+    {
+     "zone": "jonathan8520_pherc0846a_prize_sheet_eval",
+     "share_of_points_within_4vx": 0.009006545129068951,
+     "opposite_label_points_within_1vx": 2
+    }
+   ],
+   "version": {
+    "previous_rows": 0,
+    "rows": 2551,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67"
+   },
+   "zone": "pherc0846a_chen_prize_sheet"
+  },
+  {
+   "path": "3d/9.36um/PHerc0846B/pherc0846b_koenders/koenders-PHerc0846B-s20mm-b03-g08-t2-01-grow20261020153902-grow20261021205750.parquet",
+   "rows": 1724,
+   "sha256": "1c01a2b924050c50e1c982266a0f3b2ffa8a2ccef45d13c24ac1b20a406acb2f",
+   "prize_3d_rows": 1724,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "pherc0846b_koenders"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/stos_pherc0009b/labels.parquet",
+   "rows": 64,
+   "sha256": "ca8daa8fe936d7b526daf0583e6d1731fc9a90723d83035f4e7bdbbe5cea2fe4",
+   "prize_3d_rows": 64,
+   "ink_depth_vx": null,
+   "has_normals": false,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "studio_pherc0009b",
+     "share_of_points_within_4vx": 0.1501748136420608,
+     "opposite_label_points_within_1vx": 0
+    },
+    {
+     "zone": "organisers_fine_pherc0009b_heldout",
+     "share_of_points_within_4vx": 0.13275941684807704,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "stos_pherc0009b"
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/stos_pherc0139/labels.parquet",
+   "rows": 1936,
+   "sha256": "026ca0f9ec8a82585e1e86d701f6254679781382615b20356b28e601373493f3",
+   "prize_3d_rows": 1936,
+   "ink_depth_vx": null,
+   "has_normals": false,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "organisers_pherc0139",
+     "share_of_points_within_4vx": 0.026424169997704045,
+     "opposite_label_points_within_1vx": 55
+    }
+   ],
+   "version": null,
+   "zone": "stos_pherc0139"
+  },
+  {
+   "path": "3d/9.36um/PHerc0500P2/stos_pherc0500p2/labels.parquet",
+   "rows": 25,
+   "sha256": "106eb085c15ff55ef135971abb8b4708592463572043fc7b731a1171331eabcc",
+   "prize_3d_rows": 25,
+   "ink_depth_vx": null,
+   "has_normals": false,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "stos_pherc0500p2"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/stos_pherc0814/labels.parquet",
+   "rows": 107,
+   "sha256": "261a405bf05671810c8ff88be568b83e6c36dd08c48ef797d6a53a8d86642872",
+   "prize_3d_rows": 107,
+   "ink_depth_vx": null,
+   "has_normals": false,
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "studio_pherc0814",
+     "share_of_points_within_4vx": 0.3044252722231688,
+     "opposite_label_points_within_1vx": 4
+    }
+   ],
+   "version": null,
+   "zone": "stos_pherc0814"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/detail-grown-9b-native-20260922-interior-s001-r01-legacyuv20-v1.parquet",
+   "rows": 260,
+   "sha256": "27c654a56f5846ef3cd4a8550d908130c99614890d2593aa452d757216a0b773",
+   "prize_3d_rows": 260,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-hr-20260923-wide025-boundary-down-r001-legacyuv20-v1.parquet",
+   "rows": 142,
+   "sha256": "9d807260ee3a72a7e8ac4c939a76f0f5c67eb791698a3de23517bcfa0cdb15e8",
+   "prize_3d_rows": 142,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260921-s009-legacyuv20-v1.parquet",
+   "rows": 121,
+   "sha256": "c916e427656bba70d5ddf3475c9a4a4913e84e9d3436a730ae1b19045a9c18d2",
+   "prize_3d_rows": 121,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-30642-gap-s001-legacyuv20-v1.parquet",
+   "rows": 688,
+   "sha256": "7c28a047a3595e3ba13881024f4253f48e1bc54741de80c87f67113593cf3ea3",
+   "prize_3d_rows": 688,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 5,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-30642-lamina-s001-legacyuv20-v1.parquet",
+   "rows": 891,
+   "sha256": "e67c1f50c27535fc0931f27717a5e9b184f7d66db1d0aa7aaf656b81700f56ba",
+   "prize_3d_rows": 891,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-interior-s001-legacyuv20-v1.parquet",
+   "rows": 251,
+   "sha256": "0df1a19453034bf5d03fc0a4417a33d4dd53ed1c7d6ceac0f352965c3a109a04",
+   "prize_3d_rows": 251,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-30642-lamina-s002-legacyuv20-v1.parquet",
+   "rows": 587,
+   "sha256": "fce1d7ac01dbd56d9f69b1bb579416a7036afdefc9d8e5e99f6504a8d431b1bc",
+   "prize_3d_rows": 587,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-30642-lamina-s003-legacyuv20-v1.parquet",
+   "rows": 333,
+   "sha256": "e3b444de2d9c3d2a9810ba30788e95a006f901ed3226e7962920029e28afe85c",
+   "prize_3d_rows": 333,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-32115-extension-s001-legacyuv20-v1.parquet",
+   "rows": 770,
+   "sha256": "623c091c98ac3c1b74c2752224b45a78c6ee70b8b3f3c0372cd39ee24458ab47",
+   "prize_3d_rows": 770,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b04-s001-legacyuv20-v1.parquet",
+   "rows": 142,
+   "sha256": "253f9ae43d78a9d9ba74862d24f438359a9df865cd2fc9e42b623e88d6ab51a1",
+   "prize_3d_rows": 142,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s001-legacyuv20-v1.parquet",
+   "rows": 358,
+   "sha256": "c013a4a1c920ca47a5c32ab8103a76be554b647575ff1ba7f2cd1bbeb3d97ee6",
+   "prize_3d_rows": 358,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s006-legacyuv20-v1.parquet",
+   "rows": 187,
+   "sha256": "95ee9d8e6ce6eda468b2333a48c59867209cd869528d594babd9d4ad0475129c",
+   "prize_3d_rows": 187,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s007-legacyuv20-v1.parquet",
+   "rows": 136,
+   "sha256": "f27b90d2fc1d1bbaa521ca31e36aa483b60224fe569444c1aeaad33cbe1284cc",
+   "prize_3d_rows": 136,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b08-s001-legacyuv20-v1.parquet",
+   "rows": 220,
+   "sha256": "17a1ada50be73b003e2e9c510c75ceefd9fac221553f9e936b400078bf36c261",
+   "prize_3d_rows": 220,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-061027-p100-s002-legacyuv20-v1.parquet",
+   "rows": 216,
+   "sha256": "d2d8dfcd5e824bef240f55122287c7ffc54e6b001ab06207d19ea8ab3a6e9a91",
+   "prize_3d_rows": 216,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-084044-p50-s002-legacyuv20-v1.parquet",
+   "rows": 285,
+   "sha256": "f96259b1025ec4f618d759b2c0385afb919de293d40327abc204f4a400887184",
+   "prize_3d_rows": 285,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-090842-p100-s001-legacyuv20-v1.parquet",
+   "rows": 155,
+   "sha256": "7eabc0b47e4a937f88c886bd66c42108c210b7dfb459f5cfc6cbd34f54cfc40f",
+   "prize_3d_rows": 155,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-093417-p100-f50-s002-legacyuv20-v1.parquet",
+   "rows": 380,
+   "sha256": "632f50b7e41a5dd5225b139c51b5c7abe0c1fd6bae70aad45f3868f68adc9557",
+   "prize_3d_rows": 380,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-151259-p50-s004-legacyuv20-v1.parquet",
+   "rows": 294,
+   "sha256": "7d16d29f58afdf5f649cb39fa25022f36edaecef4db6072e80d0c823ef58e8bc",
+   "prize_3d_rows": 294,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-154139-p50-s012-legacyuv20-v1.parquet",
+   "rows": 249,
+   "sha256": "d28e4a7fa8ba0b540238227b0e114d4a7e81eacd626d5f14760edd5fc9dc7924",
+   "prize_3d_rows": 249,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-155708-p50-s007-legacyuv20-v1.parquet",
+   "rows": 99,
+   "sha256": "895d39d922556ac81d83bb7563204d9aa43c00b5b5379fbdb8d0e5e1c3a3db58",
+   "prize_3d_rows": 99,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-161014-p50-s002-legacyuv20-v1.parquet",
+   "rows": 36,
+   "sha256": "b0d1d3f8eff3604a1496aea51f53085054cd81f2df11fda4ca7ee3518d839123",
+   "prize_3d_rows": 36,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s002-legacyuv20-v1.parquet",
+   "rows": 40,
+   "sha256": "22c25c17245670dceca0940df4392d7cd03b830d5e9156f690472bb1720045c7",
+   "prize_3d_rows": 40,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s003-legacyuv20-v1.parquet",
+   "rows": 61,
+   "sha256": "26c3ab53de0e9696d9cb6a7b671768ffb048738c9d520c254f31d8b42e8f15c3",
+   "prize_3d_rows": 61,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s005-legacyuv20-v1.parquet",
+   "rows": 152,
+   "sha256": "4789f0c5d9684d78aeb61de4aefe0825a4937c2692891716aff941f1dea083f0",
+   "prize_3d_rows": 152,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-164016-p50-s001-legacyuv20-v1.parquet",
+   "rows": 87,
+   "sha256": "d6565aeef308504c28d441313647002ba0fd6d1e9f5542274a26b1cac1f819f8",
+   "prize_3d_rows": 87,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-164016-p50-s003-legacyuv20-v1.parquet",
+   "rows": 51,
+   "sha256": "9d2583d828ef358dcbc78113ecb4244102206aa43ca02698ab9ef96ec6e30d49",
+   "prize_3d_rows": 51,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-170020-p50-s006-legacyuv20-v1.parquet",
+   "rows": 252,
+   "sha256": "bbab08e85137b1191decdfba6aba54d887db008bd4881143bfb49289cd7ffcd9",
+   "prize_3d_rows": 252,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s002-legacyuv20-v1.parquet",
+   "rows": 543,
+   "sha256": "bb99196e4490927cd061e440ee021002a91b149cd108602ee43d756af4d1bdf0",
+   "prize_3d_rows": 543,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s006-legacyuv20-v1.parquet",
+   "rows": 75,
+   "sha256": "22cb0cebaa5f5cebe317371669f734b03d7afe1d56c873af17df2f2b4a915188",
+   "prize_3d_rows": 75,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s009-legacyuv20-v1.parquet",
+   "rows": 171,
+   "sha256": "28c9c16bf39886d4c9471f60d24b4d19c0a01c601e82aebfabae3caa1a35db46",
+   "prize_3d_rows": 171,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s010-legacyuv20-v1.parquet",
+   "rows": 667,
+   "sha256": "78be06d73e26a889a278985fe0b554143204c2a074a237418741b4f14c5d148a",
+   "prize_3d_rows": 667,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 7,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s016-legacyuv20-v1.parquet",
+   "rows": 52,
+   "sha256": "a93b0693ce63587d323917cbb1f84826edd44ff55dcff10a5bae0f74aba47bb0",
+   "prize_3d_rows": 52,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-184401-p100-s001-legacyuv20-v1.parquet",
+   "rows": 898,
+   "sha256": "2c74f023518c59da6e4c09809e82322b82d60bf6e8bf5f3d7f009624862d6dfd",
+   "prize_3d_rows": 898,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 7,
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0009b_heldout",
+     "share_of_points_within_4vx": 0.00025662410983511903,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-193922-p100-f50-s003-legacyuv20-v1.parquet",
+   "rows": 51,
+   "sha256": "be5d81bb209eefbe2d451ced0afc10ba2adbc951998744a1f73a2811618f22d6",
+   "prize_3d_rows": 51,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-203242-p100-f25-s002-legacyuv20-v1.parquet",
+   "rows": 178,
+   "sha256": "dba0ee97875e93f82cf756ea144ae58d0167bec609f5407f279010a5d793379f",
+   "prize_3d_rows": 178,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-published-20250919130642-legacyuv20-v1.parquet",
+   "rows": 1739,
+   "sha256": "9e52933acb2b8aa73125c977e92ebe706c6c85bc742657f18f1b8bba6f2ba9bd",
+   "prize_3d_rows": 1739,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 8,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-published-20250919131642-legacyuv20-v1.parquet",
+   "rows": 49,
+   "sha256": "ae3ab4db78be4171e53b5fb9dcc5fa19c624ab3e11bd0e21113d69a64fa59bcf",
+   "prize_3d_rows": 49,
+   "ink_depth_vx": 4.0,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919125754-approved-r000001.parquet",
+   "rows": 1774,
+   "sha256": "b9e20afdf2888e9061ff90852f7c707ad98810da016bd41c9e06eb9ff54f40d3",
+   "prize_3d_rows": 1774,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0009b_heldout",
+     "share_of_points_within_4vx": 0.2065999134162861,
+     "opposite_label_points_within_1vx": 12
+    },
+    {
+     "zone": "stos_pherc0009b",
+     "share_of_points_within_4vx": 0.001033418520535702,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919131352-approved-r000002.parquet",
+   "rows": 2213,
+   "sha256": "476e2e3a29498390f101c2f30e6fbf9a2cf96e537db312bf3a5586d6a55ff513",
+   "prize_3d_rows": 2213,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 14,
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0009b_heldout",
+     "share_of_points_within_4vx": 0.04109362966222907,
+     "opposite_label_points_within_1vx": 1
+    },
+    {
+     "zone": "stos_pherc0009b",
+     "share_of_points_within_4vx": 0.000616129387171306,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919132115-approved-r000001.parquet",
+   "rows": 1443,
+   "sha256": "0c3af9fbe3f9e4249d438d24aae665530a80e079ffaf5dc482d5ccfcadb5dc48",
+   "prize_3d_rows": 1443,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-001-approved-r000002.parquet",
+   "rows": 303,
+   "sha256": "7e913ae780f6de9462550cad19a6a2106eb25818587bb6a4d8a1668a71537233",
+   "prize_3d_rows": 303,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-002-approved-r000004.parquet",
+   "rows": 1041,
+   "sha256": "d29e98f3a724a31b2ee3d47d7e30030bc355c1ecff73276793190a12a8766d9d",
+   "prize_3d_rows": 1041,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-003-approved-r000007.parquet",
+   "rows": 770,
+   "sha256": "f7439a5198654f23031d590b3e497eec2eff3f465886442ad164a02364193612",
+   "prize_3d_rows": 770,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-004-approved-r000004.parquet",
+   "rows": 240,
+   "sha256": "99f236629e872f200157e959aa87f8182ad3d4c26150cfe498559bf778f4af33",
+   "prize_3d_rows": 240,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-005-approved-r000007.parquet",
+   "rows": 308,
+   "sha256": "a0ae7e258570dce45a892c4c91efdb3a307bd8d3710ec35984d25ddbe088e8a9",
+   "prize_3d_rows": 308,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-010-approved-r000006.parquet",
+   "rows": 475,
+   "sha256": "4b9891edceae25bf1d804e68fdcaf00baff15a7a2d45f17b80287fef1ac8bf18",
+   "prize_3d_rows": 475,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-wide-20260908-024-approved-r000001.parquet",
+   "rows": 69,
+   "sha256": "6bd5b2cc5d050dbafab18912439876a9213bc21eeac61cf3c165525f57d3bd9e",
+   "prize_3d_rows": 69,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-wide-20260908-025-approved-r000001.parquet",
+   "rows": 148,
+   "sha256": "fe46f4f05f2f53be864f098064f23f9dd11e6efb47514fe693c59f609b9a833e",
+   "prize_3d_rows": 148,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0009b"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w019.parquet",
+   "rows": 129,
+   "sha256": "488e0087d6bbd222eef7b2f1c317e7f96a4489b040a3edbac113ec9cf7db851e",
+   "prize_3d_rows": 129,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w020.parquet",
+   "rows": 405,
+   "sha256": "67556272657b092ad41285aa4900db96190d6ca548eacd63e280e290f4092a4b",
+   "prize_3d_rows": 405,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w021.parquet",
+   "rows": 244,
+   "sha256": "b32d2eec9507fe3b030b37dcb6ff2ed56de8ee748b58d98b5a5e5aed2c376aff",
+   "prize_3d_rows": 244,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w022.parquet",
+   "rows": 814,
+   "sha256": "9ebfd55a7bd7f27114631dd7fb752d765b4b27cb305878e2b1fa3a0657fcb348",
+   "prize_3d_rows": 814,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 9,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w023.parquet",
+   "rows": 441,
+   "sha256": "b15b7c60adc3d36da58d1b0ec6824e51595b6834a2f49ca3f7408d90310ea643",
+   "prize_3d_rows": 441,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w024.parquet",
+   "rows": 310,
+   "sha256": "bea8c7ba80af49638ede36707149d33827946bf21aa1cbf2a04997b34b44bef0",
+   "prize_3d_rows": 310,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [
+    {
+     "zone": "stos_pherc0814",
+     "share_of_points_within_4vx": 0.012760109933254809,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w025.parquet",
+   "rows": 325,
+   "sha256": "a475629b181e4b5e40dc3c88882feab645ecddf4802b5db06016569aa1da3c44",
+   "prize_3d_rows": 325,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 5,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w026.parquet",
+   "rows": 671,
+   "sha256": "401e204a6ca7e92cada39a22bce695f03d83723f8b63f3b951301843d749b687",
+   "prize_3d_rows": 671,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w027.parquet",
+   "rows": 807,
+   "sha256": "a9ecd1538751edff039377da46e19bfca8b0b6fc9495db2bbac58058c4e21576",
+   "prize_3d_rows": 807,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 5,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w028.parquet",
+   "rows": 638,
+   "sha256": "8d92efc15c8208a3cf2e185f96ae7b5ba4482ae26834b5434b686d4c43e2f166",
+   "prize_3d_rows": 638,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w029.parquet",
+   "rows": 587,
+   "sha256": "a20acabfa903fda4c21f4aeb88342a8bc68d846289e7a9ad7ce90d329aef4dc9",
+   "prize_3d_rows": 587,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w030.parquet",
+   "rows": 1148,
+   "sha256": "d6a3a6d3aa5396a26b432756a2c3f7bb0080223b0b9a2a62dbd7fc395aa07171",
+   "prize_3d_rows": 1148,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w031.parquet",
+   "rows": 1108,
+   "sha256": "23a49a9d360bd90b156a6de634ce4f15b7b2bbea45c843dd56135e19be647771",
+   "prize_3d_rows": 1108,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 7,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w032.parquet",
+   "rows": 571,
+   "sha256": "3fdf59ed669da8cf6b67524ea75bcf276969ce000ffd4ea919a4f2a449356a0f",
+   "prize_3d_rows": 571,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w033.parquet",
+   "rows": 529,
+   "sha256": "a0783f4c1306c378bb1b3aaa5a86ebf44554a00f15b0d64460d85296c287544f",
+   "prize_3d_rows": 529,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w034.parquet",
+   "rows": 721,
+   "sha256": "0d629dd7ebd49eba3d8c840cbabe46886afb986e72a5eea766156eedef018acd",
+   "prize_3d_rows": 721,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 5,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w035.parquet",
+   "rows": 958,
+   "sha256": "fa02888578f2da6bc56c36a47671c63bf810e2c440f088fbb1a3f23c9ce68273",
+   "prize_3d_rows": 958,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 5,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w036.parquet",
+   "rows": 1048,
+   "sha256": "42ef7348364570ec3d2c1f70f0d0d3d2e7b9d8cbd25f638b47c4de93b06b2ee2",
+   "prize_3d_rows": 1048,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 7,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w037.parquet",
+   "rows": 648,
+   "sha256": "2b05997c0d2a549fa26df9eb983f8ab1d29f0b06bb5032ad435628119da17532",
+   "prize_3d_rows": 648,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w038.parquet",
+   "rows": 829,
+   "sha256": "ef665712294f5f93a324857b0fc88f8e6720c9233ddde09c6ea829646ed1b39f",
+   "prize_3d_rows": 829,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 6,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w039.parquet",
+   "rows": 801,
+   "sha256": "9e9cb63134c0df920679aedaaf428db12696bbf85f4aceb4f5ec1e81a9aa7fc1",
+   "prize_3d_rows": 801,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w040.parquet",
+   "rows": 800,
+   "sha256": "475ba403a8c4e2a17566b978a70a67b3c47ab59f667080f16b0d732f841ab112",
+   "prize_3d_rows": 800,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 6,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w041.parquet",
+   "rows": 767,
+   "sha256": "7f56596615d0dbd241f2627f540c0a70fef52a2ad8f0dd009409688c4e70705c",
+   "prize_3d_rows": 767,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w042.parquet",
+   "rows": 1027,
+   "sha256": "0ac1f2441abbe1ca0c0b60e0f8406ba9c238262a14ce3748924c589f02bc9381",
+   "prize_3d_rows": 1027,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 6,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w043.parquet",
+   "rows": 605,
+   "sha256": "1e880496819abd56856e68029f456c933b5300dd23be0c89617f147f94e0ce9f",
+   "prize_3d_rows": 605,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w044.parquet",
+   "rows": 527,
+   "sha256": "c5b51ad5113498790d210fb29f04cd3bcb6a40f53a1f6c0b3d23412d738706ca",
+   "prize_3d_rows": 527,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 5,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w045.parquet",
+   "rows": 566,
+   "sha256": "555fe5196804508b41034b35fb4d827bfdd6a93cc5a64470727a68f91052cda5",
+   "prize_3d_rows": 566,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 6,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w046.parquet",
+   "rows": 444,
+   "sha256": "5bef665e1fa031d6a398df61522b2d7bcb18272ce859a0f1b629ab453d1b6449",
+   "prize_3d_rows": 444,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w048.parquet",
+   "rows": 332,
+   "sha256": "6205d8605b9615f2229a22678643672214e4294cbe28d69836fd378c88a062fc",
+   "prize_3d_rows": 332,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w049.parquet",
+   "rows": 299,
+   "sha256": "db7d25f61fdfc688cf7265ae3f5d77749691bf81e02a5a3d4a2bc095d5c09398",
+   "prize_3d_rows": 299,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w050.parquet",
+   "rows": 556,
+   "sha256": "53fe3b22f8322b1c900769d983e1140c523f8d6b5559127bf735dc3f1190fc6a",
+   "prize_3d_rows": 556,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 5,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w051.parquet",
+   "rows": 1004,
+   "sha256": "4b5c5cc642e0cc89fef290818270f193c85cdc86535feada9229e7028cbe3e64",
+   "prize_3d_rows": 1004,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w052.parquet",
+   "rows": 1034,
+   "sha256": "ef7f299bd9943bb4a9071af9ed9f92f1440e621cc0274ac4818b982834970423",
+   "prize_3d_rows": 1034,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 9,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w053.parquet",
+   "rows": 1009,
+   "sha256": "eb5d1803395a8a0383b19e99e0d907f9c3a19524aa79a74925630cf0578822cc",
+   "prize_3d_rows": 1009,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 10,
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0814_validation",
+     "share_of_points_within_4vx": 0.006774488861763808,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w054.parquet",
+   "rows": 633,
+   "sha256": "0e9e0dee4c2824b12d951365549dad98345577686f3f26489c92b6d9ed26278a",
+   "prize_3d_rows": 633,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 8,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w055.parquet",
+   "rows": 61,
+   "sha256": "af70af1afcf0b5105f01f4423df3ef7c091d36e53b0c07eac4101d89e116a6b2",
+   "prize_3d_rows": 61,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w056.parquet",
+   "rows": 572,
+   "sha256": "86e5b5f4d4e4e2620ba221c0169249b1cea78f7f49496ed9ebe9a6b7648ceba4",
+   "prize_3d_rows": 572,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 6,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w057.parquet",
+   "rows": 410,
+   "sha256": "fc0efdfd7deac44029bacfb43c90c021cd2e5f77ddc59ede0387702affc5943e",
+   "prize_3d_rows": 410,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [
+    {
+     "zone": "stos_pherc0814",
+     "share_of_points_within_4vx": 0.0016185851661430068,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w058.parquet",
+   "rows": 1507,
+   "sha256": "4ffb3dc58313d099e6e829d7e9caf0ffcc185fd59fc3b90cf2c907c3f3988e0f",
+   "prize_3d_rows": 1507,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 6,
+   "overlaps": [
+    {
+     "zone": "stos_pherc0814",
+     "share_of_points_within_4vx": 0.004303190508391222,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w059.parquet",
+   "rows": 1385,
+   "sha256": "e7b2fd7c72b22534f1f8845ecdb6c21f63be165a15bebedad2d7cf0fc18905b3",
+   "prize_3d_rows": 1385,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 9,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w060.parquet",
+   "rows": 921,
+   "sha256": "b88c9b9ff42ee883b50fd257b5c16c5ba83ef19c382f05cceef6307d548fd132",
+   "prize_3d_rows": 921,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 7,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w061.parquet",
+   "rows": 932,
+   "sha256": "844c5e9ded5090b088c140a9f84aaa33bb29c75a8a5a6f2d7532483909bc0957",
+   "prize_3d_rows": 932,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 7,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w062.parquet",
+   "rows": 634,
+   "sha256": "18f8765312581b5d5479dde71f498d0442195758122e99d9d0ed870f4da7e0e8",
+   "prize_3d_rows": 634,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w063.parquet",
+   "rows": 343,
+   "sha256": "03773a5360c95baf9ef9b5182f1ae342d4d2d31d3b6b476e2542f0da6b38b14f",
+   "prize_3d_rows": 343,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w064.parquet",
+   "rows": 1178,
+   "sha256": "be3c489abc9205817ec8bf03d95a57574568d4671d1d47186632cec7208c4bc3",
+   "prize_3d_rows": 1178,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 11,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w065.parquet",
+   "rows": 1181,
+   "sha256": "a2cff84191cb1ae95ed5f84c32ac55f08b78ad1fcd48f9be338a326698aece4f",
+   "prize_3d_rows": 1181,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 8,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w066.parquet",
+   "rows": 802,
+   "sha256": "bcf82c2f0bee522b2d1995e17c458f76761ee4790f1a36e6eecc5e61fc587cec",
+   "prize_3d_rows": 802,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 7,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w067.parquet",
+   "rows": 688,
+   "sha256": "df4ce88aa0dd851978f8951f80efa9673ec94bb59107dc42e0e9eb2861f91ad3",
+   "prize_3d_rows": 688,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w068.parquet",
+   "rows": 492,
+   "sha256": "f14298b111581c67f1e1f15e8dcd936c61562a08bc3da03746541dd5efc142c0",
+   "prize_3d_rows": 492,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w069.parquet",
+   "rows": 289,
+   "sha256": "0f42dab8eed9d9a3a66646fc249d74cc1f5bf9eda484c24d21b670027b265355",
+   "prize_3d_rows": 289,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w070.parquet",
+   "rows": 420,
+   "sha256": "2b825c3eb66e86fc008c186ff35ccf467b94d1d19177b4964062e59db7118dc6",
+   "prize_3d_rows": 420,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w071.parquet",
+   "rows": 594,
+   "sha256": "3a01ac137770586ec858f1841e70e54b37f94b10ea27326038499a99dceff4d4",
+   "prize_3d_rows": 594,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 6,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w072.parquet",
+   "rows": 485,
+   "sha256": "465f0bb82bad56d7ff81015cdfdae9e71add83595b3085d85d032b1514bddf38",
+   "prize_3d_rows": 485,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 5,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w073.parquet",
+   "rows": 257,
+   "sha256": "48da8551364e04b35f88d671d816164142e969865bd03db36c820a7d71b3915e",
+   "prize_3d_rows": 257,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w074.parquet",
+   "rows": 1139,
+   "sha256": "adb6aa17b344efe4851bc9ea15d2e148797a33782c479dfe6df0e67375115b4e",
+   "prize_3d_rows": 1139,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 6,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w075.parquet",
+   "rows": 964,
+   "sha256": "ff300531cd41da39d4407003476b26beed5d8120a69469e13e461a9407362393",
+   "prize_3d_rows": 964,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 9,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w076.parquet",
+   "rows": 586,
+   "sha256": "2786c20a066bc9cd342b3cbd16e3e79a8b212c22d772ba8e69e9309704802b09",
+   "prize_3d_rows": 586,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 6,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-expanded-20250926051122-approved-r000001.parquet",
+   "rows": 2025,
+   "sha256": "5e85c919d87ea28d030c6cfb9d9cf77b202807fbbabdd2550d981906a60a981a",
+   "prize_3d_rows": 2025,
+   "ink_depth_vx": 0.0,
+   "has_normals": true,
+   "duplicates_removed": 16,
+   "overlaps": [
+    {
+     "zone": "stos_pherc0814",
+     "share_of_points_within_4vx": 0.0043282972641894655,
+     "opposite_label_points_within_1vx": 2
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-expanded-20250928235953.parquet",
+   "rows": 805,
+   "sha256": "7461ed7c9e8c6c65470d2c5c45a1f375100a20bcb4285354f305b2c1545ac09d",
+   "prize_3d_rows": 805,
+   "ink_depth_vx": -2.0,
+   "has_normals": true,
+   "duplicates_removed": 9,
+   "overlaps": [
+    {
+     "zone": "stos_pherc0814",
+     "share_of_points_within_4vx": 0.009455952852179266,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-reviewgrow-20260908-002-large-approved-r000003.parquet",
+   "rows": 75,
+   "sha256": "1ea86e021ccbf8f5dfe86c609ca2b3c56705668c8ad1987781b25c2ae2d7206d",
+   "prize_3d_rows": 75,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-004-approved-r000004.parquet",
+   "rows": 215,
+   "sha256": "a5ec2c295cbb3e8cac00a96d8aab179711bcf541fbcdbde8a0e93b1d6d06e392",
+   "prize_3d_rows": 215,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-014-approved-r000002.parquet",
+   "rows": 162,
+   "sha256": "be3f1dd1042042adc9f20e5d88d2c8b8c787498fd918ebc9f1bded212ab8ddf0",
+   "prize_3d_rows": 162,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-028-approved-r000001.parquet",
+   "rows": 454,
+   "sha256": "a315cac0c76acdb92c972175ad098d0875622c739c7ab5a7f01228855ae36b7f",
+   "prize_3d_rows": 454,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-032-approved-r000001.parquet",
+   "rows": 203,
+   "sha256": "3991ccf5e80c142011be4d53c72a11fb2aefc8eb2d4d76adb4b962ea21504ba8",
+   "prize_3d_rows": 203,
+   "ink_depth_vx": -2.0,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-035-approved-r000001.parquet",
+   "rows": 215,
+   "sha256": "51ac1dc81b3ee4868dd9f9ea01bd21cbdf3bf8718a0b932f027ddbd5d385baa5",
+   "prize_3d_rows": 215,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0814"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w017.parquet",
+   "rows": 305,
+   "sha256": "800b6c750416cdb62688f6da0f8719725ce757955e61e3c86ededb96dacf4419",
+   "prize_3d_rows": 305,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w019.parquet",
+   "rows": 77,
+   "sha256": "c17995b1d744d54609a0fda78924e903d8a1a17b1723e9d478e2c1c54596b5bb",
+   "prize_3d_rows": 77,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w020.parquet",
+   "rows": 364,
+   "sha256": "5e77ebb48f01ee36c348500ea9452328e2f3a8a21fb4621c6775b01e14bd68b9",
+   "prize_3d_rows": 364,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w021.parquet",
+   "rows": 301,
+   "sha256": "d95b562354d430f7bd1a63693d9e440a45f079143eaca0e01d709059a11f81e0",
+   "prize_3d_rows": 301,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w022.parquet",
+   "rows": 85,
+   "sha256": "8bcb3f7e251413093282308a2086a8ead28b4b98c0e3361fec226c2cc5467501",
+   "prize_3d_rows": 85,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w028.parquet",
+   "rows": 51,
+   "sha256": "a0b525e212eac2d3cfb888fb567ea997d2b4fb4519e1300f442e8e87bb3c9fae",
+   "prize_3d_rows": 51,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w030.parquet",
+   "rows": 253,
+   "sha256": "e1cf1a24525fa849e69a730c2bcb022ac81b023e8d8dae24a2ddc8ad404e91c1",
+   "prize_3d_rows": 253,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w031.parquet",
+   "rows": 650,
+   "sha256": "220df65689efa67eb06fac40a80c58f6587557b2317572a97837341778ef115a",
+   "prize_3d_rows": 650,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 7,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w032.parquet",
+   "rows": 517,
+   "sha256": "71a27aa855ac5c1f625ff16ae4606d3ec16f3782bc2a69fdeea0cc77722be94f",
+   "prize_3d_rows": 517,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w033.parquet",
+   "rows": 51,
+   "sha256": "77767e7e2755ee90713b1231b622d7b35192fe09f3eff8118a540bfc17a32fe3",
+   "prize_3d_rows": 51,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w034.parquet",
+   "rows": 229,
+   "sha256": "2bc2c377a5865ec38726e111295e6c6b902af546251f9b8a58c7bf6d610573b6",
+   "prize_3d_rows": 229,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w035.parquet",
+   "rows": 173,
+   "sha256": "307bcc42718a909ba1d927f2f6851afc76aeae91ac7e8b38c49f7ce04cebe820",
+   "prize_3d_rows": 173,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w036.parquet",
+   "rows": 955,
+   "sha256": "0e28614e4e48b5de81a76ad010ec692302b2dee6356e1da3b48194b361a51fdc",
+   "prize_3d_rows": 955,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 7,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w037.parquet",
+   "rows": 484,
+   "sha256": "cdd210e73ff2a03c706bd9743542b932948b7ba98d7aabeab19eb6c6c65165c2",
+   "prize_3d_rows": 484,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w038.parquet",
+   "rows": 371,
+   "sha256": "029537abb9e351cab3d2c841f7f1d3174d12f3f2f4aebe17fcefb9fc08125c9c",
+   "prize_3d_rows": 371,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w039.parquet",
+   "rows": 502,
+   "sha256": "e4bf4c71689bd6709835a11b0d62bdd87025611ad3117d72b6a3c9799dc15c7a",
+   "prize_3d_rows": 502,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w040.parquet",
+   "rows": 1192,
+   "sha256": "b7520d1d5c01715b9893fbbf7f46e923cc76d287509ac03be86e878ba0dc3932",
+   "prize_3d_rows": 1192,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w041.parquet",
+   "rows": 352,
+   "sha256": "ab61353168ffe1fa52658b2d025d22f825ab193656e6d08675b23c9b49a77fe1",
+   "prize_3d_rows": 352,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w042.parquet",
+   "rows": 579,
+   "sha256": "b619ebfe8bdf5e63340b615cd428f05853d0c56f2db3977a1b913e28bb1c3cbe",
+   "prize_3d_rows": 579,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w043.parquet",
+   "rows": 657,
+   "sha256": "78c13ef16f7ab02257b56b9f575b49be0cdd28f641987843b65000c32ed2d1b6",
+   "prize_3d_rows": 657,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 7,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w044.parquet",
+   "rows": 696,
+   "sha256": "0c275d5a6809fe7d3cb6d7b78a0cf28c4302164536b35fc7ad1518f66b5850bb",
+   "prize_3d_rows": 696,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w045.parquet",
+   "rows": 1994,
+   "sha256": "cb0bf261237446b153ca19602fbc189d33a49128a4e310989c83833866422fd1",
+   "prize_3d_rows": 1994,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 11,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w046.parquet",
+   "rows": 941,
+   "sha256": "b21ae7eeccf442e8061cfa8424196821f9092aff32d10dba3353f540d81917f8",
+   "prize_3d_rows": 941,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w047.parquet",
+   "rows": 1015,
+   "sha256": "402e53b2b8bada87d66a20a84295f7f8942f6aa8869c1bef8c9351638abe8805",
+   "prize_3d_rows": 1015,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 8,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w048.parquet",
+   "rows": 1180,
+   "sha256": "27e50d9575f602f216c659eea0caa90559c84a608a8d1ecc0f2e8ad469e87689",
+   "prize_3d_rows": 1180,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 6,
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0841_validation",
+     "share_of_points_within_4vx": 0.002658260603636877,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w049.parquet",
+   "rows": 1294,
+   "sha256": "81580684ab402a4d96b339ffe572a66b9b5a890f892dd2a9b4f062d5bd4a1c96",
+   "prize_3d_rows": 1294,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 6,
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0841_validation",
+     "share_of_points_within_4vx": 0.018324444352211176,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w050.parquet",
+   "rows": 2060,
+   "sha256": "8ad8cba330f57dd84ea7716a66ef78921a6a1f14eed439ec15b2e3613639f933",
+   "prize_3d_rows": 2060,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 8,
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0841_validation",
+     "share_of_points_within_4vx": 0.025134424098860672,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w051.parquet",
+   "rows": 3389,
+   "sha256": "dc5f5780e84a17ea076dd93fb50a79781bdf72e21b35238388899150c24484c5",
+   "prize_3d_rows": 3389,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 12,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w052.parquet",
+   "rows": 1661,
+   "sha256": "28c114fe68c22f69d66b29a93b72f5952a0a6e2168c20aeb3f387aeeaa6b59de",
+   "prize_3d_rows": 1661,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 12,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w053.parquet",
+   "rows": 824,
+   "sha256": "252370a7c8b54d9bf5e73b0a52ce6955ae378cab5a5de1fab26ef67409c9dd53",
+   "prize_3d_rows": 824,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w054.parquet",
+   "rows": 680,
+   "sha256": "228ee4fa0cb270a9bc41cb09b81f871d36e3dea7a1723385d5dbae74cf835652",
+   "prize_3d_rows": 680,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w055.parquet",
+   "rows": 1195,
+   "sha256": "8d34f917fcb697be10750949bf446f01b726eb070996ca9166e11231bb2f3c11",
+   "prize_3d_rows": 1195,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 6,
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0841_validation",
+     "share_of_points_within_4vx": 0.0033168998767490756,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w056.parquet",
+   "rows": 926,
+   "sha256": "9c258ee31e85672eba0c0b86a9a196408d112a3ea0969d9233cce0d5252d513e",
+   "prize_3d_rows": 926,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0841_validation",
+     "share_of_points_within_4vx": 0.04852999929496369,
+     "opposite_label_points_within_1vx": 3
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w057.parquet",
+   "rows": 251,
+   "sha256": "7b0ed86228f86e8c74e9ac0a71bd8ed95a2fdf2cb1ea30f6cc68add5d66fba8e",
+   "prize_3d_rows": 251,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w058.parquet",
+   "rows": 1388,
+   "sha256": "09ee6cff5c1b9ee5523cd0f28399fe19caab4bde4d3b3742b231fe31e340c98c",
+   "prize_3d_rows": 1388,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 5,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w059.parquet",
+   "rows": 720,
+   "sha256": "0c317d0a8a29616a7e4b0050822922dd07c18d53ea5edd64d453d98bae43638f",
+   "prize_3d_rows": 720,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w060.parquet",
+   "rows": 438,
+   "sha256": "f9472fd519e36c092964162900a2f4b375db282f10a81b8503b1d18bf490b48a",
+   "prize_3d_rows": 438,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w061.parquet",
+   "rows": 803,
+   "sha256": "cd2507b731811eef80502da2051ab955a0adbb3ae7fa10e3f90435ac1280fc3b",
+   "prize_3d_rows": 803,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 6,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w062.parquet",
+   "rows": 981,
+   "sha256": "2da512f16e282f3ee908136af9911b7fb3517131cec24c01b5fcb8e53492730e",
+   "prize_3d_rows": 981,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w063.parquet",
+   "rows": 507,
+   "sha256": "1b73f3ff59dcb64bea4b55b4460b3e950f6161bc4697692c4c0d1e81c60bb9cc",
+   "prize_3d_rows": 507,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w064.parquet",
+   "rows": 822,
+   "sha256": "1a3ab4f176aab355d7c85925ce8b284e7405c39706d2209859ea46a20c4a3554",
+   "prize_3d_rows": 822,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w065.parquet",
+   "rows": 974,
+   "sha256": "77679909c9ce50eb695fc6e2561700e29963acdf38e88a54f1c8780572670a34",
+   "prize_3d_rows": 974,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w066.parquet",
+   "rows": 865,
+   "sha256": "07a8f92bc58e545b663159935f7b7d08523d70923d1f85875b8804244f7470f2",
+   "prize_3d_rows": 865,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w067.parquet",
+   "rows": 862,
+   "sha256": "5c28f0fd1c5965767dda130ff43f439711ed7b0c0585ef7862390bc640d1d698",
+   "prize_3d_rows": 862,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w068.parquet",
+   "rows": 1156,
+   "sha256": "3ffa36941fb0fdb2f4a2a6b881d8636e51840142e09b5542f0d489a4b79d9f5a",
+   "prize_3d_rows": 1156,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 5,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w069.parquet",
+   "rows": 541,
+   "sha256": "dbacc17e4f69ed805f240b9b55ab869d59d6f654aebf4040fb92c762887cec66",
+   "prize_3d_rows": 541,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w070.parquet",
+   "rows": 489,
+   "sha256": "b872a8ce89cb3b09d0ea943f0bed5a112012e9ab08a544c0ef816a527c68a9b1",
+   "prize_3d_rows": 489,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w071.parquet",
+   "rows": 1465,
+   "sha256": "dd93852e895d9902466be3b56b79224cc1db6b58a0ede5d1b6a6818dc15d5cba",
+   "prize_3d_rows": 1465,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 3,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w072.parquet",
+   "rows": 890,
+   "sha256": "d5d6ba222460bb7c657f390b40ba13885000cb119e3abd73e461040f7c7d18d3",
+   "prize_3d_rows": 890,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 11,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w073.parquet",
+   "rows": 1655,
+   "sha256": "b887e60e01f1f7d4b1538b6f41431ed50a094d6fdf4dcea63f7054cb70cce676",
+   "prize_3d_rows": 1655,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 9,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w074.parquet",
+   "rows": 1805,
+   "sha256": "90a2439cfa582bd9928ad53df32621f9e9a66faaff575e01076e1e5b148d7260",
+   "prize_3d_rows": 1805,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 7,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w075.parquet",
+   "rows": 673,
+   "sha256": "c1426d266f1ba62c857b74bb52ce6a0480a190ec2252ea30d08e7ac913a51553",
+   "prize_3d_rows": 673,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w076.parquet",
+   "rows": 1599,
+   "sha256": "e29816478effffcbde42245e66f51acd27ffc8f3eeea38291fb4c2554547a193",
+   "prize_3d_rows": 1599,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 7,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w077.parquet",
+   "rows": 940,
+   "sha256": "3d888726755ff6a218f0a015c1184fd04d68595974940b687372ae4df740fca3",
+   "prize_3d_rows": 940,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 5,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w078.parquet",
+   "rows": 342,
+   "sha256": "ad78a6c7ea8d4786ee227f3de298dd51549b5fca53e58d19e400a0b8ca65dbbd",
+   "prize_3d_rows": 342,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-grown-a-approved-r000002.parquet",
+   "rows": 520,
+   "sha256": "5ff80bdf4d12862d6b3d802e1de554a08c3532ada4baf49bceabc5ddb0a48d2f",
+   "prize_3d_rows": 520,
+   "ink_depth_vx": 0.0,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0841_validation",
+     "share_of_points_within_4vx": 0.25955756013745707,
+     "opposite_label_points_within_1vx": 5
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-grown-b-approved-r000001.parquet",
+   "rows": 589,
+   "sha256": "c0a226a6580e2afd862ebf53769acae871bab1fe76ce9289b7716ba4186a0027",
+   "prize_3d_rows": 589,
+   "ink_depth_vx": -4.0,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0841_validation",
+     "share_of_points_within_4vx": 0.17493678232392323,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-05-approved-r000002.parquet",
+   "rows": 338,
+   "sha256": "231e11e5708cb94acec52401bbf9fac6081bfab295d9c3ce344714baaf62e989",
+   "prize_3d_rows": 338,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-08-approved-r000004.parquet",
+   "rows": 449,
+   "sha256": "b5b3ceac64837d303e9ef79cfcb358da53ffcb083e7825d8def2a74f4fc6a2ca",
+   "prize_3d_rows": 449,
+   "ink_depth_vx": 0.0,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-10.parquet",
+   "rows": 444,
+   "sha256": "9f11691991439dc64be19d5582acbcaaa555d07470b936c8eb4b8a16d97d5229",
+   "prize_3d_rows": 444,
+   "ink_depth_vx": 2.0,
+   "has_normals": true,
+   "duplicates_removed": 4,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-11.parquet",
+   "rows": 218,
+   "sha256": "c9fe09eec550ae189fb8cd0214c8d47ab3f142e9903c9f9fccb1358e259f56d0",
+   "prize_3d_rows": 218,
+   "ink_depth_vx": 2.0,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-w00.parquet",
+   "rows": 608,
+   "sha256": "04ade456b549d6b61bbb45f27cda92b86aa214e4697370e23ec2921eb82c49c0",
+   "prize_3d_rows": 608,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0841_validation",
+     "share_of_points_within_4vx": 0.3227307706401847,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-030-approved-r000006.parquet",
+   "rows": 218,
+   "sha256": "8d3b724d5ee1c0a668bcb1d281037ce98f90ba24f4c15902879a70f6439e24d0",
+   "prize_3d_rows": 218,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-050-approved-r000002.parquet",
+   "rows": 58,
+   "sha256": "9d6d6abe0a72358dc3f8bd8ed424617786af06f91632479a70dddaef78f8126c",
+   "prize_3d_rows": 58,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-113-approved-r000001.parquet",
+   "rows": 660,
+   "sha256": "8b91b4c384e13296268c2365f0b33737a1cc491e181e50e9a29e175d6e9cbc65",
+   "prize_3d_rows": 660,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-026-approved-r000001.parquet",
+   "rows": 84,
+   "sha256": "b485b61f0081f2a3c2ee1763197a6f051b31d38ad6083c296f4ff3d6209ec0dd",
+   "prize_3d_rows": 84,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-040-approved-r000001.parquet",
+   "rows": 89,
+   "sha256": "f6730bdba2831d5c077945d14f8da8cb7abb6af0fc6640aa1d5d63886ba7cbba",
+   "prize_3d_rows": 89,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 1,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-120-approved-r000001.parquet",
+   "rows": 321,
+   "sha256": "14f3975eb2ab957b53a9ce80640b5424218283c544c11f8f51447d988a879453",
+   "prize_3d_rows": 321,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 2,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-138-approved-r000001.parquet",
+   "rows": 62,
+   "sha256": "99d0d4d96f8a491ca8ee44bb74bc5da85d176664d36b4aa3d11971dab3b4107a",
+   "prize_3d_rows": 62,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  },
+  {
+   "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-160-approved-r000001.parquet",
+   "rows": 290,
+   "sha256": "9081f3883af5b5b00820355e76ca5590a68ca46276275658ea26cef6a5e48012",
+   "prize_3d_rows": 290,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "zone": "studio_pherc0841"
+  }
+ ],
+ "totals": {
+  "files": 233,
+  "rows": 169283,
+  "prize_3d_rows": 130242,
+  "duplicates_removed": 654
+ },
+ "columns": {
+  "canvas": "what the annotator drew on: a surface canvas, or for 3D scribbles (zones stos_*) the fine-scan volume they were drawn in; the points are always in `volume`, the library scan",
+  "scribble_id": "not a row key: one scribble can span several rows (pieces of one stroke)",
+  "normals_zyx": "unit surface normal per point; empty for 3D scribbles drawn in a volume (stos_*), which have no surface",
+  "ink_depth_vx": "measured depth of the ink along normals_zyx (preview.depth_profile, decided by assemble.decide_depth); null when no plane clearly stands out. A measurement, not a correction: look at the profile before using it"
+ }
+}

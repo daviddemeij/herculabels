@@ -1,0 +1,8 @@
+# Herculabel
+> Every published Herculaneum ink annotation, on the 8.64 / 9.36 um prize scans, in 3D (stos rows with normals, provenance and a 3D-prize flag) and 2D (canvas masks and surfaces).
+
+- [README](README.md): format, categories, prize rule, use
+- [catalogue.json](herculabel/catalogue.json): zones, scans, files, checksums, overlaps
+- [AGENTS.md](AGENTS.md): how to load and filter rows
+- [Example](examples/prize_rows_for_stos.py): the prize-allowed rows of one scroll as a stos label file
+- Data: https://huggingface.co/datasets/Dreamskid/herculabel
