@@ -24,10 +24,25 @@ def zone(cat: dict, zid: str) -> dict:
     raise KeyError(f"unknown zone {zid!r}")
 
 
+def is_grand_prize(cat: dict, scroll: str) -> bool:
+    """On the Grand Prize list: either the volume says so or the catalogue's list names the scroll (a volume entry can
+    never take a listed scroll off the list)."""
+    v = cat["volumes"].get(scroll, {})
+    return bool(v.get("gp")) or scroll in cat.get("grand_prize_scrolls", [])
+
+
+def basis(z: dict):
+    """How a zone's reserved_model "no" stands: "documented", or "inferred" when its evidence marks a reasoned step
+    with [inferred]; None when the zone is not "no"."""
+    if z.get("reserved_model") != "no":
+        return None
+    return "inferred" if "[inferred" in (z.get("reserved_model_evidence") or "") else "documented"
+
+
 def reserved_floor(cat: dict, scroll: str) -> Optional[int]:
     """First slice of the reserved top third of a Grand Prize volume, floor(2Z/3); None off the Grand Prize list."""
     v = cat["volumes"][scroll]
-    if not v["gp"]:
+    if not is_grand_prize(cat, scroll):
         return None
     if v["z_size"] is None:
         raise ValueError(f"{scroll}: Grand Prize volume with no recorded z size")

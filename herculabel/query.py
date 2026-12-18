@@ -40,10 +40,15 @@ def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones:
 
 def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = None,
          categories: Optional[Iterable[str]] = None, prize_3d: Optional[bool] = None, exclude_held_out: bool = False,
-         exclude_overlapping: Optional[Iterable[str]] = None, min_overlap_share: float = 0.0) -> pa.Table:
-    """Rows of the chosen files, filtered by category and by the 3D-prize flag (None: both)."""
+         exclude_overlapping: Optional[Iterable[str]] = None, min_overlap_share: float = 0.0,
+         documented_only: bool = False) -> pa.Table:
+    """Rows of the chosen files, filtered by category and by the 3D-prize flag (None: both). documented_only: keep only
+    zones whose clean model chain is documented (reserved_model_basis "documented"), not inferred."""
     root = Path(root)
     cat = C.load(root)
+    if documented_only:
+        ok = {z["id"] for z in cat["zones"] if (z.get("reserved_model_basis") or C.basis(z)) == "documented"}
+        zones = ok if zones is None else set(zones) & ok
     tables = [pq.read_table(root / f["path"]) for f in files(root, cat, scroll, zones, exclude_held_out,
                                                               exclude_overlapping, min_overlap_share)]
     t = pa.concat_tables([x.select(SCHEMA.names).cast(SCHEMA) for x in tables]) if tables else SCHEMA.empty_table()
@@ -56,9 +61,9 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
 
 def to_stos(table: pa.Table, out) -> Path:
     """Write the rows in the exact schema of the team's stos labels (scroll, scribble_id, label, grown, parent_id,
-    points_zyx), ready for `python -m vesuvius.ink_detection.stos.train`. Only ink and no_ink rows are written: stos
-    knows no other label."""
-    t = table.filter(pc.is_in(table.column("label"), pa.array(["ink", "no_ink"])))
+    points_zyx), ready for `python -m vesuvius.ink_detection.stos.train`. Rows with the labels stos reads are written
+    (ink; no_ink, verso, verso_fibre and air as negatives); `unlabelled` rows are left out."""
+    t = table.filter(pc.is_in(table.column("label"), pa.array(["ink", "no_ink", "verso", "verso_fibre", "air"])))
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     pq.write_table(t.select(STOS_COLUMNS), out)

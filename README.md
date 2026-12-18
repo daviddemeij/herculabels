@@ -1,6 +1,6 @@
 # Herculabel
 
-Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D.
+The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
 The annotations come from the First Letters winners, the organisers' label sets, the Studio training data and
 community releases. Each one is copied, not linked, and brought into the level-0 voxel frame of the native scan the
@@ -16,50 +16,55 @@ facts that let each user choose.
 ## What is in it
 
 <!-- ZONES -->
-| Scroll | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Held out by | Licence |
-| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- |
-| PHerc0009B | `organisers_fine_pherc0009b_heldout` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 2 | 1,251 | 1,251 | the segment excluded from reader-v2-labels, so never seen by Reader v2 / V3 / V4, Argus V2 / V3 and Rectina m4 (hf.co/datasets/domenicor046/reader-v2-labels, its segment list, checked 2026-12-15) | CC BY-NC 4.0 |
-| PHerc0009B | `stos_pherc0009b` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 64 | 64 | segment 20250919125754 excluded from reader-v2-labels, so never seen by Reader v2 / V3 / V4, Argus V2 / V3 and Rectina m4 (hf.co/datasets/domenicor046/reader-v2-labels, its segment list, checked 2026-12-15) | MIT |
-| PHerc0009B | `studio_pherc0009b` | Priyank Aranke (Studio training data) | model_assisted_strokes, halo, depth_negatives, surface | 49 | 20,650 | 20,650 |  | CC BY-NC 4.0 |
-| PHerc0139 | `organisers_fine_pherc0139` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 3 | 1,001 | 1,001 |  | CC BY-NC 4.0 |
-| PHerc0139 | `organisers_fine_pherc0139_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 53 | 53 | organisers' validation part | CC BY-NC 4.0 |
-| PHerc0139 | `organisers_pherc0139` | Vesuvius Challenge annotation team | hand_strokes, halo, depth_negatives, surface | 5 | 2,286 | 2,286 |  | CC BY-NC 4.0 |
-| PHerc0139 | `stos_pherc0139` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 1,936 | 1,936 |  | MIT |
-| PHerc0306B | `pherc0306b_warner_bodill_machine_labels` | Liam Warner, Nicola Bodill | model_labels | 4 | 11,479 | 0 |  | CC BY-NC 4.0 |
-| PHerc0343 | `pherc0343_nieuwlaar` | Erwin Nieuwlaar | hand_strokes, read_letters, halo, depth_negatives, surface | 1 | 1,023 | 0 |  | MIT |
-| PHerc0500P2 | `organisers_fine_pherc0500p2_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 2,110 | 2,110 | organisers' validation part | CC BY-NC 4.0 |
-| PHerc0500P2 | `stos_pherc0500p2` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 25 | 25 |  | MIT |
-| PHerc0814 | `organisers_fine_pherc0814` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 378 | 378 |  | CC BY-NC 4.0 |
-| PHerc0814 | `organisers_fine_pherc0814_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 153 | 153 | organisers' validation part | CC BY-NC 4.0 |
-| PHerc0814 | `stos_pherc0814` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 107 | 107 |  | MIT |
-| PHerc0814 | `studio_pherc0814` | Priyank Aranke (Studio training data) | model_assisted_strokes, halo, depth_negatives, surface | 65 | 43,329 | 43,329 |  | CC BY-NC 4.0 |
-| PHerc0841 | `organisers_fine_pherc0841_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 3 | 1,958 | 1,958 | organisers' validation part | CC BY-NC 4.0 |
-| PHerc0841 | `studio_pherc0841` | Priyank Aranke (Studio training data) | model_assisted_strokes, halo, depth_negatives, surface | 70 | 51,117 | 51,117 |  | CC BY-NC 4.0 |
-| PHerc0846A | `jonathan8520_pherc0846a_prize_sheet` | Jonathan8520 | model_labels | 1 | 936 | 0 |  | CC BY-NC 4.0 (labels; tools MIT) |
-| PHerc0846A | `jonathan8520_pherc0846a_prize_sheet_eval` | Jonathan8520 | model_labels | 1 | 284 | 0 | Jonathan8520 | CC BY-NC 4.0 (labels; tools MIT) |
-| PHerc0846A | `pherc0846a_chen` | Jeff Chen, David Chen | hand_strokes, halo, depth_negatives, surface | 15 | 21,886 | 0 |  | MIT |
-| PHerc0846A | `pherc0846a_chen_prize_sheet` | Jeff Chen, David Chen | hand_strokes, surface | 1 | 2,551 | 0 | Jeff Chen, David Chen | MIT |
-| PHerc0846B | `chen_pherc0846b_hand` | Jeff Chen, David Chen | hand_strokes, halo, depth_negatives, surface | 2 | 882 | 0 |  | MIT |
-| PHerc0846B | `pherc0846b_koenders` | Brian Koenders | raw_winner_map, surface | 1 | 1,724 | 1,724 |  | not stated; published under the First Letters open-source rule |
-| PHerc1447 | `nader_pherc1447_w058` | Youssef Nader | hand_strokes, halo, depth_negatives, surface | 1 | 1,147 | 1,147 |  | CC BY-NC 4.0 |
-| PHerc1447 | `nader_pherc1447_w060` | Youssef Nader | hand_strokes, surface | 1 | 953 | 953 |  | CC BY-NC 4.0 |
-| **all** | | | | **233** | **169,283** | **130,242** | | |
+| Scroll | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
+| :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
+| PHerc0009B | `organisers_fine_pherc0009b_heldout` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 2 | 1,251 | 1,251 | inferred | the segment excluded from reader-v2-labels | CC BY-NC 4.0 |
+| PHerc0009B | `stos_pherc0009b` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 64 | 64 | documented | segment 20250919125754 excluded from reader-v2-labels | MIT |
+| PHerc0009B | `studio_pherc0009b` | Priyank Aranke (Studio training data) | model_assisted_strokes | 49 | 20,650 | 20,650 | documented |  | CC BY-NC 4.0 |
+| PHerc0139 | `organisers_fine_pherc0139` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 3 | 1,001 | 1,001 | inferred |  | CC BY-NC 4.0 |
+| PHerc0139 | `organisers_fine_pherc0139_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 53 | 53 | inferred | organisers' validation part | CC BY-NC 4.0 |
+| PHerc0139 | `organisers_pherc0139` | Vesuvius Challenge annotation team | hand_strokes | 5 | 2,286 | 2,286 | inferred |  | CC BY-NC 4.0 |
+| PHerc0139 | `stos_pherc0139` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 1,936 | 1,936 | documented |  | MIT |
+| PHerc0306B | `pherc0306b_warner_bodill_machine_labels` | Liam Warner, Nicola Bodill | model_labels | 4 | 11,479 | 0 | not recorded |  | CC BY-NC 4.0 |
+| PHerc0343 | `pherc0343_nieuwlaar` | Erwin Nieuwlaar | hand_strokes | 1 | 1,023 | 0 | not recorded |  | MIT |
+| PHerc0500P2 | `organisers_fine_pherc0500p2_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 2,110 | 2,110 | inferred | organisers' validation part | CC BY-NC 4.0 |
+| PHerc0500P2 | `stos_pherc0500p2` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 25 | 25 | documented |  | MIT |
+| PHerc0814 | `organisers_fine_pherc0814` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 378 | 378 | inferred |  | CC BY-NC 4.0 |
+| PHerc0814 | `organisers_fine_pherc0814_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 153 | 153 | inferred | organisers' validation part | CC BY-NC 4.0 |
+| PHerc0814 | `stos_pherc0814` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 107 | 107 | documented |  | MIT |
+| PHerc0814 | `studio_pherc0814` | Priyank Aranke (Studio training data) | model_assisted_strokes | 65 | 43,329 | 43,329 | inferred |  | CC BY-NC 4.0 |
+| PHerc0841 | `organisers_fine_pherc0841_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 3 | 1,958 | 1,958 | inferred | organisers' validation part | CC BY-NC 4.0 |
+| PHerc0841 | `studio_pherc0841` | Priyank Aranke (Studio training data) | model_assisted_strokes | 70 | 51,117 | 51,117 | documented |  | CC BY-NC 4.0 |
+| PHerc0846A | `jonathan8520_pherc0846a_prize_sheet` | Jonathan8520 | model_labels | 1 | 936 | 0 | not recorded |  | CC BY-NC 4.0 (labels; tools MIT) |
+| PHerc0846A | `jonathan8520_pherc0846a_prize_sheet_eval` | Jonathan8520 | model_labels | 1 | 284 | 0 | not recorded | Jonathan8520 | CC BY-NC 4.0 (labels; tools MIT) |
+| PHerc0846A | `pherc0846a_chen` | Jeff Chen, David Chen | hand_strokes | 15 | 21,886 | 0 | not recorded |  | MIT |
+| PHerc0846A | `pherc0846a_chen_prize_sheet` | Jeff Chen, David Chen | hand_strokes | 1 | 2,551 | 0 | not recorded | Jeff Chen, David Chen | MIT |
+| PHerc0846B | `chen_pherc0846b_hand` | Jeff Chen, David Chen | hand_strokes | 2 | 882 | 0 | not recorded |  | MIT |
+| PHerc0846B | `pherc0846b_koenders` | Brian Koenders | raw_winner_map | 1 | 1,724 | 1,724 | documented |  | not stated; published under the First Letters open-source rule |
+| PHerc1447 | `nader_pherc1447_w058` | Youssef Nader | hand_strokes | 1 | 1,147 | 1,147 | documented |  | CC BY-NC 4.0 |
+| PHerc1447 | `nader_pherc1447_w060` | Youssef Nader | hand_strokes | 1 | 953 | 953 | documented |  | CC BY-NC 4.0 |
+| **all** | | | | **233** | **169,283** | **130,242** | | | |
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
 
 <!-- NOT_BUILT -->
-- `organisers_fine_pherc0009b` (PHerc0009B): empty: no labels of this part were published; the organisers' 2D labels drawn on the fine scan, carried to 9 um https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/
-- `organisers_fine_pherc0009b_validation` (PHerc0009B): empty: no labels of this part were published; the pixels the organisers' label files mark for validation, carried to 9 um https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/
-- `organisers_fine_pherc0139_heldout` (PHerc0139): empty: no labels of this part were published; the organisers' labels of a segment the public readers hold out, carried to 9 um https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/
-- `pherc0211_aranke` (PHerc0211): not_located; segment ID and z not published in the post; outputs on the winner's Drive folder https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt https://scrollprize.substack.com/p/first-letters-emerge-from-pherc-211
-- `pherc0306b_warner_bodill` (PHerc0306B): to_fetch; papyrologist traces https://huggingface.co/datasets/Prodigle/pherc0306b-first-letters
-- `pherc0358_siteB_X5c` (PHerc0358): to_fetch; region siteB X5c; spans z 8,434-11,229 across the reserved floor 9,829 https://github.com/l-pommeret/PHerc0358-first-letters
-- `organisers_fine_pherc0500p2` (PHerc0500P2): empty: no labels of this part were published; the organisers' 2D labels drawn on the fine scan, carried to 9 um https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/
-- `organisers_fine_pherc0500p2_heldout` (PHerc0500P2): empty: no labels of this part were published; the organisers' labels of a segment the public readers hold out, carried to 9 um https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/
-- `organisers_fine_pherc0814_heldout` (PHerc0814): empty: no labels of this part were published; the organisers' labels of a segment the public readers hold out, carried to 9 um https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/segments/
-- `organisers_fine_pherc0841` (PHerc0841): empty: no labels of this part were published; the organisers' 2D labels drawn on the fine scan, carried to 9 um https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/
-- `organisers_fine_pherc0841_heldout` (PHerc0841): empty: no labels of this part were published; the organisers' labels of a segment the public readers hold out, carried to 9 um https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/
+- `pherc0211_aranke` (PHerc0211): segment ID and z not published in the post; outputs on the winner's Drive folder; https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt https://scrollprize.substack.com/p/first-letters-emerge-from-pherc-211
+- `pherc0306b_warner_bodill` (PHerc0306B): papyrologist traces; https://huggingface.co/datasets/Prodigle/pherc0306b-first-letters
+- `pherc0358_siteB_X5c` (PHerc0358): region siteB X5c; spans z 8,434-11,229 across the reserved floor 9,829; https://github.com/l-pommeret/PHerc0358-first-letters
+- HerculeX letter-mark sheets on PHerc0846A / 0846B (about 380 sheets, two exports of 11-18 and 11-21): https://github.com/jeff-j-chen/HercUeNet (dilated_inklabels/20261118010001-..., 20261121010001-...) (MIT (repository)); who traced the marks is not stated; meshes in the authors' archive
+- Hand labels by J. and D. Chen on PHerc0139 (title), 0500P2, 0009B, 0814, 0841, 0306B and 0211 surfaces: https://github.com/jeff-j-chen/HercUeNet (dilated_inklabels/, train_masks/) (MIT (repository)); each on its own render geometry (0009B ones on a 9.362 um resample of the 8.64 um scan): to convert
+- A third hand-labelled PHerc0846B sheet by J. and D. Chen (20261118030003, PRIZESHEET_B_3): https://github.com/jeff-j-chen/HercUeNet (MIT (repository)); its mesh is not in the authors' public archive
+- Youssef Nader's v8-in training patches (PHerc0139 w033 / w035 / w041 / w044, 0814, 0500P2, 0009B, at about 8 um): https://huggingface.co/datasets/YoussefMoNader/ink-8um-v8-patchpack (CC BY-NC 4.0); patches with positions, 2 GB: to convert
+- Five read letters on PHerc0306B w040 (two sure, three uncertain), David de Meij: https://github.com/daviddemeij/pherc0306b-partial-letters-w040 (CC BY-NC 4.0 (data), MIT (code)); letter boxes on a reader map: to convert
+- Studio thin-stroke training data (thin15, w96) and approved expansions of 0814 / 0841 / 0009B: https://huggingface.co/datasets/paranke/vesuvius-814-841-9b-studio-thin15-w96-training-data (other (see card)); 99 GB; overlap with the Studio set not measured yet
+- Legibility judgements of about 1 cm windows of ink maps (PHerc0139, 0814, 1667, 0172, Paris 4): https://huggingface.co/datasets/LimeGS/herculaneum-legibility-proxy-labels-v5 (CC BY-NC 4.0); judgements of windows, not strokes
+- Ink labels resampled to one 9.362 um grid in five styles (VSkinox): https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels (CC BY-NC 4.0); 2D resampled copies of sets mostly already here; overlap not measured
+- Reader v2 teacher maps (model output, no depth): https://huggingface.co/datasets/domenicor046/reader-v2-labels (MIT); model maps, not annotations
+- PHerc0306B papyrologist traces and claim map (Warner, Bodill): https://huggingface.co/datasets/Prodigle/pherc0306b-first-letters (results/), https://github.com/SirProdigle/pherc0306b-first-letters (CC BY-NC 4.0 / MIT); claim surface and traces: to convert
+- PHerc0358 First Letters zone (Deret, Wagret, Pommeret): https://github.com/l-pommeret/PHerc0358-first-letters (MIT); to convert; it spans the reserved floor of PHerc0358
+- Grand Prize 2023 label images (Scroll 1, 7.91 um): https://github.com/ScrollPrize/villa (deprecated/ink-detection/all_labels) (MIT); outside the 8.64 / 9.36 um scans
+- Parts of the organisers' label set 20260918 that hold no published labels: `organisers_fine_pherc0009b`, `organisers_fine_pherc0009b_validation`, `organisers_fine_pherc0139_heldout`, `organisers_fine_pherc0500p2`, `organisers_fine_pherc0500p2_heldout`, `organisers_fine_pherc0814_heldout`, `organisers_fine_pherc0841`, `organisers_fine_pherc0841_heldout`
 <!-- /NOT_BUILT -->
 
 ## Row format (`3d/`)
@@ -71,7 +76,7 @@ Published annotations not converted yet, with links:
 | :--- | :--- |
 | `scroll`, `scribble_id`, `label`, `grown`, `parent_id`, `points_zyx` | as in stos; `points_zyx` in level-0 voxels |
 | `volume` | the native scan the points are in (bucket volume id) |
-| `normals_zyx` | the unit normal of the annotated surface at each point; empty for scribbles drawn in a volume |
+| `normals_zyx` | the unit normal of the annotated surface at each point; empty for scribbles drawn in a volume (`stos_*`) and for labels published as points without a surface (`jonathan8520_*`) |
 | `canvas` | the surface the annotator drew on (for 3D scribbles: the volume they were drawn in) |
 | `category` | the kind of evidence (table below) |
 | `zone` | one source on one scroll (catalogue entry) |
@@ -82,25 +87,32 @@ Published annotations not converted yet, with links:
 
 ## Provenance categories
 
-| Category | Evidence | Labels |
-| :--- | :--- | :--- |
-| `hand_strokes` | strokes drawn by a person, and the blank that person vouched for | ink, no_ink |
-| `model_assisted_strokes` | strokes painted with a model's help and approved by a person | ink, no_ink |
-| `model_labels` | ink and blank placed by a program from a model's map, no person in the loop | ink, no_ink |
-| `read_letters` | a winner's ink map kept only inside letters the papyrologists read | ink |
-| `raw_winner_map` | a winner's ink map over the whole surface, at the reader's own decision (p ≥ 0.5) | ink |
-| `fine_scan_transfer` | labels drawn on a 2.2-2.4 µm scan, carried to the native scan through the team's registration | ink, no_ink, verso, verso_fibre, air |
-| `halo` | the band around a drawn stroke that nobody labelled; never a negative | unlabelled |
-| `depth_negatives` | papyrus behind and air in front of the written face | no_ink, air |
-| `surface` | the traced surface itself | none |
+Categories that hold rows in this release, with their labels (generated from the rows):
+
+<!-- CATEGORIES -->
+| Category | Evidence | Rows | Labels in the rows |
+| :--- | :--- | ---: | :--- |
+| `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 30,728 | no_ink 27,927, ink 2,801 |
+| `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 115,096 | no_ink 100,484, ink 14,612 |
+| `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,724 | ink 1,724 |
+| `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 12,699 | no_ink 11,700, ink 999 |
+| `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration | 9,036 | no_ink 5,937, ink 3,099 |
+<!-- /CATEGORIES -->
+
+The catalogue defines further categories for coming sources (`read_letters`, `halo`, `depth_negatives`, `surface`).
 
 ## 3D Ink Detection Prize
 
 A row is allowed (`prize_3d = true`) when both of these hold:
 
 - no point reaches `floor(2Z/3) − 512` on one of the 13 Grand Prize volumes (Z read from the bucket);
-- the model behind the labels is established as never trained on a reserved third. The evidence is quoted per zone
-  in `reserved_model_evidence`.
+- the zone's `reserved_model` is `no`: no model behind the labels (the annotator's guide, or the model that placed
+  them) is known to have been trained on a reserved third. The evidence is quoted per zone in
+  `reserved_model_evidence`. `reserved_model_basis` says how the `no` stands. `documented` means every model is named
+  and its training data are published, or the organisers name it as allowed. `inferred` means one step is reasoned,
+  marked `[inferred]` in the evidence. For example, the Studio zones name four teachers, and the training data of one
+  of them (PS48, an organisers' prediction) are not published. `query.load(..., documented_only=True)` keeps only the
+  documented zones.
 
 A row that is not allowed stays in the library, with the reason. The prize rules are on
 [scrollprize.org/prizes](https://scrollprize.org/prizes). Read them yourself: the flag records the evidence found,
@@ -117,15 +129,45 @@ not a ruling.
 
 ## Direction and depth
 
-`normals_zyx` is `normalize(∂P/∂row × ∂P/∂col)` on the surface grid, with P = (z, y, x). The written side and the
-depth at which the annotator read the ink follow each source's own convention, recorded per zone with its citation,
-or `not recorded`. `ink_depth_vx` is measured on the CT as follows:
+`normals_zyx` is `normalize(∂P/∂row × ∂P/∂col)` on the surface grid, with P = (z, y, x) in level-0 voxels. This is the
+normal of Volume Cartographer's renderer (`vc_render_tifxyz`, without `--flip-normals`).
+
+**Written side**, per file in the catalogue (`written_side`): +1 when the written face lies along `normals_zyx`, −1
+when it lies against it, null when undecided. A Herculaneum roll was rolled with its writing inside, so the written
+face of every winding faces the scroll's axis. The sources that name the written face say so: Volume Cartographer's
+renderer and the PHerc. 0306B pipeline. The library measures the side per canvas:
+- the axis at each height is the centroid of the papyrus mass on the coarsest level of the masked scan;
+- the share of the canvas's points whose normal points to the axis gives +1 (≥ 0.75), −1 (≤ 0.25) or null (between,
+  for a fold, a crushed region or a canvas too small to say).
+
+Where a source states the same thing (Studio's `normal_sign`, the HercUeNet list of reversed meshes, the PHerc. 0306B
+renders), the two are compared. Of 148 canvases they agree on 146; the 2 conflicts are left null, with both values in
+`written_side_detail`. The side is never set per source: the meshes of a single source can face either way.
+
+**Ink depth.** `ink_depth_vx` is measured on the CT as follows:
 - for each plane from −6 to +6 voxels along the normal, take the grey under the annotated ink minus the grey of the
   blank around it;
-- keep a plane only if it stands out inside the window and is at least 1.5 times the opposite side;
-- give the ink-weighted median over the canvas.
+- keep a plane only if it stands out by 3 grey levels, is not at the window's edge, and is at least 1.5 times the
+  largest opposite difference;
+- otherwise the value is null.
 
-The profile of every zone is drawn on the viewer.
+It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer.
+
+## Sheet geometry (`geometry/`)
+
+At sampled points of every row, the CT is read along the row's normal from −20 to +20 voxels. From that profile the
+library gives, in level-0 voxels (`plus` = along `normals_zyx`, `minus` = against it):
+- the two faces of the annotated sheet and its thickness;
+- the near face of the neighbouring sheet on each side, and the air gap between them;
+- whether that side is packed (no air), with the contrast of the boundary;
+- the pitch to the next sheet.
+
+These fields come from `geometry/<same path>.geometry.parquet`, keyed by `row` and `point` (with `scribble_id` and
+`label`). A summary per file (medians, deciles, quality counts, packed share) sits in the catalogue under
+`sheet_geometry`. A field the profile does not show is NaN, never guessed. `quality` says why: `no_sheet`, or
+`open_plus` / `open_minus` when the profile ends before the neighbour. The faces are clean where air bounds the
+sheet. In packed papyrus a face can jump to the next boundary at some points, so check a point against its neighbours
+along the canvas row before relying on it.
 
 ## 2D shelf (`2d/`)
 
@@ -147,7 +189,7 @@ python examples/prize_rows_for_stos.py PHerc0814 labels_0814.parquet
 ```python
 from herculabel import query
 rows = query.load(root, scroll="PHerc0814", prize_3d=True, exclude_held_out=True)
-query.to_stos(rows, "labels_0814.parquet")      # stos schema, ink and no_ink rows
+query.to_stos(rows, "labels_0814.parquet")      # stos schema; every label stos reads
 ```
 
 ## Contributing

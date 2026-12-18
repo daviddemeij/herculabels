@@ -22,6 +22,8 @@ Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, 
   `assumed` where relevant), the tifxyz surface, and `record.json` with the measured pixel size and the 2D ↔ 3D check.
 - `pictures/<zone>/<canvas>/`: the CT under every annotated zone (depth stack, ink and blank layers, scan cut, depth
   profile), read by the viewer.
+- `geometry/<series>/<scroll>/<zone>/<canvas>.geometry.parquet`: per sampled point, the faces and thickness of the
+  annotated sheet and the neighbouring sheets along the normal (gap, packed or not, pitch), keyed by `row` and `point`.
 - `catalogue.json`: zones, scans, categories, files with sha256, row counts, overlaps between zones, 3D-prize evidence.
 
 Code, format, the rules behind `prize_3d`, and a usage example: https://github.com/dreamskid/herculabel

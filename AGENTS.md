@@ -7,3 +7,4 @@
 - Never treat `halo` (unlabelled) as a negative. Never assume a written side: read the zone's convention.
 - `prize_3d` is computed from the catalogue; recompute with `herculabel.records.with_prize_flags` after editing zones.
 - Contributions: `herculabel.contribute.prepare(catalogue, rows)` must return no problems.
+- Sheet geometry per point: `geometry/<path>.geometry.parquet` (join on `row`, `point`); summary in `catalogue.json` files[].sheet_geometry.

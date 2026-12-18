@@ -33,8 +33,9 @@ def _z_max(points) -> float:
 
 def prize_flags(cat: dict, table: pa.Table) -> Tuple[np.ndarray, List[str]]:
     """Per row: allowed for the 3D prize, and the reason when not ("" when allowed). Not allowed: a point at or above
-    the guard slice of a Grand Prize scroll, or a zone whose labels were made with a model not established clean of the
-    reserved thirds (reserved_model other than "no")."""
+    the guard slice of a Grand Prize scroll, a scroll with no catalogued volume, or a zone whose labels were made with a
+    model not established clean of the reserved thirds (reserved_model other than "no"; how a "no" stands, documented
+    or inferred, is the zone's reserved_model_basis)."""
     zones = {z["id"]: z for z in cat["zones"]}
     ok = np.ones(table.num_rows, bool)
     why = [""] * table.num_rows
@@ -45,6 +46,10 @@ def prize_flags(cat: dict, table: pa.Table) -> Tuple[np.ndarray, List[str]]:
             ok[i] = False
             why[i] = (f"model behind the labels not cleared of the reserved thirds ({z.get('reserved_model')})" if z
                       else "unknown zone")
+            continue
+        if scrolls[i] not in cat["volumes"]:
+            ok[i] = False
+            why[i] = f"scroll {scrolls[i]} not in the catalogue's volumes"
             continue
         g = C.prize_guard_z(cat, scrolls[i])
         if g is not None and _z_max(pts[i]) >= g:
@@ -96,6 +101,11 @@ def check(cat: dict, table: pa.Table) -> List[str]:
         if z is None:
             bad.append(f"{where}: unknown zone {zid!r}")
             continue
+        if scroll not in cat["volumes"]:
+            bad.append(f"{where}: scroll {scroll} not in the catalogue's volumes")
+            continue
+        if scroll in cat.get("grand_prize_scrolls", []) and not cat["volumes"][scroll].get("gp"):
+            bad.append(f"{where}: {scroll} is on the Grand Prize list but its volume says gp false")
         if z["scroll"] != scroll:
             bad.append(f"{where}: scroll {scroll} but zone {zid} is on {z['scroll']}")
         elif cols["volume"][i] != cat["volumes"][scroll]["volume"]:

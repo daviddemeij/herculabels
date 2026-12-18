@@ -21,11 +21,12 @@ CAT = {
     "volumes": {"PHercA": {"volume": "111", "um": 8.64, "kev": 116, "z_size": 300, "gp": True},
                 "PHercB": {"volume": "222", "um": 9.362, "kev": 113, "z_size": None, "gp": False}},
     "prize_guard_margin_vx": 10,
+    "grand_prize_scrolls": ["PHercA", "PHercG"],
     "zones": [
         {"id": "za", "scroll": "PHercA", "categories": ["hand_strokes"], "reserved_model": "no", "held_out_by": None,
-         "team_split": None},
+         "team_split": None, "reserved_model_basis": "documented"},
         {"id": "zb", "scroll": "PHercB", "categories": ["hand_strokes", "halo"], "reserved_model": "no",
-         "held_out_by": "someone: their evaluation sheet", "team_split": "validation"},
+         "held_out_by": "someone: their evaluation sheet", "team_split": "validation", "reserved_model_basis": "inferred"},
         {"id": "zc", "scroll": "PHercB", "categories": ["hand_strokes"], "reserved_model": "not recorded",
          "held_out_by": None, "team_split": None}],
     "files": [],
@@ -68,6 +69,31 @@ class Rules(unittest.TestCase):
         self.assertTrue(any("3D-prize flag" in b for b in R.check(CAT, forged)))
 
 
+class Guards(unittest.TestCase):
+    def test_grand_prize_scroll_marked_not_gp_is_a_problem(self):
+        cat = json.loads(json.dumps(CAT))
+        cat["volumes"]["PHercG"] = {"volume": "333", "um": 8.64, "kev": 116, "z_size": 300, "gp": False}
+        cat["zones"].append({"id": "zg", "scroll": "PHercG", "categories": ["hand_strokes"], "reserved_model": "no",
+                             "held_out_by": None, "team_split": None})
+        r = row("PHercA", "za", 1.0)
+        r.update(scroll="PHercG", volume="333", zone="zg")
+        r["points_zyx"] = [[299.0, 1.0, 1.0]]
+        r["normals_zyx"] = []
+        t = R.from_rows(cat, [r])
+        self.assertFalse(t.column("prize_3d")[0].as_py())
+        self.assertTrue(any("Grand Prize" in b for b in R.check(cat, t)))
+
+    def test_unknown_scroll_reported_not_raised(self):
+        cat = json.loads(json.dumps(CAT))
+        cat["zones"].append({"id": "zu", "scroll": "PHercU", "categories": ["hand_strokes"], "reserved_model": "no",
+                             "held_out_by": None, "team_split": None})
+        r = row("PHercA", "za", 1.0)
+        r.update(scroll="PHercU", zone="zu")
+        t, problems = N.prepare(cat, [r])
+        self.assertFalse(t.column("prize_3d")[0].as_py())
+        self.assertTrue(any("not in the catalogue's volumes" in b for b in problems))
+
+
 class Query(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.TemporaryDirectory()
@@ -99,6 +125,17 @@ class Query(unittest.TestCase):
     def test_exclude_files_overlapping_zones(self):
         t = Q.load(self.root, exclude_overlapping=["zb"])
         self.assertNotIn("za", t.column("zone").to_pylist())
+
+    def test_documented_only(self):
+        t = Q.load(self.root, prize_3d=True, documented_only=True)
+        self.assertEqual(t.column("zone").to_pylist(), ["za"])
+
+    def test_stos_keeps_every_stos_label(self):
+        out = Path(self.d.name) / "stos2.parquet"
+        t = R.from_rows(CAT, [row("PHercB", "zb", 5.0), row("PHercB", "zb", 5.0, label="unlabelled", category="halo")])
+        t = t.set_column(t.schema.get_field_index("label"), "label", pa.array(["air", "unlabelled"]))
+        Q.to_stos(t, out)
+        self.assertEqual(pq.read_table(out).column("label").to_pylist(), ["air"])
 
     def test_stos_columns(self):
         out = Path(self.d.name) / "stos.parquet"
