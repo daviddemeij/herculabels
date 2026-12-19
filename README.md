@@ -25,6 +25,7 @@ facts that let each user choose.
 | PHerc0139 | `organisers_fine_pherc0139_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 53 | 53 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | PHerc0139 | `organisers_pherc0139` | Vesuvius Challenge annotation team | hand_strokes | 5 | 2,286 | 2,286 | inferred |  | CC BY-NC 4.0 |
 | PHerc0139 | `stos_pherc0139` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 1,936 | 1,936 | documented |  | MIT |
+| PHerc0306B | `pherc0306b_demeij_w040` | David de Meij, Nicolas Brown, Nataliia Bazaka | read_letters | 2 | 202 | 202 | documented |  | CC BY-NC 4.0 (labels, segments, predictions); MIT (code) |
 | PHerc0306B | `pherc0306b_warner_bodill_machine_labels` | Liam Warner, Nicola Bodill | model_labels | 4 | 11,479 | 0 | not recorded |  | CC BY-NC 4.0 |
 | PHerc0343 | `pherc0343_nieuwlaar` | Erwin Nieuwlaar | hand_strokes | 1 | 1,023 | 0 | not recorded |  | MIT |
 | PHerc0358 | `pherc0358_siteB_X5c` | Jules Deret, Thibault Wagret, Luc Pommeret | raw_winner_map | 1 | 152 | 14 | documented |  | MIT |
@@ -44,7 +45,7 @@ facts that let each user choose.
 | PHerc0846B | `pherc0846b_koenders` | Brian Koenders | raw_winner_map | 1 | 1,724 | 1,724 | documented |  | not stated; published under the First Letters open-source rule |
 | PHerc1447 | `nader_pherc1447_w058` | Youssef Nader | hand_strokes | 1 | 1,147 | 1,147 | documented |  | CC BY-NC 4.0 |
 | PHerc1447 | `nader_pherc1447_w060` | Youssef Nader | hand_strokes | 1 | 953 | 953 | documented |  | CC BY-NC 4.0 |
-| **all** | | | | **234** | **169,435** | **130,256** | | | |
+| **all** | | | | **236** | **169,637** | **130,458** | | | |
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
@@ -94,6 +95,7 @@ Categories that hold rows in this release, with their labels (generated from the
 | :--- | :--- | ---: | :--- |
 | `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 30,728 | no_ink 27,927, ink 2,801 |
 | `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 115,096 | no_ink 100,484, ink 14,612 |
+| `read_letters` | the winners' ink map kept only inside letters the papyrologists read (traces or letter boxes) | 202 | ink 202 |
 | `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,876 | ink 1,876 |
 | `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 12,699 | no_ink 11,700, ink 999 |
 | `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration | 9,036 | no_ink 5,937, ink 3,099 |

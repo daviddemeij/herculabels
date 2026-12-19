@@ -454,6 +454,32 @@
    "files_in_build": 1
   },
   {
+   "id": "pherc0306b_demeij_w040",
+   "scroll": "PHerc0306B",
+   "kind": "hand_labels",
+   "winners": "David de Meij, Nicolas Brown, Nataliia Bazaka",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "read_letters",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0 (labels, segments, predictions); MIT (code)",
+   "urls": [
+    "https://github.com/daviddemeij/pherc0306b-partial-letters-w040"
+   ],
+   "status": "built",
+   "note": "five letters on winding w040 marked by hand on Reader v3 depth-0 maps (two sure, three maybe): the depth-0 ink inside the boxes, one canvas per confidence (demeij-w040-letters-sure / -maybe)",
+   "credits": {
+    "read_letters": "David de Meij, Nicolas Brown, Nataliia Bazaka",
+    "surface": "David de Meij, Nicolas Brown, Nataliia Bazaka"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "letters marked by hand on the map of reader-v3 alone (README: domenicor046/reader-v3 @aee1d64, SHA-256 ea405417...), named allowed on the prize page",
+   "reserved_model_basis": "documented",
+   "files_in_build": 2
+  },
+  {
    "id": "chen_pherc0846b_hand",
    "scroll": "PHerc0846B",
    "kind": "hand_labels",
@@ -2333,7 +2359,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "toward_axis_share": 0.875,
+    "toward_axis_share": 0.876,
     "measured": 1,
     "source_states": null,
     "points": 51728
@@ -3484,6 +3510,60 @@
    }
   },
   {
+   "path": "3d/8.64um/PHerc0306B/pherc0306b_demeij_w040/demeij-w040-letters-maybe.parquet",
+   "rows": 65,
+   "sha256": "990c209fc1114ac785a70710e352989971ceb7d2e24c03a88f30c2a98d4f805f",
+   "prize_3d_rows": 65,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "rows_by_category": {
+    "read_letters": 65
+   },
+   "rows_by_label": {
+    "ink": 65
+   },
+   "zone": "pherc0306b_demeij_w040",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 251
+   },
+   "ink_depth_on_written_side": null
+  },
+  {
+   "path": "3d/8.64um/PHerc0306B/pherc0306b_demeij_w040/demeij-w040-letters-sure.parquet",
+   "rows": 137,
+   "sha256": "bbce438e1bdc2e009474ae3a73af50046b2aa771687751997ff49fb1503da495",
+   "prize_3d_rows": 137,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "version": null,
+   "rows_by_category": {
+    "read_letters": 137
+   },
+   "rows_by_label": {
+    "ink": 137
+   },
+   "zone": "pherc0306b_demeij_w040",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 586
+   },
+   "ink_depth_on_written_side": null
+  },
+  {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-A6.parquet",
    "rows": 7441,
    "sha256": "67642b922bcefe41416912ceb72aa4a70ab320841597992967a2f8c925c3b8cb",
@@ -4277,7 +4357,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "toward_axis_share": 0.021,
+    "toward_axis_share": 0.02,
     "measured": -1,
     "source_states": null,
     "points": 67298
@@ -6083,9 +6163,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/detail-grown-9b-native-20260922-interior-s001-r01-legacyuv20-v1.parquet",
    "rows": 260,
-   "sha256": "27c654a56f5846ef3cd4a8550d908130c99614890d2593aa452d757216a0b773",
+   "sha256": "157780c0970ae616ec870453bf4df23f69d4c2b948f0afcb00fe2a1fa5fd422f",
    "prize_3d_rows": 260,
-   "ink_depth_vx": null,
+   "ink_depth_vx": -2.0,
    "has_normals": true,
    "duplicates_removed": 0,
    "overlaps": [],
@@ -6106,7 +6186,7 @@
     "source_states": null,
     "points": 8256
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 871,
     "points_with_normals": 8256,
@@ -6591,9 +6671,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-interior-s001-legacyuv20-v1.parquet",
    "rows": 251,
-   "sha256": "0df1a19453034bf5d03fc0a4417a33d4dd53ed1c7d6ceac0f352965c3a109a04",
+   "sha256": "d5fd4edee8d2e3926730ae4d1d66ecbe6cf2a2f94d6afa7fa1f8392b9072a06e",
    "prize_3d_rows": 251,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 0.0,
    "has_normals": true,
    "duplicates_removed": 3,
    "overlaps": [],
@@ -6614,7 +6694,7 @@
     "source_states": -1,
     "points": 7778
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 916,
     "points_with_normals": 7778,
@@ -6692,9 +6772,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-30642-lamina-s002-legacyuv20-v1.parquet",
    "rows": 587,
-   "sha256": "fce1d7ac01dbd56d9f69b1bb579416a7036afdefc9d8e5e99f6504a8d431b1bc",
+   "sha256": "04b9c8c7810906d0f85647a5a21004d44e5bc0561b30a4c5b2334faa32796db2",
    "prize_3d_rows": 587,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 2.0,
    "has_normals": true,
    "duplicates_removed": 3,
    "overlaps": [],
@@ -6715,7 +6795,7 @@
     "source_states": 1,
     "points": 21202
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 1192,
     "points_with_normals": 21202,
@@ -6794,9 +6874,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-30642-lamina-s003-legacyuv20-v1.parquet",
    "rows": 333,
-   "sha256": "e3b444de2d9c3d2a9810ba30788e95a006f901ed3226e7962920029e28afe85c",
+   "sha256": "7f6a7417c4c3411033ba8fe82f1966609ea75afbedccebce06eb77544a989731",
    "prize_3d_rows": 333,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 2.0,
    "has_normals": true,
    "duplicates_removed": 2,
    "overlaps": [],
@@ -6817,7 +6897,7 @@
     "source_states": 1,
     "points": 11116
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 936,
     "points_with_normals": 11116,
@@ -6895,9 +6975,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-32115-extension-s001-legacyuv20-v1.parquet",
    "rows": 770,
-   "sha256": "623c091c98ac3c1b74c2752224b45a78c6ee70b8b3f3c0372cd39ee24458ab47",
+   "sha256": "d87996ebd8c2f5ee461c1e86bc6a543e6183565b30845b875973b160b2c191b4",
    "prize_3d_rows": 770,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 0.0,
    "has_normals": true,
    "duplicates_removed": 3,
    "overlaps": [],
@@ -6918,7 +6998,7 @@
     "source_states": -1,
     "points": 24498
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 982,
     "points_with_normals": 24498,
@@ -6997,9 +7077,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b04-s001-legacyuv20-v1.parquet",
    "rows": 142,
-   "sha256": "253f9ae43d78a9d9ba74862d24f438359a9df865cd2fc9e42b623e88d6ab51a1",
+   "sha256": "f534af365c46369fccc80deb84bdc9eb4d2e8dc9e40402197eeafb9544ccf33b",
    "prize_3d_rows": 142,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 2.0,
    "has_normals": true,
    "duplicates_removed": 1,
    "overlaps": [],
@@ -7015,7 +7095,7 @@
    "written_side": null,
    "written_side_detail": {
     "basis": "the measure does not decide (share between the thresholds)",
-    "toward_axis_share": 0.307,
+    "toward_axis_share": 0.306,
     "measured": null,
     "source_states": 1,
     "points": 4104
@@ -7099,9 +7179,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s001-legacyuv20-v1.parquet",
    "rows": 358,
-   "sha256": "c013a4a1c920ca47a5c32ab8103a76be554b647575ff1ba7f2cd1bbeb3d97ee6",
+   "sha256": "ed650429c271280a8e1e370b5ffbd3a9bcb37f393c48e23a4e47aeb04607dc99",
    "prize_3d_rows": 358,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 0.0,
    "has_normals": true,
    "duplicates_removed": 1,
    "overlaps": [],
@@ -7122,7 +7202,7 @@
     "source_states": -1,
     "points": 15321
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 1117,
     "points_with_normals": 15321,
@@ -7201,9 +7281,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s006-legacyuv20-v1.parquet",
    "rows": 187,
-   "sha256": "95ee9d8e6ce6eda468b2333a48c59867209cd869528d594babd9d4ad0475129c",
+   "sha256": "d8c227000209fb3d7a98a0a23ed1517043f2a8d2f7002589e19ae2bdad973f26",
    "prize_3d_rows": 187,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 0.0,
    "has_normals": true,
    "duplicates_removed": 1,
    "overlaps": [],
@@ -7303,9 +7383,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s007-legacyuv20-v1.parquet",
    "rows": 136,
-   "sha256": "f27b90d2fc1d1bbaa521ca31e36aa483b60224fe569444c1aeaad33cbe1284cc",
+   "sha256": "23239debe2c7ed8cd2d2497ce4cfd862172f867b1cdbe2e2b779de017f397345",
    "prize_3d_rows": 136,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 2.0,
    "has_normals": true,
    "duplicates_removed": 0,
    "overlaps": [],
@@ -7326,7 +7406,7 @@
     "source_states": -1,
     "points": 5543
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": false,
    "sheet_geometry": {
     "points_measured": 1003,
     "points_with_normals": 5543,
@@ -7525,7 +7605,7 @@
    "written_side": null,
    "written_side_detail": {
     "basis": "the measure does not decide (share between the thresholds)",
-    "toward_axis_share": 0.653,
+    "toward_axis_share": 0.652,
     "measured": null,
     "source_states": 1,
     "points": 4914
@@ -8237,7 +8317,7 @@
    "written_side": null,
    "written_side_detail": {
     "basis": "the measure does not decide (share between the thresholds)",
-    "toward_axis_share": 0.274,
+    "toward_axis_share": 0.262,
     "measured": null,
     "source_states": -1,
     "points": 1079
@@ -10791,9 +10871,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-010-approved-r000006.parquet",
    "rows": 475,
-   "sha256": "4b9891edceae25bf1d804e68fdcaf00baff15a7a2d45f17b80287fef1ac8bf18",
+   "sha256": "cf7f11f03acdf37f788e0b19c71c057e28402565e18b7657a5929e4d3fa092a2",
    "prize_3d_rows": 475,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 0.0,
    "has_normals": true,
    "duplicates_removed": 1,
    "overlaps": [],
@@ -10814,7 +10894,7 @@
     "source_states": null,
     "points": 14969
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 1139,
     "points_with_normals": 14969,
@@ -10893,9 +10973,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-wide-20260908-024-approved-r000001.parquet",
    "rows": 69,
-   "sha256": "6bd5b2cc5d050dbafab18912439876a9213bc21eeac61cf3c165525f57d3bd9e",
+   "sha256": "b3d80d6dde16e88c03e0c50c3ccdc2521683e7130fe1a18807d67c56a4e5729e",
    "prize_3d_rows": 69,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 2.0,
    "has_normals": true,
    "duplicates_removed": 2,
    "overlaps": [],
@@ -10916,7 +10996,7 @@
     "source_states": null,
     "points": 2244
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 814,
     "points_with_normals": 2244,
@@ -10994,9 +11074,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-wide-20260908-025-approved-r000001.parquet",
    "rows": 148,
-   "sha256": "fe46f4f05f2f53be864f098064f23f9dd11e6efb47514fe693c59f609b9a833e",
+   "sha256": "61db4dda526bdfe9f2531a23a0d6ef1b21d3dc21998d909398a465bbe49048f7",
    "prize_3d_rows": 148,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 2.0,
    "has_normals": true,
    "duplicates_removed": 0,
    "overlaps": [],
@@ -11017,7 +11097,7 @@
     "source_states": null,
     "points": 5318
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": false,
    "sheet_geometry": {
     "points_measured": 857,
     "points_with_normals": 5318,
@@ -11096,9 +11176,9 @@
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w019.parquet",
    "rows": 129,
-   "sha256": "488e0087d6bbd222eef7b2f1c317e7f96a4489b040a3edbac113ec9cf7db851e",
+   "sha256": "2964470ab2c210f62cab9fd8a00611f1d0ee559668b85142eb9429a89b0341f4",
    "prize_3d_rows": 129,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 4.0,
    "has_normals": true,
    "duplicates_removed": 1,
    "overlaps": [],
@@ -11119,7 +11199,7 @@
     "source_states": 1,
     "points": 4324
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 1312,
     "points_with_normals": 4324,
@@ -11197,9 +11277,9 @@
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w020.parquet",
    "rows": 405,
-   "sha256": "67556272657b092ad41285aa4900db96190d6ca548eacd63e280e290f4092a4b",
+   "sha256": "12afcb7534f4da67a4c9a20556b9aa53b521bff8b4ded29d88d230d3998a7b8e",
    "prize_3d_rows": 405,
-   "ink_depth_vx": null,
+   "ink_depth_vx": -4.0,
    "has_normals": true,
    "duplicates_removed": 0,
    "overlaps": [],
@@ -11220,7 +11300,7 @@
     "source_states": 1,
     "points": 15062
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": false,
    "sheet_geometry": {
     "points_measured": 1606,
     "points_with_normals": 15062,
@@ -11299,9 +11379,9 @@
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w021.parquet",
    "rows": 244,
-   "sha256": "b32d2eec9507fe3b030b37dcb6ff2ed56de8ee748b58d98b5a5e5aed2c376aff",
+   "sha256": "a5a0d3ec51c71c07bdc2c77979daa210bcdc62c0cfcebd076b200629aa429b53",
    "prize_3d_rows": 244,
-   "ink_depth_vx": null,
+   "ink_depth_vx": -4.0,
    "has_normals": true,
    "duplicates_removed": 1,
    "overlaps": [],
@@ -11322,7 +11402,7 @@
     "source_states": 1,
     "points": 8867
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": false,
    "sheet_geometry": {
     "points_measured": 1509,
     "points_with_normals": 8867,
@@ -11400,9 +11480,9 @@
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w022.parquet",
    "rows": 814,
-   "sha256": "9ebfd55a7bd7f27114631dd7fb752d765b4b27cb305878e2b1fa3a0657fcb348",
+   "sha256": "ce44b31d832c80c2bee92162ee6953baed70d9cb520fb1b01a4527e7dc0837bf",
    "prize_3d_rows": 814,
-   "ink_depth_vx": null,
+   "ink_depth_vx": -0.0,
    "has_normals": true,
    "duplicates_removed": 9,
    "overlaps": [],
@@ -11423,7 +11503,7 @@
     "source_states": 1,
     "points": 28026
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 1679,
     "points_with_normals": 28026,
@@ -11501,9 +11581,9 @@
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w023.parquet",
    "rows": 441,
-   "sha256": "b15b7c60adc3d36da58d1b0ec6824e51595b6834a2f49ca3f7408d90310ea643",
+   "sha256": "8fd677a4ebc4dc430bda7be9829f0e0cb483844cc53ad92a44c43c7251dd7ae0",
    "prize_3d_rows": 441,
-   "ink_depth_vx": null,
+   "ink_depth_vx": -2.0,
    "has_normals": true,
    "duplicates_removed": 2,
    "overlaps": [],
@@ -11524,7 +11604,7 @@
     "source_states": 1,
     "points": 14166
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": false,
    "sheet_geometry": {
     "points_measured": 1311,
     "points_with_normals": 14166,
@@ -11602,9 +11682,9 @@
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w024.parquet",
    "rows": 310,
-   "sha256": "bea8c7ba80af49638ede36707149d33827946bf21aa1cbf2a04997b34b44bef0",
+   "sha256": "f8ea83d388eb998acbeda80597bb107206f7acda27cfd01776e4e13a56231171",
    "prize_3d_rows": 310,
-   "ink_depth_vx": null,
+   "ink_depth_vx": -0.0,
    "has_normals": true,
    "duplicates_removed": 3,
    "overlaps": [
@@ -11631,7 +11711,7 @@
     "source_states": 1,
     "points": 10188
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 1422,
     "points_with_normals": 10188,
@@ -11709,9 +11789,9 @@
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w025.parquet",
    "rows": 325,
-   "sha256": "a475629b181e4b5e40dc3c88882feab645ecddf4802b5db06016569aa1da3c44",
+   "sha256": "cbd980603113c5947b17284f6f7be7e6ab5a3d1e3041182ebb1184d9b78b0c62",
    "prize_3d_rows": 325,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 2.0,
    "has_normals": true,
    "duplicates_removed": 5,
    "overlaps": [],
@@ -11727,12 +11807,12 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "toward_axis_share": 0.839,
+    "toward_axis_share": 0.84,
     "measured": 1,
     "source_states": 1,
     "points": 9758
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 1553,
     "points_with_normals": 9758,
@@ -13457,7 +13537,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "toward_axis_share": 0.954,
+    "toward_axis_share": 0.953,
     "measured": 1,
     "source_states": 1,
     "points": 24988
@@ -14271,7 +14351,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "toward_axis_share": 0.951,
+    "toward_axis_share": 0.95,
     "measured": 1,
     "source_states": 1,
     "points": 24193
@@ -17851,7 +17931,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
-    "toward_axis_share": 0.877,
+    "toward_axis_share": 0.876,
     "measured": 1,
     "source_states": 1,
     "points": 3252
@@ -18055,7 +18135,7 @@
    "written_side": null,
    "written_side_detail": {
     "basis": "the measure does not decide (share between the thresholds)",
-    "toward_axis_share": 0.728,
+    "toward_axis_share": 0.727,
     "measured": null,
     "source_states": 1,
     "points": 14467
@@ -24962,9 +25042,9 @@
   }
  ],
  "totals": {
-  "files": 234,
-  "rows": 169435,
-  "prize_3d_rows": 130256,
+  "files": 236,
+  "rows": 169637,
+  "prize_3d_rows": 130458,
   "duplicates_removed": 654
  },
  "columns": {
