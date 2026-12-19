@@ -298,6 +298,16 @@ rows = query.load(root, scroll="PHerc0814", prize_3d=True, exclude_held_out=True
 query.to_stos(rows, "labels_0814.parquet")      # stos schema; every label stos reads
 ```
 
+The same papyrus is often annotated by several sources (each file lists its `overlaps` in the catalogue). To keep one
+annotation per place, `query.load(..., one_per_place=True)` takes the sources in order: the zones named in `prefer`
+first, then ink drawn on a fine scan, drawn by hand, read letters, painted with a model's help, winners' maps, labels
+placed by a program. A row is dropped when more than half of its points lie within about 4 to 8 voxels of a source
+already kept on the same scroll.
+
+```python
+rows = query.load(root, scroll="PHerc0009B", one_per_place=True, prefer=["chen_pherc0009b_hand"])
+```
+
 ## Contributing
 
 New annotations, ink or blank, are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md):

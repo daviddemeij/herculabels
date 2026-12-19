@@ -41,9 +41,11 @@ def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones:
 def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = None,
          categories: Optional[Iterable[str]] = None, prize_3d: Optional[bool] = None, exclude_held_out: bool = False,
          exclude_overlapping: Optional[Iterable[str]] = None, min_overlap_share: float = 0.0,
-         documented_only: bool = False) -> pa.Table:
+         documented_only: bool = False, one_per_place: bool = False,
+         prefer: Optional[Iterable[str]] = None) -> pa.Table:
     """Rows of the chosen files, filtered by category and by the 3D-prize flag (None: both). documented_only: keep only
-    zones whose clean model chain is documented (reserved_model_basis "documented"), not inferred."""
+    zones whose clean model chain is documented (reserved_model_basis "documented"), not inferred. one_per_place: where
+    several sources annotate the same papyrus, keep one (the zones in `prefer` first; see `one_per_place`)."""
     root = Path(root)
     cat = C.load(root)
     if documented_only:
@@ -56,7 +58,70 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
         t = t.filter(pc.is_in(t.column("category"), pa.array(list(categories), pa.string())))
     if prize_3d is not None:
         t = t.filter(pc.equal(t.column("prize_3d"), prize_3d))
+    if one_per_place:
+        t = _keep_one_per_place(t, prefer)
     return t
+
+
+# Default preference where several sources annotate the same papyrus: ink drawn on a fine scan, where the letters are
+# legible, first; then what a person drew or read on the 9 um scan; what a program placed last. `prefer` overrides it.
+CATEGORY_ORDER = ("fine_scan_transfer", "hand_strokes", "read_letters", "model_assisted_strokes", "raw_winner_map",
+                  "model_labels")
+
+
+def one_per_place(table: pa.Table, prefer: Optional[Iterable[str]] = None, near_vx: float = 4.0,
+                  max_share: float = 0.5) -> pa.Table:
+    """One annotation per place. Sources (zones) are taken in order: the zones named in `prefer` first, in that order,
+    then the others by CATEGORY_ORDER of their rows and by zone id. A row is dropped when more than `max_share` of its
+    points lie near the points of a source already kept on the same scroll ("near": in the same or a neighbouring cube of
+    `near_vx` voxels, so within about near_vx to 2 near_vx). Rows of the same source never remove each other."""
+    import numpy as np
+    if table.num_rows == 0:
+        return table
+    prefer = list(prefer or [])
+    zones = table.column("zone").to_pylist()
+    cats = table.column("category").to_pylist()
+    scrolls = table.column("scroll").to_pylist()
+    pts = table.column("points_zyx").to_pylist()
+    rank_cat = {c: i for i, c in enumerate(CATEGORY_ORDER)}
+    best = {}
+    for z, c in zip(zones, cats):
+        best[z] = min(best.get(z, len(rank_cat)), rank_cat.get(c, len(rank_cat)))
+    order = sorted(set(zones), key=lambda z: (prefer.index(z) if z in prefer else len(prefer), best[z], z))
+    keep = np.zeros(table.num_rows, bool)
+    occupied = {}                                        # scroll -> sorted cube keys already kept
+    shifts = [(a, b, c) for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1)]
+    key = lambda q: ((q[:, 0] + 2) << 42) | ((q[:, 1] + 2) << 21) | (q[:, 2] + 2)   # cubes >= -1 after a shift
+    zone_rows = {}
+    for i, z in enumerate(zones):
+        zone_rows.setdefault(z, []).append(i)
+    for z in order:
+        for scroll in sorted({scrolls[i] for i in zone_rows[z]}):
+            rows = [i for i in zone_rows[z] if scrolls[i] == scroll]
+            arrs = [np.asarray(pts[i], float).reshape(-1, 3) for i in rows]
+            owner = np.concatenate([np.full(len(a), k) for k, a in enumerate(arrs)]) if arrs else np.zeros(0, int)
+            p = np.concatenate(arrs) if arrs else np.zeros((0, 3))
+            ok = np.isfinite(p).all(1)
+            p, owner = p[ok], owner[ok]
+            if not len(p):
+                continue
+            cubes = np.floor(p / near_vx).astype(np.int64)
+            occ = occupied.get(scroll)
+            near = np.zeros(len(p), bool)
+            if occ is not None and len(occ):
+                for sh in shifts:
+                    near |= np.isin(key(cubes + np.array(sh)), occ, assume_unique=False)
+            n = np.bincount(owner, minlength=len(rows))
+            share = np.bincount(owner, weights=near, minlength=len(rows)) / np.maximum(n, 1)
+            kept = (n > 0) & (share <= max_share)
+            for k, i in enumerate(rows):
+                keep[i] = kept[k]
+            mine = key(cubes[kept[owner]])
+            occupied[scroll] = np.union1d(occ if occ is not None else np.zeros(0, np.int64), mine)
+    return table.filter(pa.array(keep))
+
+
+_keep_one_per_place = one_per_place
 
 
 def to_stos(table: pa.Table, out) -> Path:

@@ -144,6 +144,46 @@ class Query(unittest.TestCase):
                          ["scroll", "scribble_id", "label", "grown", "parent_id", "points_zyx"])
 
 
+class OnePerPlace(unittest.TestCase):
+    """The same papyrus annotated by several sources: keep one annotation per place, the preferred source first
+    (PI 2026-12-19)."""
+
+    def table(self):
+        return R.from_rows(CAT, [row("PHercB", "zb", 5.0, sid="b1"), row("PHercB", "zc", 6.0, sid="c1"),
+                                 row("PHercB", "zc", 60.0, sid="c2"), row("PHercA", "za", 5.0, sid="a1")])
+
+    def test_preferred_zone_wins_where_both_annotate(self):
+        t = Q.one_per_place(self.table(), prefer=["zc", "zb"])
+        self.assertEqual(sorted(t.column("scribble_id").to_pylist()), ["a1", "c1", "c2"])
+
+    def test_default_order_keeps_one_and_the_rest(self):
+        t = Q.one_per_place(self.table())
+        ids = sorted(t.column("scribble_id").to_pylist())
+        self.assertEqual(len(ids), 3)
+        self.assertIn("c2", ids)                         # a place only one source annotated stays
+        self.assertIn("a1", ids)                         # another scroll is never compared
+
+    def test_far_rows_all_kept(self):
+        t = Q.one_per_place(self.table(), near_vx=0.5)
+        self.assertEqual(t.num_rows, 4)
+
+    def test_through_load(self):
+        t = Q.load(self.root_with_two(), one_per_place=True, prefer=["zb"])
+        self.assertEqual(t.column("zone").to_pylist(), ["zb"])
+
+    def root_with_two(self):
+        self.d = tempfile.TemporaryDirectory()
+        root = Path(self.d.name)
+        files = []
+        for zone in ("zb", "zc"):
+            p = root / "3d" / "PHercB" / zone / "c.parquet"
+            p.parent.mkdir(parents=True)
+            pq.write_table(R.from_rows(CAT, [row("PHercB", zone, 5.0)]), p)
+            files.append({"path": str(p.relative_to(root)), "zone": zone, "overlaps": []})
+        (root / "catalogue.json").write_text(json.dumps(dict(CAT, files=files)))
+        return root
+
+
 class Contribute(unittest.TestCase):
     def test_new_rows_checked_and_flagged(self):
         rows = [row("PHercB", "zb", 5.0, sid="new1"), row("PHercA", "za", 250.0, sid="new2")]
