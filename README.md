@@ -137,12 +137,16 @@ when it lies against it, null when undecided. A Herculaneum roll was rolled with
 face of every winding faces the scroll's axis. The sources that name the written face say so: Volume Cartographer's
 renderer and the PHerc. 0306B pipeline. The library measures the side per canvas:
 - the axis at each height is the centroid of the papyrus mass on the coarsest level of the masked scan;
-- the share of the canvas's points whose normal points to the axis gives +1 (≥ 0.75), −1 (≤ 0.25) or null (between,
-  for a fold, a crushed region or a canvas too small to say).
+- a point votes only if its normal lies clearly along the direction of the axis (|cos| ≥ 0.3). On a flattened scroll
+  or a crumpled core the axis can lie in the plane of the sheet; when fewer than half of the points vote, the measure
+  does not decide;
+- the share of voting points whose normal points to the axis gives +1 (≥ 0.75), −1 (≤ 0.25) or no decision.
 
-Where a source states the same thing (Studio's `normal_sign`, the HercUeNet list of reversed meshes, the PHerc. 0306B
-renders), the two are compared. Of 148 canvases they agree on 146; the 2 conflicts are left null, with both values in
-`written_side_detail`. The side is never set per source: the meshes of a single source can face either way.
+Where a source states its side (Studio's `normal_sign`, the HercUeNet list of reversed meshes, the PHerc. 0306B
+renders, de Meij et al.'s outer face), the two are compared. Of the 147 canvases with both, 146 agree. The one
+conflict (de Meij et al., w040) is left null with both values in `written_side_detail`, and so is the other file on
+the same surface. Where the measure does not decide, the source's statement is used and the basis says so. The side
+is never set per source: the meshes of a single source can face either way.
 
 **Ink depth.** `ink_depth_vx` is measured on the CT as follows:
 - for each plane from −6 to +6 voxels along the normal, take the grey under the annotated ink minus the grey of the
@@ -153,7 +157,7 @@ renders), the two are compared. Of 148 canvases they agree on 146; the 2 conflic
 
 It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
 `ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
-surface. In this release, 32 files agree and 9 disagree. In those 9, the grey of the blank depends on where it sits
+surface. <!-- DEPTHCHECK -->In this release, 60 files agree and 24 disagree (152 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
 on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
