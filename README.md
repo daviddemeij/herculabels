@@ -151,7 +151,10 @@ renders), the two are compared. Of 148 canvases they agree on 146; the 2 conflic
   largest opposite difference;
 - otherwise the value is null.
 
-It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer.
+It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
+`ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
+surface. In this release, 32 files agree and 9 disagree. In those 9, the grey of the blank depends on where it sits
+on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
 
