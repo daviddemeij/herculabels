@@ -1232,6 +1232,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.988,
     "toward_axis_share": 0.983,
     "measured": 1,
     "source_states": null,
@@ -1338,6 +1339,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.988,
     "toward_axis_share": 0.98,
     "measured": 1,
     "source_states": null,
@@ -1528,6 +1530,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -1629,6 +1632,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -1737,6 +1741,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -1850,6 +1855,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -1952,6 +1958,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.003,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -2054,6 +2061,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -2156,6 +2164,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -2258,6 +2267,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -2356,11 +2366,12 @@
     "no_ink": 932
    },
    "zone": "organisers_fine_pherc0500p2_validation",
-   "written_side": null,
+   "written_side": 1,
    "written_side_detail": {
-    "basis": "the axis lies along the sheet here (flattened scroll or crumpled core): no vote, no statement",
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.979,
     "toward_axis_share": null,
-    "measured": null,
+    "measured": 1,
     "source_states": null,
     "points": 51728
    },
@@ -2467,6 +2478,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -2579,6 +2591,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.003,
     "measured": -1,
     "source_states": null,
@@ -2685,6 +2698,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -2793,6 +2807,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -2900,6 +2915,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -3002,6 +3018,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.013,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -3110,6 +3127,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -3218,6 +3236,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.002,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -3326,6 +3345,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -3428,6 +3448,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -3529,6 +3550,7 @@
    "written_side": null,
    "written_side_detail": {
     "basis": "same surface as demeij-w040-letters-sure, where the measure and the source conflict",
+    "inward_share": 0.272,
     "toward_axis_share": null,
     "measured": null,
     "source_states": 1,
@@ -3556,6 +3578,7 @@
    "written_side": null,
    "written_side_detail": {
     "basis": "same surface as demeij-w040-letters-maybe, where the measure and the source conflict",
+    "inward_share": 0.173,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": 1,
@@ -3584,6 +3607,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.821,
     "toward_axis_share": 0.91,
     "measured": 1,
     "source_states": 1,
@@ -3686,6 +3710,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.997,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -3788,6 +3813,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.993,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -3890,6 +3916,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.995,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -3995,6 +4022,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.004,
     "toward_axis_share": 0.004,
     "measured": -1,
     "source_states": null,
@@ -4096,6 +4124,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.038,
     "toward_axis_share": 0.069,
     "measured": -1,
     "source_states": null,
@@ -4128,6 +4157,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.967,
     "toward_axis_share": 0.977,
     "measured": 1,
     "source_states": 1,
@@ -4240,6 +4270,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.008,
     "toward_axis_share": 0.009,
     "measured": -1,
     "source_states": null,
@@ -4357,6 +4388,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.002,
     "toward_axis_share": 0.002,
     "measured": -1,
     "source_states": null,
@@ -4474,6 +4506,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.002,
     "toward_axis_share": 0.027,
     "measured": -1,
     "source_states": null,
@@ -4591,6 +4624,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.003,
     "measured": -1,
     "source_states": null,
@@ -4708,6 +4742,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.002,
     "toward_axis_share": 0.016,
     "measured": -1,
     "source_states": null,
@@ -4820,6 +4855,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.003,
     "toward_axis_share": 0.007,
     "measured": -1,
     "source_states": null,
@@ -4937,6 +4973,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.002,
     "toward_axis_share": 0.004,
     "measured": -1,
     "source_states": null,
@@ -5054,6 +5091,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.021,
     "measured": -1,
     "source_states": null,
@@ -5160,6 +5198,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -5266,6 +5305,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.002,
     "toward_axis_share": 0.069,
     "measured": -1,
     "source_states": null,
@@ -5383,6 +5423,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.01,
     "toward_axis_share": 0.011,
     "measured": -1,
     "source_states": null,
@@ -5489,6 +5530,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.012,
     "measured": -1,
     "source_states": null,
@@ -5595,6 +5637,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.999,
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
@@ -5701,6 +5744,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -5823,6 +5867,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.096,
     "toward_axis_share": 0.018,
     "measured": -1,
     "source_states": null,
@@ -5924,6 +5969,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.064,
     "toward_axis_share": 0.035,
     "measured": -1,
     "source_states": null,
@@ -6181,6 +6227,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -6283,6 +6330,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -6385,6 +6433,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -6486,6 +6535,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -6588,6 +6638,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.999,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -6689,6 +6740,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -6790,6 +6842,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -6892,6 +6945,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -6993,6 +7047,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.001,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -7092,15 +7147,16 @@
     "no_ink": 119
    },
    "zone": "studio_pherc0009b",
-   "written_side": 1,
+   "written_side": null,
    "written_side_detail": {
-    "basis": "stated by the source; the measure does not decide",
+    "basis": "conflict: the measure gives -1, the source states +1",
+    "inward_share": 0.005,
     "toward_axis_share": null,
-    "measured": null,
+    "measured": -1,
     "source_states": 1,
     "points": 4104
    },
-   "ink_depth_on_written_side": true,
+   "ink_depth_on_written_side": null,
    "sheet_geometry": {
     "points_measured": 835,
     "points_with_normals": 4104,
@@ -7197,6 +7253,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -7296,15 +7353,16 @@
     "no_ink": 148
    },
    "zone": "studio_pherc0009b",
-   "written_side": -1,
+   "written_side": null,
    "written_side_detail": {
-    "basis": "stated by the source; the measure does not decide",
+    "basis": "conflict: the measure gives +1, the source states -1",
+    "inward_share": 1.0,
     "toward_axis_share": null,
-    "measured": null,
+    "measured": 1,
     "source_states": -1,
     "points": 5017
    },
-   "ink_depth_on_written_side": true,
+   "ink_depth_on_written_side": null,
    "sheet_geometry": {
     "points_measured": 959,
     "points_with_normals": 5017,
@@ -7401,6 +7459,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -7503,6 +7562,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -7604,9 +7664,10 @@
    "zone": "studio_pherc0009b",
    "written_side": 1,
    "written_side_detail": {
-    "basis": "stated by the source; the measure does not decide",
+    "basis": "measured; the source agrees",
+    "inward_share": 0.76,
     "toward_axis_share": null,
-    "measured": null,
+    "measured": 1,
     "source_states": 1,
     "points": 4914
    },
@@ -7707,6 +7768,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -7808,9 +7870,10 @@
    "zone": "studio_pherc0009b",
    "written_side": -1,
    "written_side_detail": {
-    "basis": "stated by the source; the measure does not decide",
+    "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": null,
-    "measured": null,
+    "measured": -1,
     "source_states": -1,
     "points": 4477
    },
@@ -7910,6 +7973,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -8012,6 +8076,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -8113,9 +8178,10 @@
    "zone": "studio_pherc0009b",
    "written_side": -1,
    "written_side_detail": {
-    "basis": "stated by the source; the measure does not decide",
+    "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": null,
-    "measured": null,
+    "measured": -1,
     "source_states": -1,
     "points": 7822
    },
@@ -8215,6 +8281,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -8314,15 +8381,16 @@
     "no_ink": 35
    },
    "zone": "studio_pherc0009b",
-   "written_side": -1,
+   "written_side": null,
    "written_side_detail": {
-    "basis": "stated by the source; the measure does not decide",
+    "basis": "conflict: the measure gives +1, the source states -1",
+    "inward_share": 1.0,
     "toward_axis_share": null,
-    "measured": null,
+    "measured": 1,
     "source_states": -1,
     "points": 1079
    },
-   "ink_depth_on_written_side": true,
+   "ink_depth_on_written_side": null,
    "sheet_geometry": {
     "points_measured": 448,
     "points_with_normals": 1079,
@@ -8419,6 +8487,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -8521,6 +8590,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -8622,6 +8692,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -8720,11 +8791,12 @@
     "no_ink": 72
    },
    "zone": "studio_pherc0009b",
-   "written_side": 1,
+   "written_side": null,
    "written_side_detail": {
-    "basis": "stated by the source; the measure does not decide",
+    "basis": "conflict: the measure gives -1, the source states +1",
+    "inward_share": 0.092,
     "toward_axis_share": null,
-    "measured": null,
+    "measured": -1,
     "source_states": 1,
     "points": 2118
    },
@@ -8822,11 +8894,12 @@
     "no_ink": 47
    },
    "zone": "studio_pherc0009b",
-   "written_side": -1,
+   "written_side": null,
    "written_side_detail": {
-    "basis": "stated by the source; the measure does not decide",
+    "basis": "conflict: the measure gives +1, the source states -1",
+    "inward_share": 1.0,
     "toward_axis_share": null,
-    "measured": null,
+    "measured": 1,
     "source_states": -1,
     "points": 1634
    },
@@ -8926,6 +8999,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -9028,6 +9102,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -9130,6 +9205,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": null,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -9231,6 +9307,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -9332,6 +9409,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -9431,15 +9509,16 @@
     "no_ink": 44
    },
    "zone": "studio_pherc0009b",
-   "written_side": -1,
+   "written_side": null,
    "written_side_detail": {
-    "basis": "stated by the source; the measure does not decide",
+    "basis": "conflict: the measure gives +1, the source states -1",
+    "inward_share": 1.0,
     "toward_axis_share": null,
-    "measured": null,
+    "measured": 1,
     "source_states": -1,
     "points": 1243
    },
-   "ink_depth_on_written_side": true,
+   "ink_depth_on_written_side": null,
    "sheet_geometry": {
     "points_measured": 428,
     "points_with_normals": 1243,
@@ -9542,6 +9621,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -9644,6 +9724,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -9746,6 +9827,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -9847,6 +9929,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.004,
     "toward_axis_share": 0.003,
     "measured": -1,
     "source_states": -1,
@@ -9949,6 +10032,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": -1,
@@ -10062,6 +10146,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -10175,6 +10260,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.003,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -10277,6 +10363,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.992,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
@@ -10379,6 +10466,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -10481,6 +10569,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
@@ -10583,6 +10672,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.038,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -10682,15 +10772,16 @@
     "no_ink": 227
    },
    "zone": "studio_pherc0009b",
-   "written_side": null,
+   "written_side": -1,
    "written_side_detail": {
-    "basis": "the axis lies along the sheet here (flattened scroll or crumpled core): no vote, no statement",
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": null,
-    "measured": null,
+    "measured": -1,
     "source_states": null,
     "points": 7642
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 931,
     "points_with_normals": 7642,
@@ -10784,15 +10875,16 @@
     "no_ink": 287
    },
    "zone": "studio_pherc0009b",
-   "written_side": null,
+   "written_side": -1,
    "written_side_detail": {
-    "basis": "the axis lies along the sheet here (flattened scroll or crumpled core): no vote, no statement",
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.074,
     "toward_axis_share": null,
-    "measured": null,
+    "measured": -1,
     "source_states": null,
     "points": 10386
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 1114,
     "points_with_normals": 10386,
@@ -10886,15 +10978,16 @@
     "no_ink": 424
    },
    "zone": "studio_pherc0009b",
-   "written_side": null,
+   "written_side": -1,
    "written_side_detail": {
-    "basis": "the axis lies along the sheet here (flattened scroll or crumpled core): no vote, no statement",
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": null,
-    "measured": null,
+    "measured": -1,
     "source_states": null,
     "points": 14969
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 1139,
     "points_with_normals": 14969,
@@ -10991,6 +11084,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
@@ -11092,6 +11186,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -11194,6 +11289,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -11295,6 +11391,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.995,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -11397,6 +11494,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.959,
     "toward_axis_share": 0.977,
     "measured": 1,
     "source_states": 1,
@@ -11498,6 +11596,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.967,
     "toward_axis_share": 0.982,
     "measured": 1,
     "source_states": 1,
@@ -11599,6 +11698,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.981,
     "toward_axis_share": 0.997,
     "measured": 1,
     "source_states": 1,
@@ -11706,6 +11806,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.955,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -11807,6 +11908,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.811,
     "toward_axis_share": 0.929,
     "measured": 1,
     "source_states": 1,
@@ -11908,6 +12010,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.925,
     "toward_axis_share": 0.985,
     "measured": 1,
     "source_states": 1,
@@ -12009,6 +12112,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.939,
     "toward_axis_share": 0.919,
     "measured": 1,
     "source_states": 1,
@@ -12111,6 +12215,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.852,
     "toward_axis_share": 0.813,
     "measured": 1,
     "source_states": 1,
@@ -12212,9 +12317,10 @@
    "zone": "studio_pherc0814",
    "written_side": 1,
    "written_side_detail": {
-    "basis": "stated by the source; the measure does not decide",
+    "basis": "measured; the source agrees",
+    "inward_share": 0.895,
     "toward_axis_share": 0.69,
-    "measured": null,
+    "measured": 1,
     "source_states": 1,
     "points": 23326
    },
@@ -12315,6 +12421,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.991,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -12417,6 +12524,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.972,
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
@@ -12519,6 +12627,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.962,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -12621,6 +12730,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.87,
     "toward_axis_share": 0.996,
     "measured": 1,
     "source_states": 1,
@@ -12723,6 +12833,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.923,
     "toward_axis_share": 0.925,
     "measured": 1,
     "source_states": 1,
@@ -12825,6 +12936,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.999,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -12927,6 +13039,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.967,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -13028,6 +13141,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.994,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -13129,6 +13243,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.993,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -13231,6 +13346,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.999,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -13333,6 +13449,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.993,
     "toward_axis_share": 0.963,
     "measured": 1,
     "source_states": 1,
@@ -13435,6 +13552,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -13537,6 +13655,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.995,
     "toward_axis_share": 0.99,
     "measured": 1,
     "source_states": 1,
@@ -13639,6 +13758,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.992,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -13740,6 +13860,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -13842,6 +13963,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -13944,6 +14066,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -14045,6 +14168,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.822,
     "toward_axis_share": 0.931,
     "measured": 1,
     "source_states": 1,
@@ -14147,6 +14271,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.987,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -14249,6 +14374,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.952,
     "toward_axis_share": 0.977,
     "measured": 1,
     "source_states": 1,
@@ -14351,6 +14477,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.943,
     "toward_axis_share": 0.99,
     "measured": 1,
     "source_states": 1,
@@ -14453,6 +14580,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.999,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -14560,6 +14688,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.999,
     "toward_axis_share": 0.989,
     "measured": 1,
     "source_states": 1,
@@ -14661,6 +14790,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.975,
     "measured": 1,
     "source_states": 1,
@@ -14763,6 +14893,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -14864,6 +14995,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.997,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -14971,6 +15103,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.984,
     "measured": 1,
     "source_states": 1,
@@ -15078,6 +15211,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.998,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -15179,6 +15313,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -15281,6 +15416,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -15382,6 +15518,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.999,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -15483,6 +15620,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.99,
     "measured": 1,
     "source_states": 1,
@@ -15585,6 +15723,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.999,
     "toward_axis_share": 0.996,
     "measured": 1,
     "source_states": 1,
@@ -15687,6 +15826,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
@@ -15789,6 +15929,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.982,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -15891,6 +16032,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -15992,6 +16134,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.999,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -16094,6 +16237,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.98,
     "measured": 1,
     "source_states": 1,
@@ -16196,6 +16340,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.998,
     "measured": 1,
     "source_states": 1,
@@ -16297,6 +16442,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -16398,6 +16544,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -16499,6 +16646,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -16601,6 +16749,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -16703,6 +16852,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.997,
     "toward_axis_share": 0.99,
     "measured": 1,
     "source_states": 1,
@@ -16805,6 +16955,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.991,
     "measured": 1,
     "source_states": 1,
@@ -16906,6 +17057,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -17013,6 +17165,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.002,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -17120,6 +17273,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.007,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -17221,6 +17375,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -17323,6 +17478,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -17424,6 +17580,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
@@ -17526,6 +17683,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
@@ -17627,6 +17785,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.005,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -17728,6 +17887,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
@@ -17829,6 +17989,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.603,
     "toward_axis_share": 0.881,
     "measured": 1,
     "source_states": 1,
@@ -17931,6 +18092,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.998,
     "toward_axis_share": 0.987,
     "measured": 1,
     "source_states": 1,
@@ -18033,6 +18195,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.991,
     "toward_axis_share": 0.996,
     "measured": 1,
     "source_states": 1,
@@ -18135,6 +18298,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.7,
     "toward_axis_share": 0.78,
     "measured": 1,
     "source_states": 1,
@@ -18237,6 +18401,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.992,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -18339,6 +18504,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -18440,6 +18606,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.999,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -18542,6 +18709,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.997,
     "measured": 1,
     "source_states": 1,
@@ -18644,6 +18812,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -18746,6 +18915,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -18847,6 +19017,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.964,
     "toward_axis_share": 0.873,
     "measured": 1,
     "source_states": 1,
@@ -18949,6 +19120,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -19051,6 +19223,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
@@ -19153,6 +19326,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -19255,6 +19429,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -19356,6 +19531,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -19457,6 +19633,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -19558,6 +19735,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -19659,6 +19837,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.995,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -19760,6 +19939,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -19862,6 +20042,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -19963,6 +20144,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.998,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -20065,6 +20247,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.995,
     "measured": 1,
     "source_states": 1,
@@ -20167,6 +20350,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -20274,6 +20458,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
@@ -20381,6 +20566,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
@@ -20489,6 +20675,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -20590,6 +20777,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -20692,6 +20880,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -20794,6 +20983,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.999,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -20895,6 +21085,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -21003,6 +21194,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -21111,6 +21303,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -21213,6 +21406,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -21315,6 +21509,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -21417,6 +21612,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -21518,6 +21714,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -21620,6 +21817,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -21722,6 +21920,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -21823,6 +22022,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -21924,6 +22124,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.994,
     "measured": 1,
     "source_states": 1,
@@ -22026,6 +22227,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -22127,6 +22329,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -22229,6 +22432,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -22331,6 +22535,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -22432,6 +22637,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -22533,6 +22739,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -22635,6 +22842,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -22736,6 +22944,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 0.999,
     "toward_axis_share": 0.967,
     "measured": 1,
     "source_states": 1,
@@ -22838,6 +23047,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -22939,6 +23149,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
@@ -23040,6 +23251,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
@@ -23142,6 +23354,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.991,
     "measured": 1,
     "source_states": 1,
@@ -23244,6 +23457,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 0.999,
     "measured": 1,
     "source_states": 1,
@@ -23345,6 +23559,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source agrees",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": 1,
@@ -23452,6 +23667,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -23559,6 +23775,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -23661,6 +23878,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
@@ -23763,6 +23981,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
@@ -23864,6 +24083,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
@@ -23965,6 +24185,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 1.0,
     "toward_axis_share": 0.992,
     "measured": 1,
     "source_states": null,
@@ -24073,6 +24294,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -24174,6 +24396,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.009,
     "measured": -1,
     "source_states": null,
@@ -24275,6 +24498,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
@@ -24377,6 +24601,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.002,
     "toward_axis_share": 0.004,
     "measured": -1,
     "source_states": null,
@@ -24478,6 +24703,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
@@ -24580,6 +24806,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -24681,6 +24908,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -24783,6 +25011,7 @@
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 1.0,
     "toward_axis_share": 1.0,
     "measured": 1,
     "source_states": null,
@@ -24885,6 +25114,7 @@
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
@@ -25042,7 +25272,7 @@
   "ink_depth_vx": "measured depth of the ink along normals_zyx: per plane from -6 to +6 voxels, grey under the ink minus grey of the blank around it; a plane is kept only if it stands out by 3 grey levels, is not at the window's edge and is 1.5 times the largest opposite difference; null otherwise. A measurement, not a correction: look at the profile before using it"
  },
  "written_side": {
-  "method": "Physical fact used: a Herculaneum roll was rolled with its writing inside, so the written face (recto) of every winding faces the scroll's axis (the umbilicus); every source whose documents name the written face says so (Volume Cartographer's renderer, the PHerc. 0306B Warner-Bodill pipeline). The axis at each height is the centroid of the papyrus mass on the coarsest level of the masked scan (level 5, 32 voxels a side; the masked scan is 0 outside the scroll). Per canvas, the share of label points whose normal points to the axis decides: >= 0.75 -> written_side +1 (the written face is the `plus` face, along `normals_zyx`), <= 0.25 -> -1, between -> null (a fold, a crushed region or a canvas too small to say), the share always given. A local fold can reverse a region of a canvas; the share shows it.",
+  "method": "Physical fact used: a Herculaneum roll was rolled with its writing inside, so the written face (recto) of every winding faces the scroll's axis (the umbilicus); every source whose documents name the written face says so (Volume Cartographer's renderer, the PHerc. 0306B Warner-Bodill pipeline). The axis at each height is the centroid of the papyrus mass on the coarsest level of the masked scan (level 5, 32 voxels a side; the masked scan is 0 outside the scroll). Per canvas, the share of label points whose normal points to the axis decides: >= 0.75 -> written_side +1 (the written face is the `plus` face, along `normals_zyx`), <= 0.25 -> -1, between -> null (a fold, a crushed region or a canvas too small to say), the share always given. A local fold can reverse a region of a canvas; the share shows it. Main measure since 2026-12-19, the exit distances: from each point, march along +normal and -normal on the same level until the outside of the roll (the masked scan's zeros with the air between windings filled); the outer face of a winding is the short way out, so the normal points into the roll (written face along it, +1) when the outside is reached sooner against it. It holds on flattened and crumpled rolls, where the centroid can lie in the sheet's plane. The two measures are joined (either alone when the other does not decide, null if they disagree), then compared with the source's own statement (agreement or silence -> the measure; no measure -> the statement; conflict -> null).",
   "level": 5,
   "decide_share": 0.75,
   "axes": {
