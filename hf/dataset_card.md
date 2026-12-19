@@ -23,7 +23,10 @@ Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, 
 - `pictures/<zone>/<canvas>/`: the CT under every annotated zone (depth stack, ink and blank layers, scan cut, depth
   profile), read by the viewer.
 - `geometry/<series>/<scroll>/<zone>/<canvas>.geometry.parquet`: per sampled point, the faces and thickness of the
-  annotated sheet and the neighbouring sheets along the normal (gap, packed or not, pitch), keyed by `row` and `point`.
+  annotated sheet and the neighbouring sheets along the normal (gap, packed or not, pitch), the same in the written
+  frame, and what lies against the written face (`packing`: air, packed, or undecided where the measure does not
+  hold), keyed by `row` and `point`; `<canvas>.packing.parquet` gives one class per row.
+- `2d/.../<canvas>/geometry/`: the same on the canvas lattice (`packing.png`, faces, gaps and contrast as rasters).
 - `catalogue.json`: zones, scans, categories, files with sha256, row counts, overlaps between zones, 3D-prize evidence.
 
 ## By scroll

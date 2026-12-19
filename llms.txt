@@ -3,7 +3,7 @@
 
 - [README](README.md): format, categories, prize rule, use
 - [catalogue.json](herculabel/catalogue.json): zones, scans, files, checksums, overlaps
-- [AGENTS.md](AGENTS.md): what can be taken from the library (sort, 3D, 2D, depth, written side, sheet geometry) and how to load it
+- [AGENTS.md](AGENTS.md): what can be taken from the library (sort, 3D, 2D, depth, written side, sheet geometry, air or packed) and how to load it
 - [CONTRIBUTING.md](CONTRIBUTING.md): a 2D canvas to rows and pictures, checks, pull requests
 - [Example](examples/prize_rows_for_stos.py): the prize-allowed rows of one scroll as a stos label file
 - Data: https://huggingface.co/datasets/Dreamskid/herculabels

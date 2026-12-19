@@ -287,11 +287,54 @@ The faces are not a written-side cue: a traced surface often runs inside the she
 is `plus` about as often as `minus`. Use `written_side`.
 
 These fields come from `geometry/<same path>.geometry.parquet`, keyed by `row` and `point` (with `scribble_id` and
-`label`). A summary per file (medians, deciles, quality counts, packed share) sits in the catalogue under
-`sheet_geometry`. A field the profile does not show is NaN, never guessed. `quality` says why: `no_sheet`, or
-`open_plus` / `open_minus` when the profile ends before the neighbour. The faces are clean where air bounds the
-sheet. In packed papyrus a face can jump to the next boundary at some points, so check a point against its neighbours
-along the canvas row before relying on it.
+`label`). A summary per file (medians, deciles, quality counts, packed share, points per class) sits in the catalogue
+under `sheet_geometry`. A field the profile does not show is NaN, never guessed. `quality` says why: `no_sheet`, or
+`open_plus` / `open_minus` when the profile ends before the neighbour.
+
+**In the written frame.** Each point takes the written side of its row where the local vote decides, else the
+file's; where the catalogue keeps the source's side against the measure, every point takes the file's side. The same
+file then gives:
+
+| Field | Meaning |
+| :--- | :--- |
+| `written_face`, `back_face` | the two faces of the annotated sheet, the written one first |
+| `thickness` | \|`written_face` − `back_face`\| |
+| `sheet_distance` | voxels from the traced surface to the sheet's papyrus (0: the surface lies inside it) |
+| `annotated_sheet` | 1 when that distance is at most 3 voxels |
+| `ambiguous_sheet` | 1 when the surface runs outside the sheet and another sheet's face lies within 4 voxels of it: which of the two was annotated is not settled |
+| `steady` | 1 when the written face agrees with the 9 points around it on the row: within 1.5 voxels of their median, a median absolute deviation of at most 1 voxel, and at least 2/3 of the points within that tolerance |
+| `written_gap` | samples below the air level (grey 70) between the written face and the next sheet |
+| `written_contrast` | the contrast of that boundary, 1 − minimum / lower peak |
+| `written_air_seen` | 1 when air shows within 3 voxels past the written face, before any neighbouring sheet |
+| `packed_behind` | 1 when no air separates the sheet from the next one behind the writing |
+| `nearest_neighbour_face` | voxels from the traced surface to the nearest face of another sheet |
+| `merged_suspect` | 1 when the sheet is thicker than 1.6 × the file's median: possibly two sheets measured as one |
+| `packing` | what lies against the written face: 0 undecided, 1 air, 2 packed |
+
+Read `written_face` only where `annotated_sheet == 1` and `ambiguous_sheet == 0`.
+
+**Air, packed or undecided.** What lies against the written face decides how the ink sits: on a face open to air, or
+pressed against the next sheet. A point is
+- packed when no sample below the air level separates the written face from the next sheet;
+- air when air shows against the face, and either at least 3 samples of air (about 28 µm) separate it from the next
+  sheet or no other sheet lies within the profile;
+- undecided otherwise: a gap of 1 or 2 samples, or a measure that does not hold (side unknown, face not seen,
+  `annotated_sheet` 0, `ambiguous_sheet` 1, face not `steady`, a sheet thicker than 1.6 × or thinner than 0.7 × the
+  file's median: two sheets as one, or one fibre layer of a sheet).
+
+A point then keeps its class only where at least 2/3 of the 9 points around it on its row hold it (3 × 3 cells in
+2D): a packed contact is a patch, not a point. Per row, `geometry/<same path>.packing.parquet` gives one class when
+at least 5 decided points spanning 10 voxels or more agree at 75 %, else undecided, with the share of each class: a
+long stroke can cross both air and a pack.
+
+The cut points are fixed and stated here; `written_gap` and `written_contrast` are published so that another cut can
+be drawn. Limits:
+- the gap count rises smoothly from 0 with the depth of the dip between two sheets, with no break: "packed" means the
+  smoothed CT stays above the air level between them;
+- the rules that set aside ambiguous points remove packed contacts more often than air, so the packed share is a
+  lower bound;
+- the air and papyrus levels (grey 70 and 90) are the same for both scans;
+- a 2D canvas whose file has no written side has no written-frame raster.
 
 ## 2D shelf (`2d/`)
 
@@ -301,7 +344,12 @@ along the canvas row before relying on it.
 - `taught_ink_points.png` and `taught_blank_points.png` (where the 3D rows lie on the canvas);
 - `assumed.png` where the source paints uncertain ink;
 - `surface/`, the tifxyz mesh;
-- `record.json`: the measured pixel size, and the check that every 3D point lies on its surface and on its label.
+- `record.json`: the measured pixel size, and the check that every 3D point lies on its surface and on its label;
+- `geometry/`, the sheet geometry on the canvas lattice, cell (i, j) = canvas pixel (4 i + 2, 4 j + 2): `packing.png`
+  (0 undecided, 1 air, 2 packed, 255 not measured), `steady.png` and `annotated_sheet.png` (1 yes, 0 no, 255 not
+  measured), float32 rasters `written_face.tif`, `back_face.tif`, `thickness.tif`, `sheet_distance.tif`,
+  `packed_behind.tif`, `written_gap.tif`, `written_contrast.tif` (NaN where not measured), and `lattice.json` with the
+  ink and blank area of each class in mm².
 
 ## Use
 

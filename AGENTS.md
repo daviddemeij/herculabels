@@ -14,7 +14,12 @@
 - Written side: `written_side` per file in the catalogue (+1 along the normal, -1 against, null undecided); per point
   in `written_side/<path>.side.parquet` (`exit_vote`, `local_written_side`), one list per row.
 - Sheet geometry per point: `geometry/<path>.geometry.parquet` (join on `row`, `point`): both faces, thickness,
-  neighbouring sheets, gaps, packing; summary in `catalogue.json` files[].sheet_geometry.
+  neighbouring sheets, gaps; summary in `catalogue.json` files[].sheet_geometry. Read `written_face` only where
+  `annotated_sheet == 1 and ambiguous_sheet == 0`.
+- Air or packed against the written face: `packing` per point (0 undecided, 1 air, 2 packed); per row in
+  `geometry/<path>.packing.parquet` (class and share of each); per canvas in `2d/.../geometry/packing.png` (255 not
+  measured) and `lattice.json` (mm² per class). Undecided is not a third physical state: it marks where the measure
+  does not hold. `written_gap` and `written_contrast` let you draw another cut.
 - Never treat `halo` (unlabelled) as a negative.
 - `prize_3d` is computed from the catalogue; recompute with `herculabel.records.with_prize_flags` after editing zones.
 - Contributions: a 2D canvas -> rows with `herculabel.canvas.convert_canvas(ink, vouched, surface_folder, catalogue,
