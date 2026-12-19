@@ -342,13 +342,32 @@ pressed against the next sheet. A point is
 - air when air shows against the face, and either at least 3 samples of air (about 28 µm) separate it from the next
   sheet or no other sheet lies within the profile;
 - undecided otherwise: a gap of 1 or 2 samples, or a measure that does not hold (side unknown, face not seen,
-  `annotated_sheet` 0, `ambiguous_sheet` 1, face not `steady`, a sheet thicker than 1.6 × or thinner than 0.7 × the
+  `annotated_sheet` 0, `ambiguous_sheet` 1, the point's face not within 1.5 voxels of its stroke's measured face, a sheet thicker than 1.6 × or thinner than 0.7 × the
   file's median: two sheets as one, or one fibre layer of a sheet).
 
 A point then keeps its class only where at least 2/3 of the 9 points around it on its row hold it (3 × 3 cells in
 2D): a packed contact is a patch, not a point. Per row, `geometry/<same path>.packing.parquet` gives one class when
 at least 5 decided points spanning 10 voxels or more agree at 75 %, else undecided, with the share of each class: a
 long stroke can cross both air and a pack.
+
+By scroll, on the ink points (face measured: read on the stroke, else the trace; against the ink: what lies against
+the written face; behind the sheet: air or a neighbouring sheet behind it):
+
+<!-- GEOMETRY -->
+| Scroll | Ink points | Face measured | Air against the ink | Packed | Undecided | Air behind the sheet | Packed behind |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| PHerc. 0009B | 102,463 | 58 % | 7 % | 1 % | 93 % | 39 % | 55 % |
+| PHerc. 0139 | 336,921 | 88 % | 42 % | 0 % | 58 % | 43 % | 23 % |
+| PHerc. 0306B | 16,211 | 54 % | 9 % | 0 % | 91 % | 55 % | 35 % |
+| PHerc. 0343 | 2,301 | 65 % | 7 % | 0 % | 93 % | 42 % | 50 % |
+| PHerc. 0358 | 7,476 | 63 % | 17 % | 1 % | 82 % | 54 % | 23 % |
+| PHerc. 0500P2 | 20,646 | 52 % | 15 % | 1 % | 84 % | 55 % | 11 % |
+| PHerc. 0814 | 163,107 | 50 % | 7 % | 0 % | 92 % | 52 % | 43 % |
+| PHerc. 0841 | 164,640 | 47 % | 5 % | 0 % | 95 % | 55 % | 40 % |
+| PHerc. 0846A | 66,582 | 38 % | 0 % | 1 % | 99 % | 9 % | 81 % |
+| PHerc. 0846B | 12,373 | 39 % | 1 % | 1 % | 98 % | 23 % | 69 % |
+| PHerc. 1447 | 7,260 | 56 % | 8 % | 0 % | 91 % | 59 % | 31 % |
+<!-- /GEOMETRY -->
 
 The cut points are fixed and stated here; `written_gap` and `written_contrast` are published so that another cut can
 be drawn. Limits:

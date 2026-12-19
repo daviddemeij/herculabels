@@ -22,12 +22,35 @@ Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, 
   `assumed` where relevant), the tifxyz surface, and `record.json` with the measured pixel size and the 2D ↔ 3D check.
 - `pictures/<zone>/<canvas>/`: the CT under every annotated zone (depth stack, ink and blank layers, scan cut, depth
   profile), read by the viewer.
-- `geometry/<series>/<scroll>/<zone>/<canvas>.geometry.parquet`: per sampled point, the faces and thickness of the
-  annotated sheet and the neighbouring sheets along the normal (gap, packed or not, pitch), the same in the written
-  frame, and what lies against the written face (`packing`: air, packed, or undecided where the measure does not
-  hold), keyed by `row` and `point`; `<canvas>.packing.parquet` gives one class per row.
-- `2d/.../<canvas>/geometry/`: the same on the canvas lattice (`packing.png`, faces, gaps and contrast as rasters).
+- `geometry/<series>/<scroll>/<zone>/<canvas>.geometry.parquet`: per point, keyed by `row` and `point`, the written
+  face of the annotated sheet read once per stroke (`face_offset`, voxels along the normal; `face_basis` 1 measured,
+  0 the trace itself where packed papyrus shows no edge), its back face and thickness, the neighbouring sheets along
+  the normal (gap, packed or not, pitch), and what lies against the written face (`packing`: air, packed, or
+  undecided where the measure does not hold); `<canvas>.packing.parquet` gives one class per row.
+- `2d/.../<canvas>/geometry/`: the same on the canvas lattice (`face_offset.tif`, `face_basis.png`, `packing.png`,
+  faces, gaps and contrast as rasters).
 - `catalogue.json`: zones, scans, categories, files with sha256, row counts, overlaps between zones, 3D-prize evidence.
+
+## Sheet geometry by scroll
+
+On the ink points measured point by point. Face measured: the written face is read on the stroke (else the trace).
+Against the ink: what lies against the written face. Behind the sheet: air or a neighbouring sheet behind it.
+
+<!-- GEOMETRY -->
+| Scroll | Ink points | Face measured | Air against the ink | Packed | Undecided | Air behind the sheet | Packed behind |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| PHerc. 0009B | 102,463 | 58 % | 7 % | 1 % | 93 % | 39 % | 55 % |
+| PHerc. 0139 | 336,921 | 88 % | 42 % | 0 % | 58 % | 43 % | 23 % |
+| PHerc. 0306B | 16,211 | 54 % | 9 % | 0 % | 91 % | 55 % | 35 % |
+| PHerc. 0343 | 2,301 | 65 % | 7 % | 0 % | 93 % | 42 % | 50 % |
+| PHerc. 0358 | 7,476 | 63 % | 17 % | 1 % | 82 % | 54 % | 23 % |
+| PHerc. 0500P2 | 20,646 | 52 % | 15 % | 1 % | 84 % | 55 % | 11 % |
+| PHerc. 0814 | 163,107 | 50 % | 7 % | 0 % | 92 % | 52 % | 43 % |
+| PHerc. 0841 | 164,640 | 47 % | 5 % | 0 % | 95 % | 55 % | 40 % |
+| PHerc. 0846A | 66,582 | 38 % | 0 % | 1 % | 99 % | 9 % | 81 % |
+| PHerc. 0846B | 12,373 | 39 % | 1 % | 1 % | 98 % | 23 % | 69 % |
+| PHerc. 1447 | 7,260 | 56 % | 8 % | 0 % | 91 % | 59 % | 31 % |
+<!-- /GEOMETRY -->
 
 ## By scroll
 
