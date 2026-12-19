@@ -52,7 +52,7 @@ Code, format, the rules behind `prize_3d`, and a usage example: https://github.c
 
 ```python
 from huggingface_hub import snapshot_download
-root = snapshot_download("Dreamskid/herculabel", repo_type="dataset", allow_patterns=["catalogue.json", "3d/9.36um/PHerc0814/**"])
+root = snapshot_download("Dreamskid/herculabels", repo_type="dataset", allow_patterns=["catalogue.json", "3d/9.36um/PHerc0814/**"])
 from herculabel import query
 rows = query.load(root, scroll="PHerc0814", prize_3d=True)
 ```

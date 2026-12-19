@@ -18,7 +18,7 @@ from herculabel import catalogue, query  # noqa: E402
 scroll, out = sys.argv[1], sys.argv[2]
 cat = catalogue.load()                                       # the copy shipped with the package
 folder = "8.64um" if cat["volumes"][scroll]["um"] < 9 else "9.36um"
-root = snapshot_download("Dreamskid/herculabel", repo_type="dataset",
+root = snapshot_download("Dreamskid/herculabels", repo_type="dataset",
                          allow_patterns=["catalogue.json", f"3d/{folder}/{scroll}/**"])
 
 # Your choices, not the library's: here every row allowed for the prize, without the zones someone holds out of their

@@ -9,8 +9,8 @@ is. Each point records what kind of evidence it is, which way its sheet faces, w
 whether it may be used for the 3D prize. The library itself assigns no training or evaluation role. It states the
 facts that let each user choose.
 
-- Data: [huggingface.co/datasets/Dreamskid/herculabel](https://huggingface.co/datasets/Dreamskid/herculabel)
-- Viewer, one page per annotated canvas: [huggingface.co/spaces/Dreamskid/herculabel-viewer](https://huggingface.co/spaces/Dreamskid/herculabel-viewer)
+- Data: [huggingface.co/datasets/Dreamskid/herculabels](https://huggingface.co/datasets/Dreamskid/herculabels)
+- Viewer, one page per annotated canvas: [huggingface.co/spaces/Dreamskid/herculabels-viewer](https://huggingface.co/spaces/Dreamskid/herculabels-viewer)
 - Catalogue (zones, files, checksums, provenance): [`herculabel/catalogue.json`](herculabel/catalogue.json)
 
 ## What is in it

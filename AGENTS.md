@@ -1,6 +1,6 @@
 # For coding agents
 
-- Data root: a local copy of the Hugging Face dataset `Dreamskid/herculabel` (`snapshot_download(..., repo_type="dataset")`).
+- Data root: a local copy of the Hugging Face dataset `Dreamskid/herculabels` (`snapshot_download(..., repo_type="dataset")`).
 - Index: `catalogue.json` (zones, scans, categories, files with sha256, row counts, overlaps, written side, sheet
   geometry summary). Read it before loading rows.
 - Sort: `herculabel.query.load(root, scroll=..., zones=..., categories=..., prize_3d=..., exclude_held_out=...,
