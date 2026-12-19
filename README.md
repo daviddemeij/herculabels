@@ -278,7 +278,7 @@ on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
 
-At sampled points of every row, the CT is read along the row's normal from −20 to +20 voxels. From that profile the
+At every point of every row, the CT is read along the row's normal from −20 to +20 voxels. From that profile the
 library gives, in level-0 voxels (`plus` = along `normals_zyx`, `minus` = against it):
 - the two faces of the annotated sheet and its thickness;
 - the near face of the neighbouring sheet on each side, and the air gap between them;
@@ -292,6 +292,26 @@ These fields come from `geometry/<same path>.geometry.parquet`, keyed by `row` a
 `label`). A summary per file (medians, deciles, quality counts, packed share, points per class) sits in the catalogue
 under `sheet_geometry`. A field the profile does not show is NaN, never guessed. `quality` says why: `no_sheet`, or
 `open_plus` / `open_minus` when the profile ends before the neighbour.
+
+**The written face, one per stroke.** The points of one row lie on one sheet, about 3 voxels apart with parallel
+normals, so the written face of that sheet cannot jump from one point to the next. Read on one CT line, the edge of a
+sheet jitters with the grain, or catches a neighbouring sheet that crosses the cut. The written face is therefore read on
+the whole row at once: the edge strength (bright papyrus to dark, toward the written side) is averaged over 5 points
+along the row, and one continuous path is drawn through it, moving at most 1 voxel in depth per 3 voxels along the row,
+within −2 to +10 voxels of the trace toward the written side. The back face is found the same way, 2 to 10 voxels behind
+it. The face is kept where its edge, averaged over 15 points of the path, is at least twice the edge the same search
+finds once each profile is shifted along its normal by a random amount (each profile keeps its grain; the sheet no
+longer lies at one depth along the row). Elsewhere, in packed papyrus where no edge shows, the face is the trace itself:
+the annotator's trace is then the best knowledge of where the sheet is.
+
+| Field | Meaning |
+| :--- | :--- |
+| `face_offset` | the written face, in voxels along `normals_zyx`; 0 (the trace) where `face_basis` is 0; never NaN |
+| `face_basis` | 1 the face is measured on the stroke, 0 it is the trace |
+| `face_back_offset`, `face_thickness` | the back face and the sheet's thickness; NaN where `face_basis` is 0 |
+| `face_contrast` | the edge strength over the shifted-profile reference; the face is kept from 2 |
+
+Use `face_offset` for the depth of the ink. The per-point fields below are the raw measure behind it.
 
 **In the written frame.** Each point takes the written side of its row where the local vote decides, else the
 file's; where the catalogue keeps the source's side against the measure, every point takes the file's side. The same
@@ -313,7 +333,8 @@ file then gives:
 | `merged_suspect` | 1 when the sheet is thicker than 1.6 × the file's median: possibly two sheets measured as one |
 | `packing` | what lies against the written face: 0 undecided, 1 air, 2 packed |
 
-Read `written_face` only where `annotated_sheet == 1` and `ambiguous_sheet == 0`.
+Read `written_face` only where `annotated_sheet == 1` and `ambiguous_sheet == 0`; for the ink's depth, prefer
+`face_offset`.
 
 **Air, packed or undecided.** What lies against the written face decides how the ink sits: on a face open to air, or
 pressed against the next sheet. A point is
@@ -350,7 +371,9 @@ be drawn. Limits:
 - `geometry/`, the sheet geometry on the canvas lattice, cell (i, j) = canvas pixel (4 i + 2, 4 j + 2): `packing.png`
   (0 undecided, 1 air, 2 packed, 255 not measured), `steady.png` and `annotated_sheet.png` (1 yes, 0 no, 255 not
   measured), float32 rasters `written_face.tif`, `back_face.tif`, `thickness.tif`, `sheet_distance.tif`,
-  `packed_behind.tif`, `written_gap.tif`, `written_contrast.tif` (NaN where not measured), and `lattice.json` with the
+  `packed_behind.tif`, `written_gap.tif`, `written_contrast.tif` (NaN where not measured), the written face per line of
+  cells (each lattice row read as one stroke) `face_offset.tif`, `face_back_offset.tif`, `face_thickness.tif` and
+  `face_basis.png` (1 measured, 0 the trace, 255 not measured), and `lattice.json` with the written side used and the
   ink and blank area of each class in mm².
 
 ## Use
