@@ -78,7 +78,7 @@
    "labels": [
     "ink"
    ],
-   "what": "the winners' ink map kept only inside letters the papyrologists read (traces or letter boxes)"
+   "what": "a reader's ink map kept only inside letters a person read and marked (traces or letter boxes)"
   },
   "raw_winner_map": {
    "labels": [
@@ -12093,9 +12093,9 @@
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w028.parquet",
    "rows": 638,
-   "sha256": "8d92efc15c8208a3cf2e185f96ae7b5ba4482ae26834b5434b686d4c43e2f166",
+   "sha256": "d6b05a0ac139466cea462ac5d94b344d1ac2286f349a05625a93f153cabf000a",
    "prize_3d_rows": 638,
-   "ink_depth_vx": null,
+   "ink_depth_vx": -2.0,
    "has_normals": true,
    "duplicates_removed": 1,
    "overlaps": [],

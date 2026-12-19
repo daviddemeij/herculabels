@@ -93,7 +93,7 @@ Categories that hold rows in this release, with their labels (generated from the
 | :--- | :--- | ---: | :--- |
 | `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 30,728 | no_ink 27,927, ink 2,801 |
 | `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 115,096 | no_ink 100,484, ink 14,612 |
-| `read_letters` | the winners' ink map kept only inside letters the papyrologists read (traces or letter boxes) | 202 | ink 202 |
+| `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 202 | ink 202 |
 | `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,876 | ink 1,876 |
 | `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 12,699 | no_ink 11,700, ink 999 |
 | `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration | 9,036 | no_ink 5,937, ink 3,099 |
