@@ -60,11 +60,13 @@ Scan 20250521140437, 8.64 µm, 116 keV; 1 canvas, 1,023 rows, 0 allowed for the 
 
 ### PHerc. 0358
 
-Scan 20250821151737, 9.36 µm, 113 keV; 1 canvas, 94 rows, 22 allowed for the 3D prize.
+Scan 20250821151737, 9.36 µm, 113 keV; 3 canvases, 1,292 rows, 367 allowed for the 3D prize.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `pherc0358_siteB_X5c` | Jules Deret, Thibault Wagret, Luc Pommeret | read_letters | 1 | 94 | 22 | documented |  | MIT |
+| `tschudi_pherc0358_h87` | Yohann Tschudi | model_assisted_strokes | 1 | 446 | 150 | documented |  | CC BY-NC 4.0 |
+| `tschudi_pherc0358_h91` | Yohann Tschudi | model_assisted_strokes | 1 | 752 | 195 | documented |  | CC BY-NC 4.0 |
 
 ### PHerc. 0500P2
 
@@ -127,7 +129,7 @@ Scan 20250521151220, 8.64 µm, 116 keV; 2 canvases, 2,100 rows, 2,100 allowed fo
 | `nader_pherc1447_w058` | Youssef Nader | hand_strokes | 1 | 1,147 | 1,147 | documented |  | CC BY-NC 4.0 |
 | `nader_pherc1447_w060` | Youssef Nader | hand_strokes | 1 | 953 | 953 | documented |  | CC BY-NC 4.0 |
 
-**All scrolls: 250 canvases, 185,138 rows, 130,466 allowed for the 3D prize.**
+**All scrolls: 252 canvases, 186,336 rows, 130,811 allowed for the 3D prize.**
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
@@ -184,7 +186,7 @@ Categories that hold rows in this release, with their labels (generated from the
 | Category | Evidence | Rows | Labels in the rows |
 | :--- | :--- | ---: | :--- |
 | `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 45,913 | no_ink 41,256, ink 4,657 |
-| `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 115,096 | no_ink 100,484, ink 14,612 |
+| `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 116,294 | no_ink 100,954, ink 15,340 |
 | `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 670 | ink 670 |
 | `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,724 | ink 1,724 |
 | `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 12,699 | no_ink 11,700, ink 999 |
@@ -271,7 +273,7 @@ lies about 1.5 voxels further toward the written side, but it does not decide on
 
 It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
 `ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
-surface. <!-- DEPTHCHECK -->In this release, 134 files agree and 66 disagree (50 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
+surface. <!-- DEPTHCHECK -->In this release, 134 files agree and 67 disagree (51 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
 on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
