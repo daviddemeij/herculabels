@@ -1,10 +1,20 @@
 # For coding agents
 
 - Data root: a local copy of the Hugging Face dataset `Dreamskid/herculabel` (`snapshot_download(..., repo_type="dataset")`).
-- Index: `catalogue.json` (zones, scans, categories, files with sha256, row counts, overlaps). Read it before loading rows.
-- Load: `herculabel.query.load(root, scroll=..., zones=..., categories=..., prize_3d=..., exclude_held_out=...)`.
-- Train with stos: `herculabel.query.to_stos(rows, path)`.
-- Never treat `halo` (unlabelled) as a negative. Never assume a written side: read the zone's convention.
+- Index: `catalogue.json` (zones, scans, categories, files with sha256, row counts, overlaps, written side, sheet
+  geometry summary). Read it before loading rows.
+- Sort: `herculabel.query.load(root, scroll=..., zones=..., categories=..., prize_3d=..., exclude_held_out=...,
+  one_per_place=..., prefer=..., documented_only=...)`. Each row says why it is or is not allowed for the 3D Ink Prize
+  (`prize_3d_reason`).
+- 3D: `points_zyx` and `normals_zyx` in level-0 voxels of the scan named by `volume`; train with stos through
+  `herculabel.query.to_stos(rows, path)`.
+- 2D: `2d/<res>/<scroll>/<zone>/<canvas>/` holds `ink.png`, `vouched.png` (1-bit, as the source stores them) and
+  `surface/` (tifxyz).
+- Depth: `ink_depth_vx`, where the ink shows on the CT along `normals_zyx`; null where no plane stands out.
+- Written side: `written_side` per file in the catalogue (+1 along the normal, -1 against, null undecided); per point
+  in `written_side/<path>.side.parquet` (`exit_vote`, `local_written_side`), one list per row.
+- Sheet geometry per point: `geometry/<path>.geometry.parquet` (join on `row`, `point`): both faces, thickness,
+  neighbouring sheets, gaps, packing; summary in `catalogue.json` files[].sheet_geometry.
+- Never treat `halo` (unlabelled) as a negative.
 - `prize_3d` is computed from the catalogue; recompute with `herculabel.records.with_prize_flags` after editing zones.
 - Contributions: `herculabel.contribute.prepare(catalogue, rows)` must return no problems.
-- Sheet geometry per point: `geometry/<path>.geometry.parquet` (join on `row`, `point`); summary in `catalogue.json` files[].sheet_geometry.

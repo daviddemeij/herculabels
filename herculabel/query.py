@@ -1,4 +1,4 @@
-"""Load rows from a Herculabel data folder (the Hugging Face dataset, or a copy of it) with the user's own choices."""
+"""Load rows from a HercuLabels data folder (the Hugging Face dataset, or a copy of it) with the user's own choices."""
 from __future__ import annotations
 
 from pathlib import Path

@@ -1,4 +1,4 @@
-# Herculabel
+# HercuLabels
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 

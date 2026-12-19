@@ -1,6 +1,6 @@
 ---
 license: cc-by-nc-4.0
-pretty_name: Herculabel
+pretty_name: HercuLabels
 tags:
 - vesuvius-challenge
 - herculaneum
@@ -11,7 +11,7 @@ size_categories:
 - 100K<n<1M
 ---
 
-# Herculabel
+# HercuLabels
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D.
 
