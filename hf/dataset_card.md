@@ -31,14 +31,14 @@ Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, 
 <!-- SCROLLS -->
 | Scroll | Scan | Sources | Canvases | Rows | Allowed for the 3D prize |
 | :--- | :--- | :--- | ---: | ---: | ---: |
-| PHerc. 0009B | 20250521125136, 8.64 µm | Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 52 | 21,965 | 21,965 |
-| PHerc. 0139 | 20250728140407, 9.36 µm | Vesuvius Challenge annotation team; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 10 | 5,276 | 5,276 |
-| PHerc. 0306B | 20250521133212, 8.64 µm | David de Meij, Nicolas Brown, Nataliia Bazaka; Liam Warner, Nicola Bodill | 7 | 12,055 | 202 |
+| PHerc. 0009B | 20250521125136, 8.64 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 56 | 27,967 | 21,965 |
+| PHerc. 0139 | 20250728140407, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 6,370 | 5,276 |
+| PHerc. 0306B | 20250521133212, 8.64 µm | David de Meij, Nicolas Brown, Nataliia Bazaka; Jeff Chen, David Chen; Liam Warner, Nicola Bodill | 8 | 13,732 | 202 |
 | PHerc. 0343 | 20250521140437, 8.64 µm | Erwin Nieuwlaar | 1 | 1,023 | 0 |
-| PHerc. 0358 | 20250821151737, 9.36 µm | Jules Deret, Thibault Wagret, Luc Pommeret | 1 | 152 | 14 |
-| PHerc. 0500P2 | 20250820143440, 9.36 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 2 | 2,135 | 2,135 |
-| PHerc. 0814 | 20250804134230, 9.36 µm | Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 68 | 43,967 | 43,967 |
-| PHerc. 0841 | 20250821151531, 9.37 µm | Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918) | 73 | 53,075 | 53,075 |
+| PHerc. 0358 | 20250821151737, 9.36 µm | Jules Deret, Thibault Wagret, Luc Pommeret | 1 | 94 | 22 |
+| PHerc. 0500P2 | 20250820143440, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 5 | 6,068 | 2,135 |
+| PHerc. 0814 | 20250804134230, 9.36 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 69 | 44,864 | 43,967 |
+| PHerc. 0841 | 20250821151531, 9.37 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918) | 75 | 54,657 | 53,075 |
 | PHerc. 0846A | 20250728152254, 9.36 µm | Jeff Chen, David Chen; Jonathan8520 | 18 | 25,657 | 0 |
 | PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; Jeff Chen, David Chen | 3 | 2,606 | 1,724 |
 | PHerc. 1447 | 20250521151220, 8.64 µm | Youssef Nader | 2 | 2,100 | 2,100 |
