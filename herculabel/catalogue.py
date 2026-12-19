@@ -54,3 +54,33 @@ def prize_guard_z(cat: dict, scroll: str, margin: Optional[int] = None) -> Optio
     f = reserved_floor(cat, scroll)
     m = cat.get("prize_guard_margin_vx", 512) if margin is None else margin
     return None if f is None else f - int(m)
+
+
+RESERVED_MODEL = ("no", "not recorded", "yes")
+
+
+def catalogue_problems(cat: dict) -> list:
+    """What a zone of the catalogue lacks for the library to state its facts: one line per problem, empty when the
+    catalogue is complete. Run on every pull request that changes catalogue.json."""
+    out, seen = [], set()
+    cats = set(cat["categories"])
+    for z in cat["zones"]:
+        zid = z.get("id") or "?"
+        if zid in seen:
+            out.append(f"{zid}: the id is used twice")
+        seen.add(zid)
+        if z.get("scroll") not in cat["volumes"]:
+            out.append(f"{zid}: scroll {z.get('scroll')!r} has no catalogued scan (catalogue 'volumes')")
+        if not str(z.get("winners") or "").strip():
+            out.append(f"{zid}: no authors ('winners'): the library names who made every label")
+        if not z.get("categories") or set(z["categories"]) - cats:
+            out.append(f"{zid}: categories {z.get('categories')} must be among {sorted(cats)}")
+        if not str(z.get("licence") or "").strip():
+            out.append(f"{zid}: no licence")
+        if not z.get("urls"):
+            out.append(f"{zid}: no urls: where the labels were published")
+        if z.get("reserved_model") not in RESERVED_MODEL:
+            out.append(f"{zid}: reserved_model must be one of {RESERVED_MODEL}, with its evidence")
+        elif z["reserved_model"] != "not recorded" and not str(z.get("reserved_model_evidence") or "").strip():
+            out.append(f"{zid}: reserved_model {z['reserved_model']!r} needs its evidence")
+    return out

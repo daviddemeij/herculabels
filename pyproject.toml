@@ -8,6 +8,7 @@ license = {text = "MIT"}
 
 [project.optional-dependencies]
 download = ["huggingface_hub"]
+tools = ["scipy", "scikit-image", "tifffile", "pillow"]
 
 [tool.setuptools]
 packages = ["herculabel"]

@@ -1,7 +1,8 @@
 """Prepare a contribution: rows of a new annotation (ink or no ink), checked by the same rules as the library and
 flagged for the 3D prize. A new zone is proposed by adding its entry to catalogue.json in the same pull request.
 
-Usage: python -m herculabel.contribute rows.parquet --catalogue catalogue.json --out contributed.parquet"""
+Usage: python -m herculabel.contribute rows.parquet --catalogue catalogue.json --out contributed.parquet
+       python -m herculabel.contribute --check-catalogue [--catalogue catalogue.json]"""
 from __future__ import annotations
 
 import argparse
@@ -25,11 +26,18 @@ def prepare(cat: dict, rows: list):
 
 def main(argv=None) -> int:
     a = argparse.ArgumentParser()
-    a.add_argument("rows")
+    a.add_argument("rows", nargs="?")
     a.add_argument("--catalogue")
-    a.add_argument("--out", required=True)
+    a.add_argument("--out")
+    a.add_argument("--check-catalogue", action="store_true", help="check every zone of the catalogue and stop")
     o = a.parse_args(argv)
     cat = C.load(o.catalogue)
+    if o.check_catalogue:
+        problems = C.catalogue_problems(cat)
+        print("\n".join(problems) or f"catalogue complete: {len(cat['zones'])} zones")
+        return 1 if problems else 0
+    if not (o.rows and o.out):
+        a.error("rows and --out are needed to prepare a contribution")
     t, problems = prepare(cat, pq.read_table(o.rows).to_pylist())
     if problems:
         print("\n".join(problems[:50]))

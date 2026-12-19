@@ -328,8 +328,10 @@ rows = query.load(root, scroll="PHerc0009B", one_per_place=True, prefer=["chen_p
 
 ## Contributing
 
-New annotations, ink or blank, are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md):
-`python -m herculabel.contribute` applies the library's checks and prize rule to your rows before a pull request.
+New annotations, ink or blank, are welcome; each accepted one is a new revision of the dataset. A 2D canvas drawn on a
+segment becomes rows with `python -m herculabel.canvas` and viewer pages with `python -m herculabel.picture`, the very
+converter and pictures of the library; `python -m herculabel.contribute` applies the library's checks and the 3D prize
+rule before a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Sources and credits
 

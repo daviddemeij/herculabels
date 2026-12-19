@@ -198,3 +198,32 @@ class Contribute(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CatalogueCheck(unittest.TestCase):
+    """What a pull request on the catalogue must give for a new zone (run by the repository's checks)."""
+
+    def zone(self, **kw):
+        z = {"id": "new_zone", "scroll": "PHerc0139", "winners": "A. Author", "categories": ["hand_strokes"],
+             "licence": "CC BY-NC 4.0", "urls": ["https://example.org/labels"], "reserved_model": "no",
+             "reserved_model_evidence": "drawn by hand on the CT"}
+        z.update(kw)
+        return z
+
+    def test_the_published_catalogue_passes(self):
+        cat = C.load()
+        self.assertEqual(C.catalogue_problems(cat), [])
+
+    def test_a_complete_zone_passes(self):
+        cat = C.load(); cat["zones"] = cat["zones"] + [self.zone()]
+        self.assertEqual(C.catalogue_problems(cat), [])
+
+    def test_missing_or_wrong_fields_are_named(self):
+        cat = C.load()
+        for bad, word in ((self.zone(licence=""), "licence"), (self.zone(urls=[]), "urls"),
+                          (self.zone(categories=["pen"]), "categor"), (self.zone(scroll="PHerc9999"), "scroll"),
+                          (self.zone(reserved_model="maybe"), "reserved_model"), (self.zone(winners=""), "authors"),
+                          (self.zone(id=cat["zones"][0]["id"]), "twice")):
+            c = dict(cat); c["zones"] = cat["zones"] + [bad]
+            p = C.catalogue_problems(c)
+            self.assertTrue(any(word in x for x in p), (word, p))

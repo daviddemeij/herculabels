@@ -17,4 +17,6 @@
   neighbouring sheets, gaps, packing; summary in `catalogue.json` files[].sheet_geometry.
 - Never treat `halo` (unlabelled) as a negative.
 - `prize_3d` is computed from the catalogue; recompute with `herculabel.records.with_prize_flags` after editing zones.
-- Contributions: `herculabel.contribute.prepare(catalogue, rows)` must return no problems.
+- Contributions: a 2D canvas -> rows with `herculabel.canvas.convert_canvas(ink, vouched, surface_folder, catalogue,
+  scroll, canvas, zone, category)`, pictures with `python -m herculabel.picture`; `herculabel.contribute.prepare(
+  catalogue, rows)` and `herculabel.catalogue.catalogue_problems(catalogue)` must return no problems.
