@@ -27,6 +27,7 @@ facts that let each user choose.
 | PHerc0139 | `stos_pherc0139` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 1,936 | 1,936 | documented |  | MIT |
 | PHerc0306B | `pherc0306b_warner_bodill_machine_labels` | Liam Warner, Nicola Bodill | model_labels | 4 | 11,479 | 0 | not recorded |  | CC BY-NC 4.0 |
 | PHerc0343 | `pherc0343_nieuwlaar` | Erwin Nieuwlaar | hand_strokes | 1 | 1,023 | 0 | not recorded |  | MIT |
+| PHerc0358 | `pherc0358_siteB_X5c` | Jules Deret, Thibault Wagret, Luc Pommeret | raw_winner_map | 1 | 152 | 14 | documented |  | MIT |
 | PHerc0500P2 | `organisers_fine_pherc0500p2_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 2,110 | 2,110 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | PHerc0500P2 | `stos_pherc0500p2` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 25 | 25 | documented |  | MIT |
 | PHerc0814 | `organisers_fine_pherc0814` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 378 | 378 | inferred |  | CC BY-NC 4.0 |
@@ -43,7 +44,7 @@ facts that let each user choose.
 | PHerc0846B | `pherc0846b_koenders` | Brian Koenders | raw_winner_map | 1 | 1,724 | 1,724 | documented |  | not stated; published under the First Letters open-source rule |
 | PHerc1447 | `nader_pherc1447_w058` | Youssef Nader | hand_strokes | 1 | 1,147 | 1,147 | documented |  | CC BY-NC 4.0 |
 | PHerc1447 | `nader_pherc1447_w060` | Youssef Nader | hand_strokes | 1 | 953 | 953 | documented |  | CC BY-NC 4.0 |
-| **all** | | | | **233** | **169,283** | **130,242** | | | |
+| **all** | | | | **234** | **169,435** | **130,256** | | | |
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
@@ -51,7 +52,6 @@ Published annotations not converted yet, with links:
 <!-- NOT_BUILT -->
 - `pherc0211_aranke` (PHerc0211): segment ID and z not published in the post; outputs on the winner's Drive folder; https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt https://scrollprize.substack.com/p/first-letters-emerge-from-pherc-211
 - `pherc0306b_warner_bodill` (PHerc0306B): papyrologist traces; https://huggingface.co/datasets/Prodigle/pherc0306b-first-letters
-- `pherc0358_siteB_X5c` (PHerc0358): region siteB X5c; spans z 8,434-11,229 across the reserved floor 9,829; https://github.com/l-pommeret/PHerc0358-first-letters
 - HerculeX letter-mark sheets on PHerc0846A / 0846B (about 380 sheets, two exports of 11-18 and 11-21): https://github.com/jeff-j-chen/HercUeNet (dilated_inklabels/20261118010001-..., 20261121010001-...) (MIT (repository)); who traced the marks is not stated; meshes in the authors' archive
 - Hand labels by J. and D. Chen on PHerc0139 (title), 0500P2, 0009B, 0814, 0841, 0306B and 0211 surfaces: https://github.com/jeff-j-chen/HercUeNet (dilated_inklabels/, train_masks/) (MIT (repository)); each on its own render geometry (0009B ones on a 9.362 um resample of the 8.64 um scan): to convert
 - A third hand-labelled PHerc0846B sheet by J. and D. Chen (20261118030003, PRIZESHEET_B_3): https://github.com/jeff-j-chen/HercUeNet (MIT (repository)); its mesh is not in the authors' public archive
@@ -94,7 +94,7 @@ Categories that hold rows in this release, with their labels (generated from the
 | :--- | :--- | ---: | :--- |
 | `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 30,728 | no_ink 27,927, ink 2,801 |
 | `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 115,096 | no_ink 100,484, ink 14,612 |
-| `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,724 | ink 1,724 |
+| `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,876 | ink 1,876 |
 | `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 12,699 | no_ink 11,700, ink 999 |
 | `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration | 9,036 | no_ink 5,937, ink 3,099 |
 <!-- /CATEGORIES -->
