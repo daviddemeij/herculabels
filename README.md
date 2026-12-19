@@ -157,7 +157,7 @@ is never set per source: the meshes of a single source can face either way.
 
 It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
 `ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
-surface. <!-- DEPTHCHECK -->In this release, 60 files agree and 24 disagree (152 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
+surface. <!-- DEPTHCHECK -->In this release, 125 files agree and 61 disagree (50 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
 on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
