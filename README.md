@@ -99,7 +99,7 @@ Categories that hold rows in this release, with their labels (generated from the
 | `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration | 9,036 | no_ink 5,937, ink 3,099 |
 <!-- /CATEGORIES -->
 
-The catalogue defines further categories for coming sources (`read_letters`, `halo`, `depth_negatives`, `surface`).
+The catalogue defines further categories (`categories` in `catalogue.json`) that hold no rows in this release.
 
 ## 3D Ink Detection Prize
 
