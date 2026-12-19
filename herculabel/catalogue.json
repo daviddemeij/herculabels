@@ -565,8 +565,8 @@
     "surface": "Priyank Aranke (Studio training data)"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "same as studio_pherc0814",
-   "reserved_model_basis": "documented",
+   "reserved_model_evidence": "same as studio_pherc0814: painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published]",
+   "reserved_model_basis": "inferred",
    "files_in_build": 70
   },
   {
@@ -595,8 +595,8 @@
     "surface": "Priyank Aranke (Studio training data)"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "same as studio_pherc0814",
-   "reserved_model_basis": "documented",
+   "reserved_model_evidence": "same as studio_pherc0814: painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published]",
+   "reserved_model_basis": "inferred",
    "files_in_build": 49
   },
   {
@@ -681,7 +681,7 @@
     "surface": "Youssef Nader"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "same as nader_pherc1447_w058 (the same author, models and band z 11,000-14,500; its ink lies at z 11,160-13,957, under the 15,686 guard)",
+   "reserved_model_evidence": "same as nader_pherc1447_w058 (the same author, models and band z 11,000-14,500; its ink lies at z 11,160-13,957, under the 15,686 guard): drawn on Nader's v8-in (taught on Scroll 1, Scroll 5, 1667, 0139, 0814, 0500P2 and a fragment; model card read 2026-12-18) and its fine-tune on 1447 w058 / w060 / w062 (z 11,000-14,500, under the 15,686 guard)",
    "reserved_model_basis": "documented",
    "files_in_build": 1
   },
@@ -785,7 +785,7 @@
    "transform": "20260309142202-to-20250804134230-r2",
    "fine_is_moving": true,
    "reserved_model": "no",
-   "reserved_model_evidence": "same ruling as stos_pherc0139",
+   "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
    "files_in_build": 1
   },
@@ -813,7 +813,7 @@
    "transform": "20250521125136-to-20250820154339-r2",
    "fine_is_moving": false,
    "reserved_model": "no",
-   "reserved_model_evidence": "same ruling as stos_pherc0139",
+   "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
    "files_in_build": 1
   },
@@ -841,7 +841,7 @@
    "transform": "20250526151718-to-20250820143440-r2",
    "fine_is_moving": true,
    "reserved_model": "no",
-   "reserved_model_evidence": "same ruling as stos_pherc0139",
+   "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
    "files_in_build": 1
   },
@@ -6265,9 +6265,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-hr-20260923-wide025-boundary-down-r001-legacyuv20-v1.parquet",
    "rows": 142,
-   "sha256": "9d807260ee3a72a7e8ac4c939a76f0f5c67eb791698a3de23517bcfa0cdb15e8",
+   "sha256": "25a07fbbd6c924e2ff74dcda1e9d69eafec1d0ce0aaea1581ef8972a4e2fb8d2",
    "prize_3d_rows": 142,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 2.0,
    "has_normals": true,
    "duplicates_removed": 1,
    "overlaps": [],
@@ -6288,7 +6288,7 @@
     "source_states": -1,
     "points": 5205
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": false,
    "sheet_geometry": {
     "points_measured": 1007,
     "points_with_normals": 5205,
@@ -6367,9 +6367,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260921-s009-legacyuv20-v1.parquet",
    "rows": 121,
-   "sha256": "c916e427656bba70d5ddf3475c9a4a4913e84e9d3436a730ae1b19045a9c18d2",
+   "sha256": "0f0c72a3e99c00156cd30296703f5f4706cb3587984307985cfa97ca2ed03f06",
    "prize_3d_rows": 121,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 4.0,
    "has_normals": true,
    "duplicates_removed": 2,
    "overlaps": [],
@@ -6390,7 +6390,7 @@
     "source_states": 1,
     "points": 2714
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 603,
     "points_with_normals": 2714,
@@ -6468,9 +6468,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-30642-gap-s001-legacyuv20-v1.parquet",
    "rows": 688,
-   "sha256": "7c28a047a3595e3ba13881024f4253f48e1bc54741de80c87f67113593cf3ea3",
+   "sha256": "23753e1cd6b506de29aca98d8a67637fbfb354b549ffdb1790d386d01f8ec7be",
    "prize_3d_rows": 688,
-   "ink_depth_vx": null,
+   "ink_depth_vx": 0.0,
    "has_normals": true,
    "duplicates_removed": 5,
    "overlaps": [],
@@ -6491,7 +6491,7 @@
     "source_states": -1,
     "points": 24538
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 1071,
     "points_with_normals": 24538,
@@ -6570,9 +6570,9 @@
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-30642-lamina-s001-legacyuv20-v1.parquet",
    "rows": 891,
-   "sha256": "e67c1f50c27535fc0931f27717a5e9b184f7d66db1d0aa7aaf656b81700f56ba",
+   "sha256": "d9c42092e5174db0e40fad41d84dc8df9c9628ca3bbf282f0af1bd6846d55230",
    "prize_3d_rows": 891,
-   "ink_depth_vx": null,
+   "ink_depth_vx": -4.0,
    "has_normals": true,
    "duplicates_removed": 3,
    "overlaps": [],
@@ -6593,7 +6593,7 @@
     "source_states": 1,
     "points": 34157
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": false,
    "sheet_geometry": {
     "points_measured": 1168,
     "points_with_normals": 34157,
@@ -11890,9 +11890,9 @@
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w026.parquet",
    "rows": 671,
-   "sha256": "401e204a6ca7e92cada39a22bce695f03d83723f8b63f3b951301843d749b687",
+   "sha256": "74cfa6f429751a660705327c3dcfffc523ef7ac68bd757260b2ee0f2468412b9",
    "prize_3d_rows": 671,
-   "ink_depth_vx": null,
+   "ink_depth_vx": -4.0,
    "has_normals": true,
    "duplicates_removed": 4,
    "overlaps": [],
@@ -11913,7 +11913,7 @@
     "source_states": 1,
     "points": 19816
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": false,
    "sheet_geometry": {
     "points_measured": 1598,
     "points_with_normals": 19816,
@@ -11991,9 +11991,9 @@
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w027.parquet",
    "rows": 807,
-   "sha256": "a9ecd1538751edff039377da46e19bfca8b0b6fc9495db2bbac58058c4e21576",
+   "sha256": "96d4f5122e2b35f50eb204eedf1013fbaf701c2eb103a4d6b0a7be70ce649ce6",
    "prize_3d_rows": 807,
-   "ink_depth_vx": null,
+   "ink_depth_vx": -2.0,
    "has_normals": true,
    "duplicates_removed": 5,
    "overlaps": [],
@@ -12014,7 +12014,7 @@
     "source_states": 1,
     "points": 25911
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": false,
    "sheet_geometry": {
     "points_measured": 1521,
     "points_with_normals": 25911,
@@ -23327,9 +23327,9 @@
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w078.parquet",
    "rows": 342,
-   "sha256": "ad78a6c7ea8d4786ee227f3de298dd51549b5fca53e58d19e400a0b8ca65dbbd",
+   "sha256": "572a9319ee9ae0b0d1f3984262c38df5f8d9d63f0ab34d722392a2d64528d679",
    "prize_3d_rows": 342,
-   "ink_depth_vx": null,
+   "ink_depth_vx": -4.0,
    "has_normals": true,
    "duplicates_removed": 1,
    "overlaps": [],
@@ -23350,7 +23350,7 @@
     "source_states": 1,
     "points": 13223
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": false,
    "sheet_geometry": {
     "points_measured": 1324,
     "points_with_normals": 13223,
@@ -24990,13 +24990,7 @@
    "what": "Youssef Nader's v8-in training patches (PHerc0139 w033 / w035 / w041 / w044, 0814, 0500P2, 0009B, at about 8 um)",
    "where": "https://huggingface.co/datasets/YoussefMoNader/ink-8um-v8-patchpack",
    "licence": "CC BY-NC 4.0",
-   "why_not_yet": "patches with positions, 2 GB: to convert"
-  },
-  {
-   "what": "Five read letters on PHerc0306B w040 (two sure, three uncertain), David de Meij",
-   "where": "https://github.com/daviddemeij/pherc0306b-partial-letters-w040",
-   "licence": "CC BY-NC 4.0 (data), MIT (code)",
-   "why_not_yet": "letter boxes on a reader map: to convert"
+   "why_not_yet": "64 x 64 patches placed in the canvases of Nader's own segment versions (0139 w033v5 / w035v8 / w041v8 / w044v8, 0814_46527n9, 0500P2_front, 0009B_ag132115); the meshes of those versions are not published with the pack, so the labels cannot be placed in 3D yet"
   },
   {
    "what": "Studio thin-stroke training data (thin15, w96) and approved expansions of 0814 / 0841 / 0009B",
@@ -25023,16 +25017,10 @@
    "why_not_yet": "model maps, not annotations"
   },
   {
-   "what": "PHerc0306B papyrologist traces and claim map (Warner, Bodill)",
+   "what": "PHerc0306B claim map of Warner and Bodill (TRACE v3B x their A-hn models) on the claim surface",
    "where": "https://huggingface.co/datasets/Prodigle/pherc0306b-first-letters (results/), https://github.com/SirProdigle/pherc0306b-first-letters",
    "licence": "CC BY-NC 4.0 / MIT",
-   "why_not_yet": "claim surface and traces: to convert"
-  },
-  {
-   "what": "PHerc0358 First Letters zone (Deret, Wagret, Pommeret)",
-   "where": "https://github.com/l-pommeret/PHerc0358-first-letters",
-   "licence": "MIT",
-   "why_not_yet": "to convert; it spans the reserved floor of PHerc0358"
+   "why_not_yet": "a fusion of model maps, not an annotation; their machine labels on four other surfaces are in the library"
   },
   {
    "what": "Grand Prize 2023 label images (Scroll 1, 7.91 um)",

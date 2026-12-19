@@ -20,7 +20,7 @@ facts that let each user choose.
 | :--- | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | PHerc0009B | `organisers_fine_pherc0009b_heldout` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 2 | 1,251 | 1,251 | inferred | the segment excluded from reader-v2-labels | CC BY-NC 4.0 |
 | PHerc0009B | `stos_pherc0009b` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 64 | 64 | documented | segment 20250919125754 excluded from reader-v2-labels | MIT |
-| PHerc0009B | `studio_pherc0009b` | Priyank Aranke (Studio training data) | model_assisted_strokes | 49 | 20,650 | 20,650 | documented |  | CC BY-NC 4.0 |
+| PHerc0009B | `studio_pherc0009b` | Priyank Aranke (Studio training data) | model_assisted_strokes | 49 | 20,650 | 20,650 | inferred |  | CC BY-NC 4.0 |
 | PHerc0139 | `organisers_fine_pherc0139` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 3 | 1,001 | 1,001 | inferred |  | CC BY-NC 4.0 |
 | PHerc0139 | `organisers_fine_pherc0139_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 53 | 53 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | PHerc0139 | `organisers_pherc0139` | Vesuvius Challenge annotation team | hand_strokes | 5 | 2,286 | 2,286 | inferred |  | CC BY-NC 4.0 |
@@ -36,7 +36,7 @@ facts that let each user choose.
 | PHerc0814 | `stos_pherc0814` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 107 | 107 | documented |  | MIT |
 | PHerc0814 | `studio_pherc0814` | Priyank Aranke (Studio training data) | model_assisted_strokes | 65 | 43,329 | 43,329 | inferred |  | CC BY-NC 4.0 |
 | PHerc0841 | `organisers_fine_pherc0841_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 3 | 1,958 | 1,958 | inferred | organisers' validation part | CC BY-NC 4.0 |
-| PHerc0841 | `studio_pherc0841` | Priyank Aranke (Studio training data) | model_assisted_strokes | 70 | 51,117 | 51,117 | documented |  | CC BY-NC 4.0 |
+| PHerc0841 | `studio_pherc0841` | Priyank Aranke (Studio training data) | model_assisted_strokes | 70 | 51,117 | 51,117 | inferred |  | CC BY-NC 4.0 |
 | PHerc0846A | `jonathan8520_pherc0846a_prize_sheet` | Jonathan8520 | model_labels | 1 | 936 | 0 | not recorded |  | CC BY-NC 4.0 (labels; tools MIT) |
 | PHerc0846A | `jonathan8520_pherc0846a_prize_sheet_eval` | Jonathan8520 | model_labels | 1 | 284 | 0 | not recorded | Jonathan8520 | CC BY-NC 4.0 (labels; tools MIT) |
 | PHerc0846A | `pherc0846a_chen` | Jeff Chen, David Chen | hand_strokes | 15 | 21,886 | 0 | not recorded |  | MIT |
@@ -56,14 +56,12 @@ Published annotations not converted yet, with links:
 - HerculeX letter-mark sheets on PHerc0846A / 0846B (about 380 sheets, two exports of 11-18 and 11-21): https://github.com/jeff-j-chen/HercUeNet (dilated_inklabels/20261118010001-..., 20261121010001-...) (MIT (repository)); who traced the marks is not stated; meshes in the authors' archive
 - Hand labels by J. and D. Chen on PHerc0139 (title), 0500P2, 0009B, 0814, 0841, 0306B and 0211 surfaces: https://github.com/jeff-j-chen/HercUeNet (dilated_inklabels/, train_masks/) (MIT (repository)); each on its own render geometry (0009B ones on a 9.362 um resample of the 8.64 um scan): to convert
 - A third hand-labelled PHerc0846B sheet by J. and D. Chen (20261118030003, PRIZESHEET_B_3): https://github.com/jeff-j-chen/HercUeNet (MIT (repository)); its mesh is not in the authors' public archive
-- Youssef Nader's v8-in training patches (PHerc0139 w033 / w035 / w041 / w044, 0814, 0500P2, 0009B, at about 8 um): https://huggingface.co/datasets/YoussefMoNader/ink-8um-v8-patchpack (CC BY-NC 4.0); patches with positions, 2 GB: to convert
-- Five read letters on PHerc0306B w040 (two sure, three uncertain), David de Meij: https://github.com/daviddemeij/pherc0306b-partial-letters-w040 (CC BY-NC 4.0 (data), MIT (code)); letter boxes on a reader map: to convert
+- Youssef Nader's v8-in training patches (PHerc0139 w033 / w035 / w041 / w044, 0814, 0500P2, 0009B, at about 8 um): https://huggingface.co/datasets/YoussefMoNader/ink-8um-v8-patchpack (CC BY-NC 4.0); 64 x 64 patches placed in the canvases of Nader's own segment versions (0139 w033v5 / w035v8 / w041v8 / w044v8, 0814_46527n9, 0500P2_front, 0009B_ag132115); the meshes of those versions are not published with the pack, so the labels cannot be placed in 3D yet
 - Studio thin-stroke training data (thin15, w96) and approved expansions of 0814 / 0841 / 0009B: https://huggingface.co/datasets/paranke/vesuvius-814-841-9b-studio-thin15-w96-training-data (other (see card)); 99 GB; overlap with the Studio set not measured yet
 - Legibility judgements of about 1 cm windows of ink maps (PHerc0139, 0814, 1667, 0172, Paris 4): https://huggingface.co/datasets/LimeGS/herculaneum-legibility-proxy-labels-v5 (CC BY-NC 4.0); judgements of windows, not strokes
 - Ink labels resampled to one 9.362 um grid in five styles (VSkinox): https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels (CC BY-NC 4.0); 2D resampled copies of sets mostly already here; overlap not measured
 - Reader v2 teacher maps (model output, no depth): https://huggingface.co/datasets/domenicor046/reader-v2-labels (MIT); model maps, not annotations
-- PHerc0306B papyrologist traces and claim map (Warner, Bodill): https://huggingface.co/datasets/Prodigle/pherc0306b-first-letters (results/), https://github.com/SirProdigle/pherc0306b-first-letters (CC BY-NC 4.0 / MIT); claim surface and traces: to convert
-- PHerc0358 First Letters zone (Deret, Wagret, Pommeret): https://github.com/l-pommeret/PHerc0358-first-letters (MIT); to convert; it spans the reserved floor of PHerc0358
+- PHerc0306B claim map of Warner and Bodill (TRACE v3B x their A-hn models) on the claim surface: https://huggingface.co/datasets/Prodigle/pherc0306b-first-letters (results/), https://github.com/SirProdigle/pherc0306b-first-letters (CC BY-NC 4.0 / MIT); a fusion of model maps, not an annotation; their machine labels on four other surfaces are in the library
 - Grand Prize 2023 label images (Scroll 1, 7.91 um): https://github.com/ScrollPrize/villa (deprecated/ink-detection/all_labels) (MIT); outside the 8.64 / 9.36 um scans
 - Parts of the organisers' label set 20260918 that hold no published labels: `organisers_fine_pherc0009b`, `organisers_fine_pherc0009b_validation`, `organisers_fine_pherc0139_heldout`, `organisers_fine_pherc0500p2`, `organisers_fine_pherc0500p2_heldout`, `organisers_fine_pherc0814_heldout`, `organisers_fine_pherc0841`, `organisers_fine_pherc0841_heldout`
 <!-- /NOT_BUILT -->
