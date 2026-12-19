@@ -151,8 +151,11 @@ scan (32 voxels a side), in two ways:
 
 Where a source states its side (Studio's `normal_sign`, the HercUeNet list of reversed meshes, the PHerc. 0306B
 renders, de Meij et al.'s outer face), the measure and the statement are compared. <!-- SIDECHECK -->Of the 157 canvases with both, 150 agree.<!-- /SIDECHECK -->
-A conflict is left null with both values in `written_side_detail`, and so is every file on the same surface. Where
-the measure does not decide, the source's statement is used and the basis says so. The side is never set per source:
+Where they conflict, the side is taken from where the text appears: Studio chose each canvas's side by running an ink
+model both ways and keeping, at labelling, the way the text shows, so its side is kept; on de Meij et al.'s surface
+the CT itself shows the letters on the measured side, against the depth where their reader's prediction is
+brightest. Both values stay in `written_side_detail`. Where the measure does not decide, the source's statement is
+used and the basis says so. The side is never set per source:
 the meshes of a single source can face either way.
 
 At 8.64 µm a sheet is 5 to 6 voxels thick and the ink's excess grey spreads across it: pooled over many canvases it
@@ -167,7 +170,7 @@ lies about 1.5 voxels further toward the written side, but it does not decide on
 
 It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
 `ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
-surface. <!-- DEPTHCHECK -->In this release, 124 files agree and 61 disagree (51 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
+surface. <!-- DEPTHCHECK -->In this release, 128 files agree and 61 disagree (47 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
 on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)

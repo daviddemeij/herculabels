@@ -3547,9 +3547,9 @@
     "ink": 65
    },
    "zone": "pherc0306b_demeij_w040",
-   "written_side": null,
+   "written_side": -1,
    "written_side_detail": {
-    "basis": "same surface as demeij-w040-letters-sure, where the measure and the source conflict",
+    "basis": "decided on the CT: under the marked letters the grey exceeds the surrounding by +7 at -2 voxels, +3 at 0, 0 at +2 and falls below it further out (viewer depths of zone 2); an independent check found the largest excess at -3 to -2; both geometric measures give -1. The source's outer face (+1) is the depth where its reader's prediction is brightest, not the CT",
     "inward_share": 0.272,
     "toward_axis_share": null,
     "measured": null,
@@ -3575,9 +3575,9 @@
     "ink": 137
    },
    "zone": "pherc0306b_demeij_w040",
-   "written_side": null,
+   "written_side": -1,
    "written_side_detail": {
-    "basis": "same surface as demeij-w040-letters-maybe, where the measure and the source conflict",
+    "basis": "decided on the CT: under the marked letters the grey exceeds the surrounding by +7 at -2 voxels, +3 at 0, 0 at +2 and falls below it further out (viewer depths of zone 2); an independent check found the largest excess at -3 to -2; both geometric measures give -1. The source's outer face (+1) is the depth where its reader's prediction is brightest, not the CT",
     "inward_share": 0.173,
     "toward_axis_share": 0.0,
     "measured": -1,
@@ -7147,16 +7147,16 @@
     "no_ink": 119
    },
    "zone": "studio_pherc0009b",
-   "written_side": null,
+   "written_side": 1,
    "written_side_detail": {
-    "basis": "conflict: the measure gives -1, the source states +1",
+    "basis": "the source chose this side where its ink model read the text; the geometric measure gives -1 (a fold or crushed region can turn a winding over)",
     "inward_share": 0.005,
     "toward_axis_share": null,
     "measured": -1,
     "source_states": 1,
     "points": 4104
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 835,
     "points_with_normals": 4104,
@@ -7353,16 +7353,16 @@
     "no_ink": 148
    },
    "zone": "studio_pherc0009b",
-   "written_side": null,
+   "written_side": -1,
    "written_side_detail": {
-    "basis": "conflict: the measure gives +1, the source states -1",
+    "basis": "the source chose this side where its ink model read the text; the geometric measure gives +1 (a fold or crushed region can turn a winding over)",
     "inward_share": 1.0,
     "toward_axis_share": null,
     "measured": 1,
     "source_states": -1,
     "points": 5017
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 959,
     "points_with_normals": 5017,
@@ -8381,16 +8381,16 @@
     "no_ink": 35
    },
    "zone": "studio_pherc0009b",
-   "written_side": null,
+   "written_side": -1,
    "written_side_detail": {
-    "basis": "conflict: the measure gives +1, the source states -1",
+    "basis": "the source chose this side where its ink model read the text; the geometric measure gives +1 (a fold or crushed region can turn a winding over)",
     "inward_share": 1.0,
     "toward_axis_share": null,
     "measured": 1,
     "source_states": -1,
     "points": 1079
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 448,
     "points_with_normals": 1079,
@@ -8791,9 +8791,9 @@
     "no_ink": 72
    },
    "zone": "studio_pherc0009b",
-   "written_side": null,
+   "written_side": 1,
    "written_side_detail": {
-    "basis": "conflict: the measure gives -1, the source states +1",
+    "basis": "the source chose this side where its ink model read the text; the geometric measure gives -1 (a fold or crushed region can turn a winding over)",
     "inward_share": 0.092,
     "toward_axis_share": null,
     "measured": -1,
@@ -8894,9 +8894,9 @@
     "no_ink": 47
    },
    "zone": "studio_pherc0009b",
-   "written_side": null,
+   "written_side": -1,
    "written_side_detail": {
-    "basis": "conflict: the measure gives +1, the source states -1",
+    "basis": "the source chose this side where its ink model read the text; the geometric measure gives +1 (a fold or crushed region can turn a winding over)",
     "inward_share": 1.0,
     "toward_axis_share": null,
     "measured": 1,
@@ -9509,16 +9509,16 @@
     "no_ink": 44
    },
    "zone": "studio_pherc0009b",
-   "written_side": null,
+   "written_side": -1,
    "written_side_detail": {
-    "basis": "conflict: the measure gives +1, the source states -1",
+    "basis": "the source chose this side where its ink model read the text; the geometric measure gives +1 (a fold or crushed region can turn a winding over)",
     "inward_share": 1.0,
     "toward_axis_share": null,
     "measured": 1,
     "source_states": -1,
     "points": 1243
    },
-   "ink_depth_on_written_side": null,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 428,
     "points_with_normals": 1243,
@@ -25272,7 +25272,7 @@
   "ink_depth_vx": "measured depth of the ink along normals_zyx: per plane from -6 to +6 voxels, grey under the ink minus grey of the blank around it; a plane is kept only if it stands out by 3 grey levels, is not at the window's edge and is 1.5 times the largest opposite difference; null otherwise. A measurement, not a correction: look at the profile before using it"
  },
  "written_side": {
-  "method": "Physical fact used: a Herculaneum roll was rolled with its writing inside, so the written face (recto) of every winding faces the scroll's axis (the umbilicus); every source whose documents name the written face says so (Volume Cartographer's renderer, the PHerc. 0306B Warner-Bodill pipeline). The axis at each height is the centroid of the papyrus mass on the coarsest level of the masked scan (level 5, 32 voxels a side; the masked scan is 0 outside the scroll). Per canvas, the share of label points whose normal points to the axis decides: >= 0.75 -> written_side +1 (the written face is the `plus` face, along `normals_zyx`), <= 0.25 -> -1, between -> null (a fold, a crushed region or a canvas too small to say), the share always given. A local fold can reverse a region of a canvas; the share shows it. Main measure since 2026-12-19, the exit distances: from each point, march along +normal and -normal on the same level until the outside of the roll (the masked scan's zeros with the air between windings filled); the outer face of a winding is the short way out, so the normal points into the roll (written face along it, +1) when the outside is reached sooner against it. It holds on flattened and crumpled rolls, where the centroid can lie in the sheet's plane. The two measures are joined (either alone when the other does not decide, null if they disagree), then compared with the source's own statement (agreement or silence -> the measure; no measure -> the statement; conflict -> null).",
+  "method": "Physical fact used: a Herculaneum roll was rolled with its writing inside, so the written face (recto) of every winding faces the scroll's axis (the umbilicus); every source whose documents name the written face says so (Volume Cartographer's renderer, the PHerc. 0306B Warner-Bodill pipeline). The axis at each height is the centroid of the papyrus mass on the coarsest level of the masked scan (level 5, 32 voxels a side; the masked scan is 0 outside the scroll). Per canvas, the share of label points whose normal points to the axis decides: >= 0.75 -> written_side +1 (the written face is the `plus` face, along `normals_zyx`), <= 0.25 -> -1, between -> null (a fold, a crushed region or a canvas too small to say), the share always given. A local fold can reverse a region of a canvas; the share shows it. Main measure since 2026-12-19, the exit distances: from each point, march along +normal and -normal on the same level until the outside of the roll (the masked scan's zeros with the air between windings filled); the outer face of a winding is the short way out, so the normal points into the roll (written face along it, +1) when the outside is reached sooner against it. It holds on flattened and crumpled rolls, where the centroid can lie in the sheet's plane. The two measures are joined (either alone when the other does not decide, null if they disagree), then compared with the source's own statement (agreement or silence -> the measure; no measure -> the statement; conflict -> null, unless the source chose its side where its ink model read the text, as Studio did at labelling: then the source's side, the conflict recorded).",
   "level": 5,
   "decide_share": 0.75,
   "axes": {
