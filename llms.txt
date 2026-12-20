@@ -5,6 +5,7 @@
 - [catalogue.json](https://github.com/dreamskid/herculabels/blob/main/herculabel/catalogue.json): zones, scans, files, checksums, overlaps
 - [README, Versions](https://github.com/dreamskid/herculabels/blob/main/README.md#versions): per-annotation versions, pinned loads
 - [AGENTS.md](https://github.com/dreamskid/herculabels/blob/main/AGENTS.md): what can be taken from the library (sort, 3D, 2D, depth, written side, sheet geometry, air or packed) and how to load it
+- [README, Letters](https://github.com/dreamskid/herculabels/blob/main/README.md#letters-letters): one row per sign read on a canvas, `query.letters`
 - [CONTRIBUTING.md](https://github.com/dreamskid/herculabels/blob/main/CONTRIBUTING.md): a 2D canvas to rows and pictures, checks, pull requests
 - [Example](https://github.com/dreamskid/herculabels/blob/main/examples/prize_rows_for_stos.py): the prize-allowed rows of one scroll as a stos label file
 - Data: https://huggingface.co/datasets/Dreamskid/herculabels

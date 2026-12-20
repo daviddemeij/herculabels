@@ -66,7 +66,7 @@ Scan 20250821151737, 9.36 µm, 113 keV; 3 canvases, 767 rows, 226 allowed for th
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
-| `pherc0358_siteB_X5c` | Jules Deret, Thibault Wagret, Luc Pommeret | read_letters | 1 | 38 | 11 | documented |  | MIT |
+| `pherc0358_siteB_X5c` | Jules Deret, Thibault Wagret, Luc Pommeret | read_letters | 1 | 38 | 11 | documented |  | CC BY-NC 4.0 (data); MIT (code) |
 | `tschudi_pherc0358_h87` | Yohann Tschudi | model_assisted_strokes | 1 | 296 | 86 | inferred |  | CC BY-NC 4.0 |
 | `tschudi_pherc0358_h91` | Yohann Tschudi | model_assisted_strokes | 1 | 433 | 129 | inferred |  | CC BY-NC 4.0 |
 
@@ -423,6 +423,35 @@ be drawn. Limits:
   cells (each lattice row read as one stroke) `face_offset.tif`, `face_back_offset.tif`, `face_thickness.tif` and
   `face_basis.png` (1 measured, 0 the trace, 255 not measured), and `lattice.json` with the written side used and the
   ink and blank area of each class in mm².
+
+## Letters (`letters/`)
+
+Every letter a published reading names on a canvas of the library, one row per sign, in
+`letters/<res>/<scroll>/<zone>/<canvas>.letters.parquet`: 84 letters on five scrolls (PHerc. 0306B 21, 0343 11,
+0358 12, 0846A 20, 0846B 20), 19 of the 24 Greek letters (no Β, Ζ, Κ, Ξ, Φ yet), 26 allowed for the 3D Ink Prize.
+
+- `letter`: the reading kept first, as a Greek capital (accents removed, lunate and final sigma as Σ); null when the
+  source puts two letters in one box. `candidates`: every letter the reader allows for that sign. `raw_reading`: the
+  sign as published, underdot kept; `certainty` (`sure`, `uncertain`) and `certainty_raw` (the source's own word).
+- `box_yx`: the box on the canvas, `[y0, x0, y1, x1]` in canvas pixels (end excluded), the frame of `2d/`;
+  `pixel_um` and `size_mm`; `prize_3d`, `z_min`, `z_max` from the surface under the box.
+- `line`, `position_in_line`, `source_sign_id`, `context` (the line or word as published), `read_by`, `read_date`,
+  `source_url`, `licence`, `note`.
+- `box_origin` says who drew the box: `published` (the reader's own box), `published_box_linked_to_announcement`
+  (the author's numbered box, named by the organisers' announcement), `published_column` (the library's tight box
+  around the author's tracing, inside the published letter column), `placed_from_published_figure` (the library's box,
+  placed after a published figure: a word frame cut at the ink gaps, the union of two published boxes, or a letter
+  drawn on the canvas); `box_placed_by` names it.
+
+```python
+from herculabel import query
+query.letters(root, letter="ε")                                   # by the reading kept first
+query.letters(root, letter="ε", include_alternatives=True)        # or any letter the reader allows
+query.letters(root, published_boxes_only=True)                    # boxes drawn by their author only
+```
+
+A box shows where the letter is read; it is not a stroke label. The ink under it is the canvas's own (`2d/`, `3d/`):
+on PHerc. 0343 the hand strokes do not draw γ and ι, and the note of each such row says so.
 
 ## Versions
 

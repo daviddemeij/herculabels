@@ -26,6 +26,10 @@
   `geometry/<path>.packing.parquet` (class and share of each); per canvas in `2d/.../geometry/packing.png` (255 not
   measured) and `lattice.json` (mm² per class). Undecided is not a third physical state: it marks where the measure
   does not hold. `written_gap` and `written_contrast` let you draw another cut.
+- Letters: `herculabel.query.letters(root, letter=..., include_alternatives=..., prize_3d=..., certainty=...,
+  published_boxes_only=...)`, one row per sign read on a canvas (`letters/`), box `box_yx` in canvas pixels of `2d/`;
+  `box_origin` says whether the box is the author's or placed by the library. A box is where a letter is read, not a
+  stroke label.
 - Versions: `versions.json` (per annotation: every version, what changed, when, by whom, at which commit, its files).
   `query.load(root, versions={"<annotation>": n})` pins one; rows carry `annotation`, `annotation_version`,
   `geometry_version`; record `query.versions_read(rows)` with any training. Old versions are under `versions/`.

@@ -363,6 +363,7 @@ def stroke_centre(ink: np.ndarray) -> tuple:
 
 def canvas_pictures(out_dir: Path, surf: Surface, scan_key0: str, ink: np.ndarray, known: Optional[np.ndarray],
                     cache: Path, reading: Optional[np.ndarray] = None, join_px: int = 220, pad_px: int = 60,
+                    letters: Optional[np.ndarray] = None,
                     max_side: int = 2400, overview_side: int = 1400, depths: Sequence[int] = (-6, -4, -2, 0, 2, 4, 6)) -> dict:
     """The pictures of one canvas in `out_dir`: per annotated zone, at reading resolution, separate layers that the page
     stacks (the library's author 2026-12-18: one CT, the annotation shown or hidden over it): zone_NN_ct.png (the flattened CT, grey),
@@ -372,7 +373,7 @@ def canvas_pictures(out_dir: Path, surf: Surface, scan_key0: str, ink: np.ndarra
     stroke of the zone) and overview.png (the whole canvas small, the zones outlined). No text in the images."""
     from PIL import Image
     out_dir.mkdir(parents=True, exist_ok=True)
-    zones = annotated_zones(ink, join_px, pad_px)
+    zones = annotated_zones(ink if letters is None else ink | letters, join_px, pad_px)   # letters: letter_windows()
     recs = []
     for k, (y0, x0, y1, x1) in enumerate(zones, 1):
         step = max(1, int(np.ceil(max(y1 - y0, x1 - x0) / max_side)))
