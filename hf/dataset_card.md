@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.20.3** · latest change: [f171b31](https://github.com/dreamskid/herculabels/commit/f171b31) PHerc. 0211 (Priyank Aranke): Studio map on his three-row mesh, 13 letters of the announced reading (96 letters, 21 Greek letters); versions.add for an annotation added after the first release<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.20.4** · latest change: [d57940a](https://github.com/dreamskid/herculabels/commit/d57940a) Version 2026.12.20.4: PHerc. 0211 (Priyank Aranke), 96 letters on six scrolls, the author's ink map on every letter<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D.
 
