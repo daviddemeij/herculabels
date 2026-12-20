@@ -415,10 +415,11 @@ query.versions_read(rows)                                        # {annotation: 
 ```
 
 Reviews are a layer beside the author's rows, never an edit of them. A reviewer judges each 0.5 mm piece of a drawn
-annotation: a stroke of its `ink.png` (8-connected paint) cut by a grid of 58 pixels. `ink_seen`: the ink shows on the
-reading the reviewer used; `read_only`: the stroke is read (the letter is known) but its ink does not show. `by_construction`: the piece is a label
-the public Studio was trained on; it was never checked by eye and its shapes may be blobs or spots, so `seen=True`
-leaves it out unless `by_construction=True` is given.
+annotation: a stroke of its `ink.png` (8-connected paint) cut by a grid of 58 pixels. `ink_seen`: the stroke was seen and
+validated by eye as ink, on the reading the reviewer used or, where no reading is stored, on the drawn shape itself
+(the `reading` field of each line says which); `read_only`: the stroke is read or drawn, but the eye does not validate
+it as ink (it does not show on the reading, or it is a filled blob rather than a pen stroke). Seen means checked by eye,
+never assumed.
 `reviews/<rows path>.reviews.csv` holds one line per piece and reviewer (annotation, version, canvas, stroke, piece, box
 y0 x0 y1 x1 in canvas pixels, verdict, reason, reviewer, reading, date); `reviews/<rows path>.pieces.parquet` gives
 the piece under each ink point of the rows (`row`, `point`, `piece`, 0 for none). For 2D use, each review version
@@ -429,7 +430,6 @@ batch of verdicts is a new version of its annotation.
 ```python
 rows = query.load(root, seen=True)                        # reviewed annotations; their ink only on pieces seen
 rows = query.load(root, seen=True, reviewers=["KLAVIS"])   # one reviewer's verdicts
-rows = query.load(root, seen=True, by_construction=True)   # also Studio's own training labels, unchecked
 ```
 
 With `seen=True`, a piece's verdict is the latest one among the chosen reviewers; a polyline crossing a piece not

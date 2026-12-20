@@ -276,7 +276,7 @@ class Reviews(Base):
         np.testing.assert_array_equal(mask, np.isin(plab, [2, 4]))
         summary = json.loads((self.root / e["files"]["review_summary"]["path"]).read_text())
         self.assertEqual(summary["annotation_version"], 2)
-        self.assertEqual(summary["pieces"], {"ink_seen": 1, "read_only": 2, "by_construction": 0, "not_reviewed": 2})
+        self.assertEqual(summary["pieces"], {"ink_seen": 1, "read_only": 2, "not_reviewed": 2})
         self.assertEqual(summary["reviewers"], ["first pass"])
         W.ingest(self.root, self.vs, "cv-one", self.verdicts({2: "ink_seen"}, "k.csv"), reviewer="KLAVIS",
                  reading="Studio", date="2026-12-22", commit="c2")
@@ -286,22 +286,35 @@ class Reviews(Base):
         np.testing.assert_array_equal(mask3, plab == 4)
         self.assertEqual(V.check(self.root, self.vs), [])      # the v2 mask is still there, unchanged
 
-    def test_by_construction_only_when_asked(self):
-        """Labels a reader was trained on are recorded as such, never as ink seen; seen=True leaves them out unless
-        asked (PI 2026-12-20: their shapes may be blobs)."""
-        n = W.mark_all(self.root, self.vs, "cv-one", "by_construction", reviewer="by construction (Studio training data)",
-                       reading="none: these strokes are the public Studio's own training labels", date="2026-12-20",
-                       commit="c1")
+    def test_verdicts_per_stroke(self):
+        """A review given per stroke (8-connected paint, numbered as the plates number them): every piece of a stroke
+        takes its verdict; every stroke must be judged."""
+        table = self.tmp / "strokes.tsv"
+        table.write_text("zone\tcanvas\tstroke\tpaint_px\tverdict\treason\n"
+                         "za\tcv-one\t1\t655\tink_seen\ta pen stroke\n"
+                         "za\tcv-one\t2\t355\tread_only\ta filled blob\n")
+        n = W.ingest_strokes(self.root, self.vs, "cv-one", table, reviewer="eye", reading="none stored",
+                             date="2026-12-20", commit="c1")
         self.assertEqual(n, 2)
         lines = W.read(self.root, self.vs, "cv-one")
-        self.assertEqual({l["verdict"] for l in lines}, {"by_construction"})
-        self.assertEqual(len(lines), 5)                       # every piece
-        self.assertNotIn("ink", Q.load(self.root, seen=True).column("label").to_pylist())   # its blank stays
-        t = Q.load(self.root, seen=True, by_construction=True)
-        ink = [p for p, l in zip(t.column("points_zyx").to_pylist(), t.column("label").to_pylist()) if l == "ink"]
-        self.assertEqual(sum(len(p) for p in ink), 44 + 24)   # every ink point is on a piece
-        summary = json.loads((self.root / V.entry(self.vs, "cv-one")["files"]["review_summary"]["path"]).read_text())
-        self.assertEqual(summary["pieces"]["by_construction"], 5)
+        self.assertEqual([(l["piece"], l["verdict"]) for l in lines],
+                         [("1", "ink_seen"), ("2", "ink_seen"), ("3", "ink_seen"), ("4", "read_only"),
+                          ("5", "read_only")])
+        t = Q.load(self.root, seen=True)
+        ys = np.concatenate([np.asarray(p)[:, 1] for p, l in zip(t.column("points_zyx").to_pylist(),
+                                                                   t.column("label").to_pylist()) if l == "ink"])
+        self.assertTrue((ys < 60).all())                    # the bar kept, the read-only stroke cut
+
+    def test_a_stroke_left_out_or_miscounted_is_refused(self):
+        table = self.tmp / "strokes.tsv"
+        table.write_text("zone\tcanvas\tstroke\tpaint_px\tverdict\treason\nza\tcv-one\t1\t655\tink_seen\tr\n")
+        with self.assertRaises(ValueError):
+            W.ingest_strokes(self.root, self.vs, "cv-one", table, reviewer="e", reading="r", date="d", commit="c")
+        table.write_text("zone\tcanvas\tstroke\tpaint_px\tverdict\treason\n"
+                         "za\tcv-one\t1\t600\tink_seen\tr\nza\tcv-one\t2\t355\tink_seen\tr\n")
+        with self.assertRaises(ValueError):
+            W.ingest_strokes(self.root, self.vs, "cv-one", table, reviewer="e", reading="r", date="d", commit="c")
+        self.assertEqual(V.latest(self.vs, "cv-one"), 1)
 
     def test_second_reviewer_latest_wins_or_chosen(self):
         W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen", 2: "ink_seen"}), reviewer="first pass",

@@ -2,9 +2,10 @@
 never as an edit of them.
 
 A piece is a stroke of the canvas's `ink.png` (8-connected paint) cut by a grid of 58 pixels (about 0.5 mm at
-9.36 um), numbered as the review plates number them. Verdicts: `ink_seen` (the ink shows on the reading the reviewer
-used), `read_only` (the stroke was read, the letter is known, but the ink does not show) and `by_construction` (a label
-a reader was trained on: never checked by eye, its shapes may be blobs; left out of seen=True unless asked). Several reviewers coexist;
+9.36 um), numbered as the review plates number them. Verdicts: `ink_seen` (the stroke was seen and validated by eye as
+ink: on the reading the reviewer used, or, where no reading is stored, on the drawn shape itself; the `reading` field of
+each line says which) and `read_only` (the stroke is read or drawn, but the eye does not validate it as ink: it does not
+show on the reading, or it is a blob rather than a pen stroke). Several reviewers coexist;
 every batch of verdicts is a new version of the annotation.
 
 Files, per annotation (paths beside its rows): `reviews/<rows path>.reviews.csv` (one line per piece per reviewer:
@@ -25,7 +26,7 @@ import numpy as np
 from . import versions as V
 
 PIECE_PX = 58
-VERDICTS = ("ink_seen", "read_only", "by_construction")
+VERDICTS = ("ink_seen", "read_only")
 COLUMNS = ["annotation", "version", "canvas", "stroke", "piece", "y0", "x0", "y1", "x1", "verdict", "reason",
            "reviewer", "reading", "date"]
 SNAP_PX = 3.0        # an ink point counts on the nearest painted pixel within this distance
@@ -149,7 +150,7 @@ def _read_verdicts(path, plist: List[dict], canvas: str) -> List[dict]:
 
 
 def ingest(root, vs: dict, aid: str, verdicts_csv, reviewer: str, reading: str, date: str, commit: str,
-           by: Optional[str] = None, _all: Optional[str] = None) -> int:
+           by: Optional[str] = None, strokes: Optional[Dict[int, Tuple[str, str]]] = None) -> int:
     """Add one reviewer's verdicts on an annotation drawn on a canvas: checked against the pieces of its ink.png,
     appended to its reviews file, the pieces of its ink points measured if not yet, and a new version. Nothing is
     written when a line is wrong."""
@@ -166,9 +167,8 @@ def ingest(root, vs: dict, aid: str, verdicts_csv, reviewer: str, reading: str, 
     ink = np.asarray(Image.open(folder / "ink.png"))
     ink = (ink[..., 0] if ink.ndim == 3 else ink) > 0
     plab, plist = pieces(ink)
-    if _all is not None:
-        lines = [dict({k: p[k] for k in ("stroke", "piece", "y0", "x0", "y1", "x1")}, verdict=_all, reason=verdicts_csv)
-                 for p in plist]
+    if strokes is not None:
+        lines = _stroke_lines(strokes, plist, plab, verdicts_csv)
     else:
         lines = _read_verdicts(verdicts_csv, plist, folder.name)
     if not lines:
@@ -222,13 +222,38 @@ def ingest(root, vs: dict, aid: str, verdicts_csv, reviewer: str, reading: str, 
                   note=f"{len(lines)} piece verdicts by {reviewer} on {reading}", add=add)
 
 
-def mark_all(root, vs: dict, aid: str, verdict: str, reviewer: str, reading: str, date: str, commit: str,
-             reason: str = "") -> int:
-    """The same verdict on every piece of an annotation (by_construction: the labels a reader was trained on, so no
-    reading of that reader can check them); a new version, as `ingest`."""
-    if verdict not in VERDICTS:
-        raise ValueError(f"verdict {verdict!r}: one of {VERDICTS}")
-    return ingest(root, vs, aid, reason or reading, reviewer, reading, date, commit, _all=verdict)
+def _stroke_lines(strokes: Dict[int, Tuple[str, str, int]], plist: List[dict], plab: np.ndarray, src) -> List[dict]:
+    """Per-piece lines from per-stroke verdicts {stroke: (verdict, reason, paint pixels)}: every stroke of the canvas
+    judged, none other, and each stroke's paint count equal to the canvas's (the numbering is the same)."""
+    paint: Dict[int, int] = {}
+    for p in plist:
+        paint[p["stroke"]] = paint.get(p["stroke"], 0) + p["pixels"]
+    bad = []
+    if set(strokes) != set(paint):
+        bad.append(f"strokes judged {len(strokes)}, strokes on the canvas {len(paint)} "
+                   f"(missing {sorted(set(paint) - set(strokes))[:5]}, unknown {sorted(set(strokes) - set(paint))[:5]})")
+    for k, (v, _, px) in strokes.items():
+        if v not in VERDICTS:
+            bad.append(f"stroke {k}: verdict {v!r}, expected one of {VERDICTS}")
+        elif k in paint and px != paint[k]:
+            bad.append(f"stroke {k}: {px} paint pixels given, {paint[k]} on the canvas")
+    if bad:
+        raise ValueError(f"{src}: " + "; ".join(bad[:10]))
+    return [dict({k: p[k] for k in ("stroke", "piece", "y0", "x0", "y1", "x1")}, verdict=strokes[p["stroke"]][0],
+                 reason=strokes[p["stroke"]][1]) for p in plist]
+
+
+def ingest_strokes(root, vs: dict, aid: str, table, reviewer: str, reading: str, date: str, commit: str) -> int:
+    """A review given per stroke: `table` is a tab-separated file with columns canvas, stroke, paint_px, verdict, reason
+    (other columns ignored); the lines of this annotation's canvas are used, each piece takes its stroke's verdict."""
+    e = V.entry(vs, aid)
+    canvas = Path(e["files"].get("canvas_2d", {}).get("path", "")).name
+    with open(table, newline="", encoding="utf-8") as fh:
+        rows = [r for r in csv.DictReader(fh, delimiter="\t") if r["canvas"] == canvas]
+    if not rows:
+        raise ValueError(f"{table}: no stroke of canvas {canvas!r}")
+    strokes = {int(r["stroke"]): (r["verdict"].strip(), r["reason"].strip(), int(r["paint_px"])) for r in rows}
+    return ingest(root, vs, aid, table, reviewer, reading, date, commit, strokes=strokes)
 
 
 def read(root, vs: dict, aid: str, version: Optional[int] = None) -> List[dict]:
@@ -241,12 +266,9 @@ def read(root, vs: dict, aid: str, version: Optional[int] = None) -> List[dict]:
     return [r for r in csv.DictReader(io.StringIO(text)) if int(r["version"]) <= e["version"]]
 
 
-def seen_pieces(lines: Iterable[dict], reviewers: Optional[Iterable[str]] = None,
-                by_construction: bool = False) -> set:
-    """Pieces judged ink_seen (and by_construction when asked): per piece, the latest verdict (by date, then version)
-    among the chosen reviewers."""
-    ok = ("ink_seen", "by_construction") if by_construction else ("ink_seen",)
-    return {k for k, v in latest_verdicts(lines, reviewers).items() if v in ok}
+def seen_pieces(lines: Iterable[dict], reviewers: Optional[Iterable[str]] = None) -> set:
+    """Pieces judged ink_seen: per piece, the latest verdict (by date, then version) among the chosen reviewers."""
+    return {k for k, v in latest_verdicts(lines, reviewers).items() if v == "ink_seen"}
 
 
 def latest_verdicts(lines: Iterable[dict], reviewers: Optional[Iterable[str]] = None) -> Dict[int, str]:
@@ -271,13 +293,16 @@ def main(argv=None) -> int:
     import json
     import sys
     a = argparse.ArgumentParser(description=main.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("root"); a.add_argument("annotation"); a.add_argument("verdicts", help="a csv, or a reason with --all")
-    a.add_argument("--all", choices=VERDICTS, help="this verdict on every piece; `verdicts` is then the reason")
+    a.add_argument("root"); a.add_argument("annotation"); a.add_argument("verdicts", help="a csv per piece, or with "
+                                                                         "--strokes a tsv per stroke")
+    a.add_argument("--strokes", action="store_true", help="verdicts per stroke (canvas, stroke, paint_px, verdict, "
+                                                          "reason): every piece takes its stroke's verdict")
     for k in ("reviewer", "reading", "date", "commit"):
         a.add_argument("--" + k, required=True)
     o = a.parse_args(sys.argv[1:] if argv is None else argv)
     vs = V.load(o.root)
-    n = ingest(o.root, vs, o.annotation, o.verdicts, o.reviewer, o.reading, o.date, o.commit, _all=o.all)
+    n = (ingest_strokes if o.strokes else ingest)(o.root, vs, o.annotation, o.verdicts, o.reviewer, o.reading, o.date,
+                                                  o.commit)
     lines = [r for r in read(o.root, vs, o.annotation) if int(r["version"]) == n]
     print(json.dumps({"annotation": o.annotation, "version": n, "verdicts": len(lines),
                       "ink_seen": sum(r["verdict"] == "ink_seen" for r in lines)}))

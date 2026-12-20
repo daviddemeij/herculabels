@@ -45,16 +45,14 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
          exclude_overlapping: Optional[Iterable[str]] = None, min_overlap_share: float = 0.0,
          documented_only: bool = False, one_per_place: bool = False,
          prefer: Optional[Iterable[str]] = None, versions: Optional[Dict[str, int]] = None, seen: bool = False,
-         reviewers: Optional[Iterable[str]] = None, by_construction: bool = False) -> pa.Table:
+         reviewers: Optional[Iterable[str]] = None) -> pa.Table:
     """Rows of the chosen files, filtered by category and by the 3D-prize flag (None: both). documented_only: keep only
     zones whose clean model chain is documented (reserved_model_basis "documented"), not inferred. one_per_place: where
     several sources annotate the same papyrus, keep one (the zones in `prefer` first; see `one_per_place`).
     versions: annotation id -> version to read (the latest elsewhere); every row carries `annotation`,
     `annotation_version` and `geometry_version` (see `versions_read`). seen: keep only annotations with a review at the
     version read and, in them, only the ink points on pieces judged ink_seen (the latest verdict per piece among
-    `reviewers`, all reviewers by default); a polyline cut by an unseen piece becomes several rows; no_ink rows stay.
-    by_construction: with seen, also keep pieces marked by_construction (labels a reader was trained on, never checked
-    by eye: their shapes may be blobs)."""
+    `reviewers`, all reviewers by default); a polyline cut by an unseen piece becomes several rows; no_ink rows stay."""
     root = Path(root)
     cat = C.load(root)
     if documented_only:
@@ -71,7 +69,7 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
         e = V.entry(vs, aid, pins.get(aid))
         x = pq.read_table(root / e["files"]["rows"]["path"]).select(SCHEMA.names).cast(SCHEMA)
         if seen:
-            x = _seen_only(root, vs, aid, e, x, reviewers, by_construction)
+            x = _seen_only(root, vs, aid, e, x, reviewers)
             if x is None:
                 continue
         n = x.num_rows
@@ -95,14 +93,13 @@ def _with_version_columns(t: pa.Table) -> pa.Table:
              .append_column("geometry_version", pa.array([], pa.int32())))
 
 
-def _seen_only(root: Path, vs: dict, aid: str, e: dict, t: pa.Table, reviewers,
-               by_construction: bool = False) -> Optional[pa.Table]:
+def _seen_only(root: Path, vs: dict, aid: str, e: dict, t: pa.Table, reviewers) -> Optional[pa.Table]:
     """The rows of one annotation with ink kept only on pieces seen; None when it has no review at this version."""
     import numpy as np
     lines = W.read(root, vs, aid, e["version"])
     if not lines or "pieces" not in e["files"]:
         return None
-    good = W.seen_pieces(lines, reviewers, by_construction)
+    good = W.seen_pieces(lines, reviewers)
     pcs = pq.read_table(root / e["files"]["pieces"]["path"])
     keep_pt = {}
     for r, k, p in zip(pcs.column("row").to_pylist(), pcs.column("point").to_pylist(), pcs.column("piece").to_pylist()):
