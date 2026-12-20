@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.20.1** · latest change: [a2cfe89](https://github.com/dreamskid/herculabels/commit/a2cfe89) Release data 2026.12.20.1: viewer depth planes in the frame of mirrored canvases, 3D prize badge per canvas, release line<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.20.2** · latest change: [6d8f87e](https://github.com/dreamskid/herculabels/commit/6d8f87e) Geometry version 2: the written face within -4 to +6 voxels, never across air, measured where the edge reaches 25 grey per voxel; air and packed without the thickness; junction stubs removed; canvas rasters versioned<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D.
 
