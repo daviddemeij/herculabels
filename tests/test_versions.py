@@ -276,7 +276,7 @@ class Reviews(Base):
         np.testing.assert_array_equal(mask, np.isin(plab, [2, 4]))
         summary = json.loads((self.root / e["files"]["review_summary"]["path"]).read_text())
         self.assertEqual(summary["annotation_version"], 2)
-        self.assertEqual(summary["pieces"], {"ink_seen": 1, "read_only": 2, "not_reviewed": 2})
+        self.assertEqual(summary["pieces"], {"ink_seen": 1, "read_only": 2, "by_construction": 0, "not_reviewed": 2})
         self.assertEqual(summary["reviewers"], ["first pass"])
         W.ingest(self.root, self.vs, "cv-one", self.verdicts({2: "ink_seen"}, "k.csv"), reviewer="KLAVIS",
                  reading="Studio", date="2026-12-22", commit="c2")
@@ -285,6 +285,23 @@ class Reviews(Base):
         mask3 = np.asarray(Image.open(self.root / e3["files"]["read_only_mask"]["path"])) > 0
         np.testing.assert_array_equal(mask3, plab == 4)
         self.assertEqual(V.check(self.root, self.vs), [])      # the v2 mask is still there, unchanged
+
+    def test_by_construction_only_when_asked(self):
+        """Labels a reader was trained on are recorded as such, never as ink seen; seen=True leaves them out unless
+        asked (PI 2026-12-20: their shapes may be blobs)."""
+        n = W.mark_all(self.root, self.vs, "cv-one", "by_construction", reviewer="by construction (Studio training data)",
+                       reading="none: these strokes are the public Studio's own training labels", date="2026-12-20",
+                       commit="c1")
+        self.assertEqual(n, 2)
+        lines = W.read(self.root, self.vs, "cv-one")
+        self.assertEqual({l["verdict"] for l in lines}, {"by_construction"})
+        self.assertEqual(len(lines), 5)                       # every piece
+        self.assertNotIn("ink", Q.load(self.root, seen=True).column("label").to_pylist())   # its blank stays
+        t = Q.load(self.root, seen=True, by_construction=True)
+        ink = [p for p, l in zip(t.column("points_zyx").to_pylist(), t.column("label").to_pylist()) if l == "ink"]
+        self.assertEqual(sum(len(p) for p in ink), 44 + 24)   # every ink point is on a piece
+        summary = json.loads((self.root / V.entry(self.vs, "cv-one")["files"]["review_summary"]["path"]).read_text())
+        self.assertEqual(summary["pieces"]["by_construction"], 5)
 
     def test_second_reviewer_latest_wins_or_chosen(self):
         W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen", 2: "ink_seen"}), reviewer="first pass",

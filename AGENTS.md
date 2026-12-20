@@ -25,6 +25,7 @@
   `geometry_version`; record `query.versions_read(rows)` with any training. Old versions are under `versions/`.
 - Reviews: `reviews/<rows path>.reviews.csv`, one verdict per 0.5 mm piece (`ink_seen` or `read_only`) and reviewer;
   `query.load(root, seen=True, reviewers=None)` keeps reviewed annotations, with their ink only on pieces seen.
+  `by_construction` = taught to Studio, never checked by eye, shapes may be blobs: only with `by_construction=True`.
 - Never treat `halo` (unlabelled) as a negative.
 - `prize_3d` is computed from the catalogue; recompute with `herculabel.records.with_prize_flags` after editing zones.
 - Contributions: a 2D canvas -> rows with `herculabel.canvas.convert_canvas(ink, vouched, surface_folder, catalogue,
