@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.20.3** · latest change: [94eb453](https://github.com/dreamskid/herculabels/commit/94eb453) Version 2026.12.20.3: letters, one row per letter read on the canvases (83 on five scrolls), query.letters<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.20.3** · latest change: [e52e6e1](https://github.com/dreamskid/herculabels/commit/e52e6e1) Release data 2026.12.20.3: letters<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D.
 
@@ -44,6 +44,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | PHerc. 0009B | 98,831 | 31 % | 16 % | 32 % | 52 % | 39 % | 55 % |
 | PHerc. 0139 | 335,927 | 96 % | 74 % | 2 % | 24 % | 43 % | 23 % |
+| PHerc. 0211 | 8,527 | 57 % | 33 % | 30 % | 36 % | 39 % | 54 % |
 | PHerc. 0306B | 14,367 | 37 % | 22 % | 16 % | 62 % | 55 % | 35 % |
 | PHerc. 0343 | 2,227 | 31 % | 18 % | 28 % | 53 % | 42 % | 50 % |
 | PHerc. 0358 | 6,426 | 76 % | 57 % | 13 % | 30 % | 57 % | 35 % |
@@ -62,6 +63,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | :--- | :--- | :--- | ---: | ---: | ---: |
 | PHerc. 0009B | 20250521125136, 8.64 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 56 | 26,151 | 20,666 |
 | PHerc. 0139 | 20250728140407, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 5,873 | 4,834 |
+| PHerc. 0211 | 20250821151803, 9.36 µm | Priyank Aranke | 1 | 298 | 298 |
 | PHerc. 0306B | 20250521133212, 8.64 µm | David de Meij, Nicolas Brown, Nataliia Bazaka; Jeff Chen, David Chen; Liam Warner, Nicola Bodill | 8 | 12,810 | 66 |
 | PHerc. 0343 | 20250521140437, 8.64 µm | Erwin Nieuwlaar (zone, letter boxes, surface); Jeff Chen, David Chen (strokes) | 1 | 986 | 0 |
 | PHerc. 0358 | 20250821151737, 9.36 µm | Jules Deret, Thibault Wagret, Luc Pommeret; Yohann Tschudi | 3 | 767 | 226 |
@@ -91,7 +93,7 @@ rows = query.load(root, scroll="PHerc0814", prize_3d=True)
 Each annotation has a version (`versions.json`; rows carry `annotation`, `annotation_version`, `geometry_version`);
 old versions stay readable under `versions/`, and `query.load(root, versions={"<annotation>": n})` pins one. `query.with_geometry(root, rows)` joins the written face per point. Details in the repository's README.
 
-The letters read on the canvases (83 on five scrolls, one row per sign, box in canvas pixels) are under
+The letters read on the canvases (96 on six scrolls, one row per sign, box in canvas pixels) are under
 `letters/`: `query.letters(root, letter="ε")`.
 
 ## Licence and credits

@@ -41,6 +41,14 @@ Scan 20250728140407, 9.36 µm, 113 keV; 12 canvases, 5,873 rows, 4,834 allowed f
 | `organisers_pherc0139` | Vesuvius Challenge annotation team | hand_strokes | 5 | 2,042 | 2,042 | inferred |  | CC BY-NC 4.0 |
 | `stos_pherc0139` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 1,936 | 1,936 | documented |  | MIT |
 
+### PHerc. 0211
+
+Scan 20250821151803, 9.36 µm, 113 keV; 1 canvas, 298 rows, 298 allowed for the 3D prize.
+
+| Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
+| :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
+| `pherc0211_aranke` | Priyank Aranke | raw_winner_map | 1 | 298 | 298 | inferred |  | CC BY-NC 4.0 |
+
 ### PHerc. 0306B
 
 Scan 20250521133212, 8.64 µm, 116 keV; 8 canvases, 12,810 rows, 66 allowed for the 3D prize.
@@ -131,16 +139,12 @@ Scan 20250521151220, 8.64 µm, 116 keV; 2 canvases, 1,994 rows, 1,994 allowed fo
 | `nader_pherc1447_w058` | Youssef Nader | hand_strokes | 1 | 1,078 | 1,078 | documented |  | CC BY-NC 4.0 |
 | `nader_pherc1447_w060` | Youssef Nader | hand_strokes | 1 | 916 | 916 | documented |  | CC BY-NC 4.0 |
 
-**All scrolls: 252 canvases, 173,415 rows, 120,828 allowed for the 3D prize.**
+**All scrolls: 253 canvases, 173,713 rows, 121,126 allowed for the 3D prize.**
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
 
 <!-- NOT_BUILT -->
-**PHerc. 0211**
-
-- `pherc0211_aranke`: segment ID and z not published in the post; outputs on the winner's Drive folder; https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt https://scrollprize.substack.com/p/first-letters-emerge-from-pherc-211
-
 **PHerc. 0306B**
 
 - PHerc0306B claim map of Warner and Bodill (TRACE v3B x their A-hn models) on the claim surface: https://huggingface.co/datasets/Prodigle/pherc0306b-first-letters (results/), https://github.com/SirProdigle/pherc0306b-first-letters (CC BY-NC 4.0 / MIT); a fusion of model maps, not an annotation; their machine labels on four other surfaces are in the library
@@ -195,7 +199,7 @@ Categories that hold rows in this release, with their labels (generated from the
 | `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 43,786 | no_ink 41,256, ink 2,530 |
 | `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 109,078 | no_ink 100,954, ink 8,124 |
 | `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 104 | ink 104 |
-| `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 829 | ink 829 |
+| `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,127 | ink 1,127 |
 | `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 12,296 | no_ink 11,700, ink 596 |
 | `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration | 7,322 | no_ink 5,937, ink 1,385 |
 <!-- /CATEGORIES -->
@@ -289,7 +293,7 @@ lies about 1.5 voxels further toward the written side, but it does not decide on
 
 It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
 `ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
-surface. <!-- DEPTHCHECK -->In this release, 135 files agree and 66 disagree (51 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
+surface. <!-- DEPTHCHECK -->In this release, 135 files agree and 66 disagree (52 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
 on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
@@ -385,6 +389,7 @@ the written face; behind the sheet: air or a neighbouring sheet behind it):
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | PHerc. 0009B | 98,831 | 31 % | 16 % | 32 % | 52 % | 39 % | 55 % |
 | PHerc. 0139 | 335,927 | 96 % | 74 % | 2 % | 24 % | 43 % | 23 % |
+| PHerc. 0211 | 8,527 | 57 % | 33 % | 30 % | 36 % | 39 % | 54 % |
 | PHerc. 0306B | 14,367 | 37 % | 22 % | 16 % | 62 % | 55 % | 35 % |
 | PHerc. 0343 | 2,227 | 31 % | 18 % | 28 % | 53 % | 42 % | 50 % |
 | PHerc. 0358 | 6,426 | 76 % | 57 % | 13 % | 30 % | 57 % | 35 % |
@@ -427,8 +432,8 @@ be drawn. Limits:
 ## Letters (`letters/`)
 
 Every letter a published reading names on a canvas of the library, one row per sign, in
-`letters/<res>/<scroll>/<zone>/<canvas>.letters.parquet`: 83 letters on five scrolls (PHerc. 0306B 21, 0343 11,
-0358 11, 0846A 20, 0846B 20), 19 of the 24 Greek letters (no Β, Ζ, Κ, Ξ, Φ yet), 26 allowed for the 3D Ink Prize.
+`letters/<res>/<scroll>/<zone>/<canvas>.letters.parquet`: 96 letters on six scrolls (PHerc. 0211 13, 0306B 21,
+0343 11, 0358 11, 0846A 20, 0846B 20), 21 of the 24 Greek letters (no Β, Ζ, Ξ yet), 39 allowed for the 3D Ink Prize.
 
 - `letter`: the reading kept first, as a Greek capital (accents removed, lunate and final sigma as Σ); one row is one
   letter: a source box that covers two letters is left out, and the zone's notes say so (box 8 of PHerc. 0358 X5c
@@ -441,8 +446,8 @@ Every letter a published reading names on a canvas of the library, one row per s
 - `box_origin` says who drew the box: `published` (the reader's own box), `published_box_linked_to_announcement`
   (the author's numbered box, named by the organisers' announcement), `published_column` (the library's tight box
   around the author's tracing, inside the published letter column), `placed_from_published_figure` (the library's box,
-  placed after a published figure: a word frame cut at the ink gaps, the union of two published boxes, or a letter
-  drawn on the canvas); `box_placed_by` names it.
+  placed after a published figure: a word frame cut at the ink gaps, the union of two published boxes, a letter
+  drawn on the canvas, or the ink of the map under a letter of a reading typed below the image); `box_placed_by` names it.
 
 ```python
 from herculabel import query

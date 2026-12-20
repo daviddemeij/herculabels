@@ -89,6 +89,26 @@ def initial(root, date: str, by: str, commit: str, geometry_version: Optional[in
     return {"format": FORMAT, "geometry_versions": geometry_versions or {}, "annotations": ann}
 
 
+def add(root, vs: dict, cat: dict, aid: str, date: str, by: str, commit: str, note: str = "",
+        geometry_version: Optional[int] = None) -> dict:
+    """Version 1 of an annotation added after the first release (its file already in `cat`), with the files it has
+    at the data root; every other annotation is left as it is. ValueError if `aid` is already listed. versions.json
+    is saved."""
+    if aid in vs["annotations"]:
+        raise ValueError(f"{aid} is already listed: a change to it is a new version (bump)")
+    root = Path(root)
+    path = next((p for p, a in ids(cat).items() if a == aid), None)
+    if path is None:
+        raise ValueError(f"{aid} is not in the catalogue")
+    f = next(x for x in cat["files"] if x["path"] == path)
+    fs = files_of(root, f)
+    vs["annotations"][aid] = {"zone": f["zone"], "versions": [{
+        "version": 1, "date": date, "by": by, "commit": commit, "changes": ["initial"], "note": note, "files": fs,
+        "geometry_version": geometry_version if "geometry" in fs else None}]}
+    save(root, vs)
+    return vs["annotations"][aid]["versions"][0]
+
+
 def save(root, vs: dict) -> Path:
     p = Path(root) / "versions.json"
     p.write_text(json.dumps(vs, indent=1, sort_keys=True))

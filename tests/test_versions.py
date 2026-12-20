@@ -180,6 +180,37 @@ class Versions(Base):
                    note="category corrected", replace={"rows": new})
         self.assertEqual((n, V.entry(self.vs, "cv-two")["changes"]), (2, ["provenance"]))
 
+class NewAnnotation(Base):
+    """An annotation added after the first release starts at version 1 with the files it has, the others untouched."""
+
+    def add_file(self):
+        cat = json.loads((self.root / "catalogue.json").read_text())
+        src = self.root / "3d/9.36um/PHercB/za/cv-one.parquet"
+        new = self.root / "3d/9.36um/PHercB/za/cv-new.parquet"
+        shutil.copy2(src, new)
+        cat["files"].append(dict(next(f for f in cat["files"] if f["path"].endswith("cv-one.parquet")),
+                                 path="3d/9.36um/PHercB/za/cv-new.parquet"))
+        (self.root / "catalogue.json").write_text(json.dumps(cat))
+        return cat
+
+    def test_starts_at_v1(self):
+        cat = self.add_file()
+        before = json.loads(json.dumps(self.vs["annotations"]))
+        V.add(self.root, self.vs, cat, "cv-new", date="2026-12-21", by="library", commit="def5678",
+              note="added in release 2026.12.21.1", geometry_version=2)
+        e = V.entry(self.vs, "cv-new")
+        self.assertEqual((e["version"], e["changes"], e["geometry_version"]), (1, ["initial"], None))
+        self.assertEqual(e["files"]["rows"]["path"], "3d/9.36um/PHercB/za/cv-new.parquet")
+        self.assertEqual(self.vs["annotations"]["cv-new"]["zone"], "za")
+        self.assertEqual({k: v for k, v in self.vs["annotations"].items() if k != "cv-new"}, before)
+        self.assertEqual(V.check(self.root, self.vs), [])
+
+    def test_an_annotation_already_listed_is_refused(self):
+        cat = self.add_file()
+        with self.assertRaises(ValueError):
+            V.add(self.root, self.vs, cat, "cv-one", date="2026-12-21", by="library", commit="def5678")
+
+
 class Commands(Base):
     def test_init_never_restarts_and_check_passes(self):
         with self.assertRaises(SystemExit):
