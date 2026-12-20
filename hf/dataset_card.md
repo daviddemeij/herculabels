@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.20.1** · latest change: [a01a29d](https://github.com/dreamskid/herculabels/commit/a01a29d) Reviews removed from the library; PHerc. 0358 H87 and H91 on the outward face; sheet geometry joined to loaded rows; one per place sheet by sheet; tifxyz holes at 0, 0, 0; junction pairs no longer traced; scipy a core dependency<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.20.1** · latest change: [a2cfe89](https://github.com/dreamskid/herculabels/commit/a2cfe89) Release data 2026.12.20.1: viewer depth planes in the frame of mirrored canvases, 3D prize badge per canvas, release line<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D.
 
@@ -42,17 +42,17 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 <!-- GEOMETRY -->
 | Scroll | Ink points | Face measured | Air against the ink | Packed | Undecided | Air behind the sheet | Packed behind |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| PHerc. 0009B | 102,463 | 58 % | 7 % | 1 % | 93 % | 39 % | 55 % |
-| PHerc. 0139 | 336,921 | 88 % | 42 % | 0 % | 58 % | 43 % | 23 % |
-| PHerc. 0306B | 16,211 | 54 % | 9 % | 0 % | 91 % | 55 % | 35 % |
-| PHerc. 0343 | 2,301 | 65 % | 7 % | 0 % | 93 % | 42 % | 50 % |
-| PHerc. 0358 | 7,476 | 71 % | 27 % | 0 % | 73 % | 57 % | 36 % |
-| PHerc. 0500P2 | 20,646 | 52 % | 15 % | 1 % | 84 % | 55 % | 11 % |
-| PHerc. 0814 | 163,107 | 50 % | 7 % | 0 % | 92 % | 52 % | 43 % |
-| PHerc. 0841 | 164,640 | 47 % | 5 % | 0 % | 95 % | 55 % | 40 % |
-| PHerc. 0846A | 66,582 | 38 % | 0 % | 1 % | 99 % | 9 % | 81 % |
-| PHerc. 0846B | 12,373 | 39 % | 1 % | 1 % | 98 % | 23 % | 69 % |
-| PHerc. 1447 | 7,260 | 56 % | 8 % | 0 % | 91 % | 59 % | 31 % |
+| PHerc. 0009B | 98,831 | 31 % | 16 % | 32 % | 52 % | 39 % | 55 % |
+| PHerc. 0139 | 335,927 | 96 % | 74 % | 2 % | 24 % | 43 % | 23 % |
+| PHerc. 0306B | 14,367 | 37 % | 22 % | 16 % | 62 % | 55 % | 35 % |
+| PHerc. 0343 | 2,227 | 31 % | 18 % | 28 % | 53 % | 42 % | 50 % |
+| PHerc. 0358 | 6,426 | 76 % | 57 % | 13 % | 30 % | 57 % | 35 % |
+| PHerc. 0500P2 | 18,852 | 53 % | 19 % | 18 % | 63 % | 55 % | 11 % |
+| PHerc. 0814 | 156,535 | 47 % | 21 % | 28 % | 51 % | 52 % | 43 % |
+| PHerc. 0841 | 158,472 | 36 % | 14 % | 27 % | 58 % | 55 % | 40 % |
+| PHerc. 0846A | 64,970 | 4 % | 1 % | 78 % | 21 % | 9 % | 81 % |
+| PHerc. 0846B | 10,483 | 18 % | 3 % | 55 % | 42 % | 23 % | 69 % |
+| PHerc. 1447 | 7,048 | 19 % | 12 % | 27 % | 61 % | 59 % | 31 % |
 <!-- /GEOMETRY -->
 
 ## By scroll
@@ -60,17 +60,17 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 <!-- SCROLLS -->
 | Scroll | Scan | Sources | Canvases | Rows | Allowed for the 3D prize |
 | :--- | :--- | :--- | ---: | ---: | ---: |
-| PHerc. 0009B | 20250521125136, 8.64 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 56 | 27,967 | 21,965 |
-| PHerc. 0139 | 20250728140407, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 6,370 | 5,276 |
-| PHerc. 0306B | 20250521133212, 8.64 µm | David de Meij, Nicolas Brown, Nataliia Bazaka; Jeff Chen, David Chen; Liam Warner, Nicola Bodill | 8 | 13,732 | 202 |
-| PHerc. 0343 | 20250521140437, 8.64 µm | Erwin Nieuwlaar (zone, letter boxes, surface); Jeff Chen, David Chen (strokes) | 1 | 1,023 | 0 |
-| PHerc. 0358 | 20250821151737, 9.36 µm | Jules Deret, Thibault Wagret, Luc Pommeret; Yohann Tschudi | 3 | 1,292 | 367 |
-| PHerc. 0500P2 | 20250820143440, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 5 | 6,068 | 2,135 |
-| PHerc. 0814 | 20250804134230, 9.36 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 69 | 44,864 | 43,967 |
-| PHerc. 0841 | 20250821151531, 9.37 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918) | 75 | 54,657 | 53,075 |
-| PHerc. 0846A | 20250728152254, 9.36 µm | Jeff Chen, David Chen; Jonathan8520 | 18 | 25,657 | 0 |
-| PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; Jeff Chen, David Chen | 3 | 2,606 | 1,724 |
-| PHerc. 1447 | 20250521151220, 8.64 µm | Youssef Nader | 2 | 2,100 | 2,100 |
+| PHerc. 0009B | 20250521125136, 8.64 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 56 | 26,151 | 20,666 |
+| PHerc. 0139 | 20250728140407, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 5,873 | 4,834 |
+| PHerc. 0306B | 20250521133212, 8.64 µm | David de Meij, Nicolas Brown, Nataliia Bazaka; Jeff Chen, David Chen; Liam Warner, Nicola Bodill | 8 | 12,810 | 66 |
+| PHerc. 0343 | 20250521140437, 8.64 µm | Erwin Nieuwlaar (zone, letter boxes, surface); Jeff Chen, David Chen (strokes) | 1 | 986 | 0 |
+| PHerc. 0358 | 20250821151737, 9.36 µm | Jules Deret, Thibault Wagret, Luc Pommeret; Yohann Tschudi | 3 | 767 | 226 |
+| PHerc. 0500P2 | 20250820143440, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 5 | 5,171 | 1,445 |
+| PHerc. 0814 | 20250804134230, 9.36 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 69 | 41,578 | 40,701 |
+| PHerc. 0841 | 20250821151531, 9.37 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918) | 75 | 51,573 | 50,067 |
+| PHerc. 0846A | 20250728152254, 9.36 µm | Jeff Chen, David Chen; Jonathan8520 | 18 | 24,851 | 0 |
+| PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; Jeff Chen, David Chen | 3 | 1,661 | 829 |
+| PHerc. 1447 | 20250521151220, 8.64 µm | Youssef Nader | 2 | 1,994 | 1,994 |
 <!-- /SCROLLS -->
 
 The zones of each scroll, with their categories, licences and who holds them out: the README of the code repository.
