@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.20** · latest change: [363ef4f](https://github.com/dreamskid/herculabels/commit/363ef4f) Release data: corrected provenance, 3D prize filter per canvas, version shown first<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.20.1** · latest change: [a01a29d](https://github.com/dreamskid/herculabels/commit/a01a29d) Reviews removed from the library; PHerc. 0358 H87 and H91 on the outward face; sheet geometry joined to loaded rows; one per place sheet by sheet; tifxyz holes at 0, 0, 0; junction pairs no longer traced; scipy a core dependency<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D.
 
