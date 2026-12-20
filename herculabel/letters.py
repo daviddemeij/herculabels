@@ -25,6 +25,7 @@ BOX_ORIGINS = {
     "placed_from_published_figure": "placed by the library on the canvas after the annotated figure of a public "
                                     "announcement",
 }
+DRAWN_BY_AUTHOR = ("published", "published_box_linked_to_announcement")   # the box itself is its author's
 CERTAINTY = ("sure", "uncertain")
 
 SCHEMA = pa.schema([
@@ -133,5 +134,5 @@ def select(t: pa.Table, letter: Optional[str] = None, include_alternatives: bool
     if certainty is not None:
         rows = [r for r in rows if r["certainty"] == certainty]
     if published_boxes_only:
-        rows = [r for r in rows if r["box_origin"] != "placed_from_published_figure"]
+        rows = [r for r in rows if r["box_origin"] in DRAWN_BY_AUTHOR]
     return table(rows)

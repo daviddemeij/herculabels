@@ -113,6 +113,13 @@ class Query(unittest.TestCase):
         self.assertEqual(query.letters(self.root, prize_3d=True).num_rows, 2)
         self.assertEqual(query.letters(self.root, certainty="sure").num_rows, 2)
 
+    def test_published_boxes_only_keeps_boxes_drawn_by_their_author(self):
+        rows = [sign(source_sign_id=str(i), box_origin=o, box_yx=[0, i * 10, 5, i * 10 + 5])
+                for i, o in enumerate(L.BOX_ORIGINS)]
+        t = L.table(rows)
+        self.assertEqual(sorted(L.select(t, published_boxes_only=True)["box_origin"].to_pylist()),
+                         ["published", "published_box_linked_to_announcement"])
+
     def test_lowercase_or_accented_letter_is_understood(self):
         self.assertEqual(query.letters(self.root, letter="χ").num_rows, 1)
 

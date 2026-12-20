@@ -234,7 +234,8 @@ def letters(root, letter: Optional[str] = None, include_alternatives: bool = Fal
             certainty: Optional[str] = None, published_boxes_only: bool = False) -> pa.Table:
     """The letters read on the canvases (letters/**/*.letters.parquet), one row per sign. `letter`: a Greek letter in
     any form ("ε", "Ε", "epsilon"), matched on the reading kept first, or on any letter the reader allows with
-    `include_alternatives`. `published_boxes_only` leaves out boxes the library placed after an announcement figure."""
+    `include_alternatives`. `published_boxes_only` keeps only boxes drawn by their author (`published`,
+    `published_box_linked_to_announcement`); a box the library placed, in a published column or after a figure, is left out."""
     parts = [pq.read_table(p).cast(LT.SCHEMA) for p in sorted((Path(root) / "letters").rglob("*.letters.parquet"))]
     t = pa.concat_tables(parts) if parts else LT.empty()
     return LT.select(t, letter, include_alternatives, prize_3d, certainty, published_boxes_only)
