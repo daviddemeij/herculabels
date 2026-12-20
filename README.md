@@ -49,7 +49,7 @@ Scan 20250521133212, 8.64 µm, 116 keV; 8 canvases, 13,732 rows, 202 allowed for
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `chen_pherc0306b_hand` | Jeff Chen, David Chen | hand_strokes | 1 | 1,677 | 0 | not recorded |  | MIT |
 | `pherc0306b_demeij_w040` | David de Meij, Nicolas Brown, Nataliia Bazaka | read_letters | 2 | 202 | 202 | documented |  | CC BY-NC 4.0 (labels, segments, predictions); MIT (code) |
-| `pherc0306b_warner_bodill` | Liam Warner, Nicola Bodill | read_letters | 1 | 374 | 0 | not recorded |  | CC BY-NC 4.0 |
+| `pherc0306b_warner_bodill` | Liam Warner, Nicola Bodill | hand_strokes | 1 | 374 | 0 | not recorded |  | CC BY-NC 4.0 |
 | `pherc0306b_warner_bodill_machine_labels` | Liam Warner, Nicola Bodill | model_labels | 4 | 11,479 | 0 | not recorded |  | CC BY-NC 4.0 |
 
 ### PHerc. 0343
@@ -58,7 +58,7 @@ Scan 20250521140437, 8.64 µm, 116 keV; 1 canvas, 1,023 rows, 0 allowed for the 
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
-| `pherc0343_nieuwlaar` | Erwin Nieuwlaar | hand_strokes | 1 | 1,023 | 0 | not recorded |  | MIT |
+| `pherc0343_nieuwlaar` | Erwin Nieuwlaar (zone, letter boxes, surface); Jeff Chen, David Chen (strokes) | hand_strokes | 1 | 1,023 | 0 | not recorded |  | MIT |
 
 ### PHerc. 0358
 
@@ -67,8 +67,8 @@ Scan 20250821151737, 9.36 µm, 113 keV; 3 canvases, 1,292 rows, 367 allowed for 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `pherc0358_siteB_X5c` | Jules Deret, Thibault Wagret, Luc Pommeret | read_letters | 1 | 94 | 22 | documented |  | MIT |
-| `tschudi_pherc0358_h87` | Yohann Tschudi | model_assisted_strokes | 1 | 446 | 150 | documented |  | CC BY-NC 4.0 |
-| `tschudi_pherc0358_h91` | Yohann Tschudi | model_assisted_strokes | 1 | 752 | 195 | documented |  | CC BY-NC 4.0 |
+| `tschudi_pherc0358_h87` | Yohann Tschudi | model_assisted_strokes | 1 | 446 | 150 | inferred |  | CC BY-NC 4.0 |
+| `tschudi_pherc0358_h91` | Yohann Tschudi | model_assisted_strokes | 1 | 752 | 195 | inferred |  | CC BY-NC 4.0 |
 
 ### PHerc. 0500P2
 
@@ -187,9 +187,9 @@ Categories that hold rows in this release, with their labels (generated from the
 <!-- CATEGORIES -->
 | Category | Evidence | Rows | Labels in the rows |
 | :--- | :--- | ---: | :--- |
-| `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 45,913 | no_ink 41,256, ink 4,657 |
+| `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 46,287 | no_ink 41,256, ink 5,031 |
 | `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 116,294 | no_ink 100,954, ink 15,340 |
-| `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 670 | ink 670 |
+| `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 296 | ink 296 |
 | `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,724 | ink 1,724 |
 | `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 12,699 | no_ink 11,700, ink 999 |
 | `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration | 9,036 | no_ink 5,937, ink 3,099 |

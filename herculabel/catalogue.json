@@ -228,7 +228,7 @@
    "id": "pherc0343_nieuwlaar",
    "scroll": "PHerc0343",
    "kind": "first_letters",
-   "winners": "Erwin Nieuwlaar",
+   "winners": "Erwin Nieuwlaar (zone, letter boxes, surface); Jeff Chen, David Chen (strokes)",
    "held_out_by": null,
    "team_split": null,
    "categories": [
@@ -240,7 +240,8 @@
    ],
    "licence": "MIT",
    "urls": [
-    "https://github.com/Nieuwlaar/pherc343-first-letters"
+    "https://github.com/Nieuwlaar/pherc343-first-letters",
+    "https://github.com/jeff-j-chen/HercUeNet (dilated_inklabels/, train_masks/: the hand strokes)"
    ],
    "status": "built",
    "note": "mesh concat_w047-w048_R5B2 (z 9500-11000); hand strokes by the Chens; letter boxes by the winner",
@@ -264,7 +265,7 @@
    "held_out_by": null,
    "team_split": null,
    "categories": [
-    "read_letters",
+    "hand_strokes",
     "surface"
    ],
    "licence": "CC BY-NC 4.0",
@@ -275,7 +276,7 @@
    "status": "built",
    "note": "the papyrologist's tracing of the claim (Nicola Bodill, 23 Oct 2026), drawn by hand over the claim image: line 1 read τὸ̣ δι’ αὑτὸ α̣ἱ̣ρ̣ε̣τ̣όν; her broad strokes mark the letters, not the ink's exact edge, and vouch no blank (ink rows only); the claim map itself is on the dataset (results/claim_map_fwd_fin.npy)",
    "credits": {
-    "read_letters": "Nicola Bodill (papyrologist)",
+    "hand_strokes": "Nicola Bodill (papyrologist)",
     "surface": "Liam Warner, Nicola Bodill"
    },
    "reserved_model": "not recorded",
@@ -470,8 +471,8 @@
     "surface": "Yohann Tschudi"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "ink proposed from the maps of Studio (public; its training data are published and PHerc. 0358 is not in them) and reader-v3 (named allowed on the prize page), each cell then accepted by eye; the blank cells carry no mark of either reader",
-   "reserved_model_basis": "documented",
+   "reserved_model_evidence": "ink proposed from the maps of Studio (public; its training data are published and PHerc. 0358 is not in them) and reader-v3 (named allowed on the prize page), each cell then accepted by eye; the blank cells carry no mark of either reader [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]",
+   "reserved_model_basis": "inferred",
    "files_in_build": 1
   },
   {
@@ -496,8 +497,8 @@
     "surface": "Yohann Tschudi"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "same as tschudi_pherc0358_h87: ink proposed from the maps of Studio (public; its training data are published and PHerc. 0358 is not in them) and reader-v3 (named allowed on the prize page), each cell then accepted by eye; the blank cells carry no mark of either reader",
-   "reserved_model_basis": "documented",
+   "reserved_model_evidence": "same as tschudi_pherc0358_h87: ink proposed from the maps of Studio (public; its training data are published and PHerc. 0358 is not in them) and reader-v3 (named allowed on the prize page), each cell then accepted by eye; the blank cells carry no mark of either reader [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]",
+   "reserved_model_basis": "inferred",
    "files_in_build": 1
   },
   {
@@ -729,7 +730,7 @@
     "hand_strokes": "Jeff Chen, David Chen",
     "halo": "Jeff Chen, David Chen",
     "depth_negatives": "Jeff Chen, David Chen",
-    "surface": "Jeff Chen, David Chen"
+    "surface": "Liam Warner, Nicola Bodill (the claim mesh)"
    },
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
@@ -3746,7 +3747,7 @@
    "sha256": "512e0ec00316ea2816c7577ab64e45f6eee455ae720d57377141de315a8baab3",
    "prize_3d_rows": 0,
    "ink_depth_vx": null,
-   "has_normals": false,
+   "has_normals": true,
    "rows_with_normals": 745,
    "normals_source": "measured on the CT (ct_normals.py: structure tensor, turned into the roll)",
    "duplicates_removed": 0,
@@ -3905,7 +3906,7 @@
    "sha256": "11c266301324a4004a9a0de7cdd6c7bd8d86f979a5d574ce9f67352e27fa6a41",
    "prize_3d_rows": 0,
    "ink_depth_vx": null,
-   "has_normals": false,
+   "has_normals": true,
    "rows_with_normals": 189,
    "normals_source": "measured on the CT (ct_normals.py: structure tensor, turned into the roll)",
    "duplicates_removed": 0,
@@ -7267,7 +7268,7 @@
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill/warner-bodill-papyrologist-tracing.parquet",
    "rows": 374,
-   "sha256": "536c9637946e565d28d4cdf376d9ee6cfcea757653ee205f08b56974199fff0f",
+   "sha256": "960f7d79391e75631ab74649185062be07c42998ca56f9cf3d74b0c111530565",
    "prize_3d_rows": 0,
    "ink_depth_vx": null,
    "has_normals": true,
@@ -7283,7 +7284,7 @@
    ],
    "version": null,
    "rows_by_category": {
-    "read_letters": 374
+    "hand_strokes": 374
    },
    "rows_by_label": {
     "ink": 374
@@ -10995,7 +10996,7 @@
    "sha256": "b605271395ec8f56744935d21c97b5c843c941bdb17900825349d5f7f15be913",
    "prize_3d_rows": 64,
    "ink_depth_vx": null,
-   "has_normals": false,
+   "has_normals": true,
    "rows_with_normals": 63,
    "normals_source": "measured on the CT (ct_normals.py: structure tensor, turned into the roll)",
    "duplicates_removed": 0,
@@ -11159,7 +11160,7 @@
    "sha256": "e17d48b397c4907cc87e4786fa3f91068bb863bffc9c3c442c1e5ddcafd37a1a",
    "prize_3d_rows": 1936,
    "ink_depth_vx": null,
-   "has_normals": false,
+   "has_normals": true,
    "rows_with_normals": 1932,
    "normals_source": "measured on the CT (ct_normals.py: structure tensor, turned into the roll)",
    "duplicates_removed": 0,
@@ -11313,7 +11314,7 @@
    "sha256": "14c005c50086e88877376fa0d75ee49c86e34fdcf4923b7baa965d5bd260daa1",
    "prize_3d_rows": 25,
    "ink_depth_vx": null,
-   "has_normals": false,
+   "has_normals": true,
    "rows_with_normals": 23,
    "normals_source": "measured on the CT (ct_normals.py: structure tensor, turned into the roll)",
    "duplicates_removed": 0,
@@ -11461,7 +11462,7 @@
    "sha256": "8cc26fb7e791b1942ade401a65ceb8212ada95043aed2a2b6dbb69fadbfc341e",
    "prize_3d_rows": 107,
    "ink_depth_vx": null,
-   "has_normals": false,
+   "has_normals": true,
    "rows_with_normals": 103,
    "normals_source": "measured on the CT (ct_normals.py: structure tensor, turned into the roll)",
    "duplicates_removed": 0,
