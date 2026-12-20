@@ -427,11 +427,12 @@ be drawn. Limits:
 ## Letters (`letters/`)
 
 Every letter a published reading names on a canvas of the library, one row per sign, in
-`letters/<res>/<scroll>/<zone>/<canvas>.letters.parquet`: 84 letters on five scrolls (PHerc. 0306B 21, 0343 11,
-0358 12, 0846A 20, 0846B 20), 19 of the 24 Greek letters (no Β, Ζ, Κ, Ξ, Φ yet), 26 allowed for the 3D Ink Prize.
+`letters/<res>/<scroll>/<zone>/<canvas>.letters.parquet`: 83 letters on five scrolls (PHerc. 0306B 21, 0343 11,
+0358 11, 0846A 20, 0846B 20), 19 of the 24 Greek letters (no Β, Ζ, Κ, Ξ, Φ yet), 26 allowed for the 3D Ink Prize.
 
-- `letter`: the reading kept first, as a Greek capital (accents removed, lunate and final sigma as Σ); null when the
-  source puts two letters in one box. `candidates`: every letter the reader allows for that sign. `raw_reading`: the
+- `letter`: the reading kept first, as a Greek capital (accents removed, lunate and final sigma as Σ); one row is one
+  letter: a source box that covers two letters is left out, and the zone's notes say so (box 8 of PHerc. 0358 X5c
+  covers Α then Ι). `candidates`: every letter the reader allows for that sign. `raw_reading`: the
   sign as published, underdot kept; `certainty` (`sure`, `uncertain`) and `certainty_raw` (the source's own word).
 - `box_yx`: the box on the canvas, `[y0, x0, y1, x1]` in canvas pixels (end excluded), the frame of `2d/`;
   `pixel_um` and `size_mm`; `prize_3d`, `z_min`, `z_max` from the surface under the box.

@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.20.2** · latest change: [34f3a3e](https://github.com/dreamskid/herculabels/commit/34f3a3e) Letters: published_boxes_only keeps only boxes drawn by their author<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.20.2** · latest change: [d6f08fe](https://github.com/dreamskid/herculabels/commit/d6f08fe) Letters documented (README, AGENTS, llms.txt, dataset card); viewer with the 84 letters; X5c licence: CC BY-NC 4.0 data, MIT code<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D.
 
@@ -91,7 +91,7 @@ rows = query.load(root, scroll="PHerc0814", prize_3d=True)
 Each annotation has a version (`versions.json`; rows carry `annotation`, `annotation_version`, `geometry_version`);
 old versions stay readable under `versions/`, and `query.load(root, versions={"<annotation>": n})` pins one. `query.with_geometry(root, rows)` joins the written face per point. Details in the repository's README.
 
-The letters read on the canvases (84 on five scrolls, one row per sign, box in canvas pixels) are under
+The letters read on the canvases (83 on five scrolls, one row per sign, box in canvas pixels) are under
 `letters/`: `query.letters(root, letter="ε")`.
 
 ## Licence and credits
