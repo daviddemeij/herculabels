@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.20.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions and reviews](#versions-and-reviews)).
+**Version 2026.12.20.1.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
@@ -256,7 +256,7 @@ scan (32 voxels a side), in two ways:
   on the axis, and `axis_basis` says why the axis measure abstains where it does.
 
 Where a source states its side (Studio's `normal_sign`, the HercUeNet list of reversed meshes, the PHerc. 0306B
-renders, de Meij et al.'s outer face), the measure and the statement are compared. <!-- SIDECHECK -->Of the 157 canvases with both, 150 agree.<!-- /SIDECHECK -->
+renders, de Meij et al.'s outer face), the measure and the statement are compared. <!-- SIDECHECK -->Of the 159 canvases with both, 150 agree.<!-- /SIDECHECK -->
 Where they conflict, the side is taken from where the text appears: Studio chose each canvas's side by running an ink
 model both ways and keeping, at labelling, the way the text shows, so its side is kept; on de Meij et al.'s surface
 the CT itself shows the letters on the measured side, against the depth where their reader's prediction is
@@ -284,7 +284,7 @@ lies about 1.5 voxels further toward the written side, but it does not decide on
 
 It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
 `ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
-surface. <!-- DEPTHCHECK -->In this release, 134 files agree and 67 disagree (51 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
+surface. <!-- DEPTHCHECK -->In this release, 135 files agree and 66 disagree (51 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
 on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
@@ -372,7 +372,7 @@ the written face; behind the sheet: air or a neighbouring sheet behind it):
 | PHerc. 0139 | 336,921 | 88 % | 42 % | 0 % | 58 % | 43 % | 23 % |
 | PHerc. 0306B | 16,211 | 54 % | 9 % | 0 % | 91 % | 55 % | 35 % |
 | PHerc. 0343 | 2,301 | 65 % | 7 % | 0 % | 93 % | 42 % | 50 % |
-| PHerc. 0358 | 7,476 | 63 % | 17 % | 1 % | 82 % | 54 % | 23 % |
+| PHerc. 0358 | 7,476 | 71 % | 27 % | 0 % | 73 % | 57 % | 36 % |
 | PHerc. 0500P2 | 20,646 | 52 % | 15 % | 1 % | 84 % | 55 % | 11 % |
 | PHerc. 0814 | 163,107 | 50 % | 7 % | 0 % | 92 % | 52 % | 43 % |
 | PHerc. 0841 | 164,640 | 47 % | 5 % | 0 % | 95 % | 55 % | 40 % |
@@ -409,14 +409,13 @@ be drawn. Limits:
   `face_basis.png` (1 measured, 0 the trace, 255 not measured), and `lattice.json` with the written side used and the
   ink and blank area of each class in mm².
 
-## Versions and reviews
+## Versions
 
 Every annotation (one source canvas or file) keeps a fixed id, its canvas name (the stem of its `3d/` file; the zone id
 where several files share a stem, as the team's `labels.parquet`), and a version number. The version goes up by one
 whenever anything about the annotation changes: the author's drawing is corrected (`drawing`), its sheet geometry is
-measured again (`geometry`), a reviewer gives verdicts on it (`review`), or what is stated about where it comes from
-is corrected (`provenance`: category, authors, the 3D-prize evidence; the points stay where they were, so the review
-pieces and verdicts carry over). Nothing is deleted: a file replaced by a new version moves to
+measured again (`geometry`), or what is stated about where it comes from is corrected (`provenance`: category,
+authors, the 3D-prize evidence). Nothing is deleted: a file replaced by a new version moves to
 `versions/<id>/v<n>/`, and `versions.json` lists, per annotation and per version, the date, who made the change, the
 repository commit of the code, what changed and the files that version reads (with sha256; for a 2D canvas folder,
 the sha256 of its `ink.png` and `vouched.png`). The
@@ -431,28 +430,8 @@ rows = query.load(root, versions={"chen-20250628074500": 2})   # that annotation
 query.versions_read(rows)                                        # {annotation: version}: what a training records
 ```
 
-Reviews are a layer beside the author's rows, never an edit of them. A reviewer judges each 0.5 mm piece of a drawn
-annotation: a stroke of its `ink.png` (8-connected paint) cut by a grid of 58 pixels. `ink_seen`: the stroke was seen and
-validated by eye as ink, on the reading the reviewer used or, where no reading is stored, on the drawn shape itself
-(the `reading` field of each line says which); `read_only`: the stroke is read or drawn, but the eye does not validate
-it as ink (it does not show on the reading, or it is a filled blob rather than a pen stroke). Seen means checked by eye,
-never assumed.
-`reviews/<rows path>.reviews.csv` holds one line per piece and reviewer (annotation, version, canvas, stroke, piece, box
-y0 x0 y1 x1 in canvas pixels, verdict, reason, reviewer, reading, date); `reviews/<rows path>.pieces.parquet` gives
-the piece under each ink point of the rows (`row`, `point`, `piece`, 0 for none). For 2D use, each review version
-writes `reviews/<rows path>.v<n>.read_only.png` (the size of `ink.png`, white on the paint of the pieces whose latest
-verdict is `read_only`) and `.v<n>.summary.json` (reviewers, pieces per verdict). Several reviewers coexist; each
-batch of verdicts is a new version of its annotation.
-
-```python
-rows = query.load(root, seen=True)                        # reviewed annotations; their ink only on pieces seen
-rows = query.load(root, seen=True, reviewers=["KLAVIS"])   # one reviewer's verdicts
-```
-
-With `seen=True`, a piece's verdict is the latest one among the chosen reviewers; a polyline crossing a piece not
-seen is cut into several rows; `no_ink` rows are kept; annotations with no review at the version read are left out.
-A new review is added with `python -m herculabel.reviews ROOT ANNOTATION verdicts.csv --reviewer ... --reading ...
---date ... --commit ...`; `python -m herculabel.versions check ROOT` reports any file changed without a new version.
+`python -m herculabel.versions check ROOT` reports any file changed without a new version. The library states facts
+about each annotation; it holds no verdict on its strokes (a curated set built on it keeps its own).
 
 ## Use
 
@@ -470,12 +449,30 @@ query.to_stos(rows, "labels_0814.parquet")      # stos schema; every label stos 
 The same papyrus is often annotated by several sources (each file lists its `overlaps` in the catalogue). To keep one
 annotation per place, `query.load(..., one_per_place=True)` takes the sources in order: the zones named in `prefer`
 first, then ink drawn on a fine scan, drawn by hand, read letters, painted with a model's help, winners' maps, labels
-placed by a program. A row is dropped when more than half of its points lie within about 4 to 8 voxels of a source
-already kept on the same scroll.
+placed by a program. A row is dropped when more than half of its points lie near a point of a source already kept on
+the same scroll, "near" measured on the sheet: within 2.5 voxels along the normal (the next sheet, 5 to 6 voxels away,
+is another place) and 14 voxels along the sheet (`across_vx`, `near_vx` of `query.one_per_place`).
 
 ```python
 rows = query.load(root, scroll="PHerc0009B", one_per_place=True, prefer=["chen_pherc0009b_hand"])
 ```
+
+**Sheet geometry with the rows.** Every loaded row carries `source_file` and `source_row`, the keys of the per-point
+sidecars.
+`query.with_geometry` joins `geometry/<path>.geometry.parquet` to them, one list per point:
+
+```python
+rows = query.with_geometry(root, query.load(root, scroll="PHerc0814", prize_3d=True),
+                           columns=["face_offset", "face_basis", "packing"])
+# the written face: points_zyx + face_offset * normals_zyx (face_offset is 0, the trace, where face_basis is 0)
+```
+
+**Density.** Sources are drawn at different densities, and a loss summed per point weights them by it: the 3D scribbles
+seeded on a 2.4 µm scan keep about five points per voxel of path, the grown scribbles fill the width of the stroke, and
+the converted 2D canvases keep one point about every 3 voxels along each stroke's centre line, with blank lines every
+0.25 mm. In this release one file (`stos_pherc0139`) holds 41 % of the ink points allowed for the 3D prize and the
+three Studio zones 48 %. `ink_point_spacing_vx` in `catalogue.json` (per file: the median distance between
+consecutive ink points of a row, steps over 6 voxels left out) gives the factor to weight by.
 
 ## Contributing
 

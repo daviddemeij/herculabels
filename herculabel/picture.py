@@ -365,7 +365,7 @@ def canvas_pictures(out_dir: Path, surf: Surface, scan_key0: str, ink: np.ndarra
                     cache: Path, reading: Optional[np.ndarray] = None, join_px: int = 220, pad_px: int = 60,
                     max_side: int = 2400, overview_side: int = 1400, depths: Sequence[int] = (-6, -4, -2, 0, 2, 4, 6)) -> dict:
     """The pictures of one canvas in `out_dir`: per annotated zone, at reading resolution, separate layers that the page
-    stacks (PI 2026-12-18: one CT, the annotation shown or hidden over it): zone_NN_ct.png (the flattened CT, grey),
+    stacks (the library's author 2026-12-18: one CT, the annotation shown or hidden over it): zone_NN_ct.png (the flattened CT, grey),
     zone_NN_ct_d+K.png (the CT K level-0 voxels along the surface normal, one grey scale for all K, so the eye finds
     the plane where the letters show), zone_NN_ink.png (the annotated ink, opaque red on transparent), zone_NN_blank.png (the blank the annotator vouched
     for, pale blue on transparent), zone_NN_reading.png (the author's reading, when published); zone_NN_cut.png (a cut in the scan through the thickest

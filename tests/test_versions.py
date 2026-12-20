@@ -1,6 +1,5 @@
 """Tests of per-annotation versions and of the review layer: ids, v1 everywhere, a new version keeps the old files
 readable, pinned loads, the version columns on every row, and ink kept only where a reviewer saw it."""
-import csv
 import json
 import shutil
 import sys
@@ -15,7 +14,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from herculabel import query as Q  # noqa: E402
 from herculabel import records as R  # noqa: E402
-from herculabel import reviews as W  # noqa: E402
 from herculabel import versions as V  # noqa: E402
 
 CAT = {
@@ -86,13 +84,9 @@ def build_root(tmp: Path) -> Path:
     return root
 
 
-def write_verdicts(path, rows):
-    with open(path, "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["canvas", "stroke", "piece", "y0", "x0", "y1", "x1", "pixels", "hint",
-                                           "verdict", "reason"])
-        w.writeheader()
-        for r in rows:
-            w.writerow(r)
+def pa_eq(t, col, v):
+    import pyarrow.compute as pc
+    return pc.equal(t.column(col), v)
 
 
 class Base(unittest.TestCase):
@@ -105,17 +99,6 @@ class Base(unittest.TestCase):
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
-
-    def verdicts(self, verdict_of_piece, name="v.csv"):
-        """A verdicts file as the plates write it, with the given verdict per piece number."""
-        plab, plist = W.pieces(ink_image())
-        rows = [dict(canvas="cv-one", stroke=p["stroke"], piece=p["piece"], y0=p["y0"], x0=p["x0"], y1=p["y1"],
-                     x1=p["x1"], pixels=p["pixels"], hint="most", verdict=verdict_of_piece.get(p["piece"], ""),
-                     reason="seen on Studio" if verdict_of_piece.get(p["piece"]) else "")
-                for p in plist]
-        write_verdicts(self.tmp / name, rows)
-        return self.tmp / name
-
 
 class Ids(Base):
     def test_stem_unless_repeated_then_zone(self):
@@ -197,38 +180,6 @@ class Versions(Base):
                    note="category corrected", replace={"rows": new})
         self.assertEqual((n, V.entry(self.vs, "cv-two")["changes"]), (2, ["provenance"]))
 
-    def test_new_rows_with_stale_pieces_refused(self):
-        W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen"}), reviewer="first pass",
-                 reading="Studio", date="2026-12-20", commit="abc1234")
-        new = self.tmp / "new.parquet"
-        shutil.copy(self.root / "3d/9.36um/PHercB/za/cv-one.parquet", new)
-        with self.assertRaises(ValueError):
-            V.bump(self.root, self.vs, "cv-one", "drawing", by="a", date="d", commit="c", replace={"rows": new})
-
-    def test_provenance_keeps_the_pieces_when_the_points_are_the_same(self):
-        import pyarrow as pa
-        W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen"}), reviewer="first pass",
-                 reading="Studio", date="2026-12-20", commit="abc1234")
-        t = pq.read_table(self.root / "3d/9.36um/PHercB/za/cv-one.parquet")
-        i = t.schema.get_field_index("category")
-        new = self.tmp / "new.parquet"
-        pq.write_table(t.set_column(i, t.schema.field(i), pa.array(["hand_strokes"] * t.num_rows, pa.string())), new)
-        n = V.bump(self.root, self.vs, "cv-one", "provenance", by="a", date="d", commit="c", replace={"rows": new})
-        e = V.entry(self.vs, "cv-one")
-        self.assertEqual(e["files"]["pieces"], V.entry(self.vs, "cv-one", n - 1)["files"]["pieces"])
-        self.assertEqual(W.read(self.root, self.vs, "cv-one")[0]["verdict"], "ink_seen")    # verdicts carried
-        self.assertEqual(V.check(self.root, self.vs), [])
-
-    def test_provenance_with_moved_points_refused(self):
-        W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen"}), reviewer="first pass",
-                 reading="Studio", date="2026-12-20", commit="abc1234")
-        t = pq.read_table(self.root / "3d/9.36um/PHercB/za/cv-one.parquet")
-        new = self.tmp / "new.parquet"
-        pq.write_table(t.slice(1), new)
-        with self.assertRaises(ValueError):
-            V.bump(self.root, self.vs, "cv-one", "provenance", by="a", date="d", commit="c", replace={"rows": new})
-
-
 class Commands(Base):
     def test_init_never_restarts_and_check_passes(self):
         with self.assertRaises(SystemExit):
@@ -238,139 +189,95 @@ class Commands(Base):
         self.assertEqual(V.entry(V.load(self.root), "cv-one")["geometry_version"], None)   # no geometry file here
         self.assertEqual(V.main(["check", str(self.root)]), 0)
 
-    def test_review_command(self):
-        self.assertEqual(W.main([str(self.root), "cv-one", str(self.verdicts({1: "ink_seen"})), "--reviewer", "r",
-                                 "--reading", "Studio", "--date", "2026-12-20", "--commit", "c"]), 0)
-        self.assertEqual(V.latest(V.load(self.root), "cv-one"), 2)
+class Joins(Base):
+    """Loaded rows say where they come from (file, row), so the per-point sidecars join to them after any filter;
+    with_geometry does the join (finding of the audit of 2026-12-20)."""
 
+    def geometry_sidecar(self):
+        import pyarrow as pa
+        rel = "geometry/3d/9.36um/PHercB/za/cv-one.geometry.parquet"
+        t = pq.read_table(self.root / "3d/9.36um/PHercB/za/cv-one.parquet")
+        rows, pts, off, basis, pk = [], [], [], [], []
+        for r, p in enumerate(t.column("points_zyx").to_pylist()):
+            for k in range(len(p)):
+                rows.append(r); pts.append(k); off.append(float(r * 1000 + k)); basis.append(1); pk.append(1)
+        (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
+        pq.write_table(pa.table({"row": pa.array(rows, pa.int32()), "point": pa.array(pts, pa.int32()),
+                                 "face_offset": pa.array(off, pa.float32()), "face_basis": pa.array(basis, pa.int8()),
+                                 "packing": pa.array(pk, pa.int8())}), self.root / rel)
+        self.vs["annotations"]["cv-one"]["versions"][-1]["files"]["geometry"] = {"path": rel, "sha256": V.sha256(self.root / rel)}
+        V.save(self.root, self.vs)
 
-class Pieces(unittest.TestCase):
-    def test_same_numbering_as_the_plates(self):
-        plab, plist = W.pieces(ink_image())
-        self.assertEqual([p["stroke"] for p in plist], [1, 1, 1, 2, 2])
-        self.assertEqual((plist[0]["y0"], plist[0]["x0"], plist[0]["y1"], plist[0]["x1"]), (50, 20, 55, 58))
-        self.assertEqual(plab[52, 60], 2)
-        self.assertEqual(plab[0, 0], 0)
+    def test_rows_carry_their_source(self):
+        t = Q.load(self.root, zones=["za"])
+        self.assertEqual(set(t.column("source_file").to_pylist()),
+                         {"3d/9.36um/PHercB/za/cv-one.parquet", "3d/9.36um/PHercB/za/cv-two.parquet"})
+        self.assertEqual(t.filter(pa_eq(t, "scribble_id", "s2")).column("source_row").to_pylist(), [1])
 
-    def test_canvas_position_of_lifted_points(self):
-        from herculabel import canvas as K
-        for tilt in (0.0, 0.4):
-            s = K.Surface(zyx=flat_surface(tilt), valid=np.ones((HEIGHT // 4 + 1, WIDTH // 4 + 1), bool), scale=SCALE)
-            yx = np.array([[52.3, 31.7], [101.1, 202.9], [3.0, 5.0]])
-            zyx, _ = K.lift(s, yx, -0.5)
-            back, ok = W.canvas_yx(s, zyx)
-            self.assertTrue(ok.all())
-            np.testing.assert_allclose(back, yx, atol=0.05)
-
-
-class Reviews(Base):
-    def test_bad_lines_refused(self):
-        p = self.verdicts({1: "seen"})
-        with self.assertRaises(ValueError):
-            W.ingest(self.root, self.vs, "cv-one", p, reviewer="r", reading="Studio", date="d", commit="c")
-        with open(self.verdicts({1: "ink_seen"})) as fh:
-            rows = list(csv.DictReader(fh))
-        rows[0]["x1"] = "999"
-        write_verdicts(self.tmp / "bad.csv", rows)
-        with self.assertRaises(ValueError):
-            W.ingest(self.root, self.vs, "cv-one", self.tmp / "bad.csv", reviewer="r", reading="Studio", date="d",
-                     commit="c")
-        self.assertEqual(V.latest(self.vs, "cv-one"), 1)
-
-    def test_a_review_is_a_new_version_and_a_layer(self):
-        rows_before = (self.root / "3d/9.36um/PHercB/za/cv-one.parquet").read_bytes()
-        n = W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen", 2: "read_only", 4: "ink_seen"}),
-                     reviewer="first pass", reading="public Studio, papyrus+air", date="2026-12-20", commit="abc1234")
+    def test_geometry_joins_after_a_filter(self):
+        self.geometry_sidecar()
+        t = Q.load(self.root, zones=["za"])
+        t = t.filter(pa_eq(t, "label", "ink"))
+        t = Q.with_geometry(self.root, t)
+        n = 0
+        for r, off in zip(t.column("source_row").to_pylist(), t.column("face_offset").to_pylist()):
+            if t.column("source_file")[0].as_py().endswith("cv-one.parquet") and off and off[0] is not None:
+                self.assertEqual(off, [float(r * 1000 + k) for k in range(len(off))])
+                n += 1
         self.assertEqual(n, 2)
-        self.assertEqual(V.entry(self.vs, "cv-one")["changes"], ["review"])
-        self.assertEqual((self.root / "3d/9.36um/PHercB/za/cv-one.parquet").read_bytes(), rows_before)
-        lines = W.read(self.root, self.vs, "cv-one")
-        self.assertEqual(len(lines), 3)                     # empty verdicts are not reviews
-        self.assertEqual({l["reviewer"] for l in lines}, {"first pass"})
-        self.assertEqual(V.check(self.root, self.vs), [])
 
-    def test_seen_keeps_seen_ink_only(self):
-        W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen", 2: "read_only", 4: "ink_seen"}),
-                 reviewer="first pass", reading="Studio", date="2026-12-20", commit="abc1234")
-        t = Q.load(self.root, seen=True)
-        self.assertEqual(set(t.column("annotation").to_pylist()), {"cv-one"})   # unreviewed annotations left out
-        ink = [np.asarray(p) for p, l in zip(t.column("points_zyx").to_pylist(), t.column("label").to_pylist())
-               if l == "ink"]
-        xs = np.concatenate([p[:, 2] for p in ink])
-        ys = np.concatenate([p[:, 1] for p in ink])
-        bar = ys < 60
-        self.assertTrue((xs[bar] < 58).all())                # piece 1 kept, pieces 2 (read only) and 3 (no verdict) cut
-        self.assertTrue((ys[~bar] < 116).all())              # piece 4 kept, piece 5 not reviewed
-        self.assertIn("no_ink", t.column("label").to_pylist())
-        for p, n in zip(t.column("points_zyx").to_pylist(), t.column("normals_zyx").to_pylist()):
-            self.assertEqual(len(p), len(n))
-        self.assertEqual(Q.load(self.root, seen=True, versions={"cv-one": 1}).num_rows, 0)
+    def test_geometry_without_versions_file(self):
+        """A user who downloads catalogue.json, 3d/ and geometry/ but not versions.json still gets the geometry."""
+        self.geometry_sidecar()
+        (self.root / "versions.json").unlink()
+        t = Q.with_geometry(self.root, Q.load(self.root, zones=["za"]))
+        got = [o for f, o in zip(t.column("source_file").to_pylist(), t.column("face_offset").to_pylist())
+               if f.endswith("cv-one.parquet")]
+        self.assertTrue(got and all(o and o[0] is not None for o in got))
 
-    def test_read_only_mask_and_summary_per_version(self):
-        from PIL import Image
-        W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen", 2: "read_only", 4: "read_only"}),
-                 reviewer="first pass", reading="Studio", date="2026-12-20", commit="c1")
-        e = V.entry(self.vs, "cv-one")
-        mask = np.asarray(Image.open(self.root / e["files"]["read_only_mask"]["path"])) > 0
-        plab, _ = W.pieces(ink_image())
-        np.testing.assert_array_equal(mask, np.isin(plab, [2, 4]))
-        summary = json.loads((self.root / e["files"]["review_summary"]["path"]).read_text())
-        self.assertEqual(summary["annotation_version"], 2)
-        self.assertEqual(summary["pieces"], {"ink_seen": 1, "read_only": 2, "not_reviewed": 2})
-        self.assertEqual(summary["reviewers"], ["first pass"])
-        W.ingest(self.root, self.vs, "cv-one", self.verdicts({2: "ink_seen"}, "k.csv"), reviewer="KLAVIS",
-                 reading="Studio", date="2026-12-22", commit="c2")
-        e3 = V.entry(self.vs, "cv-one")
-        self.assertNotEqual(e3["files"]["read_only_mask"]["path"], e["files"]["read_only_mask"]["path"])
-        mask3 = np.asarray(Image.open(self.root / e3["files"]["read_only_mask"]["path"])) > 0
-        np.testing.assert_array_equal(mask3, plab == 4)
-        self.assertEqual(V.check(self.root, self.vs), [])      # the v2 mask is still there, unchanged
+    def test_no_geometry_gives_nulls(self):
+        t = Q.with_geometry(self.root, Q.load(self.root, zones=["zt"]))
+        self.assertTrue(all(v is None for v in t.column("face_offset").to_pylist()))
 
-    def test_verdicts_per_stroke(self):
-        """A review given per stroke (8-connected paint, numbered as the plates number them): every piece of a stroke
-        takes its verdict; every stroke must be judged."""
-        table = self.tmp / "strokes.tsv"
-        table.write_text("zone\tcanvas\tstroke\tpaint_px\tverdict\treason\n"
-                         "za\tcv-one\t1\t655\tink_seen\ta pen stroke\n"
-                         "za\tcv-one\t2\t355\tread_only\ta filled blob\n")
-        n = W.ingest_strokes(self.root, self.vs, "cv-one", table, reviewer="eye", reading="none stored",
-                             date="2026-12-20", commit="c1")
-        self.assertEqual(n, 2)
-        lines = W.read(self.root, self.vs, "cv-one")
-        self.assertEqual([(l["piece"], l["verdict"]) for l in lines],
-                         [("1", "ink_seen"), ("2", "ink_seen"), ("3", "ink_seen"), ("4", "read_only"),
-                          ("5", "read_only")])
-        t = Q.load(self.root, seen=True)
-        ys = np.concatenate([np.asarray(p)[:, 1] for p, l in zip(t.column("points_zyx").to_pylist(),
-                                                                   t.column("label").to_pylist()) if l == "ink"])
-        self.assertTrue((ys < 60).all())                    # the bar kept, the read-only stroke cut
+class Dependencies(unittest.TestCase):
+    def test_scipy_is_a_core_dependency(self):
+        """one_per_place uses scipy's KD-tree: a plain `pip install herculabel` must bring it."""
+        import re
+        text = (Path(__file__).resolve().parents[1] / "pyproject.toml").read_text()
+        core = re.search(r"^dependencies = \[(.*?)\]", text, re.M).group(1)
+        self.assertIn('"scipy"', core)
 
-    def test_a_stroke_left_out_or_miscounted_is_refused(self):
-        table = self.tmp / "strokes.tsv"
-        table.write_text("zone\tcanvas\tstroke\tpaint_px\tverdict\treason\nza\tcv-one\t1\t655\tink_seen\tr\n")
-        with self.assertRaises(ValueError):
-            W.ingest_strokes(self.root, self.vs, "cv-one", table, reviewer="e", reading="r", date="d", commit="c")
-        table.write_text("zone\tcanvas\tstroke\tpaint_px\tverdict\treason\n"
-                         "za\tcv-one\t1\t600\tink_seen\tr\nza\tcv-one\t2\t355\tink_seen\tr\n")
-        with self.assertRaises(ValueError):
-            W.ingest_strokes(self.root, self.vs, "cv-one", table, reviewer="e", reading="r", date="d", commit="c")
-        self.assertEqual(V.latest(self.vs, "cv-one"), 1)
 
-    def test_second_reviewer_latest_wins_or_chosen(self):
-        W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen", 2: "ink_seen"}), reviewer="first pass",
-                 reading="Studio", date="2026-12-20", commit="c1")
-        W.ingest(self.root, self.vs, "cv-one", self.verdicts({2: "read_only"}, "k.csv"), reviewer="KLAVIS",
-                 reading="Studio", date="2026-12-22", commit="c2")
-        self.assertEqual(V.latest(self.vs, "cv-one"), 3)
-
-        def bar_xs(t):
-            return np.concatenate([np.asarray(p)[:, 2] for p, l in zip(t.column("points_zyx").to_pylist(),
-                                                                         t.column("label").to_pylist())
-                                   if l == "ink" and np.asarray(p)[0, 1] < 60])
-        self.assertTrue((bar_xs(Q.load(self.root, seen=True)) < 58).all())
-        self.assertTrue((bar_xs(Q.load(self.root, seen=True, reviewers=["first pass"])) > 58).any())
-        self.assertTrue((bar_xs(Q.load(self.root, seen=True, versions={"cv-one": 2})) > 58).any())
+class Version(unittest.TestCase):
+    def test_package_version_is_the_release(self):
+        import re
+        import herculabel
+        pyproject = (Path(__file__).resolve().parents[1] / "pyproject.toml").read_text()
+        self.assertEqual(herculabel.__version__, re.search(r'^version = "([^"]+)"', pyproject, re.M).group(1))
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NoReviewLayer(Base):
+    """The library states facts; the eye's verdicts (ink seen or read only) belong to the curated kits built on it,
+    not to the library (decision of 2026-12-20)."""
+
+    def test_no_seen_loads(self):
+        with self.assertRaises(TypeError):
+            Q.load(self.root, seen=True)
+
+    def test_no_review_change(self):
+        self.assertNotIn("review", V.CHANGES)
+
+    def test_no_review_module(self):
+        import importlib
+        with self.assertRaises(ImportError):
+            importlib.import_module("herculabel.reviews")
+
+    def test_provenance_replaces_rows(self):
+        new = self.tmp / "new.parquet"
+        shutil.copy(self.root / "3d/9.36um/PHercB/za/cv-one.parquet", new)
+        self.assertEqual(V.bump(self.root, self.vs, "cv-one", "provenance", by="a", date="d", commit="c",
+                                replace={"rows": new}), 2)

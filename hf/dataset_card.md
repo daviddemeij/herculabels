@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.20** · latest change: [f7372ba](https://github.com/dreamskid/herculabels/commit/f7372ba) Provenance changes as versions; 2D canvas masks checked; 3D prize in 2D; normals and links corrected<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.20** · latest change: [363ef4f](https://github.com/dreamskid/herculabels/commit/363ef4f) Release data: corrected provenance, 3D prize filter per canvas, version shown first<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D.
 
@@ -46,7 +46,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0139 | 336,921 | 88 % | 42 % | 0 % | 58 % | 43 % | 23 % |
 | PHerc. 0306B | 16,211 | 54 % | 9 % | 0 % | 91 % | 55 % | 35 % |
 | PHerc. 0343 | 2,301 | 65 % | 7 % | 0 % | 93 % | 42 % | 50 % |
-| PHerc. 0358 | 7,476 | 63 % | 17 % | 1 % | 82 % | 54 % | 23 % |
+| PHerc. 0358 | 7,476 | 71 % | 27 % | 0 % | 73 % | 57 % | 36 % |
 | PHerc. 0500P2 | 20,646 | 52 % | 15 % | 1 % | 84 % | 55 % | 11 % |
 | PHerc. 0814 | 163,107 | 50 % | 7 % | 0 % | 92 % | 52 % | 43 % |
 | PHerc. 0841 | 164,640 | 47 % | 5 % | 0 % | 95 % | 55 % | 40 % |
@@ -81,15 +81,15 @@ Code, format, the rules behind `prize_3d`, and a usage example: https://github.c
 
 ```python
 from huggingface_hub import snapshot_download
-root = snapshot_download("Dreamskid/herculabels", repo_type="dataset", allow_patterns=["catalogue.json", "3d/9.36um/PHerc0814/**"])
+root = snapshot_download("Dreamskid/herculabels", repo_type="dataset",
+                         allow_patterns=["catalogue.json", "versions.json", "3d/9.36um/PHerc0814/**",
+                                         "geometry/3d/9.36um/PHerc0814/**"])
 from herculabel import query
 rows = query.load(root, scroll="PHerc0814", prize_3d=True)
 ```
 
 Each annotation has a version (`versions.json`; rows carry `annotation`, `annotation_version`, `geometry_version`);
-old versions stay readable under `versions/`, and `query.load(root, versions={"<annotation>": n})` pins one. Reviewers'
-verdicts on each 0.5 mm piece of ink are a separate layer (`reviews/`): `query.load(root, seen=True)` keeps the
-reviewed annotations with their ink only where a reviewer saw it. Details in the repository's README.
+old versions stay readable under `versions/`, and `query.load(root, versions={"<annotation>": n})` pins one. `query.with_geometry(root, rows)` joins the written face per point. Details in the repository's README.
 
 ## Licence and credits
 

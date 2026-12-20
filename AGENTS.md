@@ -1,6 +1,8 @@
 # For coding agents
 
-- Data root: a local copy of the Hugging Face dataset `Dreamskid/herculabels` (`snapshot_download(..., repo_type="dataset")`).
+- Data root: a local copy of the Hugging Face dataset `Dreamskid/herculabels` (`snapshot_download(..., repo_type="dataset")`); take
+  `versions.json` with the rows (without it every annotation reads as version 1), and `geometry/`, `written_side/` when
+  you use them.
 - Index: `catalogue.json` (zones, scans, categories, files with sha256, row counts, overlaps, written side, sheet
   geometry summary). Read it before loading rows.
 - Sort: `herculabel.query.load(root, scroll=..., zones=..., categories=..., prize_3d=..., exclude_held_out=...,
@@ -10,12 +12,16 @@
   `herculabel.query.to_stos(rows, path)`.
 - 2D: `2d/<res>/<scroll>/<zone>/<canvas>/` holds `ink.png`, `vouched.png` (1-bit, as the source stores them) and
   `surface/` (tifxyz).
-- Depth: `ink_depth_vx`, where the ink shows on the CT along `normals_zyx`; null where no plane stands out.
+- Written face (where to put the ink in depth): `face_offset` per point in `geometry/<path>.geometry.parquet`, in
+  voxels along `normals_zyx`, read once per stroke; `face_basis` 1 measured, 0 the trace (face_offset 0). Join it to
+  loaded rows with `herculabel.query.with_geometry(root, rows)` (rows carry `source_file`, `source_row`); the face is `points_zyx + face_offset * normals_zyx`.
+- Depth: `ink_depth_vx`, where the ink's grey differs most from the blank on the CT along `normals_zyx` (null where no
+  plane stands out); a measure to look at, not where to put the ink: 67 files disagree with their written side.
 - Written side: `written_side` per file in the catalogue (+1 along the normal, -1 against, null undecided); per point
   in `written_side/<path>.side.parquet` (`exit_vote`, `local_written_side`), one list per row.
 - Sheet geometry per point: `geometry/<path>.geometry.parquet` (join on `row`, `point`): both faces, thickness,
-  neighbouring sheets, gaps; summary in `catalogue.json` files[].sheet_geometry. Read `written_face` only where
-  `annotated_sheet == 1 and ambiguous_sheet == 0`.
+  neighbouring sheets, gaps; summary in `catalogue.json` files[].sheet_geometry. The raw per-point `written_face` is
+  the measure behind `face_offset`: prefer `face_offset`.
 - Air or packed against the written face: `packing` per point (0 undecided, 1 air, 2 packed); per row in
   `geometry/<path>.packing.parquet` (class and share of each); per canvas in `2d/.../geometry/packing.png` (255 not
   measured) and `lattice.json` (mm² per class). Undecided is not a third physical state: it marks where the measure
@@ -23,9 +29,9 @@
 - Versions: `versions.json` (per annotation: every version, what changed, when, by whom, at which commit, its files).
   `query.load(root, versions={"<annotation>": n})` pins one; rows carry `annotation`, `annotation_version`,
   `geometry_version`; record `query.versions_read(rows)` with any training. Old versions are under `versions/`.
-- Reviews: `reviews/<rows path>.reviews.csv`, one verdict per 0.5 mm piece (`ink_seen` or `read_only`) and reviewer;
-  `query.load(root, seen=True, reviewers=None)` keeps reviewed annotations, with their ink only on pieces seen.
-  Seen = validated by eye (on a reading, or on the drawn shape where none is stored: see each line's `reading`).
+- Density: sources differ in points per voxel of stroke (`ink_point_spacing_vx` per file in the catalogue); weight per
+  point only after accounting for it.
+- One per place: `one_per_place=True` (needs scipy) compares points on the sheet: 2.5 voxels across, 14 along.
 - Never treat `halo` (unlabelled) as a negative.
 - `prize_3d` is computed from the catalogue; recompute with `herculabel.records.with_prize_flags` after editing zones.
 - 3D prize in 2D: `prize_3d.png` on each canvas of a Grand Prize scroll; take paint only where it is white.

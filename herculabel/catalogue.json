@@ -1581,7 +1581,8 @@
      "unknown": 52
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250510172639.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.222
   },
   {
    "path": "3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250919125754.parquet",
@@ -1745,7 +1746,8 @@
      "unknown": 534
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250919125754.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.027
   },
   {
    "path": "3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250919130642.parquet",
@@ -1898,7 +1900,8 @@
      "unknown": 181
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250919130642.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.032
   },
   {
    "path": "3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250919132115.parquet",
@@ -2052,7 +2055,8 @@
      "unknown": 165
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250919132115.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.051
   },
   {
    "path": "3d/9.36um/PHerc0139/chen_pherc0139_hand/chen-20250108000005.parquet",
@@ -2206,7 +2210,8 @@
      "unknown": 445
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/chen_pherc0139_hand/chen-20250108000005.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.81
   },
   {
    "path": "3d/9.36um/PHerc0139/chen_pherc0139_hand/chen-20260422000000.parquet",
@@ -2354,7 +2359,8 @@
      "unknown": 720
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/chen_pherc0139_hand/chen-20260422000000.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.823
   },
   {
    "path": "3d/8.64um/PHerc0306B/chen_pherc0306b_hand/chen-20261104000001.parquet",
@@ -2508,7 +2514,8 @@
      "unknown": 414
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/chen_pherc0306b_hand/chen-20261104000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.081
   },
   {
    "path": "3d/9.36um/PHerc0500P2/chen_pherc0500p2_hand/chen-20250628074500.parquet",
@@ -2656,7 +2663,8 @@
      "unknown": 1310
     },
     "sidecar": "geometry/3d/9.36um/PHerc0500P2/chen_pherc0500p2_hand/chen-20250628074500.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.786
   },
   {
    "path": "3d/9.36um/PHerc0500P2/chen_pherc0500p2_hand/chen-20250825181859.parquet",
@@ -2810,7 +2818,8 @@
      "unknown": 225
     },
     "sidecar": "geometry/3d/9.36um/PHerc0500P2/chen_pherc0500p2_hand/chen-20250825181859.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.772
   },
   {
    "path": "3d/9.36um/PHerc0500P2/chen_pherc0500p2_hand/chen-20250825181917.parquet",
@@ -2958,7 +2967,8 @@
      "unknown": 1220
     },
     "sidecar": "geometry/3d/9.36um/PHerc0500P2/chen_pherc0500p2_hand/chen-20250825181917.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.782
   },
   {
    "path": "3d/9.36um/PHerc0814/chen_pherc0814_hand/chen-20250925222237.parquet",
@@ -3117,7 +3127,8 @@
      "unknown": 188
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/chen_pherc0814_hand/chen-20250925222237.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.793
   },
   {
    "path": "3d/9.36um/PHerc0841/chen_pherc0841_hand/chen-20260220213127.parquet",
@@ -3276,7 +3287,8 @@
      "unknown": 93
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/chen_pherc0841_hand/chen-20260220213127.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.83
   },
   {
    "path": "3d/9.36um/PHerc0841/chen_pherc0841_hand/chen-20260221022814.parquet",
@@ -3435,7 +3447,8 @@
      "unknown": 139
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/chen_pherc0841_hand/chen-20260221022814.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.787
   },
   {
    "path": "3d/9.36um/PHerc0846B/chen_pherc0846b_hand/chen-20261118030001.parquet",
@@ -3587,7 +3600,8 @@
      "unknown": 33
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846B/chen_pherc0846b_hand/chen-20261118030001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.831
   },
   {
    "path": "3d/9.36um/PHerc0846B/chen_pherc0846b_hand/chen-20261118030002.parquet",
@@ -3739,7 +3753,8 @@
      "unknown": 89
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846B/chen_pherc0846b_hand/chen-20261118030002.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.772
   },
   {
    "path": "3d/9.36um/PHerc0846A/jonathan8520_pherc0846a_prize_sheet/j8520-PHerc0846A_prizesheet_train.parquet",
@@ -3898,7 +3913,8 @@
      "unknown": 443
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/jonathan8520_pherc0846a_prize_sheet/j8520-PHerc0846A_prizesheet_train.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 1.838
   },
   {
    "path": "3d/9.36um/PHerc0846A/jonathan8520_pherc0846a_prize_sheet_eval/j8520-PHerc0846A_prizesheet_eval.parquet",
@@ -4057,7 +4073,8 @@
      "unknown": 40
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/jonathan8520_pherc0846a_prize_sheet_eval/j8520-PHerc0846A_prizesheet_eval.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 1.819
   },
   {
    "path": "3d/8.64um/PHerc1447/nader_pherc1447_w058/nader-w058.parquet",
@@ -4204,7 +4221,8 @@
      "unknown": 354
     },
     "sidecar": "geometry/3d/8.64um/PHerc1447/nader_pherc1447_w058/nader-w058.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.118
   },
   {
    "path": "3d/8.64um/PHerc1447/nader_pherc1447_w060/nader-w060.parquet",
@@ -4352,7 +4370,8 @@
      "unknown": 371
     },
     "sidecar": "geometry/3d/8.64um/PHerc1447/nader_pherc1447_w060/nader-w060.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.088
   },
   {
    "path": "3d/8.64um/PHerc0009B/organisers_fine_pherc0009b_heldout/20250919125754-2.401um-20260918-validation.parquet",
@@ -4511,7 +4530,8 @@
      "unknown": 62
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/organisers_fine_pherc0009b_heldout/20250919125754-2.401um-20260918-validation.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.03
   },
   {
    "path": "3d/8.64um/PHerc0009B/organisers_fine_pherc0009b_heldout/20250919125754-2.401um-20260918.parquet",
@@ -4675,7 +4695,8 @@
      "unknown": 201
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/organisers_fine_pherc0009b_heldout/20250919125754-2.401um-20260918.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.037
   },
   {
    "path": "3d/9.36um/PHerc0139/organisers_fine_pherc0139/20250108000005-2.399um-20260918.parquet",
@@ -4829,7 +4850,8 @@
      "unknown": 754
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_fine_pherc0139/20250108000005-2.399um-20260918.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.815
   },
   {
    "path": "3d/9.36um/PHerc0139/organisers_fine_pherc0139/20260112000000-2.399um-20260918.parquet",
@@ -4977,7 +4999,8 @@
      "unknown": 226
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_fine_pherc0139/20260112000000-2.399um-20260918.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.796
   },
   {
    "path": "3d/9.36um/PHerc0139/organisers_fine_pherc0139/20260126000000-2.399um-20260918.parquet",
@@ -5125,7 +5148,8 @@
      "unknown": 157
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_fine_pherc0139/20260126000000-2.399um-20260918.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.821
   },
   {
    "path": "3d/9.36um/PHerc0139/organisers_fine_pherc0139_validation/20260126000000-2.399um-20260918-validation.parquet",
@@ -5272,7 +5296,8 @@
      "unknown": 0
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_fine_pherc0139_validation/20260126000000-2.399um-20260918-validation.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.813
   },
   {
    "path": "3d/9.36um/PHerc0500P2/organisers_fine_pherc0500p2_validation/20250825181859-2.215um-20260918-validation.parquet",
@@ -5426,7 +5451,8 @@
      "unknown": 664
     },
     "sidecar": "geometry/3d/9.36um/PHerc0500P2/organisers_fine_pherc0500p2_validation/20250825181859-2.215um-20260918-validation.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.808
   },
   {
    "path": "3d/9.36um/PHerc0814/organisers_fine_pherc0814/20260226000000-2.399um-20260918.parquet",
@@ -5579,7 +5605,8 @@
      "unknown": 181
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/organisers_fine_pherc0814/20260226000000-2.399um-20260918.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.809
   },
   {
    "path": "3d/9.36um/PHerc0814/organisers_fine_pherc0814_validation/20260226000000-2.399um-20260918-validation.parquet",
@@ -5736,7 +5763,8 @@
      "unknown": 17
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/organisers_fine_pherc0814_validation/20260226000000-2.399um-20260918-validation.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.769
   },
   {
    "path": "3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260220213127-2.403um-20260918-validation.parquet",
@@ -5895,7 +5923,8 @@
      "unknown": 87
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260220213127-2.403um-20260918-validation.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.813
   },
   {
    "path": "3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260220214732-2.403um-20260918-validation.parquet",
@@ -6053,7 +6082,8 @@
      "unknown": 63
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260220214732-2.403um-20260918-validation.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.754
   },
   {
    "path": "3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260221022814-2.403um-20260918-validation.parquet",
@@ -6212,7 +6242,8 @@
      "unknown": 161
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260221022814-2.403um-20260918-validation.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.765
   },
   {
    "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w035.parquet",
@@ -6360,7 +6391,8 @@
      "unknown": 746
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_pherc0139/org-w035.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.794
   },
   {
    "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w039.parquet",
@@ -6514,7 +6546,8 @@
      "unknown": 224
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_pherc0139/org-w039.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.796
   },
   {
    "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w040.parquet",
@@ -6668,7 +6701,8 @@
      "unknown": 696
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_pherc0139/org-w040.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.824
   },
   {
    "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w041.parquet",
@@ -6822,7 +6856,8 @@
      "unknown": 225
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_pherc0139/org-w041.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.782
   },
   {
    "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w044.parquet",
@@ -6970,7 +7005,8 @@
      "unknown": 646
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_pherc0139/org-w044.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.816
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_demeij_w040/demeij-w040-letters-maybe.parquet",
@@ -7116,7 +7152,8 @@
      "unknown": 9
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_demeij_w040/demeij-w040-letters-maybe.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.973
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_demeij_w040/demeij-w040-letters-sure.parquet",
@@ -7263,7 +7300,8 @@
      "unknown": 81
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_demeij_w040/demeij-w040-letters-sure.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.922
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill/warner-bodill-papyrologist-tracing.parquet",
@@ -7415,7 +7453,8 @@
      "unknown": 592
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_warner_bodill/warner-bodill-papyrologist-tracing.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.028
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-A6.parquet",
@@ -7563,7 +7602,8 @@
      "unknown": 287
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-A6.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.984
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w052.parquet",
@@ -7711,7 +7751,8 @@
      "unknown": 125
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w052.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.972
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w053.parquet",
@@ -7859,7 +7900,8 @@
      "unknown": 16
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w053.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.955
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w059.parquet",
@@ -8006,7 +8048,8 @@
      "unknown": 37
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w059.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.863
   },
   {
    "path": "3d/8.64um/PHerc0343/pherc0343_nieuwlaar/chen-343-20261007000000.parquet",
@@ -8158,7 +8201,8 @@
      "unknown": 185
     },
     "sidecar": "geometry/3d/8.64um/PHerc0343/pherc0343_nieuwlaar/chen-343-20261007000000.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.054
   },
   {
    "path": "3d/9.36um/PHerc0358/pherc0358_siteB_X5c/pommeret-PHerc0358_siteB_X5c.parquet",
@@ -8304,7 +8348,8 @@
      "unknown": 237
     },
     "sidecar": "geometry/3d/9.36um/PHerc0358/pherc0358_siteB_X5c/pommeret-PHerc0358_siteB_X5c.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.805
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20260921094413.parquet",
@@ -8456,7 +8501,8 @@
      "unknown": 330
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20260921094413.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.903
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20260927134928.parquet",
@@ -8614,7 +8660,8 @@
      "unknown": 350
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20260927134928.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.819
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065813.parquet",
@@ -8777,7 +8824,8 @@
      "unknown": 311
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065813.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.818
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065817.parquet",
@@ -8940,7 +8988,8 @@
      "unknown": 372
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065817.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.848
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065819.parquet",
@@ -9103,7 +9152,8 @@
      "unknown": 356
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065819.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.977
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065821.parquet",
@@ -9266,7 +9316,8 @@
      "unknown": 386
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065821.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.972
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065823.parquet",
@@ -9424,7 +9475,8 @@
      "unknown": 305
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065823.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.971
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012073244.parquet",
@@ -9587,7 +9639,8 @@
      "unknown": 455
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012073244.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.81
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261014084611.parquet",
@@ -9750,7 +9803,8 @@
      "unknown": 161
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261014084611.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.803
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_in_1.parquet",
@@ -9902,7 +9956,8 @@
      "unknown": 556
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_in_1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.771
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_in_2.parquet",
@@ -10054,7 +10109,8 @@
      "unknown": 336
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_in_2.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.653
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_out_1.parquet",
@@ -10217,7 +10273,8 @@
      "unknown": 770
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_out_1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.816
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_out_2.parquet",
@@ -10369,7 +10426,8 @@
      "unknown": 263
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_out_2.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.81
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_abf2_20261029c_flatboi.parquet",
@@ -10521,7 +10579,8 @@
      "unknown": 354
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_abf2_20261029c_flatboi.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.795
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_abf2_20261029c_flatboi_p28.parquet",
@@ -10673,7 +10732,8 @@
      "unknown": 161
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_abf2_20261029c_flatboi_p28.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.832
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen_prize_sheet/chen-20261119120000.parquet",
@@ -10841,7 +10901,8 @@
      "unknown": 731
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen_prize_sheet/chen-20261119120000.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.85
   },
   {
    "path": "3d/9.36um/PHerc0846B/pherc0846b_koenders/koenders-PHerc0846B-s20mm-b03-g08-t2-01-grow20261020153902-grow20261021205750.parquet",
@@ -10988,7 +11049,8 @@
      "unknown": 832
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846B/pherc0846b_koenders/koenders-PHerc0846B-s20mm-b03-g08-t2-01-grow20261020153902-grow20261021205750.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.776
   },
   {
    "path": "3d/8.64um/PHerc0009B/stos_pherc0009b/labels.parquet",
@@ -11152,7 +11214,8 @@
      "unknown": 230
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/stos_pherc0009b/labels.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 1.0
   },
   {
    "path": "3d/9.36um/PHerc0139/stos_pherc0139/labels.parquet",
@@ -11306,7 +11369,8 @@
      "unknown": 110398
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/stos_pherc0139/labels.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 1.0
   },
   {
    "path": "3d/9.36um/PHerc0500P2/stos_pherc0500p2/labels.parquet",
@@ -11454,7 +11518,8 @@
      "unknown": 3457
     },
     "sidecar": "geometry/3d/9.36um/PHerc0500P2/stos_pherc0500p2/labels.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 1.0
   },
   {
    "path": "3d/9.36um/PHerc0814/stos_pherc0814/labels.parquet",
@@ -11613,7 +11678,8 @@
      "unknown": 462
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/stos_pherc0814/labels.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 1.0
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/detail-grown-9b-native-20260922-interior-s001-r01-legacyuv20-v1.parquet",
@@ -11761,7 +11827,8 @@
      "unknown": 66
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/detail-grown-9b-native-20260922-interior-s001-r01-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.051
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-hr-20260923-wide025-boundary-down-r001-legacyuv20-v1.parquet",
@@ -11909,7 +11976,8 @@
      "unknown": 18
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-hr-20260923-wide025-boundary-down-r001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.119
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260921-s009-legacyuv20-v1.parquet",
@@ -12056,7 +12124,8 @@
      "unknown": 17
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260921-s009-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.886
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-30642-gap-s001-legacyuv20-v1.parquet",
@@ -12204,7 +12273,8 @@
      "unknown": 130
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-30642-gap-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.034
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-30642-lamina-s001-legacyuv20-v1.parquet",
@@ -12351,7 +12421,8 @@
      "unknown": 160
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-30642-lamina-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.033
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-interior-s001-legacyuv20-v1.parquet",
@@ -12498,7 +12569,8 @@
      "unknown": 68
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-interior-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.063
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-30642-lamina-s002-legacyuv20-v1.parquet",
@@ -12652,7 +12724,8 @@
      "unknown": 70
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-30642-lamina-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.021
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-30642-lamina-s003-legacyuv20-v1.parquet",
@@ -12805,7 +12878,8 @@
      "unknown": 40
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-30642-lamina-s003-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.06
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-32115-extension-s001-legacyuv20-v1.parquet",
@@ -12959,7 +13033,8 @@
      "unknown": 136
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-32115-extension-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.122
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b04-s001-legacyuv20-v1.parquet",
@@ -13107,7 +13182,8 @@
      "unknown": 53
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b04-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.982
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s001-legacyuv20-v1.parquet",
@@ -13255,7 +13331,8 @@
      "unknown": 54
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.022
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s006-legacyuv20-v1.parquet",
@@ -13403,7 +13480,8 @@
      "unknown": 56
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s006-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.831
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s007-legacyuv20-v1.parquet",
@@ -13551,7 +13629,8 @@
      "unknown": 27
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s007-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.145
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b08-s001-legacyuv20-v1.parquet",
@@ -13699,7 +13778,8 @@
      "unknown": 54
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b08-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.866
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-061027-p100-s002-legacyuv20-v1.parquet",
@@ -13847,7 +13927,8 @@
      "unknown": 33
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-061027-p100-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.067
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-084044-p50-s002-legacyuv20-v1.parquet",
@@ -13995,7 +14076,8 @@
      "unknown": 142
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-084044-p50-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.21
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-090842-p100-s001-legacyuv20-v1.parquet",
@@ -14142,7 +14224,8 @@
      "unknown": 11
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-090842-p100-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.657
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-093417-p100-f50-s002-legacyuv20-v1.parquet",
@@ -14290,7 +14373,8 @@
      "unknown": 259
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-093417-p100-f50-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.927
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-151259-p50-s004-legacyuv20-v1.parquet",
@@ -14438,7 +14522,8 @@
      "unknown": 48
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-151259-p50-s004-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.995
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-154139-p50-s012-legacyuv20-v1.parquet",
@@ -14585,7 +14670,8 @@
      "unknown": 75
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-154139-p50-s012-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.031
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-155708-p50-s007-legacyuv20-v1.parquet",
@@ -14733,7 +14819,8 @@
      "unknown": 45
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-155708-p50-s007-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.068
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-161014-p50-s002-legacyuv20-v1.parquet",
@@ -14881,7 +14968,8 @@
      "unknown": 17
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-161014-p50-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.146
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s002-legacyuv20-v1.parquet",
@@ -15029,7 +15117,8 @@
      "unknown": 18
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.092
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s003-legacyuv20-v1.parquet",
@@ -15176,7 +15265,8 @@
      "unknown": 8
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s003-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.824
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s005-legacyuv20-v1.parquet",
@@ -15323,7 +15413,8 @@
      "unknown": 58
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s005-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.14
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-164016-p50-s001-legacyuv20-v1.parquet",
@@ -15471,7 +15562,8 @@
      "unknown": 33
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-164016-p50-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.019
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-164016-p50-s003-legacyuv20-v1.parquet",
@@ -15618,7 +15710,8 @@
      "unknown": 19
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-164016-p50-s003-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.229
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-170020-p50-s006-legacyuv20-v1.parquet",
@@ -15766,7 +15859,8 @@
      "unknown": 45
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-170020-p50-s006-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.951
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s002-legacyuv20-v1.parquet",
@@ -15914,7 +16008,8 @@
      "unknown": 70
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.049
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s006-legacyuv20-v1.parquet",
@@ -16061,7 +16156,8 @@
      "unknown": 6
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s006-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.075
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s009-legacyuv20-v1.parquet",
@@ -16208,7 +16304,8 @@
      "unknown": 15
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s009-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.076
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s010-legacyuv20-v1.parquet",
@@ -16362,7 +16459,8 @@
      "unknown": 90
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s010-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.053
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s016-legacyuv20-v1.parquet",
@@ -16510,7 +16608,8 @@
      "unknown": 25
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s016-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.017
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-184401-p100-s001-legacyuv20-v1.parquet",
@@ -16669,7 +16768,8 @@
      "unknown": 168
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-184401-p100-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.025
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-193922-p100-f50-s003-legacyuv20-v1.parquet",
@@ -16817,7 +16917,8 @@
      "unknown": 19
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-193922-p100-f50-s003-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.314
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-203242-p100-f25-s002-legacyuv20-v1.parquet",
@@ -16964,7 +17065,8 @@
      "unknown": 26
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-203242-p100-f25-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.035
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-published-20250919130642-legacyuv20-v1.parquet",
@@ -17118,7 +17220,8 @@
      "unknown": 470
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-published-20250919130642-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.031
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-published-20250919131642-legacyuv20-v1.parquet",
@@ -17266,7 +17369,8 @@
      "unknown": 15
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-published-20250919131642-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.02
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919125754-approved-r000001.parquet",
@@ -17430,7 +17534,8 @@
      "unknown": 415
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919125754-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.078
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919131352-approved-r000002.parquet",
@@ -17594,7 +17699,8 @@
      "unknown": 457
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919131352-approved-r000002.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.01
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919132115-approved-r000001.parquet",
@@ -17748,7 +17854,8 @@
      "unknown": 258
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919132115-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.104
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-001-approved-r000002.parquet",
@@ -17902,7 +18009,8 @@
      "unknown": 59
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-001-approved-r000002.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.154
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-002-approved-r000004.parquet",
@@ -18056,7 +18164,8 @@
      "unknown": 234
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-002-approved-r000004.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.831
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-003-approved-r000007.parquet",
@@ -18210,7 +18319,8 @@
      "unknown": 120
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-003-approved-r000007.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.029
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-004-approved-r000004.parquet",
@@ -18358,7 +18468,8 @@
      "unknown": 86
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-004-approved-r000004.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.058
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-005-approved-r000007.parquet",
@@ -18512,7 +18623,8 @@
      "unknown": 81
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-005-approved-r000007.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.819
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-010-approved-r000006.parquet",
@@ -18666,7 +18778,8 @@
      "unknown": 121
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-010-approved-r000006.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.838
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-wide-20260908-024-approved-r000001.parquet",
@@ -18813,7 +18926,8 @@
      "unknown": 7
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-wide-20260908-024-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.73
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-wide-20260908-025-approved-r000001.parquet",
@@ -18961,7 +19075,8 @@
      "unknown": 128
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-wide-20260908-025-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 3.071
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w019.parquet",
@@ -19108,7 +19223,8 @@
      "unknown": 5
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w019.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.51
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w020.parquet",
@@ -19256,7 +19372,8 @@
      "unknown": 59
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w020.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.542
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w021.parquet",
@@ -19403,7 +19520,8 @@
      "unknown": 76
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w021.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.556
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w022.parquet",
@@ -19556,7 +19674,8 @@
      "unknown": 163
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w022.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.561
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w023.parquet",
@@ -19709,7 +19828,8 @@
      "unknown": 86
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w023.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.554
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w024.parquet",
@@ -19867,7 +19987,8 @@
      "unknown": 98
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w024.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.521
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w025.parquet",
@@ -20014,7 +20135,8 @@
      "unknown": 26
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w025.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.305
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w026.parquet",
@@ -20161,7 +20283,8 @@
      "unknown": 182
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w026.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.534
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w027.parquet",
@@ -20309,7 +20432,8 @@
      "unknown": 157
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w027.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.43
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w028.parquet",
@@ -20457,7 +20581,8 @@
      "unknown": 23
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w028.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.336
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w029.parquet",
@@ -20605,7 +20730,8 @@
      "unknown": 33
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w029.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.415
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w030.parquet",
@@ -20753,7 +20879,8 @@
      "unknown": 343
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w030.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.492
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w031.parquet",
@@ -20901,7 +21028,8 @@
      "unknown": 455
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w031.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.519
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w032.parquet",
@@ -21049,7 +21177,8 @@
      "unknown": 55
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w032.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.47
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w033.parquet",
@@ -21197,7 +21326,8 @@
      "unknown": 68
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w033.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.629
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w034.parquet",
@@ -21345,7 +21475,8 @@
      "unknown": 155
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w034.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.459
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w035.parquet",
@@ -21493,7 +21624,8 @@
      "unknown": 105
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w035.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.54
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w036.parquet",
@@ -21640,7 +21772,8 @@
      "unknown": 109
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w036.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.535
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w037.parquet",
@@ -21787,7 +21920,8 @@
      "unknown": 108
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w037.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.582
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w038.parquet",
@@ -21935,7 +22069,8 @@
      "unknown": 147
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w038.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.677
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w039.parquet",
@@ -22083,7 +22218,8 @@
      "unknown": 111
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w039.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.591
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w040.parquet",
@@ -22231,7 +22367,8 @@
      "unknown": 105
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w040.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.607
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w041.parquet",
@@ -22379,7 +22516,8 @@
      "unknown": 104
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w041.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.569
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w042.parquet",
@@ -22527,7 +22665,8 @@
      "unknown": 112
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w042.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.702
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w043.parquet",
@@ -22674,7 +22813,8 @@
      "unknown": 34
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w043.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.514
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w044.parquet",
@@ -22822,7 +22962,8 @@
      "unknown": 46
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w044.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.561
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w045.parquet",
@@ -22970,7 +23111,8 @@
      "unknown": 80
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w045.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.657
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w046.parquet",
@@ -23117,7 +23259,8 @@
      "unknown": 30
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w046.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.538
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w048.parquet",
@@ -23265,7 +23408,8 @@
      "unknown": 23
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w048.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.681
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w049.parquet",
@@ -23413,7 +23557,8 @@
      "unknown": 17
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w049.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.711
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w050.parquet",
@@ -23561,7 +23706,8 @@
      "unknown": 48
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w050.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.655
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w051.parquet",
@@ -23709,7 +23855,8 @@
      "unknown": 88
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w051.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.685
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w052.parquet",
@@ -23856,7 +24003,8 @@
      "unknown": 122
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w052.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.62
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w053.parquet",
@@ -24009,7 +24157,8 @@
      "unknown": 90
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w053.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.673
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w054.parquet",
@@ -24157,7 +24306,8 @@
      "unknown": 65
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w054.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.628
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w055.parquet",
@@ -24304,7 +24454,8 @@
      "unknown": 2
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w055.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.483
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w056.parquet",
@@ -24451,7 +24602,8 @@
      "unknown": 102
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w056.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.704
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w057.parquet",
@@ -24604,7 +24756,8 @@
      "unknown": 29
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w057.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.43
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w058.parquet",
@@ -24757,7 +24910,8 @@
      "unknown": 215
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w058.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.737
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w059.parquet",
@@ -24905,7 +25059,8 @@
      "unknown": 163
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w059.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.666
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w060.parquet",
@@ -25052,7 +25207,8 @@
      "unknown": 131
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w060.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.613
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w061.parquet",
@@ -25199,7 +25355,8 @@
      "unknown": 86
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w061.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.665
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w062.parquet",
@@ -25347,7 +25504,8 @@
      "unknown": 125
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w062.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.642
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w063.parquet",
@@ -25495,7 +25653,8 @@
      "unknown": 79
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w063.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.804
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w064.parquet",
@@ -25643,7 +25802,8 @@
      "unknown": 202
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w064.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.57
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w065.parquet",
@@ -25791,7 +25951,8 @@
      "unknown": 178
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w065.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.625
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w066.parquet",
@@ -25938,7 +26099,8 @@
      "unknown": 173
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w066.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.652
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w067.parquet",
@@ -26086,7 +26248,8 @@
      "unknown": 49
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w067.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.673
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w068.parquet",
@@ -26234,7 +26397,8 @@
      "unknown": 64
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w068.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.62
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w069.parquet",
@@ -26381,7 +26545,8 @@
      "unknown": 22
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w069.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.499
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w070.parquet",
@@ -26528,7 +26693,8 @@
      "unknown": 43
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w070.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.668
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w071.parquet",
@@ -26675,7 +26841,8 @@
      "unknown": 79
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w071.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.735
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w072.parquet",
@@ -26823,7 +26990,8 @@
      "unknown": 82
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w072.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.55
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w073.parquet",
@@ -26971,7 +27139,8 @@
      "unknown": 18
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w073.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.623
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w074.parquet",
@@ -27119,7 +27288,8 @@
      "unknown": 172
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w074.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.764
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w075.parquet",
@@ -27266,7 +27436,8 @@
      "unknown": 203
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w075.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.682
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w076.parquet",
@@ -27413,7 +27584,8 @@
      "unknown": 102
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w076.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.738
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-expanded-20250926051122-approved-r000001.parquet",
@@ -27566,7 +27738,8 @@
      "unknown": 423
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-expanded-20250926051122-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.804
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-expanded-20250928235953.parquet",
@@ -27719,7 +27892,8 @@
      "unknown": 98
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-expanded-20250928235953.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.814
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-reviewgrow-20260908-002-large-approved-r000003.parquet",
@@ -27867,7 +28041,8 @@
      "unknown": 6
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-reviewgrow-20260908-002-large-approved-r000003.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 1.771
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-004-approved-r000004.parquet",
@@ -28014,7 +28189,8 @@
      "unknown": 14
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-004-approved-r000004.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 1.807
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-014-approved-r000002.parquet",
@@ -28162,7 +28338,8 @@
      "unknown": 31
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-014-approved-r000002.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.084
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-028-approved-r000001.parquet",
@@ -28309,7 +28486,8 @@
      "unknown": 169
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-028-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 1.884
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-032-approved-r000001.parquet",
@@ -28456,7 +28634,8 @@
      "unknown": 30
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-032-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 1.784
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-035-approved-r000001.parquet",
@@ -28603,7 +28782,8 @@
      "unknown": 5
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-035-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 1.903
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w017.parquet",
@@ -28751,7 +28931,8 @@
      "unknown": 33
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w017.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.362
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w019.parquet",
@@ -28899,7 +29080,8 @@
      "unknown": 11
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w019.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.587
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w020.parquet",
@@ -29047,7 +29229,8 @@
      "unknown": 89
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w020.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.47
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w021.parquet",
@@ -29195,7 +29378,8 @@
      "unknown": 96
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w021.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.477
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w022.parquet",
@@ -29343,7 +29527,8 @@
      "unknown": 69
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w022.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.483
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w028.parquet",
@@ -29490,7 +29675,8 @@
      "unknown": 4
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w028.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.943
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w030.parquet",
@@ -29638,7 +29824,8 @@
      "unknown": 75
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w030.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.521
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w031.parquet",
@@ -29786,7 +29973,8 @@
      "unknown": 192
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w031.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.528
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w032.parquet",
@@ -29934,7 +30122,8 @@
      "unknown": 225
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w032.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.539
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w033.parquet",
@@ -30081,7 +30270,8 @@
      "unknown": 19
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w033.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.557
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w034.parquet",
@@ -30229,7 +30419,8 @@
      "unknown": 51
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w034.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.605
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w035.parquet",
@@ -30377,7 +30568,8 @@
      "unknown": 50
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w035.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.48
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w036.parquet",
@@ -30525,7 +30717,8 @@
      "unknown": 219
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w036.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.562
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w037.parquet",
@@ -30673,7 +30866,8 @@
      "unknown": 44
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w037.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.494
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w038.parquet",
@@ -30820,7 +31014,8 @@
      "unknown": 92
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w038.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.556
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w039.parquet",
@@ -30967,7 +31162,8 @@
      "unknown": 51
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w039.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.528
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w040.parquet",
@@ -31114,7 +31310,8 @@
      "unknown": 193
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w040.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.54
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w041.parquet",
@@ -31261,7 +31458,8 @@
      "unknown": 49
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w041.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.478
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w042.parquet",
@@ -31408,7 +31606,8 @@
      "unknown": 43
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w042.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.688
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w043.parquet",
@@ -31556,7 +31755,8 @@
      "unknown": 126
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w043.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.55
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w044.parquet",
@@ -31703,7 +31903,8 @@
      "unknown": 52
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w044.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.583
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w045.parquet",
@@ -31851,7 +32052,8 @@
      "unknown": 365
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w045.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.586
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w046.parquet",
@@ -31999,7 +32201,8 @@
      "unknown": 251
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w046.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.613
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w047.parquet",
@@ -32146,7 +32349,8 @@
      "unknown": 213
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w047.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.515
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w048.parquet",
@@ -32299,7 +32503,8 @@
      "unknown": 316
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w048.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.593
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w049.parquet",
@@ -32453,7 +32658,8 @@
      "unknown": 98
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w049.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.606
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w050.parquet",
@@ -32611,7 +32817,8 @@
      "unknown": 140
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w050.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.609
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w051.parquet",
@@ -32759,7 +32966,8 @@
      "unknown": 388
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w051.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.624
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w052.parquet",
@@ -32907,7 +33115,8 @@
      "unknown": 255
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w052.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.583
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w053.parquet",
@@ -33054,7 +33263,8 @@
      "unknown": 133
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w053.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.627
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w054.parquet",
@@ -33202,7 +33412,8 @@
      "unknown": 186
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w054.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.644
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w055.parquet",
@@ -33361,7 +33572,8 @@
      "unknown": 180
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w055.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.588
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w056.parquet",
@@ -33520,7 +33732,8 @@
      "unknown": 42
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w056.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.59
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w057.parquet",
@@ -33668,7 +33881,8 @@
      "unknown": 73
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w057.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.506
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w058.parquet",
@@ -33816,7 +34030,8 @@
      "unknown": 149
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w058.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.58
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w059.parquet",
@@ -33963,7 +34178,8 @@
      "unknown": 222
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w059.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.621
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w060.parquet",
@@ -34111,7 +34327,8 @@
      "unknown": 149
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w060.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.57
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w061.parquet",
@@ -34259,7 +34476,8 @@
      "unknown": 129
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w061.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.562
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w062.parquet",
@@ -34406,7 +34624,8 @@
      "unknown": 156
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w062.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.597
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w063.parquet",
@@ -34553,7 +34772,8 @@
      "unknown": 83
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w063.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.739
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w064.parquet",
@@ -34701,7 +34921,8 @@
      "unknown": 143
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w064.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.757
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w065.parquet",
@@ -34848,7 +35069,8 @@
      "unknown": 66
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w065.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.62
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w066.parquet",
@@ -34996,7 +35218,8 @@
      "unknown": 179
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w066.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.635
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w067.parquet",
@@ -35144,7 +35367,8 @@
      "unknown": 89
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w067.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.596
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w068.parquet",
@@ -35291,7 +35515,8 @@
      "unknown": 186
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w068.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.74
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w069.parquet",
@@ -35438,7 +35663,8 @@
      "unknown": 43
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w069.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.662
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w070.parquet",
@@ -35586,7 +35812,8 @@
      "unknown": 44
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w070.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.644
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w071.parquet",
@@ -35733,7 +35960,8 @@
      "unknown": 178
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w071.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.78
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w072.parquet",
@@ -35881,7 +36109,8 @@
      "unknown": 151
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w072.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.667
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w073.parquet",
@@ -36028,7 +36257,8 @@
      "unknown": 218
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w073.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.677
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w074.parquet",
@@ -36175,7 +36405,8 @@
      "unknown": 225
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w074.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.699
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w075.parquet",
@@ -36323,7 +36554,8 @@
      "unknown": 140
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w075.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.658
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w076.parquet",
@@ -36471,7 +36703,8 @@
      "unknown": 175
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w076.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.71
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w077.parquet",
@@ -36618,7 +36851,8 @@
      "unknown": 129
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w077.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.737
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w078.parquet",
@@ -36765,7 +36999,8 @@
      "unknown": 26
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w078.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.715
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-grown-a-approved-r000002.parquet",
@@ -36923,7 +37158,8 @@
      "unknown": 74
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-grown-a-approved-r000002.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.69
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-grown-b-approved-r000001.parquet",
@@ -37082,7 +37318,8 @@
      "unknown": 327
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-grown-b-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.723
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-05-approved-r000002.parquet",
@@ -37230,7 +37467,8 @@
      "unknown": 31
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-05-approved-r000002.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.802
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-08-approved-r000004.parquet",
@@ -37377,7 +37615,8 @@
      "unknown": 148
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-08-approved-r000004.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.58
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-10.parquet",
@@ -37524,7 +37763,8 @@
      "unknown": 46
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-10.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.808
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-11.parquet",
@@ -37672,7 +37912,8 @@
      "unknown": 148
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-11.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.897
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-w00.parquet",
@@ -37830,7 +38071,8 @@
      "unknown": 52
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-w00.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.803
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-030-approved-r000006.parquet",
@@ -37977,7 +38219,8 @@
      "unknown": 45
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-030-approved-r000006.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.973
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-050-approved-r000002.parquet",
@@ -38125,7 +38368,8 @@
      "unknown": 23
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-050-approved-r000002.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.966
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-113-approved-r000001.parquet",
@@ -38272,7 +38516,8 @@
      "unknown": 204
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-113-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.741
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-026-approved-r000001.parquet",
@@ -38420,7 +38665,8 @@
      "unknown": 5
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-026-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.752
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-040-approved-r000001.parquet",
@@ -38567,7 +38813,8 @@
      "unknown": 31
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-040-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.754
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-120-approved-r000001.parquet",
@@ -38715,7 +38962,8 @@
      "unknown": 22
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-120-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.71
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-138-approved-r000001.parquet",
@@ -38863,7 +39111,8 @@
      "unknown": 65
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-138-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.696
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-160-approved-r000001.parquet",
@@ -39011,7 +39260,8 @@
      "unknown": 59
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-160-approved-r000001.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.885
   },
   {
    "path": "3d/9.36um/PHerc0358/tschudi_pherc0358_h87/tschudi-0358-H87.parquet",
@@ -39033,13 +39283,13 @@
     "no_ink": 186
    },
    "zone": "tschudi_pherc0358_h87",
-   "written_side": -1,
+   "written_side": 1,
    "written_side_detail": {
-    "basis": "measured; the source does not state it",
+    "basis": "the zone's author settled on CT cuts (2026-11-18) that the ink of sheet A lies on the face looking outward, the floor of the gap between two sheets, and traced the zone on that face; the CT profile along the normal shows papyrus on -normal and air on +normal; three ink models read it air -> face -> papyrus. The axis measure gives the inward face (-1)",
     "inward_share": 0.028,
     "toward_axis_share": 0.009,
     "measured": -1,
-    "source_states": null,
+    "source_states": 1,
     "points": 7683,
     "toward_axis_voters": 0.92,
     "axis_basis": null,
@@ -39047,7 +39297,8 @@
      "points_with_local_side": 0.909,
      "local_plus": 0.023,
      "local_minus": 0.886
-    }
+    },
+    "author_settled_on_ct": true
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0358/tschudi_pherc0358_h87/tschudi-0358-H87.side.parquet",
    "ink_depth_on_written_side": null,
@@ -39122,43 +39373,44 @@
     },
     "scan_key": "PHerc0358/volumes/20250821151737-9.362um-1.2m-113keV-masked.zarr/0",
     "voxel_um": 9.362,
-    "surface_to_written_face_median_vx": 4.18193507194519,
-    "share_over_3vx": 0.7872395833333333,
+    "surface_to_written_face_median_vx": -0.015446294099092484,
+    "share_over_3vx": 0.1987763603228326,
     "points": 7683,
     "packing_points": {
      "ink": {
-      "undecided": 1872,
-      "air": 183,
-      "packed": 2
+      "undecided": 1771,
+      "air": 285,
+      "packed": 1
      },
      "blank": {
-      "undecided": 4942,
-      "air": 676,
-      "packed": 8
+      "undecided": 4762,
+      "air": 831,
+      "packed": 33
      }
     },
     "packing_rows": {
-     "undecided": 257,
-     "air": 3,
+     "undecided": 252,
+     "air": 8,
      "packed": 0
     },
     "ink_rows_without_normals": 0,
     "thickness_limit_vx": 7.47,
-    "written_face_seen": 0.9996095275283092,
-    "steady": 0.676818950930626,
+    "written_face_seen": 0.9998698425094364,
+    "steady": 0.745021475985943,
     "annotated_sheet": 0.9958349603019654,
     "every_point": true,
     "face_measured": {
-     "ink": 0.5221,
-     "blank": 0.6497
+     "ink": 0.5955,
+     "blank": 0.7695
     },
     "packed_behind_ink": {
-     "air": 1364,
-     "packed": 675,
-     "unknown": 18
+     "air": 1222,
+     "packed": 666,
+     "unknown": 169
     },
     "sidecar": "geometry/3d/9.36um/PHerc0358/tschudi_pherc0358_h87/tschudi-0358-H87.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.804
   },
   {
    "path": "3d/9.36um/PHerc0358/tschudi_pherc0358_h91/tschudi-0358-H91.parquet",
@@ -39180,13 +39432,13 @@
     "no_ink": 284
    },
    "zone": "tschudi_pherc0358_h91",
-   "written_side": -1,
+   "written_side": 1,
    "written_side_detail": {
-    "basis": "measured; the source does not state it",
+    "basis": "the zone's author settled on CT cuts (2026-11-18) that the ink of sheet A lies on the face looking outward, the floor of the gap between two sheets, and traced the zone on that face; the CT profile along the normal shows papyrus on -normal and air on +normal; three ink models read it air -> face -> papyrus. The axis measure gives the inward face (-1)",
     "inward_share": 0.049,
     "toward_axis_share": 0.028,
     "measured": -1,
-    "source_states": null,
+    "source_states": 1,
     "points": 9984,
     "toward_axis_voters": 0.863,
     "axis_basis": null,
@@ -39194,10 +39446,11 @@
      "points_with_local_side": 0.829,
      "local_plus": 0.029,
      "local_minus": 0.8
-    }
+    },
+    "author_settled_on_ct": true
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0358/tschudi_pherc0358_h91/tschudi-0358-H91.side.parquet",
-   "ink_depth_on_written_side": false,
+   "ink_depth_on_written_side": true,
    "sheet_geometry": {
     "points_measured": 926,
     "points_with_normals": 9984,
@@ -39270,43 +39523,44 @@
     },
     "scan_key": "PHerc0358/volumes/20250821151737-9.362um-1.2m-113keV-masked.zarr/0",
     "voxel_um": 9.362,
-    "surface_to_written_face_median_vx": 4.363487243652344,
-    "share_over_3vx": 0.7432133521013473,
+    "surface_to_written_face_median_vx": -0.19153466820716858,
+    "share_over_3vx": 0.16547989168588909,
     "points": 9984,
     "packing_points": {
      "ink": {
-      "undecided": 3017,
-      "air": 532,
-      "packed": 44
+      "undecided": 2467,
+      "air": 1122,
+      "packed": 4
      },
      "blank": {
-      "undecided": 5805,
-      "air": 497,
-      "packed": 89
+      "undecided": 5241,
+      "air": 1143,
+      "packed": 7
      }
     },
     "packing_rows": {
-     "undecided": 461,
-     "air": 7,
+     "undecided": 452,
+     "air": 16,
      "packed": 0
     },
     "ink_rows_without_normals": 0,
     "thickness_limit_vx": 7.24,
-    "written_face_seen": 0.9961939102564102,
-    "steady": 0.5689102564102564,
+    "written_face_seen": 0.9986979166666666,
+    "steady": 0.742988782051282,
     "annotated_sheet": 0.9902844551282052,
     "every_point": true,
     "face_measured": {
-     "ink": 0.5995,
-     "blank": 0.5711
+     "ink": 0.7128,
+     "blank": 0.6827
     },
     "packed_behind_ink": {
-     "air": 1691,
-     "packed": 409,
-     "unknown": 1493
+     "air": 2089,
+     "packed": 1359,
+     "unknown": 145
     },
     "sidecar": "geometry/3d/9.36um/PHerc0358/tschudi_pherc0358_h91/tschudi-0358-H91.geometry.parquet"
-   }
+   },
+   "ink_point_spacing_vx": 2.782
   }
  ],
  "inventory": [

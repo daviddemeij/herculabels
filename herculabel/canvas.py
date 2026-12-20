@@ -47,7 +47,7 @@ def load_tifxyz(folder) -> Surface:
     if len({p.shape for p in planes}) != 1 or planes[0].ndim != 2:
         raise ValueError(f"{folder}: z.tif, y.tif, x.tif must be three 2D grids of one shape")
     zyx = np.stack(planes, -1)
-    valid = np.all(np.isfinite(zyx), -1) & np.all(zyx >= 0, -1)
+    valid = np.all(np.isfinite(zyx), -1) & np.all(zyx >= 0, -1) & np.any(zyx != 0, -1)   # 0, 0, 0: a hole for some writers
     return Surface(zyx=zyx, valid=valid, scale=sy)
 
 
@@ -204,7 +204,7 @@ def skeleton(ink: np.ndarray, min_spur_px: int = 27) -> np.ndarray:
 def fill_pinholes(ink: np.ndarray, max_width_px: float):
     """(paint with its pinholes filled, number of holes filled). A hole of the paint narrower than `max_width_px` is
     paint: a brush leaves such holes in the thick end of a stroke (the serif), and the axis, the middle between the
-    edges, would go round them (PI, 2026-12-07, on PHerc. 1447: « ce ne sont pas des ronds mais […] l'empattement »).
+    edges, would go round them (the library's author, 2026-12-07, on PHerc. 1447: « ce ne sont pas des ronds mais […] l'empattement »).
     The width of a hole is that of the largest disc it holds. Wider holes, the insides of letters, are kept."""
     ink = np.asarray(ink, bool)
     if max_width_px <= 0 or not ink.any():
@@ -224,7 +224,7 @@ def prune_square_ends(skel: np.ndarray, half_width: np.ndarray, factor: float = 
     middle between the edges splits toward the two corners: a line ending in a fork. A fork is removed, and the line
     stops at it, when its two branches both end freely, are both shorter than `factor` times the width of the paint
     at the fork, open by less than 120 degrees, and (cut_edge) the straight segment between their two ends runs
-    along the edge of the paint (CUT_EDGE_DEPTH, CUT_EDGE_OUT): that segment is the cut. The pen never went to those corners (PI, 2026-12-07, on PHerc.
+    along the edge of the paint (CUT_EDGE_DEPTH, CUT_EDGE_OUT): that segment is the cut. The pen never went to those corners (the library's author, 2026-12-07, on PHerc.
     0139). half_width: distance of each paint pixel to the edge of the paint. Without the last condition the rule
     took the two short arms of real letters, which are parted by blank papyrus (Gemini's audit, channel 066: 19 of
     the 23 forks removed in the first build). One pass on the skeleton as given."""
@@ -358,7 +358,53 @@ def trace_skeleton(skel: np.ndarray) -> List[np.ndarray]:
         if len(path) > 2 and max(abs(path[-1][0] - start[0]), abs(path[-1][1] - start[1])) <= 1:
             path.append(start)
         paths.append(np.array(path, np.float64))
-    return paths
+    return _without_redundant_pairs(paths, node)
+
+
+def _without_redundant_pairs(paths: List[np.ndarray], node: np.ndarray) -> List[np.ndarray]:
+    """No 2-point polyline between two touching node pixels. In a cluster of junction pixels every branch already ends
+    on the cluster: a pair whose both pixels lie on another polyline is dropped; a pixel only pairs reach is appended to
+    the end of a branch that touches it (a hook of one pixel inside the stroke), then its pair is dropped. A pair stays
+    only where no branch touches its pixel. Every skeleton pixel stays on a polyline."""
+    def is_pair(a):
+        return len(a) == 2 and all(node[int(y), int(x)] for y, x in a)
+
+    paths = [np.asarray(a, np.float64) for a in paths]
+    count = {}
+    for a in paths:
+        for e in {(int(y), int(x)) for y, x in a}:
+            count[e] = count.get(e, 0) + 1
+    alive = [True] * len(paths)
+    for k, a in enumerate(paths):                     # pairs the branches already cover
+        ends = [(int(y), int(x)) for y, x in a]
+        if is_pair(a) and all(count[e] > 1 for e in ends):
+            for e in ends:
+                count[e] -= 1
+            alive[k] = False
+    for k, a in enumerate(paths):                     # a pixel only pairs reach goes to a touching branch end
+        if not alive[k] or not is_pair(a):
+            continue
+        ends = [(int(y), int(x)) for y, x in a]
+        lone = [e for e in ends if count[e] == 1]
+        moved = []
+        for e in lone:
+            for m, b in enumerate(paths):
+                if m == k or not alive[m] or is_pair(b):
+                    continue
+                for at in (0, -1):
+                    y, x = int(b[at][0]), int(b[at][1])
+                    if max(abs(y - e[0]), abs(x - e[1])) == 1:
+                        px = np.array([e], np.float64)
+                        paths[m] = np.vstack([px, b]) if at == 0 else np.vstack([b, px])
+                        moved.append(e)
+                        break
+                if moved and moved[-1] == e:
+                    break
+        if len(moved) == len(lone):
+            for e in ends:
+                count[e] += (1 if e in moved else 0) - 1
+            alive[k] = False
+    return [a for a, ok in zip(paths, alive) if ok]
 
 
 def stroke_axes(ink: np.ndarray, min_spur_px: int = 27) -> List[np.ndarray]:

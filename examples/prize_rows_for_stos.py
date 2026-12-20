@@ -19,7 +19,8 @@ scroll, out = sys.argv[1], sys.argv[2]
 cat = catalogue.load()                                       # the copy shipped with the package
 folder = "8.64um" if cat["volumes"][scroll]["um"] < 9 else "9.36um"
 root = snapshot_download("Dreamskid/herculabels", repo_type="dataset",
-                         allow_patterns=["catalogue.json", f"3d/{folder}/{scroll}/**"])
+                         allow_patterns=["catalogue.json", "versions.json", f"3d/{folder}/{scroll}/**",
+                                         f"geometry/3d/{folder}/{scroll}/**"])
 
 # Your choices, not the library's: here every row allowed for the prize, without the zones someone holds out of their
 # training or the organisers' validation parts, and without files lying on those held-out zones' papyrus.
@@ -29,6 +30,7 @@ print(rows.num_rows, "rows by category:", dict(Counter(rows.column("category").t
 query.to_stos(rows, out)
 print("written", out)
 
-# Each row also carries normals_zyx (unit normal of the surface the annotation was drawn on, per point) and
-# ink_depth_vx (the depth where the ink shows on the CT along that normal, null when no plane stands out): use them to
-# place the ink in depth or to build off-face negatives, after looking at the canvas's picture on the viewer.
+# Each row also carries normals_zyx (unit normal of the surface the annotation was drawn on, per point). The written
+# face, where the ink lies, is read once per stroke on the CT: join it with query.with_geometry(root, rows) and place
+# a point at points_zyx + face_offset * normals_zyx (face_offset is 0, the trace, where face_basis is 0). ink_depth_vx
+# is a different measure (where the ink's grey differs most from the blank), not where to put the ink.

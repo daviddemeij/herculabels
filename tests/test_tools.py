@@ -83,3 +83,16 @@ class Picture(unittest.TestCase):
 class CatalogueCommand(unittest.TestCase):
     def test_check_catalogue_exit_code(self):
         self.assertEqual(N.main(["--check-catalogue"]), 0)
+
+
+class TifxyzHoles(unittest.TestCase):
+    """Some tifxyz writers mark a hole with 0, 0, 0 rather than -1: never a papyrus point (audit of 2026-12-20)."""
+
+    def test_zero_and_negative_are_holes(self):
+        import tifffile
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            for name in ("z.tif", "y.tif", "x.tif"):
+                tifffile.imwrite(d / name, np.array([[5.0, 0.0, -1.0]], np.float32))
+            (d / "meta.json").write_text(json.dumps({"scale": [1, 1]}))
+            self.assertEqual(V.load_tifxyz(d).valid.tolist(), [[True, False, False]])

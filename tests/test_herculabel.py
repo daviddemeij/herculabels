@@ -146,7 +146,7 @@ class Query(unittest.TestCase):
 
 class OnePerPlace(unittest.TestCase):
     """The same papyrus annotated by several sources: keep one annotation per place, the preferred source first
-    (PI 2026-12-19)."""
+    (the library's author, 2026-12-19)."""
 
     def table(self):
         return R.from_rows(CAT, [row("PHercB", "zb", 5.0, sid="b1"), row("PHercB", "zc", 6.0, sid="c1"),
@@ -164,8 +164,21 @@ class OnePerPlace(unittest.TestCase):
         self.assertIn("a1", ids)                         # another scroll is never compared
 
     def test_far_rows_all_kept(self):
-        t = Q.one_per_place(self.table(), near_vx=0.5)
+        t = Q.one_per_place(self.table(), across_vx=0.5)
         self.assertEqual(t.num_rows, 4)
+
+    def test_the_next_sheet_is_another_place(self):
+        """Sheets lie 5-6 voxels apart: a row 5.5 voxels along the normal is on the neighbouring sheet, kept."""
+        t = R.from_rows(CAT, [row("PHercB", "zb", 5.0, sid="b1"), row("PHercB", "zc", 10.5, sid="c1")])
+        self.assertEqual(Q.one_per_place(t, prefer=["zb"]).num_rows, 2)
+
+    def test_a_sparse_kept_grid_still_covers_its_sheet(self):
+        """A source whose blank lines lie 27 voxels apart still holds the papyrus between them."""
+        kept = [dict(row("PHercB", "zb", 5.0, sid=f"b{y}"), points_zyx=[[5.0, float(y), float(x)] for x in range(1, 31, 3)],
+                     normals_zyx=[[1.0, 0.0, 0.0]] * 10) for y in (0, 27)]   # a point every 3 voxels, as converted
+        mid = dict(row("PHercB", "zc", 5.0, sid="c1"), points_zyx=[[5.0, 13.0, 5.0], [5.0, 13.0, 20.0]])
+        t = Q.one_per_place(R.from_rows(CAT, kept + [mid]), prefer=["zb"])
+        self.assertEqual(sorted(t.column("scribble_id").to_pylist()), ["b0", "b27"])
 
     def test_through_load(self):
         t = Q.load(self.root_with_two(), one_per_place=True, prefer=["zb"])

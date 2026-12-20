@@ -1,14 +1,14 @@
 [project]
 name = "herculabel"
-version = "2026.12.20"
+version = "2026.12.20.1"
 description = "Every published Herculaneum ink annotation on the 8.64 / 9.36 um prize scans, in one row format"
 requires-python = ">=3.9"
-dependencies = ["numpy", "pyarrow"]
+dependencies = ["numpy", "pyarrow", "scipy"]
 license = {text = "MIT"}
 
 [project.optional-dependencies]
 download = ["huggingface_hub"]
-tools = ["scipy", "scikit-image", "tifffile", "pillow"]
+tools = ["scikit-image", "tifffile", "pillow"]
 
 [tool.setuptools]
 packages = ["herculabel"]

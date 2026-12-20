@@ -1,10 +1,10 @@
 """Versions of each annotation.
 
 An annotation is one source canvas or file: its rows (`3d/...parquet`), its 2D canvas folder when it has one, and the
-measures attached to it (sheet geometry, packing, written side, reviews). Its id never changes: the file's stem (the
+measures attached to it (sheet geometry, packing, written side). Its id never changes: the file's stem (the
 canvas name), or the zone id where several files share a stem (the team's `labels.parquet`). Its version goes up by
 one whenever anything about it changes: the author's drawing (`drawing`), a new measure of its geometry (`geometry`), a
-reviewer's verdicts (`review`), a corrected statement of where it comes from (`provenance`: category, authors). Nothing is deleted: a file replaced by a new version moves to
+corrected statement of where it comes from (`provenance`: category, authors). Nothing is deleted: a file replaced by a new version moves to
 `versions/<id>/v<n>/<its path>` and the old version's entry points there, so every version stays readable.
 
 `versions.json` at the data root holds, per annotation, every version with its date, author of the change, the
@@ -21,9 +21,8 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 FORMAT = "herculabels versions 1"
-CHANGES = ("initial", "drawing", "geometry", "review", "provenance")
-CANVAS_MASKS = ("ink.png", "vouched.png")   # the files of a 2D canvas checked one by one (the pieces come from ink.png)
-APPEND_ONLY = ("reviews",)        # roles whose file only grows: older versions read the lines up to their number
+CHANGES = ("initial", "drawing", "geometry", "provenance")
+CANVAS_MASKS = ("ink.png", "vouched.png")   # the files of a 2D canvas checked one by one
 
 
 def ids(cat: dict) -> Dict[str, str]:
@@ -97,16 +96,27 @@ def save(root, vs: dict) -> Path:
 
 
 def load(root) -> dict:
-    """versions.json of the data root; without one, version 1 of every annotation, as the catalogue lists it."""
+    """versions.json of the data root; without one, version 1 of every annotation, as the catalogue lists it, with the
+    geometry and packing sidecars found on disk beside it (geometry/<rows path>.geometry.parquet)."""
     root = Path(root)
     p = root / "versions.json"
     if p.exists():
         return json.loads(p.read_text())
     cat = json.loads((root / "catalogue.json").read_text())
+    aid_of = ids(cat)
+
+    def files_on_disk(path: str) -> dict:
+        out = {"rows": {"path": path, "sha256": None}}
+        for role in ("geometry", "packing"):
+            side = f"geometry/{path[:-len('.parquet')]}.{role}.parquet"
+            if (root / side).exists():
+                out[role] = {"path": side, "sha256": None}
+        return out
+
     return {"format": FORMAT, "geometry_versions": {}, "annotations": {
-        aid: {"zone": f["zone"], "versions": [{"version": 1, "changes": ["initial"], "geometry_version": None,
-                                                "files": {"rows": {"path": f["path"], "sha256": None}}}]}
-        for f in cat["files"] for aid in [ids(cat)[f["path"]]]}}
+        aid_of[f["path"]]: {"zone": f["zone"], "versions": [{"version": 1, "changes": ["initial"],
+                                                            "geometry_version": None, "files": files_on_disk(f["path"])}]}
+        for f in cat["files"]}}
 
 
 def latest(vs: dict, aid: str) -> int:
@@ -126,29 +136,18 @@ def entry(vs: dict, aid: str, version: Optional[int] = None) -> dict:
     raise KeyError(f"annotation {aid!r} has no version {version} (latest {vv[-1]['version']})")
 
 
-def same_points(a: Path, b: Path) -> bool:
-    """The two row files hold the same points, row by row, in the same order (only other columns may differ)."""
-    import pyarrow.parquet as pq
-    pa_, pb = (pq.read_table(x, columns=["points_zyx"]).column("points_zyx") for x in (a, b))
-    return len(pa_) == len(pb) and pa_.equals(pb)
-
-
 def bump(root, vs: dict, aid: str, change: str, by: str, date: str, commit: str, note: str = "",
          replace: Optional[Dict[str, Path]] = None, add: Optional[Dict[str, str]] = None,
          geometry_version: Optional[int] = None) -> int:
     """A new version of `aid`. replace: role -> a file (or folder) holding the new content; the current one moves to
     versions/<aid>/v<n>/ and the new content takes its place. add: role -> a path at the data root already written
-    (a new measure, a review layer). Returns the new version number; versions.json is saved."""
+    (a new measure). Returns the new version number; versions.json is saved."""
     if change not in CHANGES[1:]:
         raise ValueError(f"change {change!r}: one of {CHANGES[1:]}")
     root = Path(root)
     replace = {k: Path(v) for k, v in (replace or {}).items()}
     old = entry(vs, aid)
     n = old["version"]
-    if "rows" in replace and "pieces" in old["files"] and "pieces" not in replace:
-        if change != "provenance" or not same_points(root / old["files"]["rows"]["path"], replace["rows"]):
-            raise ValueError(f"{aid}: new rows need new review pieces (the pieces sidecar maps points of the old rows); "
-                             "a provenance change keeps them only when every point stays where it was")
     missing = [r for r in replace if r not in old["files"]]
     if missing:
         raise ValueError(f"{aid}: nothing to replace for {missing}; give new roles in `add`")
@@ -169,7 +168,7 @@ def bump(root, vs: dict, aid: str, change: str, by: str, date: str, commit: str,
     for role, rel in (add or {}).items():
         if not (root / rel).exists():
             raise FileNotFoundError(root / rel)
-        files[role] = {"path": rel, "sha256": None if role in APPEND_ONLY else sha256(root / rel)}
+        files[role] = {"path": rel, "sha256": sha256(root / rel)}
     vs["annotations"][aid]["versions"].append({
         "version": n + 1, "date": date, "by": by, "commit": commit, "changes": [change], "note": note,
         "geometry_version": old.get("geometry_version") if geometry_version is None else geometry_version,
