@@ -459,6 +459,13 @@ query.letters(root, published_boxes_only=True)                    # boxes drawn 
 A box shows where the letter is read; it is not a stroke label. The ink under it is the canvas's own (`2d/`, `3d/`):
 on PHerc. 0343 the hand strokes do not draw γ and ι, and the note of each such row says so.
 
+The viewer shows each letter three ways: the CT at the written face, the library's ink over it, and the author's own
+ink map, a picture only (no label is read from it): the map the letter was read on where the source publishes it
+(PHerc. 0211, 0846B, 0358, and David de Meij's PHerc. 0306B canvases); on Warner-Bodill's PHerc. 0306B their « TRACE v3B x A » product map; on PHerc. 0343 the
+four-model ensemble of Erwin Nieuwlaar's figure, recovered from its overlay; on PHerc. 0846A the Chens' product
+composite of four models, published on their sheet PRIZESHEET_11_16 and carried through 3D onto the labelled sheet
+PRIZESHEET_11_19.
+
 ## Versions
 
 Every annotation (one source canvas or file) keeps a fixed id, its canvas name (the stem of its `3d/` file; the zone id
