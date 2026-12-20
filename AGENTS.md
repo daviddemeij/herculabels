@@ -28,6 +28,7 @@
   Seen = validated by eye (on a reading, or on the drawn shape where none is stored: see each line's `reading`).
 - Never treat `halo` (unlabelled) as a negative.
 - `prize_3d` is computed from the catalogue; recompute with `herculabel.records.with_prize_flags` after editing zones.
+- 3D prize in 2D: `prize_3d.png` on each canvas of a Grand Prize scroll; take paint only where it is white.
 - Contributions: a 2D canvas -> rows with `herculabel.canvas.convert_canvas(ink, vouched, surface_folder, catalogue,
   scroll, canvas, zone, category)`, pictures with `python -m herculabel.picture`; `herculabel.contribute.prepare(
   catalogue, rows)` and `herculabel.catalogue.catalogue_problems(catalogue)` must return no problems.

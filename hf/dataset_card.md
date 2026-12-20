@@ -13,13 +13,16 @@ size_categories:
 
 # HercuLabels
 
+<!-- RELEASE --><!-- /RELEASE -->
+
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D.
 
 - `3d/<series>/<scroll>/<zone>/<canvas>.parquet`: one row per polyline, in level-0 voxels of the native scan. The
   columns are those of the stos labels plus `volume`, `normals_zyx`, `canvas`, `category`, `zone`, `prize_3d`,
   `prize_3d_reason` and `ink_depth_vx`. A `manifest.json` per zone gives provenance and counts.
 - `2d/<series>/<scroll>/<zone>/<canvas>/`: the canvas masks (`ink`, `vouched`, `untaught_wide`, taught points,
-  `assumed` where relevant), the tifxyz surface, and `record.json` with the measured pixel size and the 2D ↔ 3D check.
+  `assumed` where relevant; on a Grand Prize scroll `prize_3d.png`, the pixels a 3D-prize selection may take), the
+  tifxyz surface, and `record.json` with the measured pixel size and the 2D ↔ 3D check.
 - `pictures/<zone>/<canvas>/`: the CT under every annotated zone (depth stack, ink and blank layers, scan cut, depth
   profile), read by the viewer.
 - `geometry/<series>/<scroll>/<zone>/<canvas>.geometry.parquet`: per point, keyed by `row` and `point`, the written
@@ -72,7 +75,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 
 The zones of each scroll, with their categories, licences and who holds them out: the README of the code repository.
 
-Code, format, the rules behind `prize_3d`, and a usage example: https://github.com/dreamskid/herculabel
+Code, format, the rules behind `prize_3d`, and a usage example: https://github.com/dreamskid/herculabels
 
 ## Load
 

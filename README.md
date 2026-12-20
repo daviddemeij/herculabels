@@ -1,5 +1,7 @@
 # HercuLabels
 
+**Version 2026.12.20.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions and reviews](#versions-and-reviews)).
+
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
 The annotations come from the First Letters winners, the organisers' label sets, the Studio training data and
@@ -169,7 +171,7 @@ Published annotations not converted yet, with links:
 | :--- | :--- |
 | `scroll`, `scribble_id`, `label`, `grown`, `parent_id`, `points_zyx` | as in stos; `points_zyx` in level-0 voxels |
 | `volume` | the native scan the points are in (bucket volume id) |
-| `normals_zyx` | the unit normal of the annotated surface at each point; empty for scribbles drawn in a volume (`stos_*`) and for labels published as points without a surface (`jonathan8520_*`). A row holds either no normal or exactly one per point: the build refuses any other row, and the catalogue gives `rows_with_normals` per file |
+| `normals_zyx` | the unit normal of the annotated surface at each point, from the surface the annotation was drawn on or, for scribbles drawn in a volume (`stos_*`) and labels published as points (`jonathan8520_*`), measured on the CT; empty on the few rows of those six files where no normal could be measured. A row holds either no normal or exactly one per point: the build refuses any other row. The catalogue gives `has_normals` (some rows have normals) and `rows_with_normals` per file |
 | `canvas` | the surface the annotator drew on (for 3D scribbles: the volume they were drawn in) |
 | `category` | the kind of evidence (table below) |
 | `zone` | one source on one scroll (catalogue entry) |
@@ -208,7 +210,16 @@ A row is allowed (`prize_3d = true`) when both of these hold:
   of them (PS48, an organisers' prediction) are not published. `query.load(..., documented_only=True)` keeps only the
   documented zones.
 
-A row that is not allowed stays in the library, with the reason. The prize rules are on
+A row that is not allowed stays in the library, with the reason, and is public; `load(..., prize_3d=True)` never
+returns it. On PHerc. 0358, for example, the parts of three annotations that reach the reserved third stay readable
+but out of every 3D-prize selection. A row is one stroke: a stroke that crosses the guard is left out whole.
+
+On the 2D shelf, each canvas of a Grand Prize scroll carries `prize_3d.png`: white where the surface under the pixel
+lies below the guard at every surrounding grid point and the zone's model is cleared. A 2D selection for the 3D prize
+takes the paint inside that mask only. In the viewer, the 3D prize filter offers "every row", "in part" (some rows
+reach the reserved third) and "not".
+
+The prize rules are on
 [scrollprize.org/prizes](https://scrollprize.org/prizes). Read them yourself: the flag records the evidence found,
 not a ruling.
 
@@ -254,7 +265,7 @@ used and the basis says so. The side is never set per source:
 the meshes of a single source can face either way.
 
 **Per point** (`written_side/<path>.side.parquet`, one row per row of the file, in the same order, with its
-`scribble_id`): `exit_vote` gives the exit-distance vote of each point (+1, −1, or 0 when it does not vote), and
+`scribble_id`; empty lists on a row without normals): `exit_vote` gives the exit-distance vote of each point (+1, −1, or 0 when it does not vote), and
 `local_written_side` pools the votes of the same row within 64 voxels (about 0.6 mm): ±1 when at least 75 % of at
 least 5 voters agree, else 0. Two rows are never pooled. A sheet that folds inside a canvas keeps a side on each limb.
 The file's `written_side` is the summary, and `written_side_detail.per_point` gives the shares. On the six canvases where Studio's side and the measure
@@ -278,7 +289,8 @@ on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
 
-At every point of every row, the CT is read along the row's normal from −20 to +20 voxels. From that profile the
+At every point of every row that has normals, the CT is read along the row's normal from −20 to +20 voxels (rows
+without normals have no geometry points). From that profile the
 library gives, in level-0 voxels (`plus` = along `normals_zyx`, `minus` = against it):
 - the two faces of the annotated sheet and its thickness;
 - the near face of the neighbouring sheet on each side, and the air gap between them;
@@ -386,7 +398,9 @@ be drawn. Limits:
 - `taught_ink_points.png` and `taught_blank_points.png` (where the 3D rows lie on the canvas);
 - `assumed.png` where the source paints uncertain ink;
 - `surface/`, the tifxyz mesh;
-- `record.json`: the measured pixel size, and the check that every 3D point lies on its surface and on its label;
+- `prize_3d.png` on a Grand Prize scroll: the pixels a 3D-prize selection may take (see the 3D Ink Detection Prize);
+- `record.json`: the measured pixel size, the check that every 3D point lies on its surface and on its label, and the
+  sha256 of every file the 2D build wrote (`geometry/` has its own `lattice.json`);
 - `geometry/`, the sheet geometry on the canvas lattice, cell (i, j) = canvas pixel (4 i + 2, 4 j + 2): `packing.png`
   (0 undecided, 1 air, 2 packed, 255 not measured), `steady.png` and `annotated_sheet.png` (1 yes, 0 no, 255 not
   measured), float32 rasters `written_face.tif`, `back_face.tif`, `thickness.tif`, `sheet_distance.tif`,
@@ -400,9 +414,12 @@ be drawn. Limits:
 Every annotation (one source canvas or file) keeps a fixed id, its canvas name (the stem of its `3d/` file; the zone id
 where several files share a stem, as the team's `labels.parquet`), and a version number. The version goes up by one
 whenever anything about the annotation changes: the author's drawing is corrected (`drawing`), its sheet geometry is
-measured again (`geometry`), or a reviewer gives verdicts on it (`review`). Nothing is deleted: a file replaced by a
-new version moves to `versions/<id>/v<n>/`, and `versions.json` lists, per annotation and per version, the date, who
-made the change, the repository commit of the code, what changed and the files that version reads (with sha256). The
+measured again (`geometry`), a reviewer gives verdicts on it (`review`), or what is stated about where it comes from
+is corrected (`provenance`: category, authors, the 3D-prize evidence; the points stay where they were, so the review
+pieces and verdicts carry over). Nothing is deleted: a file replaced by a new version moves to
+`versions/<id>/v<n>/`, and `versions.json` lists, per annotation and per version, the date, who made the change, the
+repository commit of the code, what changed and the files that version reads (with sha256; for a 2D canvas folder,
+the sha256 of its `ink.png` and `vouched.png`). The
 library as first published is version 1 of every annotation; `geometry_versions` in `versions.json` says which measure
 each `geometry_version` is.
 

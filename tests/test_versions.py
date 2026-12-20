@@ -180,6 +180,23 @@ class Versions(Base):
         p.write_bytes(p.read_bytes() + b"x")
         self.assertTrue(any("cv-two" in s for s in V.check(self.root, self.vs)))
 
+    def test_a_changed_mask_of_the_canvas_is_caught(self):
+        """The 2D canvas defines the review pieces: its ink.png and vouched.png are checked file by file."""
+        from PIL import Image
+        e = V.entry(self.vs, "cv-one")
+        self.assertIn("ink.png", e["files"]["canvas_2d"]["contents"])
+        ink = ink_image()
+        ink[10, 10] = True
+        Image.fromarray((ink * 255).astype(np.uint8)).save(self.root / "2d/9.36um/PHercB/za/cv-one/ink.png")
+        self.assertTrue(any("ink.png" in p for p in V.check(self.root, self.vs)))
+
+    def test_provenance_change_is_a_version(self):
+        new = self.tmp / "new.parquet"
+        shutil.copy(self.root / "3d/9.36um/PHercB/za/cv-two.parquet", new)
+        n = V.bump(self.root, self.vs, "cv-two", "provenance", by="library", date="d", commit="c",
+                   note="category corrected", replace={"rows": new})
+        self.assertEqual((n, V.entry(self.vs, "cv-two")["changes"]), (2, ["provenance"]))
+
     def test_new_rows_with_stale_pieces_refused(self):
         W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen"}), reviewer="first pass",
                  reading="Studio", date="2026-12-20", commit="abc1234")
@@ -187,6 +204,29 @@ class Versions(Base):
         shutil.copy(self.root / "3d/9.36um/PHercB/za/cv-one.parquet", new)
         with self.assertRaises(ValueError):
             V.bump(self.root, self.vs, "cv-one", "drawing", by="a", date="d", commit="c", replace={"rows": new})
+
+    def test_provenance_keeps_the_pieces_when_the_points_are_the_same(self):
+        import pyarrow as pa
+        W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen"}), reviewer="first pass",
+                 reading="Studio", date="2026-12-20", commit="abc1234")
+        t = pq.read_table(self.root / "3d/9.36um/PHercB/za/cv-one.parquet")
+        i = t.schema.get_field_index("category")
+        new = self.tmp / "new.parquet"
+        pq.write_table(t.set_column(i, t.schema.field(i), pa.array(["hand_strokes"] * t.num_rows, pa.string())), new)
+        n = V.bump(self.root, self.vs, "cv-one", "provenance", by="a", date="d", commit="c", replace={"rows": new})
+        e = V.entry(self.vs, "cv-one")
+        self.assertEqual(e["files"]["pieces"], V.entry(self.vs, "cv-one", n - 1)["files"]["pieces"])
+        self.assertEqual(W.read(self.root, self.vs, "cv-one")[0]["verdict"], "ink_seen")    # verdicts carried
+        self.assertEqual(V.check(self.root, self.vs), [])
+
+    def test_provenance_with_moved_points_refused(self):
+        W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen"}), reviewer="first pass",
+                 reading="Studio", date="2026-12-20", commit="abc1234")
+        t = pq.read_table(self.root / "3d/9.36um/PHercB/za/cv-one.parquet")
+        new = self.tmp / "new.parquet"
+        pq.write_table(t.slice(1), new)
+        with self.assertRaises(ValueError):
+            V.bump(self.root, self.vs, "cv-one", "provenance", by="a", date="d", commit="c", replace={"rows": new})
 
 
 class Commands(Base):

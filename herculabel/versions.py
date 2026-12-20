@@ -4,7 +4,7 @@ An annotation is one source canvas or file: its rows (`3d/...parquet`), its 2D c
 measures attached to it (sheet geometry, packing, written side, reviews). Its id never changes: the file's stem (the
 canvas name), or the zone id where several files share a stem (the team's `labels.parquet`). Its version goes up by
 one whenever anything about it changes: the author's drawing (`drawing`), a new measure of its geometry (`geometry`), a
-reviewer's verdicts (`review`). Nothing is deleted: a file replaced by a new version moves to
+reviewer's verdicts (`review`), a corrected statement of where it comes from (`provenance`: category, authors). Nothing is deleted: a file replaced by a new version moves to
 `versions/<id>/v<n>/<its path>` and the old version's entry points there, so every version stays readable.
 
 `versions.json` at the data root holds, per annotation, every version with its date, author of the change, the
@@ -21,7 +21,8 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 FORMAT = "herculabels versions 1"
-CHANGES = ("initial", "drawing", "geometry", "review")
+CHANGES = ("initial", "drawing", "geometry", "review", "provenance")
+CANVAS_MASKS = ("ink.png", "vouched.png")   # the files of a 2D canvas checked one by one (the pieces come from ink.png)
 APPEND_ONLY = ("reviews",)        # roles whose file only grows: older versions read the lines up to their number
 
 
@@ -64,7 +65,13 @@ def files_of(root: Path, f: dict) -> Dict[str, dict]:
     for role, rel in cand.items():
         if rel and (root / rel).exists():
             out[role] = {"path": rel, "sha256": sha256(root / rel)}
+            if (root / rel).is_dir():
+                out[role]["contents"] = masks_of(root / rel)
     return out
+
+
+def masks_of(folder: Path) -> Dict[str, str]:
+    return {m: sha256(folder / m) for m in CANVAS_MASKS if (folder / m).is_file()}
 
 
 def initial(root, date: str, by: str, commit: str, geometry_version: Optional[int] = 1,
@@ -119,6 +126,13 @@ def entry(vs: dict, aid: str, version: Optional[int] = None) -> dict:
     raise KeyError(f"annotation {aid!r} has no version {version} (latest {vv[-1]['version']})")
 
 
+def same_points(a: Path, b: Path) -> bool:
+    """The two row files hold the same points, row by row, in the same order (only other columns may differ)."""
+    import pyarrow.parquet as pq
+    pa_, pb = (pq.read_table(x, columns=["points_zyx"]).column("points_zyx") for x in (a, b))
+    return len(pa_) == len(pb) and pa_.equals(pb)
+
+
 def bump(root, vs: dict, aid: str, change: str, by: str, date: str, commit: str, note: str = "",
          replace: Optional[Dict[str, Path]] = None, add: Optional[Dict[str, str]] = None,
          geometry_version: Optional[int] = None) -> int:
@@ -132,7 +146,9 @@ def bump(root, vs: dict, aid: str, change: str, by: str, date: str, commit: str,
     old = entry(vs, aid)
     n = old["version"]
     if "rows" in replace and "pieces" in old["files"] and "pieces" not in replace:
-        raise ValueError(f"{aid}: new rows need new review pieces (the pieces sidecar maps points of the old rows)")
+        if change != "provenance" or not same_points(root / old["files"]["rows"]["path"], replace["rows"]):
+            raise ValueError(f"{aid}: new rows need new review pieces (the pieces sidecar maps points of the old rows); "
+                             "a provenance change keeps them only when every point stays where it was")
     missing = [r for r in replace if r not in old["files"]]
     if missing:
         raise ValueError(f"{aid}: nothing to replace for {missing}; give new roles in `add`")
@@ -148,6 +164,8 @@ def bump(root, vs: dict, aid: str, change: str, by: str, date: str, commit: str,
         (root / rel).parent.mkdir(parents=True, exist_ok=True)
         (shutil.copytree if src.is_dir() else shutil.copy2)(str(src), str(root / rel))
         files[role] = {"path": rel, "sha256": sha256(root / rel)}
+        if (root / rel).is_dir():
+            files[role]["contents"] = masks_of(root / rel)
     for role, rel in (add or {}).items():
         if not (root / rel).exists():
             raise FileNotFoundError(root / rel)
@@ -173,6 +191,9 @@ def check(root, vs: dict) -> List[str]:
                     out.append(f"{aid} v{e['version']}: {role} {f['path']} is missing")
                 elif f.get("sha256") and sha256(p) != f["sha256"]:
                     out.append(f"{aid} v{e['version']}: {role} {f['path']} changed without a new version")
+                for m, h in (f.get("contents") or {}).items():
+                    if sha256(p / m) != h:
+                        out.append(f"{aid} v{e['version']}: {role} {f['path']}/{m} changed without a new version")
     return out
 
 
@@ -183,11 +204,12 @@ GEOMETRY_V1 = {"1": {"date": "2026-12-19", "what": (
 
 def main(argv=None) -> int:
     """python -m herculabel.versions init ROOT --date D --by WHO --commit C   (version 1 of every annotation)
+    python -m herculabel.versions record-masks ROOT                         (hashes of each canvas's masks, once)
     python -m herculabel.versions check ROOT                                (files missing or changed: exit 1)"""
     import argparse
     import sys
     a = argparse.ArgumentParser(description=main.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("action", choices=["init", "check"])
+    a.add_argument("action", choices=["init", "check", "record-masks"])
     a.add_argument("root")
     for k in ("date", "by", "commit"):
         a.add_argument("--" + k)
@@ -201,6 +223,18 @@ def main(argv=None) -> int:
         vs = initial(root, o.date, o.by, o.commit, geometry_version=1, geometry_versions=GEOMETRY_V1)
         save(root, vs)
         print(json.dumps({"annotations": len(vs["annotations"])}))
+        return 0
+    if o.action == "record-masks":
+        vs = load(root)
+        n = 0
+        for a in vs["annotations"].values():
+            for e in a["versions"]:
+                f = e["files"].get("canvas_2d")
+                if f and "contents" not in f:
+                    f["contents"] = masks_of(root / f["path"])
+                    n += 1
+        save(root, vs)
+        print(json.dumps({"canvas entries": n}))
         return 0
     bad = check(root, load(root))
     print("\n".join(bad) or "versions: every file present and unchanged")
