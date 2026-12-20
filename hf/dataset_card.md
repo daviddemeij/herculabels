@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.20.2** · latest change: [d6f08fe](https://github.com/dreamskid/herculabels/commit/d6f08fe) Letters documented (README, AGENTS, llms.txt, dataset card); viewer with the 84 letters; X5c licence: CC BY-NC 4.0 data, MIT code<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.20.3** · latest change: [94eb453](https://github.com/dreamskid/herculabels/commit/94eb453) Version 2026.12.20.3: letters, one row per letter read on the canvases (83 on five scrolls), query.letters<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D.
 
