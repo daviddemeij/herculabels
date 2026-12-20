@@ -9,6 +9,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from . import catalogue as C
+from . import letters as LT
 from . import versions as V
 from .records import SCHEMA, STOS_COLUMNS
 
@@ -227,3 +228,13 @@ def to_stos(table: pa.Table, out) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     pq.write_table(t.select(STOS_COLUMNS), out)
     return out
+
+
+def letters(root, letter: Optional[str] = None, include_alternatives: bool = False, prize_3d: Optional[bool] = None,
+            certainty: Optional[str] = None, published_boxes_only: bool = False) -> pa.Table:
+    """The letters read on the canvases (letters/**/*.letters.parquet), one row per sign. `letter`: a Greek letter in
+    any form ("ε", "Ε", "epsilon"), matched on the reading kept first, or on any letter the reader allows with
+    `include_alternatives`. `published_boxes_only` leaves out boxes the library placed after an announcement figure."""
+    parts = [pq.read_table(p).cast(LT.SCHEMA) for p in sorted((Path(root) / "letters").rglob("*.letters.parquet"))]
+    t = pa.concat_tables(parts) if parts else LT.empty()
+    return LT.select(t, letter, include_alternatives, prize_3d, certainty, published_boxes_only)
