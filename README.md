@@ -419,7 +419,9 @@ annotation: a stroke of its `ink.png` (8-connected paint) cut by a grid of 58 pi
 reading the reviewer used; `read_only`: the stroke is read (the letter is known) but its ink does not show.
 `reviews/<rows path>.reviews.csv` holds one line per piece and reviewer (annotation, version, canvas, stroke, piece, box
 y0 x0 y1 x1 in canvas pixels, verdict, reason, reviewer, reading, date); `reviews/<rows path>.pieces.parquet` gives
-the piece under each ink point of the rows (`row`, `point`, `piece`, 0 for none). Several reviewers coexist; each
+the piece under each ink point of the rows (`row`, `point`, `piece`, 0 for none). For 2D use, each review version
+writes `reviews/<rows path>.v<n>.read_only.png` (the size of `ink.png`, white on the paint of the pieces whose latest
+verdict is `read_only`) and `.v<n>.summary.json` (reviewers, pieces per verdict). Several reviewers coexist; each
 batch of verdicts is a new version of its annotation.
 
 ```python

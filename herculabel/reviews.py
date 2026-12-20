@@ -8,7 +8,9 @@ every batch of verdicts is a new version of the annotation.
 
 Files, per annotation (paths beside its rows): `reviews/<rows path>.reviews.csv` (one line per piece per reviewer:
 annotation, version, canvas, stroke, piece, y0, x0, y1, x1, verdict, reason, reviewer, reading, date) and
-`reviews/<rows path>.pieces.parquet` (row, point, piece: the piece each ink point of the rows falls on; 0 none).
+`reviews/<rows path>.pieces.parquet` (row, point, piece: the piece each ink point of the rows falls on; 0 none) and,
+per version, `reviews/<rows path>.v<n>.read_only.png` (white on the paint of the pieces whose latest verdict is
+read_only, the size of ink.png) with `reviews/<rows path>.v<n>.summary.json` (reviewers, pieces per verdict).
 `query.load(root, seen=True)` keeps the reviewed annotations and, in them, only the ink points on pieces seen."""
 from __future__ import annotations
 
@@ -194,6 +196,23 @@ def ingest(root, vs: dict, aid: str, verdicts_csv, reviewer: str, reading: str, 
         for r in lines:
             w.writerow(dict(r, annotation=aid, version=n, canvas=folder.name, reviewer=reviewer, reading=reading,
                             date=date))
+    import json
+    base = rev_rel[:-len(".reviews.csv")]
+    earlier = read(root, vs, aid) if "reviews" in e["files"] else []
+    stamped = earlier + [dict(r, version=str(n), reviewer=reviewer, date=date) for r in lines]
+    last = latest_verdicts(stamped)
+    ro = sorted(k for k, v in last.items() if v == "read_only")
+    mask_rel, summary_rel = f"{base}.v{n}.read_only.png", f"{base}.v{n}.summary.json"
+    Image.fromarray((np.isin(plab, ro) * 255).astype(np.uint8)).save(root / mask_rel)
+    counts = {"ink_seen": sum(v == "ink_seen" for v in last.values()), "read_only": len(ro),
+              "not_reviewed": len(plist) - len(last)}
+    (root / summary_rel).write_text(json.dumps({
+        "annotation": aid, "annotation_version": n, "canvas": folder.name,
+        "reviewers": sorted({r["reviewer"] for r in stamped}), "pieces": counts,
+        "rule": "per piece, the latest verdict among all reviewers up to this version",
+        "read_only_mask": "white on the paint of the pieces whose latest verdict is read_only, same size as ink.png"},
+        indent=1))
+    add.update(read_only_mask=mask_rel, review_summary=summary_rel)
     return V.bump(root, vs, aid, "review", by=by or reviewer, date=date, commit=commit,
                   note=f"{len(lines)} piece verdicts by {reviewer} on {reading}", add=add)
 
@@ -210,6 +229,11 @@ def read(root, vs: dict, aid: str, version: Optional[int] = None) -> List[dict]:
 
 def seen_pieces(lines: Iterable[dict], reviewers: Optional[Iterable[str]] = None) -> set:
     """Pieces judged ink_seen: per piece, the latest verdict (by date, then version) among the chosen reviewers."""
+    return {k for k, v in latest_verdicts(lines, reviewers).items() if v == "ink_seen"}
+
+
+def latest_verdicts(lines: Iterable[dict], reviewers: Optional[Iterable[str]] = None) -> Dict[int, str]:
+    """Piece -> its latest verdict (by date, then version) among the chosen reviewers (all by default)."""
     keep = set(reviewers) if reviewers is not None else None
     last: Dict[int, Tuple[str, int, str]] = {}
     for r in lines:
@@ -219,7 +243,7 @@ def seen_pieces(lines: Iterable[dict], reviewers: Optional[Iterable[str]] = None
         stamp = (r["date"], int(r["version"]), r["verdict"])
         if k not in last or stamp[:2] >= last[k][:2]:
             last[k] = stamp
-    return {k for k, s in last.items() if s[2] == "ink_seen"}
+    return {k: s[2] for k, s in last.items()}
 
 
 def main(argv=None) -> int:

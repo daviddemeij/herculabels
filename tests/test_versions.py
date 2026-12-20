@@ -266,6 +266,26 @@ class Reviews(Base):
             self.assertEqual(len(p), len(n))
         self.assertEqual(Q.load(self.root, seen=True, versions={"cv-one": 1}).num_rows, 0)
 
+    def test_read_only_mask_and_summary_per_version(self):
+        from PIL import Image
+        W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen", 2: "read_only", 4: "read_only"}),
+                 reviewer="first pass", reading="Studio", date="2026-12-20", commit="c1")
+        e = V.entry(self.vs, "cv-one")
+        mask = np.asarray(Image.open(self.root / e["files"]["read_only_mask"]["path"])) > 0
+        plab, _ = W.pieces(ink_image())
+        np.testing.assert_array_equal(mask, np.isin(plab, [2, 4]))
+        summary = json.loads((self.root / e["files"]["review_summary"]["path"]).read_text())
+        self.assertEqual(summary["annotation_version"], 2)
+        self.assertEqual(summary["pieces"], {"ink_seen": 1, "read_only": 2, "not_reviewed": 2})
+        self.assertEqual(summary["reviewers"], ["first pass"])
+        W.ingest(self.root, self.vs, "cv-one", self.verdicts({2: "ink_seen"}, "k.csv"), reviewer="KLAVIS",
+                 reading="Studio", date="2026-12-22", commit="c2")
+        e3 = V.entry(self.vs, "cv-one")
+        self.assertNotEqual(e3["files"]["read_only_mask"]["path"], e["files"]["read_only_mask"]["path"])
+        mask3 = np.asarray(Image.open(self.root / e3["files"]["read_only_mask"]["path"])) > 0
+        np.testing.assert_array_equal(mask3, plab == 4)
+        self.assertEqual(V.check(self.root, self.vs), [])      # the v2 mask is still there, unchanged
+
     def test_second_reviewer_latest_wins_or_chosen(self):
         W.ingest(self.root, self.vs, "cv-one", self.verdicts({1: "ink_seen", 2: "ink_seen"}), reviewer="first pass",
                  reading="Studio", date="2026-12-20", commit="c1")
