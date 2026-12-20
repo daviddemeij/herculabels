@@ -83,6 +83,11 @@ from herculabel import query
 rows = query.load(root, scroll="PHerc0814", prize_3d=True)
 ```
 
+Each annotation has a version (`versions.json`; rows carry `annotation`, `annotation_version`, `geometry_version`);
+old versions stay readable under `versions/`, and `query.load(root, versions={"<annotation>": n})` pins one. Reviewers'
+verdicts on each 0.5 mm piece of ink are a separate layer (`reviews/`): `query.load(root, seen=True)` keeps the
+reviewed annotations with their ink only where a reviewer saw it. Details in the repository's README.
+
 ## Licence and credits
 
 CC BY-NC 4.0. The data derive from the Vesuvius Challenge open data and from the sources named per zone in

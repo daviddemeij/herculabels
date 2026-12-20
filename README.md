@@ -395,6 +395,43 @@ be drawn. Limits:
   `face_basis.png` (1 measured, 0 the trace, 255 not measured), and `lattice.json` with the written side used and the
   ink and blank area of each class in mm².
 
+## Versions and reviews
+
+Every annotation (one source canvas or file) keeps a fixed id, its canvas name (the stem of its `3d/` file; the zone id
+where several files share a stem, as the team's `labels.parquet`), and a version number. The version goes up by one
+whenever anything about the annotation changes: the author's drawing is corrected (`drawing`), its sheet geometry is
+measured again (`geometry`), or a reviewer gives verdicts on it (`review`). Nothing is deleted: a file replaced by a
+new version moves to `versions/<id>/v<n>/`, and `versions.json` lists, per annotation and per version, the date, who
+made the change, the repository commit of the code, what changed and the files that version reads (with sha256). The
+library as first published is version 1 of every annotation; `geometry_versions` in `versions.json` says which measure
+each `geometry_version` is.
+
+Loaded rows carry `annotation`, `annotation_version` and `geometry_version`. A load reads the latest version of each
+annotation unless a version is pinned:
+
+```python
+rows = query.load(root, versions={"chen-20250628074500": 2})   # that annotation at v2, the latest elsewhere
+query.versions_read(rows)                                        # {annotation: version}: what a training records
+```
+
+Reviews are a layer beside the author's rows, never an edit of them. A reviewer judges each 0.5 mm piece of a drawn
+annotation: a stroke of its `ink.png` (8-connected paint) cut by a grid of 58 pixels. `ink_seen`: the ink shows on the
+reading the reviewer used; `read_only`: the stroke is read (the letter is known) but its ink does not show.
+`reviews/<rows path>.reviews.csv` holds one line per piece and reviewer (annotation, version, canvas, stroke, piece, box
+y0 x0 y1 x1 in canvas pixels, verdict, reason, reviewer, reading, date); `reviews/<rows path>.pieces.parquet` gives
+the piece under each ink point of the rows (`row`, `point`, `piece`, 0 for none). Several reviewers coexist; each
+batch of verdicts is a new version of its annotation.
+
+```python
+rows = query.load(root, seen=True)                        # reviewed annotations; their ink only on pieces seen
+rows = query.load(root, seen=True, reviewers=["KLAVIS"])   # one reviewer's verdicts
+```
+
+With `seen=True`, a piece's verdict is the latest one among the chosen reviewers; a polyline crossing a piece not
+seen is cut into several rows; `no_ink` rows are kept; annotations with no review at the version read are left out.
+A new review is added with `python -m herculabel.reviews ROOT ANNOTATION verdicts.csv --reviewer ... --reading ...
+--date ... --commit ...`; `python -m herculabel.versions check ROOT` reports any file changed without a new version.
+
 ## Use
 
 ```bash

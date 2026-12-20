@@ -1,0 +1,211 @@
+"""Versions of each annotation.
+
+An annotation is one source canvas or file: its rows (`3d/...parquet`), its 2D canvas folder when it has one, and the
+measures attached to it (sheet geometry, packing, written side, reviews). Its id never changes: the file's stem (the
+canvas name), or the zone id where several files share a stem (the team's `labels.parquet`). Its version goes up by
+one whenever anything about it changes: the author's drawing (`drawing`), a new measure of its geometry (`geometry`), a
+reviewer's verdicts (`review`). Nothing is deleted: a file replaced by a new version moves to
+`versions/<id>/v<n>/<its path>` and the old version's entry points there, so every version stays readable.
+
+`versions.json` at the data root holds, per annotation, every version with its date, author of the change, the
+repository commit of the code that made it, what changed and the files it reads. Loads take the latest version of
+each annotation or a version pinned per annotation (`query.load(root, versions={"chen-20250628074500": 2})`); every
+loaded row carries `annotation`, `annotation_version` and `geometry_version`, so a training records what it read."""
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+from collections import Counter
+from pathlib import Path
+from typing import Dict, List, Optional
+
+FORMAT = "herculabels versions 1"
+CHANGES = ("initial", "drawing", "geometry", "review")
+APPEND_ONLY = ("reviews",)        # roles whose file only grows: older versions read the lines up to their number
+
+
+def ids(cat: dict) -> Dict[str, str]:
+    """File path -> annotation id: the file's stem, or its zone id where the stem is not unique."""
+    stems = Counter(Path(f["path"]).stem for f in cat["files"])
+    out = {}
+    for f in cat["files"]:
+        stem = Path(f["path"]).stem
+        out[f["path"]] = f.get("annotation") or (stem if stems[stem] == 1 else f["zone"])
+    if len(set(out.values())) != len(out):
+        dup = [a for a, n in Counter(out.values()).items() if n > 1]
+        raise ValueError(f"annotation ids used twice: {dup}")
+    return out
+
+
+def sha256(p: Path) -> Optional[str]:
+    if not p.is_file():
+        return None
+    h = hashlib.sha256()
+    with open(p, "rb") as fh:
+        for b in iter(lambda: fh.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def _rel(rows_path: str, prefix: str, suffix: str) -> str:
+    return f"{prefix}/{rows_path[:-len('.parquet')]}{suffix}"
+
+
+def files_of(root: Path, f: dict) -> Dict[str, dict]:
+    """The files of one catalogue entry that exist at the data root, by role."""
+    p = f["path"]
+    cand = {"rows": p,
+            "canvas_2d": "2d/" + p[len("3d/"):-len(".parquet")] if p.startswith("3d/") else None,
+            "geometry": _rel(p, "geometry", ".geometry.parquet"),
+            "packing": _rel(p, "geometry", ".packing.parquet"),
+            "written_side": f.get("written_side_sidecar") or _rel(p, "written_side", ".side.parquet")}
+    out = {}
+    for role, rel in cand.items():
+        if rel and (root / rel).exists():
+            out[role] = {"path": rel, "sha256": sha256(root / rel)}
+    return out
+
+
+def initial(root, date: str, by: str, commit: str, geometry_version: Optional[int] = 1,
+            geometry_versions: Optional[dict] = None, cat: Optional[dict] = None) -> dict:
+    """Version 1 of every annotation of the catalogue, with the files it has today."""
+    root = Path(root)
+    cat = cat or json.loads((root / "catalogue.json").read_text())
+    ann = {}
+    for path, aid in ids(cat).items():
+        f = next(x for x in cat["files"] if x["path"] == path)
+        fs = files_of(root, f)
+        ann[aid] = {"zone": f["zone"], "versions": [{
+            "version": 1, "date": date, "by": by, "commit": commit, "changes": ["initial"],
+            "note": "the library as first published", "files": fs,
+            "geometry_version": geometry_version if "geometry" in fs else None}]}
+    return {"format": FORMAT, "geometry_versions": geometry_versions or {}, "annotations": ann}
+
+
+def save(root, vs: dict) -> Path:
+    p = Path(root) / "versions.json"
+    p.write_text(json.dumps(vs, indent=1, sort_keys=True))
+    return p
+
+
+def load(root) -> dict:
+    """versions.json of the data root; without one, version 1 of every annotation, as the catalogue lists it."""
+    root = Path(root)
+    p = root / "versions.json"
+    if p.exists():
+        return json.loads(p.read_text())
+    cat = json.loads((root / "catalogue.json").read_text())
+    return {"format": FORMAT, "geometry_versions": {}, "annotations": {
+        aid: {"zone": f["zone"], "versions": [{"version": 1, "changes": ["initial"], "geometry_version": None,
+                                                "files": {"rows": {"path": f["path"], "sha256": None}}}]}
+        for f in cat["files"] for aid in [ids(cat)[f["path"]]]}}
+
+
+def latest(vs: dict, aid: str) -> int:
+    return vs["annotations"][aid]["versions"][-1]["version"]
+
+
+def entry(vs: dict, aid: str, version: Optional[int] = None) -> dict:
+    """One version of an annotation (the latest when version is None). KeyError for an unknown id or version."""
+    if aid not in vs["annotations"]:
+        raise KeyError(f"unknown annotation {aid!r}")
+    vv = vs["annotations"][aid]["versions"]
+    if version is None:
+        return vv[-1]
+    for e in vv:
+        if e["version"] == version:
+            return e
+    raise KeyError(f"annotation {aid!r} has no version {version} (latest {vv[-1]['version']})")
+
+
+def bump(root, vs: dict, aid: str, change: str, by: str, date: str, commit: str, note: str = "",
+         replace: Optional[Dict[str, Path]] = None, add: Optional[Dict[str, str]] = None,
+         geometry_version: Optional[int] = None) -> int:
+    """A new version of `aid`. replace: role -> a file (or folder) holding the new content; the current one moves to
+    versions/<aid>/v<n>/ and the new content takes its place. add: role -> a path at the data root already written
+    (a new measure, a review layer). Returns the new version number; versions.json is saved."""
+    if change not in CHANGES[1:]:
+        raise ValueError(f"change {change!r}: one of {CHANGES[1:]}")
+    root = Path(root)
+    replace = {k: Path(v) for k, v in (replace or {}).items()}
+    old = entry(vs, aid)
+    n = old["version"]
+    if "rows" in replace and "pieces" in old["files"] and "pieces" not in replace:
+        raise ValueError(f"{aid}: new rows need new review pieces (the pieces sidecar maps points of the old rows)")
+    missing = [r for r in replace if r not in old["files"]]
+    if missing:
+        raise ValueError(f"{aid}: nothing to replace for {missing}; give new roles in `add`")
+    files = json.loads(json.dumps(old["files"]))
+    for role, src in replace.items():
+        rel = old["files"][role]["path"]
+        kept = f"versions/{aid}/v{n}/{rel}"
+        (root / kept).parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(root / rel), str(root / kept))
+        for e in vs["annotations"][aid]["versions"]:    # every version that read this content now reads it there
+            if e["files"].get(role, {}).get("path") == rel:
+                e["files"][role]["path"] = kept
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (shutil.copytree if src.is_dir() else shutil.copy2)(str(src), str(root / rel))
+        files[role] = {"path": rel, "sha256": sha256(root / rel)}
+    for role, rel in (add or {}).items():
+        if not (root / rel).exists():
+            raise FileNotFoundError(root / rel)
+        files[role] = {"path": rel, "sha256": None if role in APPEND_ONLY else sha256(root / rel)}
+    vs["annotations"][aid]["versions"].append({
+        "version": n + 1, "date": date, "by": by, "commit": commit, "changes": [change], "note": note,
+        "geometry_version": old.get("geometry_version") if geometry_version is None else geometry_version,
+        "files": files})
+    save(root, vs)
+    return n + 1
+
+
+def check(root, vs: dict) -> List[str]:
+    """Problems (empty: good): a file of a version that is missing, or whose content differs from what the version
+    recorded (a file overwritten without a new version)."""
+    root = Path(root)
+    out = []
+    for aid, a in vs["annotations"].items():
+        for e in a["versions"]:
+            for role, f in e["files"].items():
+                p = root / f["path"]
+                if not p.exists():
+                    out.append(f"{aid} v{e['version']}: {role} {f['path']} is missing")
+                elif f.get("sha256") and sha256(p) != f["sha256"]:
+                    out.append(f"{aid} v{e['version']}: {role} {f['path']} changed without a new version")
+    return out
+
+
+GEOMETRY_V1 = {"1": {"date": "2026-12-19", "what": (
+    "per point: both faces of the annotated sheet, its thickness, the neighbouring sheets and the gaps, air or packed "
+    "against the written face; per stroke: the written face read once (face_offset, face_basis)")}}
+
+
+def main(argv=None) -> int:
+    """python -m herculabel.versions init ROOT --date D --by WHO --commit C   (version 1 of every annotation)
+    python -m herculabel.versions check ROOT                                (files missing or changed: exit 1)"""
+    import argparse
+    import sys
+    a = argparse.ArgumentParser(description=main.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("action", choices=["init", "check"])
+    a.add_argument("root")
+    for k in ("date", "by", "commit"):
+        a.add_argument("--" + k)
+    o = a.parse_args(sys.argv[1:] if argv is None else argv)
+    root = Path(o.root)
+    if o.action == "init":
+        if (root / "versions.json").exists():
+            raise SystemExit(f"{root / 'versions.json'} exists: versions are never restarted")
+        if not (o.date and o.by and o.commit):
+            raise SystemExit("init needs --date, --by and --commit")
+        vs = initial(root, o.date, o.by, o.commit, geometry_version=1, geometry_versions=GEOMETRY_V1)
+        save(root, vs)
+        print(json.dumps({"annotations": len(vs["annotations"])}))
+        return 0
+    bad = check(root, load(root))
+    print("\n".join(bad) or "versions: every file present and unchanged")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
