@@ -110,3 +110,10 @@ The letters read on the canvases (96 on six scrolls, one row per sign, box in ca
 
 CC BY-NC 4.0. The data derive from the Vesuvius Challenge open data and from the sources named per zone in
 `catalogue.json`, each under its own licence. Credit the authors of each zone you use.
+
+Preview ink maps under `pictures/`: where a label's author published no ink map, the viewer shows a preview reading,
+named as such above the picture. On 36 canvases it is a Vesuvius Studio reading (`studio_softloss`, Priyank Aranke,
+[vesuvius-studio-multiscroll-cpt](https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt); weights and
+probability maps CC BY-NC 4.0); on 6 canvases a Reader V4 reading
+([domenicor046/reader-v4](https://huggingface.co/domenicor046/reader-v4), MIT). Credit these readers with the pictures.
+A preview is a picture only; no label is read from it.
