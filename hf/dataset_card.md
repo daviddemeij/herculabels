@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.21.5** · latest change: [1a820a2](https://github.com/dreamskid/herculabels/commit/1a820a2) Version 2026.12.21.5: viewer retouch (the 8.64 and 9.36 µm shelf named as such, no small counts on the Letters tab and the shelf tabs); label data unchanged<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.21.6** · latest change: [9aeecd0](https://github.com/dreamskid/herculabels/commit/9aeecd0) Version 2026.12.21.6: contribute in 30 seconds (three GitHub forms for read letters, ink labels and mistakes; letters as a small JSON list of boxes with python -m herculabel.contribute --letters); label data unchanged<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
