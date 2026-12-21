@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.21.13** · latest change: [5f05bcc](https://github.com/dreamskid/herculabels/commit/5f05bcc) Version 2026.12.21.13: author's cautions (J. Chen's older labels left out of query.load unless asked), his judged sheet of PHerc. 0846A on his latest surface and labels (version 3), written side and sheet geometry of the PHerc. 0846B contribution of D. de Meij<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.21.14** · latest change: [de5449e](https://github.com/dreamskid/herculabels/commit/de5449e) Version 2026.12.21.14: site-wide visual unification (calm neutral chrome, hairline sliders, right-panel Opacity) and Letter modal Overlay + Space toggle; label data unchanged<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
