@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.21.6** · latest change: [9aeecd0](https://github.com/dreamskid/herculabels/commit/9aeecd0) Version 2026.12.21.6: contribute in 30 seconds (three GitHub forms for read letters, ink labels and mistakes; letters as a small JSON list of boxes with python -m herculabel.contribute --letters); label data unchanged<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.21.7** · latest change: [6329653](https://github.com/dreamskid/herculabels/commit/6329653) Version 2026.12.21.7: Explore 3D scroll atlas (all 15 scrolls, 277 segments, tri-planar CT slices and 3D view) and Data tab; label data unchanged<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
@@ -27,6 +27,8 @@ the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) s
   tifxyz surface, and `record.json` with the measured pixel size and the 2D ↔ 3D check.
 - `pictures/<zone>/<canvas>/`: the CT under every annotated zone (depth stack, ink and blank layers, scan cut, depth
   profile), read by the viewer.
+- `atlas/`: low-resolution full-scroll CT volumes (`<scroll>.vol.gz`) and simplified 3D segment geometry
+  (`<scroll>.meta.json`) for all 15 scrolls, loaded on demand by the viewer's Explore 3D tab.
 - `geometry/<series>/<scroll>/<zone>/<canvas>.geometry.parquet`: per point, keyed by `row` and `point`, the written
   face of the annotated sheet read once per stroke (`face_offset`, voxels along the normal; `face_basis` 1 measured,
   0 the trace itself where packed papyrus shows no edge), its back face and thickness, the neighbouring sheets along
