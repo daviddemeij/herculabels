@@ -16,8 +16,11 @@ from .records import SCHEMA, STOS_COLUMNS
 
 def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = None,
           exclude_held_out: bool = False, exclude_overlapping: Optional[Iterable[str]] = None,
-          min_overlap_share: float = 0.0, series=C.DEFAULT_SERIES) -> list:
-    """The file entries of the catalogue that pass the choices. exclude_held_out: drop zones someone holds out of their
+          min_overlap_share: float = 0.0, series=C.DEFAULT_SERIES, include_cautioned: bool = False,
+          named: Optional[Iterable[str]] = None) -> list:
+    """The file entries of the catalogue that pass the choices. include_cautioned: also the zones whose author advises
+    against their use (`author_caution` in the catalogue; see `cautions`); without it such a zone is read only when
+    `zones` names it (`named`: the zones the caller named, when `zones` was narrowed by another rule). exclude_held_out: drop zones someone holds out of their
     training (`held_out_by`) or that are the organisers' validation part (`team_split`). exclude_overlapping: drop files
     lying on the papyrus of these zones (a share of points within 4 voxels above `min_overlap_share`). series: the
     physical series read ("prize_9um", the 8.64 / 9.36 um scans, by default; "fine_2.4um", "low_kev_7.91um", a list,
@@ -37,6 +40,7 @@ def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones:
                              "pass series='all'")
     zmap = {z["id"]: z for z in cat["zones"]}
     zones = set(zones) if zones is not None else None
+    named = zones if named is None else set(named)
     avoid = set(exclude_overlapping or [])
     out = []
     for f in cat["files"]:
@@ -47,6 +51,8 @@ def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones:
             continue
         if zones is not None and f["zone"] not in zones:
             continue
+        if z.get("author_caution") and not include_cautioned and f["zone"] not in (named or ()):
+            continue
         if exclude_held_out and (z.get("held_out_by") or z.get("team_split") == "validation"):
             continue
         if avoid and any(o["zone"] in avoid and o["share_of_points_within_4vx"] > min_overlap_share
@@ -56,13 +62,21 @@ def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones:
     return out
 
 
+def cautions(root, cat: Optional[dict] = None) -> Dict[str, str]:
+    """Zone id -> what its author says against using it (`author_caution`): the zones `load` leaves out by default."""
+    cat = cat or C.load(root)
+    return {z["id"]: z["author_caution"] for z in cat["zones"] if z.get("author_caution")}
+
+
 def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = None,
          categories: Optional[Iterable[str]] = None, prize_3d: Optional[bool] = None, exclude_held_out: bool = False,
          exclude_overlapping: Optional[Iterable[str]] = None, min_overlap_share: float = 0.0,
          documented_only: bool = False, one_per_place: bool = False,
          prefer: Optional[Iterable[str]] = None, versions: Optional[Dict[str, int]] = None,
-         series=C.DEFAULT_SERIES) -> pa.Table:
-    """Rows of the chosen files, filtered by category and by the 3D-prize flag (None: both). documented_only: keep only
+         series=C.DEFAULT_SERIES, include_cautioned: bool = False) -> pa.Table:
+    """Rows of the chosen files, filtered by category and by the 3D-prize flag (None: both). include_cautioned: also
+    the zones whose author advises against their use (`author_caution`, see `cautions`); they are left out unless this
+    is set or `zones` names them. documented_only: keep only
     zones whose clean model chain is documented (reserved_model_basis "documented"), not inferred. one_per_place: where
     several sources annotate the same papyrus, keep one (the zones in `prefer` first; see `one_per_place`).
     versions: annotation id -> version to read (the latest elsewhere); every row carries `annotation`,
@@ -70,6 +84,7 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     `source_row` (its row in that file), the keys of the per-point sidecars (`with_geometry`)."""
     root = Path(root)
     cat = C.load(root)
+    named = set(zones) if zones is not None else set()      # what the caller named, before any other rule narrows it
     if documented_only:
         ok = {z["id"] for z in cat["zones"] if (z.get("reserved_model_basis") or C.basis(z)) == "documented"}
         zones = ok if zones is None else set(zones) & ok
@@ -79,7 +94,8 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     for aid, n in pins.items():
         V.entry(vs, aid, n)                              # KeyError for an unknown annotation or version
     tables = []
-    for f in files(root, cat, scroll, zones, exclude_held_out, exclude_overlapping, min_overlap_share, series):
+    for f in files(root, cat, scroll, zones, exclude_held_out, exclude_overlapping, min_overlap_share, series,
+                   include_cautioned, named):
         aid = aid_of[f["path"]]
         e = V.entry(vs, aid, pins.get(aid))
         x = pq.read_table(root / e["files"]["rows"]["path"]).select(SCHEMA.names).cast(SCHEMA)

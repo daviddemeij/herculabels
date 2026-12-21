@@ -407,13 +407,14 @@
     "https://github.com/jeff-j-chen/HercUeNet"
    ],
    "status": "built",
-   "note": "14 hand-labelled sheets; 62 % packed; surfaces snapped with github.com/jeff-j-chen/fiber-sheet (licence not stated)",
+   "note": "14 hand-labelled sheets; 62 % packed; surfaces snapped with github.com/jeff-j-chen/fiber-sheet (licence not stated); the canvas chen-20260921094413 (z 1,955-4,876, the only one at the bottom of the scroll) was labelled by another process: the author ran Hecate on a 2.4 um representation of that segment to get its letters (his word, 2026-12-21)",
    "credits": {
     "hand_strokes": "Jeff Chen, David Chen",
     "halo": "Jeff Chen, David Chen",
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
+   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -435,7 +436,7 @@
     "https://github.com/jeff-j-chen/HercUeNet"
    ],
    "status": "built",
-   "note": "the judged sheet PRIZESHEET_11_19_flatboi",
+   "note": "the judged sheet, on the author's latest surface PRIZESHEET_11_20 with the labels he attached to his message of 2026-12-21 (version 3 of the annotation; versions 1 and 2 were on PRIZESHEET_11_19_flatboi with the labels of his repository: the same grid of nodes, 13 % of them moved, up to 16 voxels); line 1 (twelve signs, drawn as ΟΩΜΟΥΤΟΙΑΥΓΝ) has no papyrological approval and the author gives it his lowest confidence (2026-12-21: its letters « may or may not be correct »); lines 2 and 3 carry the 20 letters of the organisers' announcement",
    "credits": {
     "hand_strokes": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
@@ -593,7 +594,7 @@
     "https://github.com/jeff-j-chen/HercUeNet"
    ],
    "status": "built",
-   "note": "2 hand-labelled sheets",
+   "note": "2 hand-labelled sheets: his prize sheets PRIZESHEET_B_11_18 and PRIZESHEET_B_2, with the labels of his repository (dilated_inklabels/, 2026-11-18); on 2026-12-21 the author wrote that he does not think he holds labels for the B sheets and that they are easy to trace again",
    "credits": {
     "hand_strokes": "Jeff Chen, David Chen",
     "halo": "Jeff Chen, David Chen",
@@ -630,6 +631,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
+   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -660,6 +662,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
+   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -690,6 +693,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
+   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -720,6 +724,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
+   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -750,6 +755,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
+   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -780,6 +786,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Liam Warner, Nicola Bodill (the claim mesh)"
    },
+   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -1506,6 +1513,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Vesuvius Challenge team (segment meshes)"
    },
+   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -4064,8 +4072,8 @@
    "overlaps": [
     {
      "zone": "pherc0846a_chen_prize_sheet",
-     "share_of_points_within_4vx": 0.3225125156445557,
-     "opposite_label_points_within_1vx": 41
+     "share_of_points_within_4vx": 0.3283010012515645,
+     "opposite_label_points_within_1vx": 23
     },
     {
      "zone": "pherc0846a_chen",
@@ -4227,8 +4235,8 @@
    "overlaps": [
     {
      "zone": "pherc0846a_chen_prize_sheet",
-     "share_of_points_within_4vx": 0.22192017793154578,
-     "opposite_label_points_within_1vx": 2
+     "share_of_points_within_4vx": 0.21660694427282837,
+     "opposite_label_points_within_1vx": 7
     },
     {
      "zone": "pherc0846a_chen",
@@ -8905,8 +8913,8 @@
    "overlaps": [
     {
      "zone": "pherc0846a_chen_prize_sheet",
-     "share_of_points_within_4vx": 0.0005547293628874253,
-     "opposite_label_points_within_1vx": 0
+     "share_of_points_within_4vx": 0.0009808555896951075,
+     "opposite_label_points_within_1vx": 1
     }
    ],
    "version": {
@@ -9067,12 +9075,12 @@
    "overlaps": [
     {
      "zone": "pherc0846a_chen_prize_sheet",
-     "share_of_points_within_4vx": 0.00520074890784273,
-     "opposite_label_points_within_1vx": 1
+     "share_of_points_within_4vx": 0.007187927852848384,
+     "opposite_label_points_within_1vx": 0
     },
     {
      "zone": "jonathan8520_pherc0846a_prize_sheet",
-     "share_of_points_within_4vx": 0.00013373354334452733,
+     "share_of_points_within_4vx": 0.00013393654384189535,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -9234,12 +9242,12 @@
    "overlaps": [
     {
      "zone": "pherc0846a_chen_prize_sheet",
-     "share_of_points_within_4vx": 0.05222792273876596,
-     "opposite_label_points_within_1vx": 7
+     "share_of_points_within_4vx": 0.053645160273584014,
+     "opposite_label_points_within_1vx": 13
     },
     {
      "zone": "jonathan8520_pherc0846a_prize_sheet",
-     "share_of_points_within_4vx": 0.004973088665764376,
+     "share_of_points_within_4vx": 0.004811884724892573,
      "opposite_label_points_within_1vx": 3
     }
    ],
@@ -9401,12 +9409,12 @@
    "overlaps": [
     {
      "zone": "pherc0846a_chen_prize_sheet",
-     "share_of_points_within_4vx": 0.03257730060643721,
-     "opposite_label_points_within_1vx": 8
+     "share_of_points_within_4vx": 0.032647888946489255,
+     "opposite_label_points_within_1vx": 5
     },
     {
      "zone": "jonathan8520_pherc0846a_prize_sheet",
-     "share_of_points_within_4vx": 0.0032565793258995867,
+     "share_of_points_within_4vx": 0.003260180865157537,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -9568,12 +9576,12 @@
    "overlaps": [
     {
      "zone": "pherc0846a_chen_prize_sheet",
-     "share_of_points_within_4vx": 0.0015261921505842922,
+     "share_of_points_within_4vx": 0.0014982844642883898,
      "opposite_label_points_within_1vx": 0
     },
     {
      "zone": "jonathan8520_pherc0846a_prize_sheet",
-     "share_of_points_within_4vx": 0.00017955201771579907,
+     "share_of_points_within_4vx": 0.00017979413571460678,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -9735,7 +9743,7 @@
    "overlaps": [
     {
      "zone": "pherc0846a_chen_prize_sheet",
-     "share_of_points_within_4vx": 4.75224939804841e-05,
+     "share_of_points_within_4vx": 6.342964067108559e-05,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -9897,12 +9905,12 @@
    "overlaps": [
     {
      "zone": "pherc0846a_chen_prize_sheet",
-     "share_of_points_within_4vx": 0.005437272810581299,
-     "opposite_label_points_within_1vx": 3
+     "share_of_points_within_4vx": 0.005412568166760104,
+     "opposite_label_points_within_1vx": 2
     },
     {
      "zone": "jonathan8520_pherc0846a_prize_sheet",
-     "share_of_points_within_4vx": 0.0013236806467707284,
+     "share_of_points_within_4vx": 0.0013251108506192346,
      "opposite_label_points_within_1vx": 2
     }
    ],
@@ -10064,12 +10072,12 @@
    "overlaps": [
     {
      "zone": "pherc0846a_chen_prize_sheet",
-     "share_of_points_within_4vx": 0.013659184878913173,
-     "opposite_label_points_within_1vx": 5
+     "share_of_points_within_4vx": 0.020915451320457232,
+     "opposite_label_points_within_1vx": 0
     },
     {
      "zone": "jonathan8520_pherc0846a_prize_sheet_eval",
-     "share_of_points_within_4vx": 7.383343177790904e-05,
+     "share_of_points_within_4vx": 7.390618841150965e-05,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -10543,12 +10551,12 @@
    "overlaps": [
     {
      "zone": "pherc0846a_chen_prize_sheet",
-     "share_of_points_within_4vx": 0.002298652189603502,
+     "share_of_points_within_4vx": 0.002066700194882756,
      "opposite_label_points_within_1vx": 0
     },
     {
      "zone": "jonathan8520_pherc0846a_prize_sheet",
-     "share_of_points_within_4vx": 3.1380917264211636e-05,
+     "share_of_points_within_4vx": 3.1432702583768155e-05,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -11167,173 +11175,100 @@
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen_prize_sheet/chen-20261119120000.parquet",
-   "rows": 2473,
-   "sha256": "024fe06c40a5bd7a5cc6cfdda00d3fba3142cac16c1071c5c667068871557926",
+   "rows": 2736,
+   "sha256": "8b88cd404c4b716dba6b31b2fbcffbaab5f848054954ead7ec22370ac04fede6",
    "prize_3d_rows": 0,
    "ink_depth_vx": 0.0,
    "has_normals": true,
-   "rows_with_normals": 2473,
+   "rows_with_normals": 2736,
    "normals_source": "the surface the annotation was drawn on",
-   "duplicates_removed": 3,
+   "duplicates_removed": 0,
    "overlaps": [
     {
      "zone": "pherc0846a_chen",
-     "share_of_points_within_4vx": 0.06029226207865343,
-     "opposite_label_points_within_1vx": 25
+     "share_of_points_within_4vx": 0.05869395622045799,
+     "opposite_label_points_within_1vx": 22
     },
     {
      "zone": "jonathan8520_pherc0846a_prize_sheet",
-     "share_of_points_within_4vx": 0.041831641627766765,
-     "opposite_label_points_within_1vx": 40
+     "share_of_points_within_4vx": 0.03859965123216007,
+     "opposite_label_points_within_1vx": 23
     },
     {
      "zone": "jonathan8520_pherc0846a_prize_sheet_eval",
-     "share_of_points_within_4vx": 0.009006545129068951,
-     "opposite_label_points_within_1vx": 2
+     "share_of_points_within_4vx": 0.008122619430039925,
+     "opposite_label_points_within_1vx": 6
     }
    ],
    "version": {
-    "previous_rows": 0,
-    "rows": 2551,
-    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/a68257843b67"
+    "previous_rows": 2473,
+    "rows": 2740,
+    "source": "https://github.com/jeff-j-chen/HercUeNet/tree/3ca951b3 (tifxyz/PRIZESHEET_11_20) and the labels the author attached to his message of 2026-12-21 (sha256 1ba6a32f1430d825...)"
    },
    "rows_by_category": {
-    "hand_strokes": 2473
+    "hand_strokes": 2736
    },
    "rows_by_label": {
-    "ink": 119,
-    "no_ink": 2354
+    "ink": 141,
+    "no_ink": 2595
    },
    "zone": "pherc0846a_chen_prize_sheet",
-   "ink_point_spacing_vx": 2.854,
-   "junction_stubs_removed": 78,
+   "ink_point_spacing_vx": 2.834,
+   "junction_stubs_removed": 4,
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.099,
-    "toward_axis_share": 0.018,
+    "inward_share": 0.145,
+    "toward_axis_share": 0.017,
     "measured": -1,
     "source_states": null,
-    "points": 160883,
-    "toward_axis_voters": 0.665,
+    "points": 174328,
+    "toward_axis_voters": 0.661,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.98,
-     "local_plus": 0.099,
-     "local_minus": 0.88
+     "points_with_local_side": 0.973,
+     "local_plus": 0.138,
+     "local_minus": 0.835
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0846A/pherc0846a_chen_prize_sheet/chen-20261119120000.side.parquet",
    "ink_depth_on_written_side": true,
    "sheet_geometry": {
-    "scan_key": "PHerc0846A/volumes/20250728152254-9.362um-1.2m-113keV-masked.zarr/0",
-    "voxel_um": 9.362,
-    "surface_to_written_face_median_vx": 3.1121649742126465,
-    "share_over_3vx": 0.5791505012674569,
-    "points": 160727,
+    "surface_to_written_face_median_vx": 3.067844867706299,
+    "share_over_3vx": 0.5755851907115546,
+    "points": 174328,
     "packing_points": {
      "ink": {
-      "undecided": 1173,
-      "air": 0,
-      "packed": 5930
+      "undecided": 1351,
+      "air": 9,
+      "packed": 6766
      },
      "blank": {
-      "undecided": 29886,
-      "air": 144,
-      "packed": 123594
+      "undecided": 32939,
+      "air": 195,
+      "packed": 133068
      }
     },
     "packing_rows": {
-     "undecided": 18,
+     "undecided": 22,
      "air": 0,
-     "packed": 101
+     "packed": 119
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 9.83,
-    "written_face_seen": 0.9253143529089699,
-    "steady": 0.17084870619124354,
-    "annotated_sheet": 0.9796549428534098,
-    "every_point": true,
+    "thickness_limit_vx": 9.79,
+    "written_face_seen": 0.9226572897067596,
+    "steady": 0.1707929879307971,
+    "annotated_sheet": 0.9748864209994952,
     "face_measured": {
-     "ink": 0.0166,
-     "blank": 0.0088
+     "ink": 0.0367,
+     "blank": 0.0092
     },
     "packed_behind_ink": {
-     "air": 358,
-     "packed": 6028,
-     "unknown": 717
+     "air": 381,
+     "packed": 6991,
+     "unknown": 754
     },
-    "sampled": {
-     "points_measured": 2192,
-     "points_with_normals": 160883,
-     "rows": 2551,
-     "ct_median_on_profiles": 128.38881358977576,
-     "air_below": 70.0,
-     "papyrus_from": 90.0,
-     "quality": {
-      "no_sheet": 16,
-      "ok": 1725,
-      "open_minus": 219,
-      "open_plus": 204,
-      "open_plus,open_minus": 28
-     },
-     "plus_packed_share": 0.8981481194496155,
-     "minus_packed_share": 0.8310005068778992,
-     "thickness": {
-      "median": 6.134940147399902,
-      "p10": 3.3334736824035645,
-      "p90": 13.841096878051758,
-      "n": 1931
-     },
-     "plus_face": {
-      "median": 2.7780535221099854,
-      "p10": -2.0178728103637695,
-      "p90": 10.0615873336792,
-      "n": 2051
-     },
-     "minus_face": {
-      "median": -3.087785243988037,
-      "p10": -10.695245742797852,
-      "p90": 1.7906289100646973,
-      "n": 2050
-     },
-     "plus_gap": {
-      "median": 0.0,
-      "p10": 0.0,
-      "p90": 1.0,
-      "n": 1944
-     },
-     "minus_gap": {
-      "median": 0.0,
-      "p10": 0.0,
-      "p90": 2.0,
-      "n": 1929
-     },
-     "plus_pitch": {
-      "median": 12.0,
-      "p10": 7.0,
-      "p90": 21.0,
-      "n": 1944
-     },
-     "minus_pitch": {
-      "median": 12.0,
-      "p10": 7.0,
-      "p90": 20.0,
-      "n": 1929
-     },
-     "plus_contrast": {
-      "median": 0.2454739362001419,
-      "p10": 0.12859585881233215,
-      "p90": 0.4822801649570465,
-      "n": 1944
-     },
-     "minus_contrast": {
-      "median": 0.2737157940864563,
-      "p10": 0.13181768357753754,
-      "p90": 0.5700780749320984,
-      "n": 1929
-     }
-    },
+    "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen_prize_sheet/chen-20261119120000.geometry.parquet"
    }
   },
@@ -42684,9 +42619,16 @@
    "rows": 329,
    "sha256": "74f545aff64f1d7fda3e3b307e5c44d2fbc21f5d00328d6b26f7ffe7b8a8a082",
    "prize_3d_rows": 329,
-   "ink_depth_vx": null,
    "has_normals": true,
    "rows_with_normals": 329,
+   "ink_point_spacing_vx": 2.815,
+   "rows_by_category": {
+    "hand_strokes": 329
+   },
+   "rows_by_label": {
+    "ink": 329
+   },
+   "ink_depth_vx": null,
    "normals_source": "the surface the annotation was drawn on",
    "duplicates_removed": 0,
    "overlaps": [
@@ -42701,21 +42643,65 @@
      "opposite_label_points_within_1vx": 0
     }
    ],
-   "version": null,
-   "rows_by_category": {
-    "hand_strokes": 329
-   },
-   "rows_by_label": {
-    "ink": 329
-   },
-   "zone": "pherc0846b_wsmv3_hand",
-   "ink_point_spacing_vx": 2.815,
    "junction_stubs_removed": 0,
-   "written_side": null,
-   "written_side_detail": null,
-   "written_side_sidecar": null,
+   "version": null,
+   "zone": "pherc0846b_wsmv3_hand",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.002,
+    "measured": -1,
+    "source_states": null,
+    "points": 16533,
+    "toward_axis_voters": 0.802,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.995,
+     "local_plus": 0.0,
+     "local_minus": 0.995
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-b03-wsmv3.side.parquet",
    "ink_depth_on_written_side": null,
-   "sheet_geometry": null
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.474738121032715,
+    "share_over_3vx": 0.4516690495431093,
+    "points": 16533,
+    "packing_points": {
+     "ink": {
+      "undecided": 5037,
+      "air": 740,
+      "packed": 10756
+     },
+     "blank": {
+      "undecided": 0,
+      "air": 0,
+      "packed": 0
+     }
+    },
+    "packing_rows": {
+     "undecided": 207,
+     "air": 0,
+     "packed": 122
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 9.45,
+    "written_face_seen": 0.9730236496703563,
+    "steady": 0.37434222464162586,
+    "annotated_sheet": 0.9970967156595899,
+    "face_measured": {
+     "ink": 0.1564,
+     "blank": null
+    },
+    "packed_behind_ink": {
+     "air": 2858,
+     "packed": 12428,
+     "unknown": 1247
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-b03-wsmv3.geometry.parquet"
+   }
   }
  ],
  "inventory": [
@@ -42776,7 +42762,7 @@
  ],
  "totals": {
   "files": 278,
-  "rows": 243739,
+  "rows": 244002,
   "prize_3d_rows": 184345,
   "duplicates_removed": 654
  },

@@ -172,4 +172,8 @@ def catalogue_problems(cat: dict) -> list:
             out.append(f"{zid}: reserved_model must be one of {RESERVED_MODEL}, with its evidence")
         elif z["reserved_model"] != "not recorded" and not str(z.get("reserved_model_evidence") or "").strip():
             out.append(f"{zid}: reserved_model {z['reserved_model']!r} needs its evidence")
+        ac = z.get("author_caution")
+        if ac is not None and not (isinstance(ac, str) and ac.strip()):
+            out.append(f"{zid}: author_caution is the author's own dated, sourced caution about the zone (text), or "
+                       "absent")
     return out + scan_problems(cat)

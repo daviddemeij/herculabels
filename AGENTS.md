@@ -38,6 +38,10 @@
 - Versions: `versions.json` (per annotation: every version, what changed, when, by whom, at which commit, its files).
   `query.load(root, versions={"<annotation>": n})` pins one; rows carry `annotation`, `annotation_version`,
   `geometry_version`; record `query.versions_read(rows)` with any training. Old versions are under `versions/`.
+- Author's cautions: a zone with `author_caution` in the catalogue (its author advises against using it; today the
+  older labels of J. Chen, who names sheet switches and experimental models) is NOT loaded by `query.load` /
+  `query.files` unless `include_cautioned=True` or the zone is named in `zones`. `query.cautions(root)` lists them. Do
+  not train on such a zone without saying so.
 - Density: sources differ in points per voxel of stroke (`ink_point_spacing_vx` per file in the catalogue); weight per
   point only after accounting for it.
 - One per place: `one_per_place=True` (needs scipy) compares points on the sheet: 2.5 voxels across, 14 along.

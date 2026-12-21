@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.21.12.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.21.13.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
@@ -24,10 +24,12 @@ Scan 20250521125136, 8.64 µm, 116 keV; 56 canvases, 26,151 rows, 20,666 allowed
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
-| `chen_pherc0009b_hand` | Jeff Chen, David Chen | hand_strokes | 4 | 5,485 | 0 | not recorded |  | MIT |
+| `chen_pherc0009b_hand` † | Jeff Chen, David Chen | hand_strokes | 4 | 5,485 | 0 | not recorded |  | MIT |
 | `organisers_fine_pherc0009b_heldout` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 2 | 1,103 | 1,103 | inferred | the segment excluded from reader-v2-labels | CC BY-NC 4.0 |
 | `stos_pherc0009b` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 64 | 64 | documented | segment 20250919125754 excluded from reader-v2-labels | MIT |
 | `studio_pherc0009b` | Priyank Aranke (Studio training data) | model_assisted_strokes | 49 | 19,499 | 19,499 | inferred |  | CC BY-NC 4.0 |
+
+† The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
 
 ### PHerc. 0139
 
@@ -35,11 +37,13 @@ Scan 20250728140407, 9.36 µm, 113 keV; 12 canvases, 5,873 rows, 4,834 allowed f
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
-| `chen_pherc0139_hand` | Jeff Chen, David Chen | hand_strokes | 2 | 1,039 | 0 | not recorded |  | MIT |
+| `chen_pherc0139_hand` † | Jeff Chen, David Chen | hand_strokes | 2 | 1,039 | 0 | not recorded |  | MIT |
 | `organisers_fine_pherc0139` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 3 | 817 | 817 | inferred |  | CC BY-NC 4.0 |
 | `organisers_fine_pherc0139_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 39 | 39 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | `organisers_pherc0139` | Vesuvius Challenge annotation team | hand_strokes | 5 | 2,042 | 2,042 | inferred |  | CC BY-NC 4.0 |
 | `stos_pherc0139` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 1,936 | 1,936 | documented |  | MIT |
+
+† The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
 
 ### PHerc. 0172
 
@@ -47,7 +51,9 @@ Scan 20261206143101, 7.91 µm, 53 keV; 2 canvases, 5,389 rows, 0 allowed for the
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
-| `chen_pherc0172_hand` | Jeff Chen, David Chen | hand_strokes | 2 | 5,389 | 0 | not recorded |  | MIT |
+| `chen_pherc0172_hand` † | Jeff Chen, David Chen | hand_strokes | 2 | 5,389 | 0 | not recorded |  | MIT |
+
+† The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
 
 ### PHerc. 0211
 
@@ -63,10 +69,12 @@ Scan 20250521133212, 8.64 µm, 116 keV; 8 canvases, 12,810 rows, 66 allowed for 
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
-| `chen_pherc0306b_hand` | Jeff Chen, David Chen | hand_strokes | 1 | 1,515 | 0 | not recorded |  | MIT |
+| `chen_pherc0306b_hand` † | Jeff Chen, David Chen | hand_strokes | 1 | 1,515 | 0 | not recorded |  | MIT |
 | `pherc0306b_demeij_w040` | David de Meij, Nicolas Brown, Nataliia Bazaka | read_letters | 2 | 66 | 66 | documented |  | CC BY-NC 4.0 (labels, segments, predictions); MIT (code) |
 | `pherc0306b_warner_bodill` | Liam Warner, Nicola Bodill | hand_strokes | 1 | 153 | 0 | not recorded |  | CC BY-NC 4.0 |
 | `pherc0306b_warner_bodill_machine_labels` | Liam Warner, Nicola Bodill | model_labels | 4 | 11,076 | 0 | not recorded |  | CC BY-NC 4.0 |
+
+† The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
 
 ### PHerc. 0343
 
@@ -92,9 +100,11 @@ Scan 20250820143440, 9.36 µm, 113 keV; 5 canvases, 5,171 rows, 1,445 allowed fo
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
-| `chen_pherc0500p2_hand` | Jeff Chen, David Chen | hand_strokes | 3 | 3,726 | 0 | not recorded |  | MIT |
+| `chen_pherc0500p2_hand` † | Jeff Chen, David Chen | hand_strokes | 3 | 3,726 | 0 | not recorded |  | MIT |
 | `organisers_fine_pherc0500p2_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 1,420 | 1,420 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | `stos_pherc0500p2` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 25 | 25 | documented |  | MIT |
+
+† The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
 
 ### PHerc. 0814
 
@@ -102,11 +112,13 @@ Scan 20250804134230, 9.36 µm, 113 keV; 69 canvases, 41,578 rows, 40,701 allowed
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
-| `chen_pherc0814_hand` | Jeff Chen, David Chen | hand_strokes | 1 | 877 | 0 | not recorded |  | MIT |
+| `chen_pherc0814_hand` † | Jeff Chen, David Chen | hand_strokes | 1 | 877 | 0 | not recorded |  | MIT |
 | `organisers_fine_pherc0814` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 218 | 218 | inferred |  | CC BY-NC 4.0 |
 | `organisers_fine_pherc0814_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 85 | 85 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | `stos_pherc0814` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 107 | 107 | documented |  | MIT |
 | `studio_pherc0814` | Priyank Aranke (Studio training data) | model_assisted_strokes | 65 | 40,291 | 40,291 | inferred |  | CC BY-NC 4.0 |
+
+† The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
 
 ### PHerc. 0841
 
@@ -114,20 +126,24 @@ Scan 20250821151531, 9.37 µm, 113 keV; 75 canvases, 51,573 rows, 50,067 allowed
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
-| `chen_pherc0841_hand` | Jeff Chen, David Chen | hand_strokes | 2 | 1,506 | 0 | not recorded |  | MIT |
+| `chen_pherc0841_hand` † | Jeff Chen, David Chen | hand_strokes | 2 | 1,506 | 0 | not recorded |  | MIT |
 | `organisers_fine_pherc0841_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 3 | 1,508 | 1,508 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | `studio_pherc0841` | Priyank Aranke (Studio training data) | model_assisted_strokes | 70 | 48,559 | 48,559 | inferred |  | CC BY-NC 4.0 |
 
+† The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
+
 ### PHerc. 0846A
 
-Scan 20250728152254, 9.36 µm, 113 keV; 18 canvases, 24,851 rows, 0 allowed for the 3D prize.
+Scan 20250728152254, 9.36 µm, 113 keV; 18 canvases, 25,114 rows, 0 allowed for the 3D prize.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `jonathan8520_pherc0846a_prize_sheet` | Jonathan8520 | model_labels | 1 | 936 | 0 | not recorded |  | CC BY-NC 4.0 (labels; tools MIT) |
 | `jonathan8520_pherc0846a_prize_sheet_eval` | Jonathan8520 | model_labels | 1 | 284 | 0 | not recorded | Jonathan8520 | CC BY-NC 4.0 (labels; tools MIT) |
-| `pherc0846a_chen` | Jeff Chen, David Chen | hand_strokes | 15 | 21,158 | 0 | not recorded |  | MIT |
-| `pherc0846a_chen_prize_sheet` | Jeff Chen, David Chen | hand_strokes | 1 | 2,473 | 0 | not recorded | Jeff Chen, David Chen | MIT |
+| `pherc0846a_chen` † | Jeff Chen, David Chen | hand_strokes | 15 | 21,158 | 0 | not recorded |  | MIT |
+| `pherc0846a_chen_prize_sheet` | Jeff Chen, David Chen | hand_strokes | 1 | 2,736 | 0 | not recorded | Jeff Chen, David Chen | MIT |
+
+† The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
 
 ### PHerc. 0846B
 
@@ -159,7 +175,7 @@ Scan 20251217075048, 2.40 µm, 78 keV; 12 canvases, 27,488 rows, 27,488 allowed 
 | `organisers_2um_pherc1667_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 5 | 1,480 | 1,480 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | `stos_2um_pherc1667` | Vesuvius Challenge team (stos labels) | fine_scan_labels | 1 | 15,126 | 15,126 | documented |  | MIT |
 
-### PHerc. Paris4
+### PHerc. Paris 4
 
 Scan 20260411134726, 2.40 µm, 78 keV; 9 canvases, 35,402 rows, 35,402 allowed for the 3D prize.
 
@@ -168,7 +184,7 @@ Scan 20260411134726, 2.40 µm, 78 keV; 9 canvases, 35,402 rows, 35,402 allowed f
 | `organisers_2um_phercparis4` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 8 | 33,566 | 33,566 | inferred |  | CC BY-NC 4.0 |
 | `stos_2um_phercparis4` | Vesuvius Challenge team (stos labels) | fine_scan_labels | 1 | 1,836 | 1,836 | documented |  | MIT |
 
-**Prize scans (8.64 / 9.36 um): 254 canvases, 175,131 rows, 121,126 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows.**
+**Prize scans (8.64 / 9.36 um): 255 canvases, 175,723 rows, 121,455 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows.**
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
@@ -246,7 +262,7 @@ Categories that hold rows in this release, with their labels (generated from the
 <!-- CATEGORIES -->
 | Category | Evidence | Rows | Labels in the rows |
 | :--- | :--- | ---: | :--- |
-| `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 50,593 | no_ink 47,710, ink 2,883 |
+| `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 51,185 | no_ink 47,951, ink 3,234 |
 | `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 109,078 | no_ink 100,954, ink 8,124 |
 | `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 104 | ink 104 |
 | `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,127 | ink 1,127 |
@@ -291,6 +307,28 @@ not a ruling.
   4 voxels and the label conflicts within 1 voxel. For example, some Studio training canvases lie on segments that the
   public readers hold out.
 - `version`, per file: the source commit when a newer version replaced an earlier one.
+- `author_caution`, per zone: what the zone's own author says against using it (next section).
+
+## Author's cautions
+
+A zone can carry `author_caution`: what its own author says against using it, dated and sourced. The rows stay in the
+library as they were published, but `query.load` and `query.files` leave such a zone out unless
+`include_cautioned=True` is passed or the zone is named in `zones`; `query.cautions(root)` lists the cautions.
+
+<!-- CAUTIONS -->
+> Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)
+
+| Zone | Scroll | Canvases | Rows |
+| :--- | :--- | ---: | ---: |
+| `chen_pherc0009b_hand` | PHerc. 0009B | 4 | 5,485 |
+| `chen_pherc0139_hand` | PHerc. 0139 | 2 | 1,039 |
+| `chen_pherc0172_hand` | PHerc. 0172 | 2 | 5,389 |
+| `chen_pherc0306b_hand` | PHerc. 0306B | 1 | 1,515 |
+| `chen_pherc0500p2_hand` | PHerc. 0500P2 | 3 | 3,726 |
+| `chen_pherc0814_hand` | PHerc. 0814 | 1 | 877 |
+| `chen_pherc0841_hand` | PHerc. 0841 | 2 | 1,506 |
+| `pherc0846a_chen` | PHerc. 0846A | 15 | 21,158 |
+<!-- /CAUTIONS -->
 
 ## Direction and depth
 
@@ -344,7 +382,7 @@ lies about 1.5 voxels further toward the written side, but it does not decide on
 
 It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
 `ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
-surface. <!-- DEPTHCHECK -->In this release, 154 files agree and 68 disagree (55 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
+surface. <!-- DEPTHCHECK -->In this release, 154 files agree and 68 disagree (56 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
 on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
@@ -448,11 +486,11 @@ the written face; behind the sheet: air or a neighbouring sheet behind it):
 | PHerc. 0500P2 | 18,852 | 53 % | 19 % | 18 % | 63 % | 55 % | 11 % |
 | PHerc. 0814 | 156,535 | 47 % | 21 % | 28 % | 51 % | 52 % | 43 % |
 | PHerc. 0841 | 158,472 | 36 % | 14 % | 27 % | 58 % | 55 % | 40 % |
-| PHerc. 0846A | 64,970 | 4 % | 1 % | 78 % | 21 % | 9 % | 81 % |
-| PHerc. 0846B | 14,502 | 17 % | 4 % | 57 % | 39 % | 22 % | 70 % |
+| PHerc. 0846A | 65,993 | 4 % | 1 % | 78 % | 21 % | 8 % | 82 % |
+| PHerc. 0846B | 31,035 | 16 % | 4 % | 61 % | 34 % | 20 % | 73 % |
 | PHerc. 1447 | 7,048 | 19 % | 12 % | 27 % | 61 % | 59 % | 31 % |
 | PHerc. 1667 | 2,470,396 | 100 % | 88 % | 1 % | 11 % | 37 % | 31 % |
-| PHerc. Paris4 | 200,326 | 64 % | 37 % | 16 % | 48 % | 51 % | 36 % |
+| PHerc. Paris 4 | 200,326 | 64 % | 37 % | 16 % | 48 % | 51 % | 36 % |
 <!-- /GEOMETRY -->
 
 The cut points are fixed and stated here; `written_gap` and `written_contrast` are published so that another cut can
@@ -576,7 +614,7 @@ the same scroll, "near" measured on the sheet: within 2.5 voxels along the norma
 is another place) and 14 voxels along the sheet (`across_vx`, `near_vx` of `query.one_per_place`).
 
 ```python
-rows = query.load(root, scroll="PHerc0009B", one_per_place=True, prefer=["chen_pherc0009b_hand"])
+rows = query.load(root, scroll="PHerc0009B", one_per_place=True, prefer=["studio_pherc0009b"])
 ```
 
 **Sheet geometry with the rows.** Every loaded row carries `source_file` and `source_row`, the keys of the per-point
