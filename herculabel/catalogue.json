@@ -414,7 +414,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
-   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
+   "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -631,7 +631,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
-   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
+   "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -662,7 +662,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
-   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
+   "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -693,7 +693,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
-   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
+   "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -724,7 +724,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
-   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
+   "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -755,7 +755,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
-   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
+   "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -786,7 +786,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Liam Warner, Nicola Bodill (the claim mesh)"
    },
-   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
+   "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,
@@ -1513,7 +1513,7 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Vesuvius Challenge team (segment meshes)"
    },
-   "author_caution": "Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)",
+   "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
    "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
    "reserved_model_basis": null,

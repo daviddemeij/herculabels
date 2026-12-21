@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.21.14.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.21.15.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
@@ -316,7 +316,7 @@ library as they were published, but `query.load` and `query.files` leave such a 
 `include_cautioned=True` is passed or the zone is named in `zones`; `query.cautions(root)` lists the cautions.
 
 <!-- CAUTIONS -->
-> Jeff Chen, their author, advises against using these labels (Vesuvius Challenge Discord, 2026-12-21): most of his labels were « pure experimentation » with models that never came near Studio or Reader V3, and many of his sheets are « totally full of sheet switches » he has not fixed, a source of contamination for 3D training. He keeps for his own use only the sheets of his addendum (on PHerc. 0846A, the judged sheet: zone pherc0846a_chen_prize_sheet)
+> Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.
 
 | Zone | Scroll | Canvases | Rows |
 | :--- | :--- | ---: | ---: |
