@@ -598,6 +598,11 @@ consecutive ink points of a row, steps over 6 voxels left out) gives the factor 
 
 ## Contributing
 
+Without code, one short form is enough: [add read Greek letters](https://github.com/dreamskid/herculabels/issues/new?template=add-letters.yml),
+[add ink labels](https://github.com/dreamskid/herculabels/issues/new?template=add-labels.yml) or
+[report a mistake](https://github.com/dreamskid/herculabels/issues/new?template=report-mistake.yml); the library converts,
+places and credits. With code, letters read on a canvas become rows with `python -m herculabel.contribute --letters`.
+
 New annotations, ink or blank, are welcome; each accepted one is a new revision of the dataset. A 2D canvas drawn on a
 segment becomes rows with `python -m herculabel.canvas` and viewer pages with `python -m herculabel.picture`, the very
 converter and pictures of the library; `python -m herculabel.contribute` applies the library's checks and the 3D prize

@@ -1,0 +1,51 @@
+name: Add ink labels
+description: Ink (and the blank you vouch for) on a segment; the library turns it into 3D rows on the CT and credits you.
+title: "Labels: "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Scroll and segment
+      placeholder: PHerc0139 w044
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Ink mask, vouched blank and surface
+      description: Links to the ink mask, the area you vouch for as blank (if any) and the surface the mask is drawn on (tifxyz or mesh).
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How the ink was made
+      options:
+        - Drawn by hand
+        - Drawn by hand over a model's map
+        - Placed by a model
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: models
+    attributes:
+      label: Models used, if any
+      description: Name the model and, if you know it, whether it was trained on a reserved part of a Grand Prize scroll.
+  - type: input
+    id: credit
+    attributes:
+      label: Name or handle to credit
+    validations:
+      required: true
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - CC BY-NC 4.0
+        - CC BY 4.0
+        - MIT
+        - Other (say which in the files box)
+    validations:
+      required: true

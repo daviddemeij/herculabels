@@ -1,0 +1,31 @@
+name: Report a mistake
+description: Something in the library or the viewer looks wrong.
+title: "Mistake: "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Scroll, canvas or letter, or the viewer link (the address bar keeps the view).
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What looks wrong
+      options:
+        - Ink on the wrong face
+        - Letter misread
+        - Box in the wrong place
+        - Wrong or missing credit
+        - Picture or page broken
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you see and what you expected; drag and drop a screenshot or paste a link.
+    validations:
+      required: true

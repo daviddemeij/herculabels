@@ -1,0 +1,43 @@
+name: Add read Greek letters
+description: Letters you read on a scroll; the library places the boxes, checks them on the CT and credits you.
+title: "Letters: "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Scroll and segment
+      description: The canvas name shown in the viewer, or the scroll and segment id.
+      placeholder: PHerc0306B w040
+    validations:
+      required: true
+  - type: textarea
+    id: reading
+    attributes:
+      label: Reading
+      description: One line of text per line on the papyrus. Mark an uncertain letter with ? or an underdot; letters restored in a gap go inside [ ].
+    validations:
+      required: true
+  - type: textarea
+    id: image
+    attributes:
+      label: Annotated image or boxes
+      description: Drag and drop an image with the letters marked, or link to your boxes or files.
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Name or handle to credit
+    validations:
+      required: true
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - CC BY-NC 4.0
+        - CC BY 4.0
+        - MIT
+        - Other (say which in the reading box)
+    validations:
+      required: true

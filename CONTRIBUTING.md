@@ -1,9 +1,42 @@
-# Contributing an annotation
+# Contributing
 
-Ink or blank, drawn by hand or placed by a program, on any 8.64 / 9.36 µm scan of the catalogue. Each accepted
-contribution is a new revision of the dataset; nothing is frozen, and earlier revisions stay readable by their commit.
+## The easiest way (no code, 30 seconds)
 
-## From a 2D canvas (the usual case)
+Fill in one short form; the library does the rest (conversion, placement in 3D on the CT, a control picture, the
+credit in the viewer):
+
+- [Add read Greek letters](https://github.com/dreamskid/herculabels/issues/new?template=add-letters.yml)
+- [Add ink labels](https://github.com/dreamskid/herculabels/issues/new?template=add-labels.yml)
+- [Report a mistake](https://github.com/dreamskid/herculabels/issues/new?template=report-mistake.yml)
+
+## Or open a pull request (code or AI agent)
+
+Each accepted contribution is a new revision of the dataset; nothing is frozen, and earlier revisions stay readable
+by their commit.
+
+### Read Greek letters
+
+A JSON list, one object per sign, on a canvas of the library (its name as the viewer shows it). `box_yx` is
+`[y0, x0, y1, x1]` in pixels of the canvas's `ink.png` (end exclusive); an underdot on the letter marks doubt.
+
+```json
+[{"canvas": "demeij-w040-letters-sure", "letter": "α", "box_yx": [1200, 3400, 1290, 3480],
+  "read_by": "Your name", "source_url": "https://...", "context": "καὶ", "licence": "CC BY-NC 4.0"}]
+```
+
+```bash
+pip install -e ".[tools]"
+python -m herculabel.contribute --letters boxes.json --out my-letters.parquet --root herculabels_data
+```
+
+Optional fields: `candidates` (other letters the sign allows), `certainty` (`sure` / `uncertain`), `line`,
+`position_in_line`, `read_date`, `note`, and `zone` where a canvas name is in several zones. Scroll, zone, annotation and
+the 3D-prize flag come from the catalogue; with `--root` (a local copy of the dataset) the box is checked against the
+canvas's ink and its size and depth are filled in. Put `my-letters.parquet` in the pull request.
+
+### Ink labels from a 2D canvas (the usual case)
+
+Ink or blank, drawn by hand or placed by a program, on any 8.64 / 9.36 µm scan of the catalogue.
 
 An ink mask and the blank you vouch for, drawn on the flattened image of a segment, with the segment's surface
 (tifxyz: `x.tif`, `y.tif`, `z.tif`, `meta.json`, in level-0 voxels of the catalogued scan of the scroll).
@@ -21,12 +54,12 @@ along the axis of each painted form, a point every 0.028 mm with its surface nor
 vouched blank at least 0.15 mm from ink. `herculabel.picture` draws the pages of the viewer (CT, depths, layers, cut,
 overview); it reads the CT from the Vesuvius Challenge open data bucket.
 
-## From 3D rows
+### Ink labels as 3D rows
 
 Write rows in the library format (see the README): `points_zyx` in level-0 voxels of the catalogued scan,
 `normals_zyx` when the annotation lies on a surface, a `canvas`, a `category`, a `zone`.
 
-## Then, in both cases
+### Then, for ink labels
 
 1. If the source is new, add its zone to `herculabel/catalogue.json`: scroll, authors (`winners`), categories, licence,
    links, `held_out_by` if you keep it out of your own training, and `reserved_model` with its evidence (`no` when no

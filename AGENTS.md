@@ -44,6 +44,11 @@
 - Never treat `halo` (unlabelled) as a negative.
 - `prize_3d` is computed from the catalogue; recompute with `herculabel.records.with_prize_flags` after editing zones.
 - 3D prize in 2D: `prize_3d.png` on each canvas of a Grand Prize scroll; take paint only where it is white.
+- Contribute letters: a JSON list of boxes (`canvas`, `letter`, `box_yx`, `read_by`, `source_url`; see CONTRIBUTING.md)
+  -> `python -m herculabel.contribute --letters boxes.json --out my-letters.parquet [--root DATA]`, or
+  `herculabel.contribute.prepare_letters(catalogue, entries, root)`, which must return no problems.
+- People without code use the issue forms (CONTRIBUTING.md, top); an agent turning such an issue into a pull request
+  uses the commands below and names the issue.
 - Contributions: a 2D canvas -> rows with `herculabel.canvas.convert_canvas(ink, vouched, surface_folder, catalogue,
   scroll, canvas, zone, category)`, pictures with `python -m herculabel.picture`; `herculabel.contribute.prepare(
   catalogue, rows)` and `herculabel.catalogue.catalogue_problems(catalogue)` must return no problems.
