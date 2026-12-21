@@ -14,13 +14,19 @@ from . import versions as V
 from .records import SCHEMA, STOS_COLUMNS
 
 
+MODEL_MAP_KINDS = ("team_model_map",)
+
+
 def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = None,
           exclude_held_out: bool = False, exclude_overlapping: Optional[Iterable[str]] = None,
           min_overlap_share: float = 0.0, series=C.DEFAULT_SERIES, include_cautioned: bool = False,
-          named: Optional[Iterable[str]] = None) -> list:
+          named: Optional[Iterable[str]] = None, include_model_maps: bool = False) -> list:
     """The file entries of the catalogue that pass the choices. include_cautioned: also the zones whose author advises
     against their use (`author_caution` in the catalogue; see `cautions`); without it such a zone is read only when
-    `zones` names it (`named`: the zones the caller named, when `zones` was narrowed by another rule). exclude_held_out: drop zones someone holds out of their
+    `zones` names it (`named`: the zones the caller named, when `zones` was narrowed by another rule).
+    include_model_maps: also the team's model maps (zones of kind "team_model_map": ink and blank placed by a program
+    from a released ink map, no person drew them), left out by default and read when this is True or when `zones`
+    names them. exclude_held_out: drop zones someone holds out of their
     training (`held_out_by`) or that are the organisers' validation part (`team_split`). exclude_overlapping: drop files
     lying on the papyrus of these zones (a share of points within 4 voxels above `min_overlap_share`). series: the
     physical series read ("prize_9um", the 8.64 / 9.36 um scans, by default; "fine_2.4um", "low_kev_7.91um", a list,
@@ -53,6 +59,8 @@ def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones:
             continue
         if z.get("author_caution") and not include_cautioned and f["zone"] not in (named or ()):
             continue
+        if z.get("kind") in MODEL_MAP_KINDS and not include_model_maps and f["zone"] not in (named or ()):
+            continue
         if exclude_held_out and (z.get("held_out_by") or z.get("team_split") == "validation"):
             continue
         if avoid and any(o["zone"] in avoid and o["share_of_points_within_4vx"] > min_overlap_share
@@ -73,10 +81,11 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
          exclude_overlapping: Optional[Iterable[str]] = None, min_overlap_share: float = 0.0,
          documented_only: bool = False, one_per_place: bool = False,
          prefer: Optional[Iterable[str]] = None, versions: Optional[Dict[str, int]] = None,
-         series=C.DEFAULT_SERIES, include_cautioned: bool = False) -> pa.Table:
+         series=C.DEFAULT_SERIES, include_cautioned: bool = False, include_model_maps: bool = False) -> pa.Table:
     """Rows of the chosen files, filtered by category and by the 3D-prize flag (None: both). include_cautioned: also
     the zones whose author advises against their use (`author_caution`, see `cautions`); they are left out unless this
-    is set or `zones` names them. documented_only: keep only
+    is set or `zones` names them. include_model_maps: also the team's model maps (see `files`); they are read too when
+    `zones` names them or `categories` asks "model_labels". documented_only: keep only
     zones whose clean model chain is documented (reserved_model_basis "documented"), not inferred. one_per_place: where
     several sources annotate the same papyrus, keep one (the zones in `prefer` first; see `one_per_place`).
     versions: annotation id -> version to read (the latest elsewhere); every row carries `annotation`,
@@ -94,8 +103,9 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     for aid, n in pins.items():
         V.entry(vs, aid, n)                              # KeyError for an unknown annotation or version
     tables = []
+    maps = include_model_maps or (categories is not None and "model_labels" in set(categories))
     for f in files(root, cat, scroll, zones, exclude_held_out, exclude_overlapping, min_overlap_share, series,
-                   include_cautioned, named):
+                   include_cautioned, named, maps):
         aid = aid_of[f["path"]]
         e = V.entry(vs, aid, pins.get(aid))
         x = pq.read_table(root / e["files"]["rows"]["path"]).select(SCHEMA.names).cast(SCHEMA)
