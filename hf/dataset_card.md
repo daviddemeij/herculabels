@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.21.1** · latest change: [0d913a6](https://github.com/dreamskid/herculabels/commit/0d913a6) Version 2026.12.21.1: separate shelves 2.40um (PHerc. Paris 4, PHerc. 1667) and 7.91um (PHerc. 0172), query by series; PHerc. 0846B z11 hand strokes of VSkinox<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.21.3** · latest change: [2f6e87f](https://github.com/dreamskid/herculabels/commit/2f6e87f) Version 2026.12.21.3: preview ink maps (Vesuvius Studio on 36 canvases, Reader V4 on 6) where no author map exists, with their credit; label data unchanged<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
