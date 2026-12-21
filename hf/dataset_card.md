@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.21.12** · latest change: [5bc7b51](https://github.com/dreamskid/herculabels/commit/5bc7b51) Version 2026.12.21.12: 2D workbench single-pane ink-map overlay on CT with Space toggle (Compare kept); label data unchanged<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.21.13** · latest change: [5f05bcc](https://github.com/dreamskid/herculabels/commit/5f05bcc) Version 2026.12.21.13: author's cautions (J. Chen's older labels left out of query.load unless asked), his judged sheet of PHerc. 0846A on his latest surface and labels (version 3), written side and sheet geometry of the PHerc. 0846B contribution of D. de Meij<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
@@ -58,11 +58,11 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0500P2 | 18,852 | 53 % | 19 % | 18 % | 63 % | 55 % | 11 % |
 | PHerc. 0814 | 156,535 | 47 % | 21 % | 28 % | 51 % | 52 % | 43 % |
 | PHerc. 0841 | 158,472 | 36 % | 14 % | 27 % | 58 % | 55 % | 40 % |
-| PHerc. 0846A | 64,970 | 4 % | 1 % | 78 % | 21 % | 9 % | 81 % |
-| PHerc. 0846B | 14,502 | 17 % | 4 % | 57 % | 39 % | 22 % | 70 % |
+| PHerc. 0846A | 65,993 | 4 % | 1 % | 78 % | 21 % | 8 % | 82 % |
+| PHerc. 0846B | 31,035 | 16 % | 4 % | 61 % | 34 % | 20 % | 73 % |
 | PHerc. 1447 | 7,048 | 19 % | 12 % | 27 % | 61 % | 59 % | 31 % |
 | PHerc. 1667 | 2,470,396 | 100 % | 88 % | 1 % | 11 % | 37 % | 31 % |
-| PHerc. Paris4 | 200,326 | 64 % | 37 % | 16 % | 48 % | 51 % | 36 % |
+| PHerc. Paris 4 | 200,326 | 64 % | 37 % | 16 % | 48 % | 51 % | 36 % |
 <!-- /GEOMETRY -->
 
 ## By scroll
@@ -80,11 +80,11 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0500P2 | 20250820143440, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 5 | 5,171 | 1,445 |
 | PHerc. 0814 | 20250804134230, 9.36 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 69 | 41,578 | 40,701 |
 | PHerc. 0841 | 20250821151531, 9.37 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918) | 75 | 51,573 | 50,067 |
-| PHerc. 0846A | 20250728152254, 9.36 µm | Jeff Chen, David Chen; Jonathan8520 | 18 | 24,851 | 0 |
+| PHerc. 0846A | 20250728152254, 9.36 µm | Jeff Chen, David Chen; Jonathan8520 | 18 | 25,114 | 0 |
 | PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; David de Meij; Jeff Chen, David Chen; VSkinox | 5 | 3,408 | 1,158 |
 | PHerc. 1447 | 20250521151220, 8.64 µm | Youssef Nader | 2 | 1,994 | 1,994 |
 | PHerc. 1667 | 20251217075048, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 27,488 | 27,488 |
-| PHerc. Paris4 | 20260411134726, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 9 | 35,402 | 35,402 |
+| PHerc. Paris 4 | 20260411134726, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 9 | 35,402 | 35,402 |
 <!-- /SCROLLS -->
 
 The zones of each scroll, with their categories, licences and who holds them out: the README of the code repository.
