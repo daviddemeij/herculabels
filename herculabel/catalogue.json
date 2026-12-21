@@ -1656,6 +1656,32 @@
    "reserved_model_evidence": null,
    "reserved_model_basis": null,
    "files_in_build": 1
+  },
+  {
+   "id": "pherc0846b_wsmv3_hand",
+   "scroll": "PHerc0846B",
+   "kind": "hand_labels",
+   "winners": "David de Meij",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://github.com/daviddemeij/pherc0846b-wsmv3-herculabels"
+   ],
+   "status": "proposed",
+   "note": "pure-CT WSM v3 re-flattening (pas=5, 15.12 cm2, 0 folded cells, 0 self-contacts) of Brian Koenders's First Letters area on PHerc. 0846B, with 67 hand-traced letters across 9 lines (20 confirmed First Letters, 6 verifying Vincent Lemonnier's reading, 41 new preliminary readings); strokes drawn by hand over Studio (parent/soft) and Reader v3 maps; ink rows only (vouched blank left empty so gaps are not treated as negatives); companion boxes.json and letters.parquet included",
+   "credits": {
+    "hand_strokes": "David de Meij",
+    "surface": "David de Meij"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "pure-CT WSM v3 surface (zero ink guidance) on PHerc. 0846B (not a Grand Prize scroll); strokes drawn by hand over the public maps of Studio (karansaptarshi/vesuvius-studio-multiscroll-cpt: parent.safetensors sha256 ec1f239a..., soft.safetensors sha256 96b32628...; training data published on 0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll) and reader-v3 (domenicor046/reader-v3 sha256 ea405417..., named allowed on the prize page) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]",
+   "reserved_model_basis": "inferred",
+   "files_in_build": 0
   }
  ],
  "files": [
