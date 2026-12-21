@@ -8,6 +8,11 @@
 - Sort: `herculabel.query.load(root, scroll=..., zones=..., categories=..., prize_3d=..., exclude_held_out=...,
   one_per_place=..., prefer=..., documented_only=...)`. Each row says why it is or is not allowed for the 3D Ink Prize
   (`prize_3d_reason`).
+- Scan series: `query.load` reads the 8.64 / 9.36 um prize scans (`series="prize_9um"`, the default). Labels on
+  other scans sit on their own shelves: `series="fine_2.4um"` (`3d/2.40um/`: PHercParis4, PHerc1667) and
+  `series="low_kev_7.91um"` (`3d/7.91um/`: PHerc0172); `series="all"` takes everything. Never mix series in one
+  training without rescaling: lengths are in level-0 voxels of each scan (`query.rescale(rows, 2)` gives the 2.40 um
+  rows in level-2 voxels, 9.6 um). The catalogue's `volumes` gives `um`, `kev` and `ct_thresholds` per scan.
 - 3D: `points_zyx` and `normals_zyx` in level-0 voxels of the scan named by `volume`; train with stos through
   `herculabel.query.to_stos(rows, path)`.
 - 2D: `2d/<res>/<scroll>/<zone>/<canvas>/` holds `ink.png`, `vouched.png` (1-bit, as the source stores them) and
@@ -16,7 +21,7 @@
   voxels along `normals_zyx`, read once per stroke; `face_basis` 1 measured, 0 the trace (face_offset 0). Join it to
   loaded rows with `herculabel.query.with_geometry(root, rows)` (rows carry `source_file`, `source_row`); the face is `points_zyx + face_offset * normals_zyx`.
 - Depth: `ink_depth_vx`, where the ink's grey differs most from the blank on the CT along `normals_zyx` (null where no
-  plane stands out); a measure to look at, not where to put the ink: 67 files disagree with their written side.
+  plane stands out); a measure to look at, not where to put the ink: some files disagree with their written side (count in the README, Direction and depth).
 - Written side: `written_side` per file in the catalogue (+1 along the normal, -1 against, null undecided); per point
   in `written_side/<path>.side.parquet` (`exit_vote`, `local_written_side`), one list per row.
 - Sheet geometry per point: `geometry/<path>.geometry.parquet` (join on `row`, `point`): both faces, thickness,

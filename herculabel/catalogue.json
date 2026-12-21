@@ -119,6 +119,16 @@
   "surface": {
    "labels": [],
    "what": "the traced surface itself (tifxyz), as reference geometry; no label points"
+  },
+  "fine_scan_labels": {
+   "labels": [
+    "ink",
+    "no_ink",
+    "verso",
+    "verso_fibre",
+    "air"
+   ],
+   "what": "labels drawn on a 2.4 um scan, kept in that scan's level-0 voxels (no registration to another scan); on the separate 2.40um shelf, never mixed with the 9 um prize scans"
   }
  },
  "volumes": {
@@ -205,6 +215,49 @@
    "kev": 116,
    "z_size": 24297,
    "gp": true
+  },
+  "PHerc0172": {
+   "volume": "20261206143101",
+   "um": 7.91,
+   "kev": 53,
+   "z_size": 20820,
+   "gp": false,
+   "zarr": "20261206143101-7.910um-53keV-vctomo-pag80-masked.zarr",
+   "compressor": "blosc",
+   "note": "the reconstruction of 2026-12-06 (grey p5 37, p50 83, p90 162); the older 20241024131838 reads about 75 grey levels brighter (p5 115, p50 146, p90 185)",
+   "ct_thresholds": [
+    70,
+    90,
+    24
+   ]
+  },
+  "PHerc1667": {
+   "volume": "20251217075048",
+   "um": 2.399,
+   "kev": 78,
+   "z_size": 37076,
+   "gp": false,
+   "zarr": "20251217075048-2.399um-0.2m-78keV-masked.zarr",
+   "compressor": null,
+   "ct_thresholds": [
+    60,
+    80,
+    20
+   ]
+  },
+  "PHercParis4": {
+   "volume": "20260411134726",
+   "um": 2.4,
+   "kev": 78,
+   "z_size": 75784,
+   "gp": false,
+   "zarr": "20260411134726-2.400um-0.2m-78keV-masked.zarr",
+   "compressor": null,
+   "ct_thresholds": [
+    60,
+    80,
+    22
+   ]
   }
  },
  "grand_prize_scrolls": [
@@ -1427,6 +1480,182 @@
    "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
    "reserved_model_basis": "inferred",
    "files_in_build": 0
+  },
+  {
+   "id": "chen_pherc0172_hand",
+   "scroll": "PHerc0172",
+   "kind": "hand_labels",
+   "winners": "Jeff Chen, David Chen",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "halo",
+    "depth_negatives",
+    "surface"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://github.com/jeff-j-chen/HercUeNet (dilated_inklabels/, train_masks/)"
+   ],
+   "status": "built",
+   "note": "the Chens' hand-labelled donor patches w087 and w068 (segments 20251112000002, 20251111010954), drawn at 9.362 um on the render of reconstruction 20241024131838 and carried on the organisers' meshes of the same segments on the reconstruction of 2026-12-06 (same grid of nodes); separate 7.91um / 53 keV shelf",
+   "credits": {
+    "hand_strokes": "Jeff Chen, David Chen",
+    "halo": "Jeff Chen, David Chen",
+    "depth_negatives": "Jeff Chen, David Chen",
+    "surface": "Vesuvius Challenge team (segment meshes)"
+   },
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "reserved_model_basis": null,
+   "files_in_build": 2
+  },
+  {
+   "id": "organisers_2um_phercparis4",
+   "scroll": "PHercParis4",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": null,
+   "team_split": "training",
+   "categories": [
+    "fine_scan_labels"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHercParis4/segments/"
+   ],
+   "status": "built",
+   "note": "the organisers' 2D labels drawn on the 2.4 um scan, read at pyramid level 2 (9.6 um a pixel) and kept in level-0 voxels of that scan",
+   "credits": {
+    "fine_scan_labels": "Vesuvius Challenge annotation team (labels); turned into rows by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_basis": "inferred",
+   "files_in_build": 8
+  },
+  {
+   "id": "stos_2um_phercparis4",
+   "scroll": "PHercParis4",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge team (stos labels)",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "fine_scan_labels"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://github.com/ScrollPrize/villa (stos ink labels, MIT; team's 3D scribbles on fine scans)"
+   ],
+   "status": "built",
+   "note": "the team's 3D scribbles on this 2.4 um scan, in its level-0 voxels as published: seed scribbles whole, grown ribbons kept at one of their points per 9.6 um voxel (pyramid level 2)",
+   "credits": {
+    "fine_scan_labels": "Vesuvius Challenge team (stos labels)"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
+   "reserved_model_basis": "documented",
+   "files_in_build": 1
+  },
+  {
+   "id": "organisers_2um_pherc1667",
+   "scroll": "PHerc1667",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": null,
+   "team_split": "training",
+   "categories": [
+    "fine_scan_labels"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1667/segments/"
+   ],
+   "status": "built",
+   "note": "the organisers' 2D labels drawn on the 2.4 um scan, read at pyramid level 2 (9.6 um a pixel) and kept in level-0 voxels of that scan",
+   "credits": {
+    "fine_scan_labels": "Vesuvius Challenge annotation team (labels); turned into rows by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_basis": "inferred",
+   "files_in_build": 6
+  },
+  {
+   "id": "organisers_2um_pherc1667_validation",
+   "scroll": "PHerc1667",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge annotation team (label set 20260918)",
+   "held_out_by": null,
+   "team_split": "validation",
+   "categories": [
+    "fine_scan_labels"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1667/segments/"
+   ],
+   "status": "built",
+   "note": "the pixels the organisers' label files mark for validation, read at pyramid level 2 and kept in level-0 voxels of the 2.4 um scan",
+   "credits": {
+    "fine_scan_labels": "Vesuvius Challenge annotation team (labels); turned into rows by this library"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_basis": "inferred",
+   "files_in_build": 5
+  },
+  {
+   "id": "stos_2um_pherc1667",
+   "scroll": "PHerc1667",
+   "kind": "fine_scan_labels",
+   "winners": "Vesuvius Challenge team (stos labels)",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "fine_scan_labels"
+   ],
+   "licence": "MIT",
+   "urls": [
+    "https://github.com/ScrollPrize/villa (stos ink labels, MIT; team's 3D scribbles on fine scans)"
+   ],
+   "status": "built",
+   "note": "the team's 3D scribbles on this 2.4 um scan, in its level-0 voxels as published: seed scribbles whole, grown ribbons kept at one of their points per 9.6 um voxel (pyramid level 2)",
+   "credits": {
+    "fine_scan_labels": "Vesuvius Challenge team (stos labels)"
+   },
+   "reserved_model": "no",
+   "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
+   "reserved_model_basis": "documented",
+   "files_in_build": 1
+  },
+  {
+   "id": "pherc0846b_vskinox",
+   "scroll": "PHerc0846B",
+   "kind": "hand_labels",
+   "winners": "VSkinox",
+   "held_out_by": null,
+   "team_split": null,
+   "categories": [
+    "hand_strokes",
+    "surface"
+   ],
+   "licence": "CC BY-NC 4.0",
+   "urls": [
+    "given to this library by its author on 2026-12-21; his own publication is not linked, at his request"
+   ],
+   "status": "built",
+   "note": "his surface of zone z11 (tifxyz, grid step 4 voxels, z 3,812-5,651 under the labels) and the strokes he drew by hand on its flattened page: 167 ink strokes and 190 strokes of sure blank (61.7 and 270.9 mm2), with three 2D ink readings, the CT picture and a 3D reading as backgrounds to look at (not named: the readers behind them are not recorded, so no 3D-prize clearance); every stroke is his own drawing, hence hand_strokes; his class 2 (ignore) and 255 (outside papyrus) are left out",
+   "credits": {
+    "hand_strokes": "VSkinox",
+    "surface": "VSkinox"
+   },
+   "reserved_model": "not recorded",
+   "reserved_model_evidence": null,
+   "reserved_model_basis": null,
+   "files_in_build": 1
   }
  ],
  "files": [
@@ -40392,6 +40621,2021 @@
     "voxel_um": 9.362,
     "sidecar": "geometry/3d/9.36um/PHerc0211/pherc0211_aranke/aranke-PHerc0211-crop1711-lines123-manual-20261028-1316-legacyuv20-v9.geometry.parquet"
    }
+  },
+  {
+   "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304141531-2.399um-20260918.parquet",
+   "rows": 1425,
+   "sha256": "aeae1c41e8aa859faaa7b97aa002a75beb0311a373237fe571f644c20aacb05b",
+   "prize_3d_rows": 1425,
+   "has_normals": true,
+   "rows_with_normals": 1425,
+   "ink_point_spacing_vx": 4.399,
+   "rows_by_category": {
+    "fine_scan_labels": 1425
+   },
+   "rows_by_label": {
+    "ink": 103,
+    "no_ink": 1322
+   },
+   "ink_depth_vx": 0.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "stos_2um_pherc1667",
+     "share_of_points_within_4vx": 0.039309598566689724,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_pherc1667",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.001,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 56373,
+    "toward_axis_voters": 0.989,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.935,
+     "local_plus": 0.0,
+     "local_minus": 0.935
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304141531-2.399um-20260918.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 3.600395083427429,
+    "share_over_3vx": 0.2848452317051351,
+    "points": 56373,
+    "packing_points": {
+     "ink": {
+      "undecided": 1200,
+      "air": 3511,
+      "packed": 191
+     },
+     "blank": {
+      "undecided": 18287,
+      "air": 31617,
+      "packed": 1567
+     }
+    },
+    "packing_rows": {
+     "undecided": 56,
+     "air": 47,
+     "packed": 0
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 25.44,
+    "written_face_seen": 0.9914320685434517,
+    "steady": 0.6770084969755025,
+    "annotated_sheet": 0.8900182711581786,
+    "face_measured": {
+     "ink": 0.8674,
+     "blank": 0.7972
+    },
+    "packed_behind_ink": {
+     "air": 1957,
+     "packed": 1542,
+     "unknown": 1403
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304141531-2.399um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304144031-2.399um-20260918.parquet",
+   "rows": 5478,
+   "sha256": "592e705c97077d9e8242e6957b50e0ef242e6b9e4c8bd0d233da02003c2a8568",
+   "prize_3d_rows": 5478,
+   "has_normals": true,
+   "rows_with_normals": 5478,
+   "ink_point_spacing_vx": 4.015,
+   "rows_by_category": {
+    "fine_scan_labels": 5478
+   },
+   "rows_by_label": {
+    "ink": 342,
+    "no_ink": 5136
+   },
+   "ink_depth_vx": 0.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "stos_2um_pherc1667",
+     "share_of_points_within_4vx": 0.024634624358376107,
+     "opposite_label_points_within_1vx": 22
+    }
+   ],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_pherc1667",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 267875,
+    "toward_axis_voters": 0.996,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.944,
+     "local_plus": 0.0,
+     "local_minus": 0.944
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304144031-2.399um-20260918.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.0072338581085205,
+    "share_over_3vx": 0.27093890276656085,
+    "points": 267875,
+    "packing_points": {
+     "ink": {
+      "undecided": 4683,
+      "air": 10243,
+      "packed": 1146
+     },
+     "blank": {
+      "undecided": 91129,
+      "air": 141038,
+      "packed": 19636
+     }
+    },
+    "packing_rows": {
+     "undecided": 210,
+     "air": 132,
+     "packed": 0
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 26.88,
+    "written_face_seen": 0.9938030797946803,
+    "steady": 0.6681474568362109,
+    "annotated_sheet": 0.8966756882874475,
+    "face_measured": {
+     "ink": 0.8828,
+     "blank": 0.7882
+    },
+    "packed_behind_ink": {
+     "air": 6073,
+     "packed": 4256,
+     "unknown": 5743
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304144031-2.399um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304161941-2.399um-20260918.parquet",
+   "rows": 2059,
+   "sha256": "312d5a937b6e48525033f78e424a5228d549b02f45c61102ba39de0b9148a085",
+   "prize_3d_rows": 2059,
+   "has_normals": true,
+   "rows_with_normals": 2059,
+   "ink_point_spacing_vx": 4.914,
+   "rows_by_category": {
+    "fine_scan_labels": 2059
+   },
+   "rows_by_label": {
+    "ink": 122,
+    "no_ink": 1937
+   },
+   "ink_depth_vx": 0.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "stos_2um_pherc1667",
+     "share_of_points_within_4vx": 0.029027420736932305,
+     "opposite_label_points_within_1vx": 1
+    }
+   ],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_pherc1667",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 102696,
+    "toward_axis_voters": 1.0,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.968,
+     "local_plus": 0.0,
+     "local_minus": 0.968
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304161941-2.399um-20260918.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 3.5005098581314087,
+    "share_over_3vx": 0.28556471025696223,
+    "points": 102696,
+    "packing_points": {
+     "ink": {
+      "undecided": 1945,
+      "air": 3505,
+      "packed": 615
+     },
+     "blank": {
+      "undecided": 37171,
+      "air": 51588,
+      "packed": 7872
+     }
+    },
+    "packing_rows": {
+     "undecided": 84,
+     "air": 37,
+     "packed": 1
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 26.4,
+    "written_face_seen": 0.9951117862428916,
+    "steady": 0.6273077821921009,
+    "annotated_sheet": 0.9035892342447612,
+    "face_measured": {
+     "ink": 0.8556,
+     "blank": 0.7473
+    },
+    "packed_behind_ink": {
+     "air": 2906,
+     "packed": 1684,
+     "unknown": 1475
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304161941-2.399um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251208130119-2.399um-20260918.parquet",
+   "rows": 335,
+   "sha256": "1536618f7e6fe2d115165c56f4e64f1c43271f18e504beff9c0c1471adbf66ad",
+   "prize_3d_rows": 335,
+   "has_normals": true,
+   "rows_with_normals": 335,
+   "ink_point_spacing_vx": 3.9,
+   "rows_by_category": {
+    "fine_scan_labels": 335
+   },
+   "rows_by_label": {
+    "ink": 18,
+    "no_ink": 317
+   },
+   "ink_depth_vx": -8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "organisers_2um_pherc1667_validation",
+     "share_of_points_within_4vx": 0.07244655581947744,
+     "opposite_label_points_within_1vx": 0
+    },
+    {
+     "zone": "stos_2um_pherc1667",
+     "share_of_points_within_4vx": 0.010688836104513063,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_pherc1667",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 15156,
+    "toward_axis_voters": 1.0,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.953,
+     "local_plus": 0.0,
+     "local_minus": 0.953
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251208130119-2.399um-20260918.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.745077967643738,
+    "share_over_3vx": 0.2789989406779661,
+    "points": 15156,
+    "packing_points": {
+     "ink": {
+      "undecided": 442,
+      "air": 573,
+      "packed": 137
+     },
+     "blank": {
+      "undecided": 5723,
+      "air": 7293,
+      "packed": 988
+     }
+    },
+    "packing_rows": {
+     "undecided": 15,
+     "air": 3,
+     "packed": 0
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 25.76,
+    "written_face_seen": 0.9965690155713909,
+    "steady": 0.6188968065452626,
+    "annotated_sheet": 0.8910002639218791,
+    "face_measured": {
+     "ink": 0.783,
+     "blank": 0.7537
+    },
+    "packed_behind_ink": {
+     "air": 577,
+     "packed": 409,
+     "unknown": 166
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251208130119-2.399um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251212185248-2.399um-20260918.parquet",
+   "rows": 528,
+   "sha256": "5c7b8f57fc12f01a02836f138905890b85ae10d016c7ce10b301b48ab53cb9f8",
+   "prize_3d_rows": 528,
+   "has_normals": true,
+   "rows_with_normals": 528,
+   "ink_point_spacing_vx": 4.018,
+   "rows_by_category": {
+    "fine_scan_labels": 528
+   },
+   "rows_by_label": {
+    "ink": 44,
+    "no_ink": 484
+   },
+   "ink_depth_vx": 0.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "organisers_2um_pherc1667_validation",
+     "share_of_points_within_4vx": 0.0011926342906211239,
+     "opposite_label_points_within_1vx": 0
+    },
+    {
+     "zone": "stos_2um_pherc1667",
+     "share_of_points_within_4vx": 0.0005247590878732945,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_pherc1667",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 20962,
+    "toward_axis_voters": 0.995,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.943,
+     "local_plus": 0.0,
+     "local_minus": 0.943
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251212185248-2.399um-20260918.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 5.11822509765625,
+    "share_over_3vx": 0.3286246062804238,
+    "points": 20962,
+    "packing_points": {
+     "ink": {
+      "undecided": 645,
+      "air": 962,
+      "packed": 195
+     },
+     "blank": {
+      "undecided": 9538,
+      "air": 7698,
+      "packed": 1924
+     }
+    },
+    "packing_rows": {
+     "undecided": 35,
+     "air": 9,
+     "packed": 0
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 25.88,
+    "written_face_seen": 0.9996183570270012,
+    "steady": 0.5584867856120599,
+    "annotated_sheet": 0.9155137868523996,
+    "face_measured": {
+     "ink": 0.8058,
+     "blank": 0.6534
+    },
+    "packed_behind_ink": {
+     "air": 1032,
+     "packed": 566,
+     "unknown": 204
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251212185248-2.399um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251223230000-2.399um-20260918.parquet",
+   "rows": 1057,
+   "sha256": "c848d8df2690371ff86d825383ac9f6feb003e409289a02c235f44a1ae9a431c",
+   "prize_3d_rows": 1057,
+   "has_normals": true,
+   "rows_with_normals": 1057,
+   "ink_point_spacing_vx": 3.972,
+   "rows_by_category": {
+    "fine_scan_labels": 1057
+   },
+   "rows_by_label": {
+    "ink": 74,
+    "no_ink": 983
+   },
+   "ink_depth_vx": 8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "stos_2um_pherc1667",
+     "share_of_points_within_4vx": 0.007523485747621251,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_pherc1667",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 49711,
+    "toward_axis_voters": 1.0,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.954,
+     "local_plus": 0.0,
+     "local_minus": 0.954
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251223230000-2.399um-20260918.side.parquet",
+   "ink_depth_on_written_side": false,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 6.352053642272949,
+    "share_over_3vx": 0.32096905537459286,
+    "points": 49711,
+    "packing_points": {
+     "ink": {
+      "undecided": 1131,
+      "air": 1840,
+      "packed": 317
+     },
+     "blank": {
+      "undecided": 19843,
+      "air": 21407,
+      "packed": 5173
+     }
+    },
+    "packing_rows": {
+     "undecided": 55,
+     "air": 19,
+     "packed": 0
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 26.64,
+    "written_face_seen": 0.9881112832169943,
+    "steady": 0.5935507231799803,
+    "annotated_sheet": 0.9306189776910543,
+    "face_measured": {
+     "ink": 0.7865,
+     "blank": 0.6914
+    },
+    "packed_behind_ink": {
+     "air": 1564,
+     "packed": 884,
+     "unknown": 840
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251223230000-2.399um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20240304144031-2.399um-20260918-validation.parquet",
+   "rows": 676,
+   "sha256": "59073cda15b31ff6b8eb13bb0bbb3694e045537748e601313f2e081b1788052a",
+   "prize_3d_rows": 676,
+   "has_normals": true,
+   "rows_with_normals": 676,
+   "ink_point_spacing_vx": 4.043,
+   "rows_by_category": {
+    "fine_scan_labels": 676
+   },
+   "rows_by_label": {
+    "ink": 33,
+    "no_ink": 643
+   },
+   "ink_depth_vx": -8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "stos_2um_pherc1667",
+     "share_of_points_within_4vx": 0.005083950359787256,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_pherc1667_validation",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 38356,
+    "toward_axis_voters": 0.996,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.87,
+     "local_plus": 0.0,
+     "local_minus": 0.87
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20240304144031-2.399um-20260918-validation.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 4.798578262329102,
+    "share_over_3vx": 0.2698450347881088,
+    "points": 38356,
+    "packing_points": {
+     "ink": {
+      "undecided": 496,
+      "air": 1128,
+      "packed": 184
+     },
+     "blank": {
+      "undecided": 11587,
+      "air": 22966,
+      "packed": 1995
+     }
+    },
+    "packing_rows": {
+     "undecided": 25,
+     "air": 8,
+     "packed": 0
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 25.44,
+    "written_face_seen": 0.9892585253936803,
+    "steady": 0.688262592553968,
+    "annotated_sheet": 0.9261393263113985,
+    "face_measured": {
+     "ink": 0.8623,
+     "blank": 0.8329
+    },
+    "packed_behind_ink": {
+     "air": 691,
+     "packed": 408,
+     "unknown": 709
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20240304144031-2.399um-20260918-validation.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20240304161941-2.399um-20260918-validation.parquet",
+   "rows": 217,
+   "sha256": "f16d9e24a9c8a7420ab49301fe885f39b3f1e82fc653f3fd6cc7fbfa24050551",
+   "prize_3d_rows": 217,
+   "has_normals": true,
+   "rows_with_normals": 217,
+   "ink_point_spacing_vx": 4.868,
+   "rows_by_category": {
+    "fine_scan_labels": 217
+   },
+   "rows_by_label": {
+    "ink": 11,
+    "no_ink": 206
+   },
+   "ink_depth_vx": -16.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "stos_2um_pherc1667",
+     "share_of_points_within_4vx": 0.024885509375270023,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_pherc1667_validation",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 11573,
+    "toward_axis_voters": 1.0,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.984,
+     "local_plus": 0.0,
+     "local_minus": 0.984
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20240304161941-2.399um-20260918-validation.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 5.313149452209473,
+    "share_over_3vx": 0.3053823865133023,
+    "points": 11573,
+    "packing_points": {
+     "ink": {
+      "undecided": 246,
+      "air": 301,
+      "packed": 32
+     },
+     "blank": {
+      "undecided": 4522,
+      "air": 5727,
+      "packed": 745
+     }
+    },
+    "packing_rows": {
+     "undecided": 9,
+     "air": 2,
+     "packed": 0
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 29.28,
+    "written_face_seen": 0.9841009245657997,
+    "steady": 0.5825628618335782,
+    "annotated_sheet": 0.9176531582130821,
+    "face_measured": {
+     "ink": 0.7461,
+     "blank": 0.7518
+    },
+    "packed_behind_ink": {
+     "air": 173,
+     "packed": 194,
+     "unknown": 212
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20240304161941-2.399um-20260918-validation.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251208130119-2.399um-20260918-validation.parquet",
+   "rows": 174,
+   "sha256": "bf22d34ca4c4743249eab679bad9ac5c89c773aa0cd03a1e9bf838b4674cf1ec",
+   "prize_3d_rows": 174,
+   "has_normals": true,
+   "rows_with_normals": 174,
+   "ink_point_spacing_vx": null,
+   "rows_by_category": {
+    "fine_scan_labels": 174
+   },
+   "rows_by_label": {
+    "ink": 14,
+    "no_ink": 160
+   },
+   "ink_depth_vx": -8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_pherc1667_validation",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 7419,
+    "toward_axis_voters": 1.0,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.919,
+     "local_plus": 0.0,
+     "local_minus": 0.919
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251208130119-2.399um-20260918-validation.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 6.617379903793335,
+    "share_over_3vx": 0.3847920043219881,
+    "points": 7419,
+    "packing_points": {
+     "ink": {
+      "undecided": 190,
+      "air": 176,
+      "packed": 119
+     },
+     "blank": {
+      "undecided": 3597,
+      "air": 2736,
+      "packed": 601
+     }
+    },
+    "packing_rows": {
+     "undecided": 12,
+     "air": 2,
+     "packed": 0
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 27.52,
+    "written_face_seen": 0.9979781641730692,
+    "steady": 0.4996630273621782,
+    "annotated_sheet": 0.8985038414880712,
+    "face_measured": {
+     "ink": 0.7567,
+     "blank": 0.6196
+    },
+    "packed_behind_ink": {
+     "air": 321,
+     "packed": 153,
+     "unknown": 11
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251208130119-2.399um-20260918-validation.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251212185248-2.399um-20260918-validation.parquet",
+   "rows": 167,
+   "sha256": "08a15cc527338b444fc52b647c430f52d41a48ec87a25991bcc86e0468cd33d8",
+   "prize_3d_rows": 167,
+   "has_normals": true,
+   "rows_with_normals": 167,
+   "ink_point_spacing_vx": null,
+   "rows_by_category": {
+    "fine_scan_labels": 167
+   },
+   "rows_by_label": {
+    "ink": 6,
+    "no_ink": 161
+   },
+   "ink_depth_vx": -8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "organisers_2um_pherc1667",
+     "share_of_points_within_4vx": 0.15544827586206897,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_pherc1667_validation",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 7250,
+    "toward_axis_voters": 1.0,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.934,
+     "local_plus": 0.0,
+     "local_minus": 0.934
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251212185248-2.399um-20260918-validation.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 4.656694173812866,
+    "share_over_3vx": 0.24248275862068966,
+    "points": 7250,
+    "packing_points": {
+     "ink": {
+      "undecided": 191,
+      "air": 263,
+      "packed": 44
+     },
+     "blank": {
+      "undecided": 2526,
+      "air": 3750,
+      "packed": 476
+     }
+    },
+    "packing_rows": {
+     "undecided": 5,
+     "air": 1,
+     "packed": 0
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 25.88,
+    "written_face_seen": 1.0,
+    "steady": 0.6444137931034483,
+    "annotated_sheet": 0.9677241379310345,
+    "face_measured": {
+     "ink": 0.8594,
+     "blank": 0.8011
+    },
+    "packed_behind_ink": {
+     "air": 214,
+     "packed": 250,
+     "unknown": 34
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251212185248-2.399um-20260918-validation.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251223230000-2.399um-20260918-validation.parquet",
+   "rows": 246,
+   "sha256": "c790266956adce531a7385a7e57db7947d18c4747a3cc0a9cb0df5732f25c3fd",
+   "prize_3d_rows": 246,
+   "has_normals": true,
+   "rows_with_normals": 246,
+   "ink_point_spacing_vx": 4.908,
+   "rows_by_category": {
+    "fine_scan_labels": 246
+   },
+   "rows_by_label": {
+    "ink": 16,
+    "no_ink": 230
+   },
+   "ink_depth_vx": 8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_pherc1667_validation",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 10595,
+    "toward_axis_voters": 1.0,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.96,
+     "local_plus": 0.0,
+     "local_minus": 0.96
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251223230000-2.399um-20260918-validation.side.parquet",
+   "ink_depth_on_written_side": false,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 6.456300258636475,
+    "share_over_3vx": 0.38258194751513985,
+    "points": 10595,
+    "packing_points": {
+     "ink": {
+      "undecided": 321,
+      "air": 388,
+      "packed": 89
+     },
+     "blank": {
+      "undecided": 4562,
+      "air": 4381,
+      "packed": 854
+     }
+    },
+    "packing_rows": {
+     "undecided": 14,
+     "air": 2,
+     "packed": 0
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 22.56,
+    "written_face_seen": 0.9818782444549315,
+    "steady": 0.5364794714487966,
+    "annotated_sheet": 0.8724870221802737,
+    "face_measured": {
+     "ink": 0.7832,
+     "blank": 0.6689
+    },
+    "packed_behind_ink": {
+     "air": 427,
+     "packed": 127,
+     "unknown": 244
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251223230000-2.399um-20260918-validation.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHerc1667/stos_2um_pherc1667/labels.parquet",
+   "rows": 15126,
+   "sha256": "4cbcfe29dc7c02fc11b596d812f30c10589885bc37e922daa18b151c1714bad0",
+   "prize_3d_rows": 15126,
+   "has_normals": true,
+   "rows_with_normals": 15033,
+   "ink_point_spacing_vx": 3.0,
+   "rows_by_category": {
+    "fine_scan_labels": 15126
+   },
+   "rows_by_label": {
+    "ink": 3600,
+    "no_ink": 4861,
+    "verso": 4945,
+    "verso_fibre": 1534,
+    "air": 186
+   },
+   "ink_depth_vx": null,
+   "normals_source": "measured on the CT (ct_normals.py: structure tensor, turned into the roll)",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "organisers_2um_pherc1667",
+     "share_of_points_within_4vx": 0.03778297255929082,
+     "opposite_label_points_within_1vx": 139
+    },
+    {
+     "zone": "organisers_2um_pherc1667_validation",
+     "share_of_points_within_4vx": 0.0013920295657578394,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "stos_2um_pherc1667",
+   "written_side": 1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 1.0,
+    "toward_axis_share": 0.999,
+    "measured": 1,
+    "source_states": null,
+    "points": 10142929,
+    "toward_axis_voters": 0.998,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.984,
+     "local_plus": 0.984,
+     "local_minus": 0.0
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHerc1667/stos_2um_pherc1667/labels.side.parquet",
+   "ink_depth_on_written_side": null,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 6.157809495925903,
+    "share_over_3vx": 0.26966852573910466,
+    "points": 10142929,
+    "packing_points": {
+     "ink": {
+      "undecided": 248888,
+      "air": 2151770,
+      "packed": 32289
+     },
+     "blank": {
+      "undecided": 2994178,
+      "air": 3815160,
+      "packed": 900644
+     }
+    },
+    "packing_rows": {
+     "undecided": 1054,
+     "air": 2521,
+     "packed": 17
+    },
+    "ink_rows_without_normals": 8,
+    "thickness_limit_vx": 27.84,
+    "written_face_seen": 0.9987746143150563,
+    "steady": 0.7004383053455269,
+    "annotated_sheet": 0.9876506086161108,
+    "face_measured": {
+     "ink": 0.998,
+     "blank": 0.7467
+    },
+    "packed_behind_ink": {
+     "air": 890548,
+     "packed": 767489,
+     "unknown": 774910
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHerc1667/stos_2um_pherc1667/labels.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20230702185753-2.4um-20260918.parquet",
+   "rows": 3569,
+   "sha256": "743f523bd262de7fcbb78d17408a1c855f56d56d432b4456929a7bc64648c767",
+   "prize_3d_rows": 3569,
+   "has_normals": true,
+   "rows_with_normals": 3569,
+   "ink_point_spacing_vx": 4.035,
+   "rows_by_category": {
+    "fine_scan_labels": 3569
+   },
+   "rows_by_label": {
+    "ink": 419,
+    "no_ink": 3150
+   },
+   "ink_depth_vx": -8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "stos_2um_phercparis4",
+     "share_of_points_within_4vx": 0.0021619601772273527,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_phercparis4",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.224,
+    "toward_axis_share": 0.163,
+    "measured": -1,
+    "source_states": null,
+    "points": 149864,
+    "toward_axis_voters": 0.935,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.943,
+     "local_plus": 0.198,
+     "local_minus": 0.745
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20230702185753-2.4um-20260918.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 5.17011022567749,
+    "share_over_3vx": 0.33147118571581313,
+    "points": 149864,
+    "packing_points": {
+     "ink": {
+      "undecided": 7604,
+      "air": 3096,
+      "packed": 2526
+     },
+     "blank": {
+      "undecided": 64779,
+      "air": 47422,
+      "packed": 24437
+     }
+    },
+    "packing_rows": {
+     "undecided": 389,
+     "air": 20,
+     "packed": 10
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 28.72,
+    "written_face_seen": 0.9985586932151818,
+    "steady": 0.5878396412747557,
+    "annotated_sheet": 0.9248585384081567,
+    "face_measured": {
+     "ink": 0.4384,
+     "blank": 0.5665
+    },
+    "packed_behind_ink": {
+     "air": 6610,
+     "packed": 4741,
+     "unknown": 1875
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20230702185753-2.4um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20230929220926-2.4um-20260918.parquet",
+   "rows": 1970,
+   "sha256": "b7eb582c05d84b7fc06692f3ac6ddbd27bea14651afb3f04f55d9d6cbba75645",
+   "prize_3d_rows": 1970,
+   "has_normals": true,
+   "rows_with_normals": 1970,
+   "ink_point_spacing_vx": 4.119,
+   "rows_by_category": {
+    "fine_scan_labels": 1970
+   },
+   "rows_by_label": {
+    "ink": 155,
+    "no_ink": 1815
+   },
+   "ink_depth_vx": -8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_phercparis4",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.004,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 91938,
+    "toward_axis_voters": 1.0,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.984,
+     "local_plus": 0.003,
+     "local_minus": 0.981
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20230929220926-2.4um-20260918.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 4.314004898071289,
+    "share_over_3vx": 0.4075093074798292,
+    "points": 91938,
+    "packing_points": {
+     "ink": {
+      "undecided": 5005,
+      "air": 1260,
+      "packed": 1154
+     },
+     "blank": {
+      "undecided": 51846,
+      "air": 21369,
+      "packed": 11304
+     }
+    },
+    "packing_rows": {
+     "undecided": 149,
+     "air": 4,
+     "packed": 2
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 29.08,
+    "written_face_seen": 0.996247471121843,
+    "steady": 0.5381996562901086,
+    "annotated_sheet": 0.8469185755617916,
+    "face_measured": {
+     "ink": 0.3248,
+     "blank": 0.4219
+    },
+    "packed_behind_ink": {
+     "air": 3547,
+     "packed": 2174,
+     "unknown": 1698
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20230929220926-2.4um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231007101619-2.4um-20260918.parquet",
+   "rows": 6230,
+   "sha256": "90fc37377ee39a7047608a11965c55ca29ab89408826268383be8b48169c48e4",
+   "prize_3d_rows": 6230,
+   "has_normals": true,
+   "rows_with_normals": 6230,
+   "ink_point_spacing_vx": 4.037,
+   "rows_by_category": {
+    "fine_scan_labels": 6230
+   },
+   "rows_by_label": {
+    "ink": 490,
+    "no_ink": 5740
+   },
+   "ink_depth_vx": -8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_phercparis4",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.144,
+    "toward_axis_share": 0.053,
+    "measured": -1,
+    "source_states": null,
+    "points": 264664,
+    "toward_axis_voters": 0.843,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.929,
+     "local_plus": 0.145,
+     "local_minus": 0.784
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231007101619-2.4um-20260918.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 4.7661683559417725,
+    "share_over_3vx": 0.40289336135155024,
+    "points": 264664,
+    "packing_points": {
+     "ink": {
+      "undecided": 17148,
+      "air": 5637,
+      "packed": 4384
+     },
+     "blank": {
+      "undecided": 141082,
+      "air": 60878,
+      "packed": 35535
+     }
+    },
+    "packing_rows": {
+     "undecided": 465,
+     "air": 18,
+     "packed": 7
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 31.4,
+    "written_face_seen": 0.9961233866336184,
+    "steady": 0.5405986458301847,
+    "annotated_sheet": 0.8689848260435873,
+    "face_measured": {
+     "ink": 0.3702,
+     "blank": 0.4324
+    },
+    "packed_behind_ink": {
+     "air": 13543,
+     "packed": 9156,
+     "unknown": 4470
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231007101619-2.4um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231012184424-2.4um-20260918.parquet",
+   "rows": 10844,
+   "sha256": "6ba892cb532c30ebb37426d27bc388e268948a98c78caf0faa7818499e20a65e",
+   "prize_3d_rows": 10844,
+   "has_normals": true,
+   "rows_with_normals": 10844,
+   "ink_point_spacing_vx": 3.954,
+   "rows_by_category": {
+    "fine_scan_labels": 10844
+   },
+   "rows_by_label": {
+    "ink": 755,
+    "no_ink": 10089
+   },
+   "ink_depth_vx": -8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_phercparis4",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.146,
+    "toward_axis_share": 0.056,
+    "measured": -1,
+    "source_states": null,
+    "points": 634346,
+    "toward_axis_voters": 0.897,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.931,
+     "local_plus": 0.142,
+     "local_minus": 0.789
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231012184424-2.4um-20260918.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 6.478113174438477,
+    "share_over_3vx": 0.34845192014376775,
+    "points": 634346,
+    "packing_points": {
+     "ink": {
+      "undecided": 18169,
+      "air": 11099,
+      "packed": 6351
+     },
+     "blank": {
+      "undecided": 265256,
+      "air": 229042,
+      "packed": 104429
+     }
+    },
+    "packing_rows": {
+     "undecided": 662,
+     "air": 62,
+     "packed": 31
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 29.64,
+    "written_face_seen": 0.9973847080300026,
+    "steady": 0.6137171196791656,
+    "annotated_sheet": 0.9411630245954101,
+    "face_measured": {
+     "ink": 0.5091,
+     "blank": 0.5936
+    },
+    "packed_behind_ink": {
+     "air": 17989,
+     "packed": 11850,
+     "unknown": 5780
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231012184424-2.4um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231016151002-2.4um-20260918.parquet",
+   "rows": 2404,
+   "sha256": "c44205f0993df65ade751e122202f3b3a6fdee5e9bf135b6522ecb85a44474ac",
+   "prize_3d_rows": 2404,
+   "has_normals": true,
+   "rows_with_normals": 2404,
+   "ink_point_spacing_vx": 3.987,
+   "rows_by_category": {
+    "fine_scan_labels": 2404
+   },
+   "rows_by_label": {
+    "ink": 235,
+    "no_ink": 2169
+   },
+   "ink_depth_vx": -8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_phercparis4",
+   "written_side": null,
+   "written_side_detail": {
+    "basis": "the measure does not decide",
+    "inward_share": 0.356,
+    "toward_axis_share": 0.316,
+    "measured": null,
+    "source_states": null,
+    "points": 110881,
+    "toward_axis_voters": 0.785,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.93,
+     "local_plus": 0.315,
+     "local_minus": 0.615
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231016151002-2.4um-20260918.side.parquet",
+   "ink_depth_on_written_side": null,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 4.357395648956299,
+    "share_over_3vx": 0.4186965428191412,
+    "points": 110881,
+    "packing_points": {
+     "ink": {
+      "undecided": 5355,
+      "air": 1305,
+      "packed": 1188
+     },
+     "blank": {
+      "undecided": 62836,
+      "air": 27042,
+      "packed": 13155
+     }
+    },
+    "packing_rows": {
+     "undecided": 230,
+     "air": 4,
+     "packed": 1
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 28.28,
+    "written_face_seen": 0.9289508572253137,
+    "steady": 0.5058486124764388,
+    "annotated_sheet": 0.8364823549571162,
+    "face_measured": {
+     "ink": 0.3509,
+     "blank": 0.489
+    },
+    "packed_behind_ink": {
+     "air": 3800,
+     "packed": 2467,
+     "unknown": 1581
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231016151002-2.4um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231031143852-2.4um-20260918.parquet",
+   "rows": 1963,
+   "sha256": "4c078fc79e794d085b201189966545e84a305f3aa14112de4676afb8353a2fd1",
+   "prize_3d_rows": 1963,
+   "has_normals": true,
+   "rows_with_normals": 1963,
+   "ink_point_spacing_vx": 4.037,
+   "rows_by_category": {
+    "fine_scan_labels": 1963
+   },
+   "rows_by_label": {
+    "ink": 227,
+    "no_ink": 1736
+   },
+   "ink_depth_vx": -8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_phercparis4",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.05,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 88446,
+    "toward_axis_voters": 0.962,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.95,
+     "local_plus": 0.046,
+     "local_minus": 0.904
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231031143852-2.4um-20260918.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.4431564807891846,
+    "share_over_3vx": 0.32568090742375877,
+    "points": 88446,
+    "packing_points": {
+     "ink": {
+      "undecided": 3396,
+      "air": 1961,
+      "packed": 911
+     },
+     "blank": {
+      "undecided": 37460,
+      "air": 33319,
+      "packed": 11399
+     }
+    },
+    "packing_rows": {
+     "undecided": 210,
+     "air": 16,
+     "packed": 1
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 27.24,
+    "written_face_seen": 0.9987789159487145,
+    "steady": 0.6458064807905388,
+    "annotated_sheet": 0.8871514822603622,
+    "face_measured": {
+     "ink": 0.5164,
+     "blank": 0.6512
+    },
+    "packed_behind_ink": {
+     "air": 3139,
+     "packed": 1980,
+     "unknown": 1149
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231031143852-2.4um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231106155351-2.4um-20260918.parquet",
+   "rows": 2444,
+   "sha256": "0f7e6cb3d75cfeaa938e606316f44adff7d20176b242fa576f5c043fbc8ed2bd",
+   "prize_3d_rows": 2444,
+   "has_normals": true,
+   "rows_with_normals": 2444,
+   "ink_point_spacing_vx": 5.796,
+   "rows_by_category": {
+    "fine_scan_labels": 2444
+   },
+   "rows_by_label": {
+    "ink": 201,
+    "no_ink": 2243
+   },
+   "ink_depth_vx": -8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_phercparis4",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.168,
+    "toward_axis_share": 0.065,
+    "measured": -1,
+    "source_states": null,
+    "points": 96382,
+    "toward_axis_voters": 0.906,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.931,
+     "local_plus": 0.152,
+     "local_minus": 0.779
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231106155351-2.4um-20260918.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 3.9110138416290283,
+    "share_over_3vx": 0.36646685435864407,
+    "points": 96382,
+    "packing_points": {
+     "ink": {
+      "undecided": 6164,
+      "air": 2350,
+      "packed": 2282
+     },
+     "blank": {
+      "undecided": 44444,
+      "air": 25263,
+      "packed": 15879
+     }
+    },
+    "packing_rows": {
+     "undecided": 193,
+     "air": 5,
+     "packed": 3
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 27.92,
+    "written_face_seen": 0.9987030773380922,
+    "steady": 0.5905770787076425,
+    "annotated_sheet": 0.8997115643999917,
+    "face_measured": {
+     "ink": 0.4738,
+     "blank": 0.5936
+    },
+    "packed_behind_ink": {
+     "air": 6137,
+     "packed": 3540,
+     "unknown": 1119
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231106155351-2.4um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231210121321-2.4um-20260918.parquet",
+   "rows": 4142,
+   "sha256": "5f502d11309f9a5443f8c4533cc5438ed2fd9873bfd1658e2fe3c5fee95ca667",
+   "prize_3d_rows": 4142,
+   "has_normals": true,
+   "rows_with_normals": 4142,
+   "ink_point_spacing_vx": 4.791,
+   "rows_by_category": {
+    "fine_scan_labels": 4142
+   },
+   "rows_by_label": {
+    "ink": 300,
+    "no_ink": 3842
+   },
+   "ink_depth_vx": -8.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "organisers_2um_phercparis4",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.067,
+    "toward_axis_share": 0.029,
+    "measured": -1,
+    "source_states": null,
+    "points": 185909,
+    "toward_axis_voters": 0.948,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.929,
+     "local_plus": 0.055,
+     "local_minus": 0.875
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231210121321-2.4um-20260918.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 6.0,
+    "share_over_3vx": 0.33111598651219093,
+    "points": 185909,
+    "packing_points": {
+     "ink": {
+      "undecided": 9916,
+      "air": 4900,
+      "packed": 3064
+     },
+     "blank": {
+      "undecided": 75479,
+      "air": 68168,
+      "packed": 24382
+     }
+    },
+    "packing_rows": {
+     "undecided": 279,
+     "air": 20,
+     "packed": 1
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 29.76,
+    "written_face_seen": 0.9954117336976693,
+    "steady": 0.6401949340806523,
+    "annotated_sheet": 0.928448864767171,
+    "face_measured": {
+     "ink": 0.4954,
+     "blank": 0.637
+    },
+    "packed_behind_ink": {
+     "air": 9557,
+     "packed": 5997,
+     "unknown": 2326
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231210121321-2.4um-20260918.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/2.40um/PHercParis4/stos_2um_phercparis4/labels.parquet",
+   "rows": 1836,
+   "sha256": "3fc049741ff8be666de89efe4e0ddeefa9dcea7d66613b31d000349e34303f47",
+   "prize_3d_rows": 1836,
+   "has_normals": true,
+   "rows_with_normals": 1824,
+   "ink_point_spacing_vx": 3.599,
+   "rows_by_category": {
+    "fine_scan_labels": 1836
+   },
+   "rows_by_label": {
+    "ink": 495,
+    "no_ink": 1341
+   },
+   "ink_depth_vx": null,
+   "normals_source": "measured on the CT (ct_normals.py: structure tensor, turned into the roll)",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "organisers_2um_phercparis4",
+     "share_of_points_within_4vx": 0.021647119572348234,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "stos_2um_phercparis4",
+   "written_side": 1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.999,
+    "toward_axis_share": 1.0,
+    "measured": 1,
+    "source_states": null,
+    "points": 471975,
+    "toward_axis_voters": 0.991,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.958,
+     "local_plus": 0.957,
+     "local_minus": 0.001
+    }
+   },
+   "written_side_sidecar": "written_side/3d/2.40um/PHercParis4/stos_2um_phercparis4/labels.side.parquet",
+   "ink_depth_on_written_side": null,
+   "overlaps_voxels": "voxels of pyramid level 2 (4 level-0 voxels, 9.6 um)",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 5.124703645706177,
+    "share_over_3vx": 0.15057067603160668,
+    "points": 471975,
+    "packing_points": {
+     "ink": {
+      "undecided": 22655,
+      "air": 42146,
+      "packed": 9300
+     },
+     "blank": {
+      "undecided": 129540,
+      "air": 194434,
+      "packed": 73900
+     }
+    },
+    "packing_rows": {
+     "undecided": 385,
+     "air": 93,
+     "packed": 17
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 29.24,
+    "written_face_seen": 0.9990910535515652,
+    "steady": 0.7430245246040574,
+    "annotated_sheet": 0.9934233804756608,
+    "face_measured": {
+     "ink": 0.9711,
+     "blank": 0.9688
+    },
+    "packed_behind_ink": {
+     "air": 37923,
+     "packed": 29957,
+     "unknown": 6221
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/2.40um/PHercParis4/stos_2um_phercparis4/labels.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/7.91um/PHerc0172/chen_pherc0172_hand/chen-20251111010954.parquet",
+   "rows": 2013,
+   "sha256": "e35cc0474f27e6633bc8e341131c00b560d6c63f140eeb30b3d64f8cc08367bc",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 2013,
+   "ink_point_spacing_vx": 3.418,
+   "rows_by_category": {
+    "hand_strokes": 2013
+   },
+   "rows_by_label": {
+    "ink": 103,
+    "no_ink": 1910
+   },
+   "ink_depth_vx": 0.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "chen_pherc0172_hand",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 114413,
+    "toward_axis_voters": 1.0,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.999,
+     "local_plus": 0.0,
+     "local_minus": 0.999
+    }
+   },
+   "written_side_sidecar": "written_side/3d/7.91um/PHerc0172/chen_pherc0172_hand/chen-20251111010954.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "level-0 voxels",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.0827152729034424,
+    "share_over_3vx": 0.49299778877540273,
+    "points": 114413,
+    "packing_points": {
+     "ink": {
+      "undecided": 2173,
+      "air": 909,
+      "packed": 1100
+     },
+     "blank": {
+      "undecided": 67906,
+      "air": 20972,
+      "packed": 21353
+     }
+    },
+    "packing_rows": {
+     "undecided": 99,
+     "air": 3,
+     "packed": 1
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 9.13,
+    "written_face_seen": 0.9960756207773592,
+    "steady": 0.39408109218358056,
+    "annotated_sheet": 0.9010427136776415,
+    "face_measured": {
+     "ink": 0.4342,
+     "blank": 0.3279
+    },
+    "packed_behind_ink": {
+     "air": 2176,
+     "packed": 1532,
+     "unknown": 474
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/7.91um/PHerc0172/chen_pherc0172_hand/chen-20251111010954.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/7.91um/PHerc0172/chen_pherc0172_hand/chen-20251112000002.parquet",
+   "rows": 3376,
+   "sha256": "474d37a173a110c1e7402b73d3377d07c3e467319c07f5000b8860247761e905",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 3376,
+   "ink_point_spacing_vx": 3.337,
+   "rows_by_category": {
+    "hand_strokes": 3376
+   },
+   "rows_by_label": {
+    "ink": 189,
+    "no_ink": 3187
+   },
+   "ink_depth_vx": 0.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "chen_pherc0172_hand",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 190552,
+    "toward_axis_voters": 1.0,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.983,
+     "local_plus": 0.0,
+     "local_minus": 0.983
+    }
+   },
+   "written_side_sidecar": "written_side/3d/7.91um/PHerc0172/chen_pherc0172_hand/chen-20251112000002.side.parquet",
+   "ink_depth_on_written_side": true,
+   "overlaps_voxels": "level-0 voxels",
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.9277158379554749,
+    "share_over_3vx": 0.4692211121543639,
+    "points": 190552,
+    "packing_points": {
+     "ink": {
+      "undecided": 3882,
+      "air": 1322,
+      "packed": 2209
+     },
+     "blank": {
+      "undecided": 110197,
+      "air": 29073,
+      "packed": 43869
+     }
+    },
+    "packing_rows": {
+     "undecided": 181,
+     "air": 5,
+     "packed": 3
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 9.13,
+    "written_face_seen": 0.9948885343633234,
+    "steady": 0.38829820731348924,
+    "annotated_sheet": 0.9168153574877199,
+    "face_measured": {
+     "ink": 0.45,
+     "blank": 0.2885
+    },
+    "packed_behind_ink": {
+     "air": 3835,
+     "packed": 2798,
+     "unknown": 780
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/7.91um/PHerc0172/chen_pherc0172_hand/chen-20251112000002.geometry.parquet"
+   }
+  },
+  {
+   "path": "3d/9.36um/PHerc0846B/pherc0846b_vskinox/vskinox-PHerc0846B-z11lasagna-hand-strokes-v1.parquet",
+   "rows": 1418,
+   "sha256": "d47014666ccf8397fa97844421ff883594d85708a9f8c27b3532449c633abb93",
+   "prize_3d_rows": 0,
+   "has_normals": true,
+   "rows_with_normals": 1418,
+   "ink_point_spacing_vx": 2.856,
+   "rows_by_category": {
+    "hand_strokes": 1418
+   },
+   "rows_by_label": {
+    "ink": 61,
+    "no_ink": 1357
+   },
+   "ink_depth_vx": 2.0,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "pherc0846b_koenders",
+     "share_of_points_within_4vx": 0.005622670207328172,
+     "opposite_label_points_within_1vx": 4
+    }
+   ],
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "pherc0846b_vskinox",
+   "written_side": 1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.999,
+    "toward_axis_share": 0.996,
+    "measured": 1,
+    "source_states": null,
+    "points": 80211,
+    "toward_axis_voters": 0.86,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.999,
+     "local_plus": 0.999,
+     "local_minus": 0.0
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0846B/pherc0846b_vskinox/vskinox-PHerc0846B-z11lasagna-hand-strokes-v1.side.parquet",
+   "ink_depth_on_written_side": true,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.708447217941284,
+    "share_over_3vx": 0.5175941237549514,
+    "points": 80211,
+    "packing_points": {
+     "ink": {
+      "undecided": 1273,
+      "air": 196,
+      "packed": 2550
+     },
+     "blank": {
+      "undecided": 25939,
+      "air": 4095,
+      "packed": 46158
+     }
+    },
+    "packing_rows": {
+     "undecided": 40,
+     "air": 0,
+     "packed": 21
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 9.88,
+    "written_face_seen": 0.972547406216105,
+    "steady": 0.2785403498273304,
+    "annotated_sheet": 0.9907369313435813,
+    "face_measured": {
+     "ink": 0.1563,
+     "blank": 0.1011
+    },
+    "packed_behind_ink": {
+     "air": 831,
+     "packed": 2926,
+     "unknown": 262
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0846B/pherc0846b_vskinox/vskinox-PHerc0846B-z11lasagna-hand-strokes-v1.geometry.parquet"
+   }
   }
  ],
  "inventory": [
@@ -40402,10 +42646,10 @@
    "why_not_yet": "who traced the marks is not stated; meshes in the authors' archive"
   },
   {
-   "what": "J. and D. Chen's other donor labels (PHerc0172 at 7.91 um, PHerc1667 fine scan) and two PHerc0257 prize sheets of 13 and 16 Dec named in their code",
+   "what": "J. and D. Chen's other donor labels (PHerc1667 fine scan) and two PHerc0257 prize sheets of 13 and 16 Dec named in their code",
    "where": "https://github.com/jeff-j-chen/HercUeNet (dilated_inklabels/, train_masks/, assemble_training_segments.py)",
    "licence": "MIT (repository)",
-   "why_not_yet": "0172 and 1667 are not on an 8.64 / 9.36 um prize scan; the 0257 labels are not in the published tree (commit a6825784); their 13 donor patches on 0009B, 0841, 0500P2, 0814, 0139 and 0306B are in the rows"
+   "why_not_yet": "the 1667 donor labels are not converted yet (their two PHerc0172 sheets are, on 3d/7.91um/); the 0257 labels are not in the published tree (commit a6825784); their 13 donor patches on 0009B, 0841, 0500P2, 0814, 0139 and 0306B are in the rows"
   },
   {
    "what": "A third hand-labelled PHerc0846B sheet by J. and D. Chen (20261118030003, PRIZESHEET_B_3)",
@@ -40432,12 +42676,6 @@
    "why_not_yet": "judgements of windows, not strokes"
   },
   {
-   "what": "Ink labels resampled to one 9.362 um grid in five styles (VSkinox)",
-   "where": "https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels",
-   "licence": "CC BY-NC 4.0",
-   "why_not_yet": "2D resampled copies of sets mostly already here; overlap not measured"
-  },
-  {
    "what": "Reader v2 teacher maps (model output, no depth)",
    "where": "https://huggingface.co/datasets/domenicor046/reader-v2-labels",
    "licence": "MIT",
@@ -40457,9 +42695,9 @@
   }
  ],
  "totals": {
-  "files": 253,
-  "rows": 173713,
-  "prize_3d_rows": 121126,
+  "files": 277,
+  "rows": 243410,
+  "prize_3d_rows": 184016,
   "duplicates_removed": 654
  },
  "columns": {
@@ -65144,6 +67382,6160 @@
       2990
      ]
     ]
+   },
+   "PHerc0172": {
+    "volume": "20261206143101-7.910um-53keV-vctomo-pag80-masked.zarr",
+    "coarse_level": 5,
+    "axis_yx_level0_every_32_slices": [
+     [
+      3321,
+      4625
+     ],
+     [
+      3187,
+      4364
+     ],
+     [
+      3135,
+      4347
+     ],
+     [
+      3135,
+      4458
+     ],
+     [
+      3113,
+      4464
+     ],
+     [
+      3112,
+      4452
+     ],
+     [
+      3124,
+      4474
+     ],
+     [
+      3142,
+      4528
+     ],
+     [
+      3149,
+      4574
+     ],
+     [
+      3144,
+      4616
+     ],
+     [
+      3152,
+      4645
+     ],
+     [
+      3160,
+      4672
+     ],
+     [
+      3170,
+      4697
+     ],
+     [
+      3168,
+      4706
+     ],
+     [
+      3169,
+      4717
+     ],
+     [
+      3180,
+      4743
+     ],
+     [
+      3182,
+      4753
+     ],
+     [
+      3181,
+      4754
+     ],
+     [
+      3177,
+      4751
+     ],
+     [
+      3167,
+      4744
+     ],
+     [
+      3166,
+      4731
+     ],
+     [
+      3165,
+      4723
+     ],
+     [
+      3164,
+      4715
+     ],
+     [
+      3173,
+      4708
+     ],
+     [
+      3178,
+      4707
+     ],
+     [
+      3180,
+      4705
+     ],
+     [
+      3184,
+      4701
+     ],
+     [
+      3184,
+      4692
+     ],
+     [
+      3182,
+      4688
+     ],
+     [
+      3178,
+      4688
+     ],
+     [
+      3179,
+      4691
+     ],
+     [
+      3181,
+      4697
+     ],
+     [
+      3183,
+      4707
+     ],
+     [
+      3187,
+      4716
+     ],
+     [
+      3192,
+      4722
+     ],
+     [
+      3189,
+      4725
+     ],
+     [
+      3188,
+      4728
+     ],
+     [
+      3182,
+      4734
+     ],
+     [
+      3176,
+      4735
+     ],
+     [
+      3170,
+      4742
+     ],
+     [
+      3161,
+      4754
+     ],
+     [
+      3152,
+      4771
+     ],
+     [
+      3137,
+      4785
+     ],
+     [
+      3126,
+      4796
+     ],
+     [
+      3120,
+      4818
+     ],
+     [
+      3119,
+      4834
+     ],
+     [
+      3118,
+      4844
+     ],
+     [
+      3113,
+      4849
+     ],
+     [
+      3105,
+      4853
+     ],
+     [
+      3098,
+      4856
+     ],
+     [
+      3094,
+      4849
+     ],
+     [
+      3091,
+      4850
+     ],
+     [
+      3090,
+      4854
+     ],
+     [
+      3088,
+      4855
+     ],
+     [
+      3086,
+      4854
+     ],
+     [
+      3081,
+      4853
+     ],
+     [
+      3078,
+      4844
+     ],
+     [
+      3078,
+      4837
+     ],
+     [
+      3079,
+      4825
+     ],
+     [
+      3077,
+      4815
+     ],
+     [
+      3073,
+      4809
+     ],
+     [
+      3070,
+      4800
+     ],
+     [
+      3067,
+      4800
+     ],
+     [
+      3066,
+      4805
+     ],
+     [
+      3061,
+      4807
+     ],
+     [
+      3049,
+      4811
+     ],
+     [
+      3041,
+      4815
+     ],
+     [
+      3036,
+      4818
+     ],
+     [
+      3029,
+      4817
+     ],
+     [
+      3019,
+      4813
+     ],
+     [
+      3009,
+      4816
+     ],
+     [
+      2999,
+      4818
+     ],
+     [
+      2986,
+      4821
+     ],
+     [
+      2984,
+      4836
+     ],
+     [
+      2988,
+      4858
+     ],
+     [
+      2999,
+      4869
+     ],
+     [
+      3012,
+      4878
+     ],
+     [
+      3016,
+      4899
+     ],
+     [
+      3017,
+      4919
+     ],
+     [
+      3017,
+      4932
+     ],
+     [
+      3022,
+      4945
+     ],
+     [
+      3027,
+      4950
+     ],
+     [
+      3029,
+      4952
+     ],
+     [
+      3029,
+      4956
+     ],
+     [
+      3032,
+      4966
+     ],
+     [
+      3032,
+      4966
+     ],
+     [
+      3028,
+      4961
+     ],
+     [
+      3023,
+      4957
+     ],
+     [
+      3018,
+      4959
+     ],
+     [
+      3020,
+      4960
+     ],
+     [
+      3019,
+      4958
+     ],
+     [
+      3018,
+      4961
+     ],
+     [
+      3018,
+      4965
+     ],
+     [
+      3020,
+      4965
+     ],
+     [
+      3024,
+      4967
+     ],
+     [
+      3023,
+      4967
+     ],
+     [
+      3022,
+      4970
+     ],
+     [
+      3019,
+      4970
+     ],
+     [
+      3012,
+      4967
+     ],
+     [
+      3009,
+      4962
+     ],
+     [
+      3004,
+      4960
+     ],
+     [
+      2997,
+      4960
+     ],
+     [
+      2990,
+      4952
+     ],
+     [
+      2986,
+      4947
+     ],
+     [
+      2986,
+      4944
+     ],
+     [
+      2986,
+      4941
+     ],
+     [
+      2985,
+      4938
+     ],
+     [
+      2979,
+      4931
+     ],
+     [
+      2973,
+      4920
+     ],
+     [
+      2964,
+      4907
+     ],
+     [
+      2961,
+      4890
+     ],
+     [
+      2956,
+      4876
+     ],
+     [
+      2951,
+      4867
+     ],
+     [
+      2951,
+      4865
+     ],
+     [
+      2956,
+      4866
+     ],
+     [
+      2960,
+      4869
+     ],
+     [
+      2962,
+      4871
+     ],
+     [
+      2960,
+      4877
+     ],
+     [
+      2964,
+      4891
+     ],
+     [
+      2975,
+      4897
+     ],
+     [
+      2982,
+      4900
+     ],
+     [
+      2985,
+      4901
+     ],
+     [
+      2990,
+      4902
+     ],
+     [
+      2993,
+      4897
+     ],
+     [
+      2995,
+      4891
+     ],
+     [
+      2996,
+      4888
+     ],
+     [
+      2994,
+      4881
+     ],
+     [
+      2992,
+      4876
+     ],
+     [
+      2984,
+      4870
+     ],
+     [
+      2977,
+      4866
+     ],
+     [
+      2972,
+      4862
+     ],
+     [
+      2969,
+      4852
+     ],
+     [
+      2962,
+      4841
+     ],
+     [
+      2954,
+      4829
+     ],
+     [
+      2948,
+      4814
+     ],
+     [
+      2945,
+      4798
+     ],
+     [
+      2942,
+      4786
+     ],
+     [
+      2940,
+      4779
+     ],
+     [
+      2939,
+      4773
+     ],
+     [
+      2937,
+      4768
+     ],
+     [
+      2936,
+      4769
+     ],
+     [
+      2936,
+      4763
+     ],
+     [
+      2938,
+      4758
+     ],
+     [
+      2940,
+      4758
+     ],
+     [
+      2945,
+      4756
+     ],
+     [
+      2948,
+      4754
+     ],
+     [
+      2945,
+      4753
+     ],
+     [
+      2942,
+      4754
+     ],
+     [
+      2939,
+      4753
+     ],
+     [
+      2935,
+      4750
+     ],
+     [
+      2933,
+      4745
+     ],
+     [
+      2929,
+      4741
+     ],
+     [
+      2926,
+      4738
+     ],
+     [
+      2923,
+      4737
+     ],
+     [
+      2918,
+      4731
+     ],
+     [
+      2909,
+      4728
+     ],
+     [
+      2901,
+      4721
+     ],
+     [
+      2894,
+      4717
+     ],
+     [
+      2890,
+      4708
+     ],
+     [
+      2894,
+      4699
+     ],
+     [
+      2898,
+      4694
+     ],
+     [
+      2898,
+      4684
+     ],
+     [
+      2899,
+      4679
+     ],
+     [
+      2900,
+      4668
+     ],
+     [
+      2901,
+      4650
+     ],
+     [
+      2902,
+      4642
+     ],
+     [
+      2907,
+      4638
+     ],
+     [
+      2913,
+      4632
+     ],
+     [
+      2917,
+      4629
+     ],
+     [
+      2921,
+      4624
+     ],
+     [
+      2921,
+      4621
+     ],
+     [
+      2922,
+      4618
+     ],
+     [
+      2926,
+      4616
+     ],
+     [
+      2930,
+      4611
+     ],
+     [
+      2935,
+      4605
+     ],
+     [
+      2935,
+      4601
+     ],
+     [
+      2938,
+      4596
+     ],
+     [
+      2937,
+      4593
+     ],
+     [
+      2936,
+      4588
+     ],
+     [
+      2937,
+      4584
+     ],
+     [
+      2938,
+      4578
+     ],
+     [
+      2937,
+      4571
+     ],
+     [
+      2934,
+      4563
+     ],
+     [
+      2932,
+      4555
+     ],
+     [
+      2932,
+      4549
+     ],
+     [
+      2926,
+      4541
+     ],
+     [
+      2923,
+      4536
+     ],
+     [
+      2923,
+      4531
+     ],
+     [
+      2924,
+      4529
+     ],
+     [
+      2924,
+      4526
+     ],
+     [
+      2925,
+      4526
+     ],
+     [
+      2925,
+      4525
+     ],
+     [
+      2926,
+      4523
+     ],
+     [
+      2926,
+      4517
+     ],
+     [
+      2926,
+      4512
+     ],
+     [
+      2925,
+      4510
+     ],
+     [
+      2921,
+      4506
+     ],
+     [
+      2918,
+      4506
+     ],
+     [
+      2917,
+      4505
+     ],
+     [
+      2915,
+      4497
+     ],
+     [
+      2913,
+      4493
+     ],
+     [
+      2910,
+      4488
+     ],
+     [
+      2909,
+      4489
+     ],
+     [
+      2908,
+      4491
+     ],
+     [
+      2909,
+      4489
+     ],
+     [
+      2909,
+      4488
+     ],
+     [
+      2906,
+      4488
+     ],
+     [
+      2905,
+      4489
+     ],
+     [
+      2903,
+      4486
+     ],
+     [
+      2903,
+      4483
+     ],
+     [
+      2904,
+      4486
+     ],
+     [
+      2906,
+      4485
+     ],
+     [
+      2908,
+      4481
+     ],
+     [
+      2911,
+      4476
+     ],
+     [
+      2914,
+      4475
+     ],
+     [
+      2916,
+      4471
+     ],
+     [
+      2916,
+      4467
+     ],
+     [
+      2914,
+      4462
+     ],
+     [
+      2915,
+      4460
+     ],
+     [
+      2916,
+      4455
+     ],
+     [
+      2913,
+      4449
+     ],
+     [
+      2915,
+      4443
+     ],
+     [
+      2921,
+      4435
+     ],
+     [
+      2924,
+      4427
+     ],
+     [
+      2934,
+      4413
+     ],
+     [
+      2945,
+      4403
+     ],
+     [
+      2953,
+      4396
+     ],
+     [
+      2956,
+      4393
+     ],
+     [
+      2957,
+      4390
+     ],
+     [
+      2961,
+      4386
+     ],
+     [
+      2960,
+      4384
+     ],
+     [
+      2959,
+      4382
+     ],
+     [
+      2959,
+      4382
+     ],
+     [
+      2960,
+      4385
+     ],
+     [
+      2963,
+      4381
+     ],
+     [
+      2961,
+      4383
+     ],
+     [
+      2959,
+      4382
+     ],
+     [
+      2961,
+      4381
+     ],
+     [
+      2958,
+      4379
+     ],
+     [
+      2954,
+      4378
+     ],
+     [
+      2955,
+      4377
+     ],
+     [
+      2959,
+      4375
+     ],
+     [
+      2961,
+      4371
+     ],
+     [
+      2960,
+      4366
+     ],
+     [
+      2962,
+      4361
+     ],
+     [
+      2963,
+      4355
+     ],
+     [
+      2965,
+      4353
+     ],
+     [
+      2964,
+      4349
+     ],
+     [
+      2970,
+      4346
+     ],
+     [
+      2973,
+      4342
+     ],
+     [
+      2972,
+      4338
+     ],
+     [
+      2974,
+      4335
+     ],
+     [
+      2978,
+      4328
+     ],
+     [
+      2982,
+      4326
+     ],
+     [
+      2984,
+      4323
+     ],
+     [
+      2986,
+      4319
+     ],
+     [
+      2991,
+      4317
+     ],
+     [
+      2996,
+      4313
+     ],
+     [
+      3002,
+      4306
+     ],
+     [
+      3004,
+      4305
+     ],
+     [
+      3007,
+      4306
+     ],
+     [
+      3008,
+      4305
+     ],
+     [
+      3013,
+      4302
+     ],
+     [
+      3018,
+      4301
+     ],
+     [
+      3022,
+      4300
+     ],
+     [
+      3026,
+      4299
+     ],
+     [
+      3028,
+      4296
+     ],
+     [
+      3030,
+      4294
+     ],
+     [
+      3032,
+      4291
+     ],
+     [
+      3032,
+      4290
+     ],
+     [
+      3035,
+      4288
+     ],
+     [
+      3039,
+      4286
+     ],
+     [
+      3042,
+      4284
+     ],
+     [
+      3047,
+      4284
+     ],
+     [
+      3054,
+      4282
+     ],
+     [
+      3058,
+      4283
+     ],
+     [
+      3061,
+      4281
+     ],
+     [
+      3064,
+      4280
+     ],
+     [
+      3066,
+      4281
+     ],
+     [
+      3065,
+      4282
+     ],
+     [
+      3066,
+      4288
+     ],
+     [
+      3067,
+      4289
+     ],
+     [
+      3066,
+      4292
+     ],
+     [
+      3064,
+      4292
+     ],
+     [
+      3062,
+      4292
+     ],
+     [
+      3062,
+      4292
+     ],
+     [
+      3061,
+      4290
+     ],
+     [
+      3061,
+      4289
+     ],
+     [
+      3058,
+      4289
+     ],
+     [
+      3059,
+      4290
+     ],
+     [
+      3059,
+      4294
+     ],
+     [
+      3057,
+      4296
+     ],
+     [
+      3054,
+      4301
+     ],
+     [
+      3057,
+      4302
+     ],
+     [
+      3058,
+      4300
+     ],
+     [
+      3057,
+      4299
+     ],
+     [
+      3061,
+      4300
+     ],
+     [
+      3066,
+      4299
+     ],
+     [
+      3071,
+      4298
+     ],
+     [
+      3076,
+      4296
+     ],
+     [
+      3080,
+      4295
+     ],
+     [
+      3085,
+      4293
+     ],
+     [
+      3091,
+      4294
+     ],
+     [
+      3098,
+      4294
+     ],
+     [
+      3103,
+      4292
+     ],
+     [
+      3108,
+      4292
+     ],
+     [
+      3111,
+      4285
+     ],
+     [
+      3118,
+      4281
+     ],
+     [
+      3129,
+      4273
+     ],
+     [
+      3139,
+      4266
+     ],
+     [
+      3150,
+      4263
+     ],
+     [
+      3158,
+      4258
+     ],
+     [
+      3162,
+      4252
+     ],
+     [
+      3163,
+      4251
+     ],
+     [
+      3167,
+      4246
+     ],
+     [
+      3167,
+      4243
+     ],
+     [
+      3168,
+      4240
+     ],
+     [
+      3173,
+      4240
+     ],
+     [
+      3179,
+      4242
+     ],
+     [
+      3178,
+      4245
+     ],
+     [
+      3182,
+      4245
+     ],
+     [
+      3186,
+      4250
+     ],
+     [
+      3192,
+      4255
+     ],
+     [
+      3203,
+      4259
+     ],
+     [
+      3208,
+      4260
+     ],
+     [
+      3212,
+      4266
+     ],
+     [
+      3219,
+      4264
+     ],
+     [
+      3224,
+      4265
+     ],
+     [
+      3231,
+      4265
+     ],
+     [
+      3236,
+      4268
+     ],
+     [
+      3236,
+      4273
+     ],
+     [
+      3243,
+      4274
+     ],
+     [
+      3243,
+      4271
+     ],
+     [
+      3245,
+      4271
+     ],
+     [
+      3247,
+      4274
+     ],
+     [
+      3253,
+      4276
+     ],
+     [
+      3252,
+      4277
+     ],
+     [
+      3255,
+      4273
+     ],
+     [
+      3262,
+      4271
+     ],
+     [
+      3266,
+      4273
+     ],
+     [
+      3270,
+      4268
+     ],
+     [
+      3271,
+      4267
+     ],
+     [
+      3276,
+      4273
+     ],
+     [
+      3279,
+      4277
+     ],
+     [
+      3283,
+      4274
+     ],
+     [
+      3284,
+      4276
+     ],
+     [
+      3288,
+      4278
+     ],
+     [
+      3292,
+      4281
+     ],
+     [
+      3299,
+      4280
+     ],
+     [
+      3304,
+      4274
+     ],
+     [
+      3312,
+      4277
+     ],
+     [
+      3318,
+      4279
+     ],
+     [
+      3322,
+      4281
+     ],
+     [
+      3326,
+      4282
+     ],
+     [
+      3327,
+      4287
+     ],
+     [
+      3325,
+      4292
+     ],
+     [
+      3329,
+      4292
+     ],
+     [
+      3332,
+      4296
+     ],
+     [
+      3336,
+      4299
+     ],
+     [
+      3334,
+      4300
+     ],
+     [
+      3336,
+      4301
+     ],
+     [
+      3342,
+      4304
+     ],
+     [
+      3346,
+      4309
+     ],
+     [
+      3351,
+      4315
+     ],
+     [
+      3359,
+      4324
+     ],
+     [
+      3369,
+      4334
+     ],
+     [
+      3373,
+      4336
+     ],
+     [
+      3379,
+      4337
+     ],
+     [
+      3384,
+      4338
+     ],
+     [
+      3385,
+      4338
+     ],
+     [
+      3388,
+      4340
+     ],
+     [
+      3394,
+      4344
+     ],
+     [
+      3398,
+      4359
+     ],
+     [
+      3402,
+      4365
+     ],
+     [
+      3401,
+      4363
+     ],
+     [
+      3401,
+      4363
+     ],
+     [
+      3405,
+      4360
+     ],
+     [
+      3412,
+      4363
+     ],
+     [
+      3414,
+      4366
+     ],
+     [
+      3412,
+      4360
+     ],
+     [
+      3414,
+      4361
+     ],
+     [
+      3423,
+      4355
+     ],
+     [
+      3436,
+      4350
+     ],
+     [
+      3448,
+      4350
+     ],
+     [
+      3454,
+      4352
+     ],
+     [
+      3458,
+      4350
+     ],
+     [
+      3461,
+      4346
+     ],
+     [
+      3467,
+      4349
+     ],
+     [
+      3471,
+      4353
+     ],
+     [
+      3471,
+      4356
+     ],
+     [
+      3473,
+      4353
+     ],
+     [
+      3477,
+      4347
+     ],
+     [
+      3479,
+      4333
+     ],
+     [
+      3478,
+      4329
+     ],
+     [
+      3478,
+      4332
+     ],
+     [
+      3478,
+      4329
+     ],
+     [
+      3473,
+      4324
+     ],
+     [
+      3471,
+      4324
+     ],
+     [
+      3467,
+      4320
+     ],
+     [
+      3464,
+      4324
+     ],
+     [
+      3459,
+      4324
+     ],
+     [
+      3459,
+      4327
+     ],
+     [
+      3459,
+      4335
+     ],
+     [
+      3463,
+      4339
+     ],
+     [
+      3462,
+      4340
+     ],
+     [
+      3461,
+      4341
+     ],
+     [
+      3460,
+      4340
+     ],
+     [
+      3461,
+      4340
+     ],
+     [
+      3465,
+      4335
+     ],
+     [
+      3467,
+      4336
+     ],
+     [
+      3470,
+      4334
+     ],
+     [
+      3481,
+      4331
+     ],
+     [
+      3493,
+      4329
+     ],
+     [
+      3504,
+      4323
+     ],
+     [
+      3510,
+      4311
+     ],
+     [
+      3509,
+      4301
+     ],
+     [
+      3507,
+      4292
+     ],
+     [
+      3511,
+      4287
+     ],
+     [
+      3505,
+      4283
+     ],
+     [
+      3502,
+      4279
+     ],
+     [
+      3506,
+      4282
+     ],
+     [
+      3509,
+      4286
+     ],
+     [
+      3502,
+      4290
+     ],
+     [
+      3498,
+      4295
+     ],
+     [
+      3493,
+      4296
+     ],
+     [
+      3496,
+      4297
+     ],
+     [
+      3500,
+      4302
+     ],
+     [
+      3498,
+      4307
+     ],
+     [
+      3499,
+      4311
+     ],
+     [
+      3496,
+      4315
+     ],
+     [
+      3491,
+      4314
+     ],
+     [
+      3490,
+      4317
+     ],
+     [
+      3486,
+      4317
+     ],
+     [
+      3482,
+      4318
+     ],
+     [
+      3481,
+      4322
+     ],
+     [
+      3477,
+      4322
+     ],
+     [
+      3473,
+      4324
+     ],
+     [
+      3470,
+      4326
+     ],
+     [
+      3463,
+      4331
+     ],
+     [
+      3460,
+      4341
+     ],
+     [
+      3454,
+      4345
+     ],
+     [
+      3446,
+      4342
+     ],
+     [
+      3443,
+      4346
+     ],
+     [
+      3439,
+      4348
+     ],
+     [
+      3436,
+      4349
+     ],
+     [
+      3429,
+      4353
+     ],
+     [
+      3422,
+      4357
+     ],
+     [
+      3417,
+      4358
+     ],
+     [
+      3417,
+      4356
+     ],
+     [
+      3413,
+      4357
+     ],
+     [
+      3406,
+      4354
+     ],
+     [
+      3402,
+      4358
+     ],
+     [
+      3396,
+      4359
+     ],
+     [
+      3392,
+      4359
+     ],
+     [
+      3388,
+      4360
+     ],
+     [
+      3389,
+      4361
+     ],
+     [
+      3389,
+      4361
+     ],
+     [
+      3393,
+      4363
+     ],
+     [
+      3392,
+      4363
+     ],
+     [
+      3391,
+      4362
+     ],
+     [
+      3394,
+      4365
+     ],
+     [
+      3399,
+      4374
+     ],
+     [
+      3401,
+      4379
+     ],
+     [
+      3398,
+      4385
+     ],
+     [
+      3398,
+      4389
+     ],
+     [
+      3401,
+      4393
+     ],
+     [
+      3401,
+      4395
+     ],
+     [
+      3404,
+      4394
+     ],
+     [
+      3407,
+      4398
+     ],
+     [
+      3407,
+      4403
+     ],
+     [
+      3407,
+      4409
+     ],
+     [
+      3403,
+      4416
+     ],
+     [
+      3403,
+      4421
+     ],
+     [
+      3404,
+      4428
+     ],
+     [
+      3404,
+      4438
+     ],
+     [
+      3406,
+      4441
+     ],
+     [
+      3408,
+      4439
+     ],
+     [
+      3408,
+      4441
+     ],
+     [
+      3409,
+      4439
+     ],
+     [
+      3412,
+      4433
+     ],
+     [
+      3417,
+      4426
+     ],
+     [
+      3420,
+      4425
+     ],
+     [
+      3419,
+      4419
+     ],
+     [
+      3418,
+      4416
+     ],
+     [
+      3420,
+      4416
+     ],
+     [
+      3423,
+      4422
+     ],
+     [
+      3420,
+      4425
+     ],
+     [
+      3416,
+      4430
+     ],
+     [
+      3414,
+      4433
+     ],
+     [
+      3414,
+      4428
+     ],
+     [
+      3412,
+      4420
+     ],
+     [
+      3416,
+      4411
+     ],
+     [
+      3421,
+      4399
+     ],
+     [
+      3427,
+      4383
+     ],
+     [
+      3434,
+      4368
+     ],
+     [
+      3438,
+      4355
+     ],
+     [
+      3439,
+      4343
+     ],
+     [
+      3439,
+      4338
+     ],
+     [
+      3437,
+      4341
+     ],
+     [
+      3434,
+      4343
+     ],
+     [
+      3428,
+      4344
+     ],
+     [
+      3421,
+      4354
+     ],
+     [
+      3405,
+      4361
+     ],
+     [
+      3392,
+      4368
+     ],
+     [
+      3387,
+      4372
+     ],
+     [
+      3384,
+      4373
+     ],
+     [
+      3382,
+      4379
+     ],
+     [
+      3380,
+      4379
+     ],
+     [
+      3376,
+      4373
+     ],
+     [
+      3371,
+      4370
+     ],
+     [
+      3368,
+      4362
+     ],
+     [
+      3365,
+      4355
+     ],
+     [
+      3364,
+      4356
+     ],
+     [
+      3364,
+      4359
+     ],
+     [
+      3364,
+      4358
+     ],
+     [
+      3363,
+      4351
+     ],
+     [
+      3363,
+      4344
+     ],
+     [
+      3364,
+      4340
+     ],
+     [
+      3362,
+      4335
+     ],
+     [
+      3361,
+      4327
+     ],
+     [
+      3363,
+      4320
+     ],
+     [
+      3365,
+      4314
+     ],
+     [
+      3366,
+      4306
+     ],
+     [
+      3366,
+      4302
+     ],
+     [
+      3368,
+      4291
+     ],
+     [
+      3370,
+      4282
+     ],
+     [
+      3372,
+      4272
+     ],
+     [
+      3373,
+      4265
+     ],
+     [
+      3375,
+      4257
+     ],
+     [
+      3372,
+      4249
+     ],
+     [
+      3371,
+      4246
+     ],
+     [
+      3373,
+      4245
+     ],
+     [
+      3374,
+      4246
+     ],
+     [
+      3377,
+      4243
+     ],
+     [
+      3378,
+      4249
+     ],
+     [
+      3380,
+      4255
+     ],
+     [
+      3379,
+      4261
+     ],
+     [
+      3375,
+      4269
+     ],
+     [
+      3372,
+      4275
+     ],
+     [
+      3369,
+      4274
+     ],
+     [
+      3368,
+      4271
+     ],
+     [
+      3368,
+      4269
+     ],
+     [
+      3365,
+      4264
+     ],
+     [
+      3361,
+      4258
+     ],
+     [
+      3357,
+      4253
+     ],
+     [
+      3346,
+      4246
+     ],
+     [
+      3335,
+      4245
+     ],
+     [
+      3320,
+      4243
+     ],
+     [
+      3300,
+      4243
+     ],
+     [
+      3285,
+      4238
+     ],
+     [
+      3271,
+      4239
+     ],
+     [
+      3254,
+      4251
+     ],
+     [
+      3243,
+      4268
+     ],
+     [
+      3238,
+      4289
+     ],
+     [
+      3223,
+      4312
+     ],
+     [
+      3214,
+      4341
+     ],
+     [
+      3205,
+      4372
+     ],
+     [
+      3196,
+      4399
+     ],
+     [
+      3191,
+      4424
+     ],
+     [
+      3192,
+      4447
+     ],
+     [
+      3196,
+      4471
+     ],
+     [
+      3202,
+      4486
+     ],
+     [
+      3202,
+      4496
+     ],
+     [
+      3206,
+      4492
+     ],
+     [
+      3215,
+      4496
+     ],
+     [
+      3226,
+      4503
+     ],
+     [
+      3237,
+      4509
+     ],
+     [
+      3239,
+      4508
+     ],
+     [
+      3240,
+      4505
+     ],
+     [
+      3245,
+      4507
+     ],
+     [
+      3246,
+      4504
+     ],
+     [
+      3247,
+      4502
+     ],
+     [
+      3252,
+      4503
+     ],
+     [
+      3257,
+      4500
+     ],
+     [
+      3266,
+      4498
+     ],
+     [
+      3272,
+      4493
+     ],
+     [
+      3280,
+      4483
+     ],
+     [
+      3287,
+      4481
+     ],
+     [
+      3291,
+      4482
+     ],
+     [
+      3299,
+      4479
+     ],
+     [
+      3308,
+      4479
+     ],
+     [
+      3310,
+      4483
+     ],
+     [
+      3315,
+      4492
+     ],
+     [
+      3321,
+      4498
+     ],
+     [
+      3322,
+      4503
+     ],
+     [
+      3323,
+      4514
+     ],
+     [
+      3318,
+      4526
+     ],
+     [
+      3315,
+      4540
+     ],
+     [
+      3314,
+      4552
+     ],
+     [
+      3311,
+      4564
+     ],
+     [
+      3305,
+      4578
+     ],
+     [
+      3302,
+      4594
+     ],
+     [
+      3300,
+      4615
+     ],
+     [
+      3299,
+      4630
+     ],
+     [
+      3297,
+      4646
+     ],
+     [
+      3295,
+      4660
+     ],
+     [
+      3298,
+      4673
+     ],
+     [
+      3308,
+      4693
+     ],
+     [
+      3318,
+      4711
+     ],
+     [
+      3326,
+      4729
+     ],
+     [
+      3337,
+      4750
+     ],
+     [
+      3344,
+      4760
+     ],
+     [
+      3348,
+      4772
+     ],
+     [
+      3346,
+      4780
+     ],
+     [
+      3348,
+      4792
+     ],
+     [
+      3343,
+      4817
+     ],
+     [
+      3338,
+      4846
+     ],
+     [
+      3328,
+      4866
+     ],
+     [
+      3318,
+      4882
+     ],
+     [
+      3309,
+      4902
+     ],
+     [
+      3297,
+      4924
+     ],
+     [
+      3287,
+      4945
+     ],
+     [
+      3281,
+      4964
+     ],
+     [
+      3279,
+      4989
+     ],
+     [
+      3275,
+      5012
+     ],
+     [
+      3276,
+      5039
+     ],
+     [
+      3278,
+      5078
+     ],
+     [
+      3275,
+      5114
+     ],
+     [
+      3272,
+      5156
+     ],
+     [
+      3268,
+      5201
+     ],
+     [
+      3263,
+      5240
+     ],
+     [
+      3254,
+      5272
+     ],
+     [
+      3240,
+      5296
+     ],
+     [
+      3226,
+      5308
+     ],
+     [
+      3204,
+      5324
+     ],
+     [
+      3177,
+      5348
+     ],
+     [
+      3142,
+      5373
+     ],
+     [
+      3096,
+      5395
+     ],
+     [
+      3060,
+      5403
+     ],
+     [
+      3013,
+      5391
+     ],
+     [
+      2955,
+      5401
+     ],
+     [
+      2897,
+      5417
+     ],
+     [
+      2830,
+      5406
+     ],
+     [
+      2770,
+      5383
+     ],
+     [
+      2674,
+      5403
+     ],
+     [
+      2544,
+      5405
+     ],
+     [
+      2430,
+      5431
+     ],
+     [
+      2320,
+      5477
+     ],
+     [
+      2259,
+      5476
+     ],
+     [
+      2196,
+      5478
+     ],
+     [
+      2141,
+      5511
+     ],
+     [
+      2103,
+      5518
+     ],
+     [
+      2045,
+      5488
+     ],
+     [
+      2024,
+      5495
+     ],
+     [
+      2018,
+      5523
+     ],
+     [
+      2018,
+      5555
+     ],
+     [
+      2007,
+      5591
+     ],
+     [
+      1995,
+      5660
+     ],
+     [
+      1984,
+      5743
+     ],
+     [
+      1989,
+      5821
+     ],
+     [
+      1987,
+      5938
+     ]
+    ]
+   },
+   "PHerc1667": {
+    "volume": "20251217075048-2.399um-0.2m-78keV-masked.zarr",
+    "coarse_level": 7,
+    "axis_yx_level0_every_128_slices": [
+     [
+      6860,
+      10906
+     ],
+     [
+      6860,
+      10906
+     ],
+     [
+      6860,
+      10906
+     ],
+     [
+      6860,
+      10906
+     ],
+     [
+      6860,
+      10906
+     ],
+     [
+      6860,
+      10906
+     ],
+     [
+      6860,
+      10906
+     ],
+     [
+      6860,
+      10906
+     ],
+     [
+      6860,
+      10906
+     ],
+     [
+      6860,
+      10906
+     ],
+     [
+      6860,
+      10906
+     ],
+     [
+      6737,
+      10871
+     ],
+     [
+      7148,
+      9395
+     ],
+     [
+      8357,
+      4688
+     ],
+     [
+      7488,
+      8744
+     ],
+     [
+      8934,
+      10437
+     ],
+     [
+      5181,
+      10371
+     ],
+     [
+      5199,
+      10378
+     ],
+     [
+      5391,
+      10223
+     ],
+     [
+      6132,
+      9681
+     ],
+     [
+      6707,
+      9467
+     ],
+     [
+      6834,
+      9363
+     ],
+     [
+      6869,
+      9205
+     ],
+     [
+      6948,
+      9064
+     ],
+     [
+      7033,
+      8991
+     ],
+     [
+      7082,
+      8940
+     ],
+     [
+      7063,
+      8897
+     ],
+     [
+      7066,
+      8865
+     ],
+     [
+      7020,
+      8775
+     ],
+     [
+      6927,
+      8637
+     ],
+     [
+      6852,
+      8565
+     ],
+     [
+      6816,
+      8506
+     ],
+     [
+      6788,
+      8410
+     ],
+     [
+      6811,
+      8335
+     ],
+     [
+      6820,
+      8258
+     ],
+     [
+      6811,
+      8224
+     ],
+     [
+      6828,
+      8216
+     ],
+     [
+      6805,
+      8171
+     ],
+     [
+      6790,
+      8109
+     ],
+     [
+      6791,
+      8054
+     ],
+     [
+      6779,
+      7984
+     ],
+     [
+      6773,
+      7957
+     ],
+     [
+      6765,
+      7915
+     ],
+     [
+      6780,
+      7887
+     ],
+     [
+      6775,
+      7847
+     ],
+     [
+      6764,
+      7766
+     ],
+     [
+      6765,
+      7700
+     ],
+     [
+      6777,
+      7685
+     ],
+     [
+      6794,
+      7657
+     ],
+     [
+      6782,
+      7583
+     ],
+     [
+      6784,
+      7528
+     ],
+     [
+      6814,
+      7488
+     ],
+     [
+      6813,
+      7428
+     ],
+     [
+      6820,
+      7391
+     ],
+     [
+      6822,
+      7338
+     ],
+     [
+      6809,
+      7286
+     ],
+     [
+      6802,
+      7263
+     ],
+     [
+      6778,
+      7246
+     ],
+     [
+      6814,
+      7226
+     ],
+     [
+      6823,
+      7198
+     ],
+     [
+      6825,
+      7174
+     ],
+     [
+      6809,
+      7160
+     ],
+     [
+      6809,
+      7146
+     ],
+     [
+      6820,
+      7134
+     ],
+     [
+      6836,
+      7162
+     ],
+     [
+      6847,
+      7148
+     ],
+     [
+      6838,
+      7105
+     ],
+     [
+      6859,
+      7056
+     ],
+     [
+      6839,
+      7040
+     ],
+     [
+      6822,
+      7008
+     ],
+     [
+      6834,
+      7025
+     ],
+     [
+      6850,
+      7036
+     ],
+     [
+      6877,
+      7031
+     ],
+     [
+      6882,
+      7057
+     ],
+     [
+      6857,
+      7035
+     ],
+     [
+      6897,
+      6970
+     ],
+     [
+      6881,
+      6936
+     ],
+     [
+      6901,
+      6869
+     ],
+     [
+      6933,
+      6736
+     ],
+     [
+      6967,
+      6687
+     ],
+     [
+      6993,
+      6659
+     ],
+     [
+      7011,
+      6651
+     ],
+     [
+      7007,
+      6654
+     ],
+     [
+      7006,
+      6673
+     ],
+     [
+      6960,
+      6640
+     ],
+     [
+      6989,
+      6579
+     ],
+     [
+      6994,
+      6554
+     ],
+     [
+      7009,
+      6568
+     ],
+     [
+      7000,
+      6558
+     ],
+     [
+      7030,
+      6524
+     ],
+     [
+      7058,
+      6486
+     ],
+     [
+      7029,
+      6452
+     ],
+     [
+      7030,
+      6430
+     ],
+     [
+      7074,
+      6425
+     ],
+     [
+      7081,
+      6469
+     ],
+     [
+      7101,
+      6447
+     ],
+     [
+      7081,
+      6407
+     ],
+     [
+      7073,
+      6385
+     ],
+     [
+      7075,
+      6365
+     ],
+     [
+      7063,
+      6361
+     ],
+     [
+      7059,
+      6331
+     ],
+     [
+      7051,
+      6314
+     ],
+     [
+      7034,
+      6318
+     ],
+     [
+      7017,
+      6288
+     ],
+     [
+      6922,
+      6203
+     ],
+     [
+      6910,
+      6133
+     ],
+     [
+      6964,
+      6117
+     ],
+     [
+      7007,
+      6097
+     ],
+     [
+      7020,
+      6065
+     ],
+     [
+      7024,
+      6029
+     ],
+     [
+      7016,
+      6004
+     ],
+     [
+      7029,
+      5931
+     ],
+     [
+      7041,
+      5938
+     ],
+     [
+      7044,
+      5910
+     ],
+     [
+      7009,
+      5864
+     ],
+     [
+      6996,
+      5822
+     ],
+     [
+      6999,
+      5828
+     ],
+     [
+      7009,
+      5794
+     ],
+     [
+      6975,
+      5744
+     ],
+     [
+      6953,
+      5747
+     ],
+     [
+      7012,
+      5741
+     ],
+     [
+      7059,
+      5740
+     ],
+     [
+      7060,
+      5730
+     ],
+     [
+      7052,
+      5759
+     ],
+     [
+      7065,
+      5775
+     ],
+     [
+      7067,
+      5785
+     ],
+     [
+      7070,
+      5788
+     ],
+     [
+      7054,
+      5809
+     ],
+     [
+      7063,
+      5858
+     ],
+     [
+      7066,
+      5913
+     ],
+     [
+      7054,
+      5937
+     ],
+     [
+      7056,
+      5966
+     ],
+     [
+      7055,
+      6018
+     ],
+     [
+      7076,
+      6054
+     ],
+     [
+      7148,
+      6073
+     ],
+     [
+      7177,
+      6105
+     ],
+     [
+      7192,
+      6160
+     ],
+     [
+      7214,
+      6180
+     ],
+     [
+      7161,
+      6186
+     ],
+     [
+      7152,
+      6234
+     ],
+     [
+      7175,
+      6281
+     ],
+     [
+      7197,
+      6304
+     ],
+     [
+      7190,
+      6347
+     ],
+     [
+      7194,
+      6429
+     ],
+     [
+      7174,
+      6466
+     ],
+     [
+      7185,
+      6517
+     ],
+     [
+      7203,
+      6573
+     ],
+     [
+      7168,
+      6665
+     ],
+     [
+      7146,
+      6717
+     ],
+     [
+      7135,
+      6753
+     ],
+     [
+      7167,
+      6738
+     ],
+     [
+      7172,
+      6758
+     ],
+     [
+      7176,
+      6758
+     ],
+     [
+      7153,
+      6766
+     ],
+     [
+      7196,
+      6749
+     ],
+     [
+      7246,
+      6772
+     ],
+     [
+      7243,
+      6794
+     ],
+     [
+      7249,
+      6788
+     ],
+     [
+      7249,
+      6772
+     ],
+     [
+      7269,
+      6802
+     ],
+     [
+      7324,
+      6798
+     ],
+     [
+      7323,
+      6770
+     ],
+     [
+      7313,
+      6771
+     ],
+     [
+      7310,
+      6795
+     ],
+     [
+      7335,
+      6805
+     ],
+     [
+      7301,
+      6802
+     ],
+     [
+      7331,
+      6828
+     ],
+     [
+      7352,
+      6868
+     ],
+     [
+      7367,
+      6882
+     ],
+     [
+      7354,
+      6870
+     ],
+     [
+      7338,
+      6891
+     ],
+     [
+      7335,
+      6893
+     ],
+     [
+      7321,
+      6911
+     ],
+     [
+      7336,
+      6947
+     ],
+     [
+      7324,
+      6953
+     ],
+     [
+      7329,
+      6971
+     ],
+     [
+      7321,
+      6952
+     ],
+     [
+      7325,
+      6961
+     ],
+     [
+      7322,
+      6967
+     ],
+     [
+      7317,
+      6980
+     ],
+     [
+      7311,
+      7008
+     ],
+     [
+      7289,
+      7054
+     ],
+     [
+      7277,
+      7103
+     ],
+     [
+      7254,
+      7119
+     ],
+     [
+      7228,
+      7094
+     ],
+     [
+      7247,
+      7128
+     ],
+     [
+      7284,
+      7128
+     ],
+     [
+      7312,
+      7125
+     ],
+     [
+      7285,
+      7163
+     ],
+     [
+      7276,
+      7210
+     ],
+     [
+      7279,
+      7238
+     ],
+     [
+      7279,
+      7273
+     ],
+     [
+      7288,
+      7280
+     ],
+     [
+      7275,
+      7321
+     ],
+     [
+      7272,
+      7337
+     ],
+     [
+      7275,
+      7382
+     ],
+     [
+      7273,
+      7378
+     ],
+     [
+      7278,
+      7395
+     ],
+     [
+      7296,
+      7419
+     ],
+     [
+      7323,
+      7436
+     ],
+     [
+      7330,
+      7429
+     ],
+     [
+      7312,
+      7427
+     ],
+     [
+      7332,
+      7453
+     ],
+     [
+      7326,
+      7476
+     ],
+     [
+      7365,
+      7501
+     ],
+     [
+      7390,
+      7565
+     ],
+     [
+      7418,
+      7593
+     ],
+     [
+      7444,
+      7606
+     ],
+     [
+      7463,
+      7623
+     ],
+     [
+      7482,
+      7654
+     ],
+     [
+      7506,
+      7704
+     ],
+     [
+      7500,
+      7746
+     ],
+     [
+      7518,
+      7750
+     ],
+     [
+      7526,
+      7753
+     ],
+     [
+      7514,
+      7767
+     ],
+     [
+      7530,
+      7783
+     ],
+     [
+      7552,
+      7817
+     ],
+     [
+      7556,
+      7814
+     ],
+     [
+      7551,
+      7798
+     ],
+     [
+      7559,
+      7803
+     ],
+     [
+      7567,
+      7772
+     ],
+     [
+      7554,
+      7784
+     ],
+     [
+      7553,
+      7774
+     ],
+     [
+      7584,
+      7805
+     ],
+     [
+      7578,
+      7828
+     ],
+     [
+      7617,
+      7852
+     ],
+     [
+      7647,
+      7859
+     ],
+     [
+      7657,
+      7787
+     ],
+     [
+      7647,
+      7785
+     ],
+     [
+      7645,
+      7815
+     ],
+     [
+      7651,
+      7850
+     ],
+     [
+      7689,
+      7837
+     ],
+     [
+      7675,
+      7854
+     ],
+     [
+      7681,
+      7908
+     ],
+     [
+      7678,
+      7922
+     ],
+     [
+      7722,
+      7891
+     ],
+     [
+      7736,
+      7894
+     ],
+     [
+      7728,
+      7897
+     ],
+     [
+      7733,
+      7914
+     ],
+     [
+      7771,
+      7917
+     ],
+     [
+      7768,
+      7910
+     ],
+     [
+      7786,
+      7896
+     ],
+     [
+      7807,
+      7898
+     ],
+     [
+      7816,
+      7918
+     ],
+     [
+      7813,
+      7912
+     ],
+     [
+      7810,
+      7905
+     ],
+     [
+      7800,
+      7878
+     ],
+     [
+      7789,
+      7858
+     ],
+     [
+      7776,
+      7867
+     ],
+     [
+      7744,
+      7868
+     ],
+     [
+      7735,
+      7886
+     ],
+     [
+      7739,
+      7887
+     ],
+     [
+      7737,
+      7879
+     ],
+     [
+      7749,
+      7851
+     ],
+     [
+      7776,
+      7843
+     ],
+     [
+      7785,
+      7811
+     ],
+     [
+      7807,
+      7797
+     ],
+     [
+      7792,
+      7789
+     ],
+     [
+      7811,
+      7759
+     ],
+     [
+      7829,
+      7719
+     ],
+     [
+      7835,
+      7703
+     ],
+     [
+      7865,
+      7661
+     ],
+     [
+      7920,
+      7620
+     ],
+     [
+      7992,
+      7560
+     ],
+     [
+      8053,
+      7505
+     ],
+     [
+      8096,
+      7455
+     ],
+     [
+      8130,
+      7453
+     ],
+     [
+      8172,
+      7453
+     ],
+     [
+      8222,
+      7413
+     ],
+     [
+      8272,
+      7378
+     ],
+     [
+      8302,
+      7336
+     ],
+     [
+      8317,
+      7352
+     ],
+     [
+      8334,
+      7336
+     ],
+     [
+      8332,
+      7316
+     ],
+     [
+      8375,
+      7269
+     ],
+     [
+      8444,
+      7230
+     ],
+     [
+      8516,
+      7225
+     ],
+     [
+      8613,
+      7200
+     ],
+     [
+      8714,
+      7126
+     ],
+     [
+      8857,
+      7055
+     ],
+     [
+      8831,
+      6912
+     ],
+     [
+      8907,
+      6712
+     ],
+     [
+      8855,
+      6571
+     ],
+     [
+      8978,
+      6572
+     ],
+     [
+      9200,
+      6477
+     ],
+     [
+      9271,
+      6455
+     ],
+     [
+      9290,
+      6267
+     ],
+     [
+      9030,
+      5958
+     ],
+     [
+      8401,
+      5458
+     ],
+     [
+      8773,
+      5608
+     ]
+    ]
+   },
+   "PHercParis4": {
+    "volume": "20260411134726-2.400um-0.2m-78keV-masked.zarr",
+    "coarse_level": 7,
+    "axis_yx_level0_every_128_slices": [
+     [
+      26012,
+      10260
+     ],
+     [
+      26012,
+      10260
+     ],
+     [
+      26012,
+      10260
+     ],
+     [
+      26012,
+      10260
+     ],
+     [
+      26012,
+      10260
+     ],
+     [
+      26012,
+      10260
+     ],
+     [
+      26012,
+      10260
+     ],
+     [
+      26012,
+      10260
+     ],
+     [
+      26012,
+      10260
+     ],
+     [
+      26012,
+      10260
+     ],
+     [
+      26012,
+      10260
+     ],
+     [
+      26012,
+      10260
+     ],
+     [
+      24457,
+      8798
+     ],
+     [
+      23868,
+      8774
+     ],
+     [
+      23143,
+      8716
+     ],
+     [
+      22834,
+      8874
+     ],
+     [
+      22788,
+      9209
+     ],
+     [
+      22827,
+      9595
+     ],
+     [
+      22914,
+      9957
+     ],
+     [
+      22918,
+      10241
+     ],
+     [
+      22881,
+      10468
+     ],
+     [
+      22804,
+      10639
+     ],
+     [
+      22708,
+      10763
+     ],
+     [
+      22650,
+      10912
+     ],
+     [
+      22625,
+      11062
+     ],
+     [
+      22624,
+      11235
+     ],
+     [
+      22608,
+      11389
+     ],
+     [
+      22598,
+      11568
+     ],
+     [
+      22579,
+      11703
+     ],
+     [
+      22553,
+      11836
+     ],
+     [
+      22537,
+      11990
+     ],
+     [
+      22507,
+      12126
+     ],
+     [
+      22435,
+      12236
+     ],
+     [
+      22347,
+      12345
+     ],
+     [
+      22253,
+      12446
+     ],
+     [
+      22149,
+      12587
+     ],
+     [
+      22021,
+      12760
+     ],
+     [
+      21902,
+      12905
+     ],
+     [
+      21824,
+      13017
+     ],
+     [
+      21754,
+      13108
+     ],
+     [
+      21691,
+      13168
+     ],
+     [
+      21653,
+      13259
+     ],
+     [
+      21607,
+      13359
+     ],
+     [
+      21552,
+      13441
+     ],
+     [
+      21468,
+      13541
+     ],
+     [
+      21406,
+      13636
+     ],
+     [
+      21331,
+      13714
+     ],
+     [
+      21301,
+      13747
+     ],
+     [
+      21264,
+      13776
+     ],
+     [
+      21226,
+      13794
+     ],
+     [
+      21172,
+      13795
+     ],
+     [
+      21120,
+      13812
+     ],
+     [
+      21077,
+      13844
+     ],
+     [
+      21036,
+      13866
+     ],
+     [
+      20996,
+      13865
+     ],
+     [
+      20955,
+      13859
+     ],
+     [
+      20911,
+      13868
+     ],
+     [
+      20858,
+      13874
+     ],
+     [
+      20807,
+      13884
+     ],
+     [
+      20762,
+      13893
+     ],
+     [
+      20738,
+      13912
+     ],
+     [
+      20701,
+      13912
+     ],
+     [
+      20681,
+      13905
+     ],
+     [
+      20655,
+      13918
+     ],
+     [
+      20637,
+      13949
+     ],
+     [
+      20625,
+      13965
+     ],
+     [
+      20610,
+      13961
+     ],
+     [
+      20570,
+      13950
+     ],
+     [
+      20527,
+      13953
+     ],
+     [
+      20478,
+      13958
+     ],
+     [
+      20424,
+      13984
+     ],
+     [
+      20374,
+      14002
+     ],
+     [
+      20316,
+      14019
+     ],
+     [
+      20259,
+      14053
+     ],
+     [
+      20180,
+      14084
+     ],
+     [
+      20110,
+      14096
+     ],
+     [
+      20046,
+      14122
+     ],
+     [
+      19995,
+      14151
+     ],
+     [
+      19953,
+      14135
+     ],
+     [
+      19905,
+      14166
+     ],
+     [
+      19855,
+      14195
+     ],
+     [
+      19790,
+      14236
+     ],
+     [
+      19703,
+      14291
+     ],
+     [
+      19657,
+      14339
+     ],
+     [
+      19602,
+      14365
+     ],
+     [
+      19531,
+      14402
+     ],
+     [
+      19468,
+      14422
+     ],
+     [
+      19404,
+      14447
+     ],
+     [
+      19347,
+      14476
+     ],
+     [
+      19290,
+      14499
+     ],
+     [
+      19196,
+      14511
+     ],
+     [
+      19138,
+      14535
+     ],
+     [
+      19089,
+      14558
+     ],
+     [
+      19034,
+      14586
+     ],
+     [
+      18991,
+      14580
+     ],
+     [
+      18934,
+      14608
+     ],
+     [
+      18855,
+      14626
+     ],
+     [
+      18784,
+      14637
+     ],
+     [
+      18708,
+      14671
+     ],
+     [
+      18650,
+      14700
+     ],
+     [
+      18595,
+      14722
+     ],
+     [
+      18553,
+      14728
+     ],
+     [
+      18531,
+      14731
+     ],
+     [
+      18486,
+      14749
+     ],
+     [
+      18443,
+      14774
+     ],
+     [
+      18396,
+      14804
+     ],
+     [
+      18334,
+      14809
+     ],
+     [
+      18288,
+      14839
+     ],
+     [
+      18239,
+      14861
+     ],
+     [
+      18171,
+      14862
+     ],
+     [
+      18120,
+      14857
+     ],
+     [
+      18067,
+      14868
+     ],
+     [
+      18027,
+      14886
+     ],
+     [
+      17974,
+      14882
+     ],
+     [
+      17892,
+      14886
+     ],
+     [
+      17823,
+      14890
+     ],
+     [
+      17779,
+      14897
+     ],
+     [
+      17743,
+      14923
+     ],
+     [
+      17723,
+      14957
+     ],
+     [
+      17692,
+      14997
+     ],
+     [
+      17645,
+      15016
+     ],
+     [
+      17604,
+      15036
+     ],
+     [
+      17594,
+      15081
+     ],
+     [
+      17567,
+      15116
+     ],
+     [
+      17534,
+      15143
+     ],
+     [
+      17482,
+      15172
+     ],
+     [
+      17448,
+      15200
+     ],
+     [
+      17420,
+      15225
+     ],
+     [
+      17379,
+      15269
+     ],
+     [
+      17348,
+      15305
+     ],
+     [
+      17343,
+      15372
+     ],
+     [
+      17344,
+      15438
+     ],
+     [
+      17341,
+      15514
+     ],
+     [
+      17332,
+      15563
+     ],
+     [
+      17298,
+      15589
+     ],
+     [
+      17250,
+      15589
+     ],
+     [
+      17207,
+      15609
+     ],
+     [
+      17155,
+      15623
+     ],
+     [
+      17102,
+      15655
+     ],
+     [
+      17006,
+      15689
+     ],
+     [
+      16946,
+      15713
+     ],
+     [
+      16910,
+      15753
+     ],
+     [
+      16877,
+      15797
+     ],
+     [
+      16827,
+      15815
+     ],
+     [
+      16759,
+      15788
+     ],
+     [
+      16689,
+      15773
+     ],
+     [
+      16614,
+      15782
+     ],
+     [
+      16585,
+      15801
+     ],
+     [
+      16556,
+      15806
+     ],
+     [
+      16539,
+      15823
+     ],
+     [
+      16534,
+      15837
+     ],
+     [
+      16517,
+      15865
+     ],
+     [
+      16519,
+      15890
+     ],
+     [
+      16499,
+      15948
+     ],
+     [
+      16484,
+      16016
+     ],
+     [
+      16452,
+      16094
+     ],
+     [
+      16418,
+      16179
+     ],
+     [
+      16391,
+      16284
+     ],
+     [
+      16348,
+      16424
+     ],
+     [
+      16320,
+      16560
+     ],
+     [
+      16297,
+      16695
+     ],
+     [
+      16262,
+      16798
+     ],
+     [
+      16228,
+      16880
+     ],
+     [
+      16198,
+      16953
+     ],
+     [
+      16149,
+      17012
+     ],
+     [
+      16096,
+      17092
+     ],
+     [
+      16038,
+      17181
+     ],
+     [
+      15961,
+      17272
+     ],
+     [
+      15865,
+      17363
+     ],
+     [
+      15778,
+      17418
+     ],
+     [
+      15691,
+      17485
+     ],
+     [
+      15631,
+      17530
+     ],
+     [
+      15579,
+      17552
+     ],
+     [
+      15534,
+      17582
+     ],
+     [
+      15478,
+      17578
+     ],
+     [
+      15435,
+      17573
+     ],
+     [
+      15410,
+      17562
+     ],
+     [
+      15404,
+      17561
+     ],
+     [
+      15374,
+      17572
+     ],
+     [
+      15375,
+      17610
+     ],
+     [
+      15366,
+      17647
+     ],
+     [
+      15332,
+      17674
+     ],
+     [
+      15313,
+      17692
+     ],
+     [
+      15286,
+      17718
+     ],
+     [
+      15266,
+      17776
+     ],
+     [
+      15230,
+      17847
+     ],
+     [
+      15195,
+      17915
+     ],
+     [
+      15182,
+      18004
+     ],
+     [
+      15145,
+      18096
+     ],
+     [
+      15112,
+      18153
+     ],
+     [
+      15091,
+      18185
+     ],
+     [
+      15069,
+      18192
+     ],
+     [
+      15062,
+      18188
+     ],
+     [
+      15064,
+      18196
+     ],
+     [
+      15069,
+      18199
+     ],
+     [
+      15058,
+      18206
+     ],
+     [
+      15047,
+      18238
+     ],
+     [
+      15039,
+      18266
+     ],
+     [
+      15011,
+      18274
+     ],
+     [
+      15006,
+      18274
+     ],
+     [
+      15007,
+      18268
+     ],
+     [
+      14996,
+      18286
+     ],
+     [
+      14961,
+      18305
+     ],
+     [
+      14940,
+      18325
+     ],
+     [
+      14914,
+      18341
+     ],
+     [
+      14892,
+      18356
+     ],
+     [
+      14877,
+      18382
+     ],
+     [
+      14863,
+      18398
+     ],
+     [
+      14849,
+      18404
+     ],
+     [
+      14839,
+      18415
+     ],
+     [
+      14846,
+      18441
+     ],
+     [
+      14845,
+      18444
+     ],
+     [
+      14842,
+      18461
+     ],
+     [
+      14839,
+      18460
+     ],
+     [
+      14827,
+      18465
+     ],
+     [
+      14824,
+      18463
+     ],
+     [
+      14830,
+      18475
+     ],
+     [
+      14817,
+      18483
+     ],
+     [
+      14797,
+      18477
+     ],
+     [
+      14775,
+      18463
+     ],
+     [
+      14771,
+      18454
+     ],
+     [
+      14787,
+      18444
+     ],
+     [
+      14802,
+      18425
+     ],
+     [
+      14794,
+      18404
+     ],
+     [
+      14776,
+      18397
+     ],
+     [
+      14763,
+      18402
+     ],
+     [
+      14759,
+      18416
+     ],
+     [
+      14775,
+      18448
+     ],
+     [
+      14773,
+      18467
+     ],
+     [
+      14775,
+      18454
+     ],
+     [
+      14772,
+      18448
+     ],
+     [
+      14771,
+      18450
+     ],
+     [
+      14764,
+      18444
+     ],
+     [
+      14742,
+      18426
+     ],
+     [
+      14715,
+      18432
+     ],
+     [
+      14696,
+      18431
+     ],
+     [
+      14676,
+      18458
+     ],
+     [
+      14636,
+      18476
+     ],
+     [
+      14637,
+      18497
+     ],
+     [
+      14629,
+      18500
+     ],
+     [
+      14613,
+      18500
+     ],
+     [
+      14619,
+      18506
+     ],
+     [
+      14618,
+      18512
+     ],
+     [
+      14597,
+      18515
+     ],
+     [
+      14594,
+      18531
+     ],
+     [
+      14596,
+      18556
+     ],
+     [
+      14600,
+      18573
+     ],
+     [
+      14610,
+      18588
+     ],
+     [
+      14614,
+      18595
+     ],
+     [
+      14616,
+      18593
+     ],
+     [
+      14621,
+      18623
+     ],
+     [
+      14635,
+      18640
+     ],
+     [
+      14636,
+      18641
+     ],
+     [
+      14640,
+      18648
+     ],
+     [
+      14642,
+      18652
+     ],
+     [
+      14622,
+      18643
+     ],
+     [
+      14621,
+      18653
+     ],
+     [
+      14613,
+      18648
+     ],
+     [
+      14598,
+      18655
+     ],
+     [
+      14597,
+      18668
+     ],
+     [
+      14603,
+      18655
+     ],
+     [
+      14586,
+      18649
+     ],
+     [
+      14567,
+      18649
+     ],
+     [
+      14580,
+      18651
+     ],
+     [
+      14580,
+      18656
+     ],
+     [
+      14568,
+      18656
+     ],
+     [
+      14576,
+      18669
+     ],
+     [
+      14589,
+      18687
+     ],
+     [
+      14595,
+      18703
+     ],
+     [
+      14591,
+      18706
+     ],
+     [
+      14610,
+      18707
+     ],
+     [
+      14629,
+      18716
+     ],
+     [
+      14647,
+      18723
+     ],
+     [
+      14657,
+      18712
+     ],
+     [
+      14659,
+      18704
+     ],
+     [
+      14693,
+      18716
+     ],
+     [
+      14705,
+      18713
+     ],
+     [
+      14720,
+      18726
+     ],
+     [
+      14745,
+      18720
+     ],
+     [
+      14754,
+      18729
+     ],
+     [
+      14766,
+      18722
+     ],
+     [
+      14779,
+      18712
+     ],
+     [
+      14772,
+      18695
+     ],
+     [
+      14766,
+      18692
+     ],
+     [
+      14762,
+      18701
+     ],
+     [
+      14750,
+      18686
+     ],
+     [
+      14747,
+      18691
+     ],
+     [
+      14734,
+      18692
+     ],
+     [
+      14728,
+      18705
+     ],
+     [
+      14708,
+      18698
+     ],
+     [
+      14689,
+      18699
+     ],
+     [
+      14727,
+      18719
+     ],
+     [
+      14757,
+      18712
+     ],
+     [
+      14792,
+      18693
+     ],
+     [
+      14827,
+      18685
+     ],
+     [
+      14890,
+      18664
+     ],
+     [
+      14944,
+      18668
+     ],
+     [
+      14990,
+      18658
+     ],
+     [
+      15033,
+      18644
+     ],
+     [
+      15057,
+      18628
+     ],
+     [
+      15086,
+      18636
+     ],
+     [
+      15110,
+      18634
+     ],
+     [
+      15145,
+      18652
+     ],
+     [
+      15190,
+      18689
+     ],
+     [
+      15210,
+      18696
+     ],
+     [
+      15238,
+      18705
+     ],
+     [
+      15275,
+      18711
+     ],
+     [
+      15293,
+      18715
+     ],
+     [
+      15306,
+      18723
+     ],
+     [
+      15278,
+      18696
+     ],
+     [
+      15255,
+      18676
+     ],
+     [
+      15246,
+      18654
+     ],
+     [
+      15237,
+      18624
+     ],
+     [
+      15237,
+      18546
+     ],
+     [
+      15267,
+      18417
+     ],
+     [
+      15275,
+      18293
+     ],
+     [
+      15263,
+      18168
+     ],
+     [
+      15242,
+      18023
+     ],
+     [
+      15200,
+      17922
+     ],
+     [
+      15158,
+      17859
+     ],
+     [
+      15152,
+      17864
+     ],
+     [
+      15122,
+      17872
+     ],
+     [
+      15081,
+      17851
+     ],
+     [
+      15060,
+      17841
+     ],
+     [
+      15059,
+      17838
+     ],
+     [
+      15077,
+      17820
+     ],
+     [
+      15110,
+      17800
+     ],
+     [
+      15129,
+      17777
+     ],
+     [
+      15160,
+      17760
+     ],
+     [
+      15168,
+      17758
+     ],
+     [
+      15149,
+      17738
+     ],
+     [
+      15171,
+      17736
+     ],
+     [
+      15187,
+      17746
+     ],
+     [
+      15205,
+      17762
+     ],
+     [
+      15185,
+      17770
+     ],
+     [
+      15176,
+      17772
+     ],
+     [
+      15202,
+      17811
+     ],
+     [
+      15195,
+      17844
+     ],
+     [
+      15214,
+      17881
+     ],
+     [
+      15218,
+      17914
+     ],
+     [
+      15222,
+      17927
+     ],
+     [
+      15220,
+      17916
+     ],
+     [
+      15227,
+      17895
+     ],
+     [
+      15226,
+      17876
+     ],
+     [
+      15237,
+      17867
+     ],
+     [
+      15252,
+      17867
+     ],
+     [
+      15288,
+      17873
+     ],
+     [
+      15314,
+      17870
+     ],
+     [
+      15353,
+      17864
+     ],
+     [
+      15381,
+      17852
+     ],
+     [
+      15403,
+      17837
+     ],
+     [
+      15427,
+      17810
+     ],
+     [
+      15466,
+      17773
+     ],
+     [
+      15532,
+      17755
+     ],
+     [
+      15586,
+      17728
+     ],
+     [
+      15657,
+      17703
+     ],
+     [
+      15710,
+      17670
+     ],
+     [
+      15761,
+      17646
+     ],
+     [
+      15817,
+      17635
+     ],
+     [
+      15853,
+      17630
+     ],
+     [
+      15894,
+      17616
+     ],
+     [
+      15923,
+      17599
+     ],
+     [
+      15957,
+      17579
+     ],
+     [
+      15993,
+      17566
+     ],
+     [
+      16012,
+      17535
+     ],
+     [
+      16026,
+      17517
+     ],
+     [
+      16049,
+      17492
+     ],
+     [
+      16082,
+      17472
+     ],
+     [
+      16120,
+      17449
+     ],
+     [
+      16162,
+      17424
+     ],
+     [
+      16182,
+      17405
+     ],
+     [
+      16200,
+      17388
+     ],
+     [
+      16211,
+      17387
+     ],
+     [
+      16230,
+      17390
+     ],
+     [
+      16250,
+      17393
+     ],
+     [
+      16270,
+      17376
+     ],
+     [
+      16302,
+      17364
+     ],
+     [
+      16323,
+      17339
+     ],
+     [
+      16351,
+      17318
+     ],
+     [
+      16376,
+      17311
+     ],
+     [
+      16397,
+      17296
+     ],
+     [
+      16437,
+      17297
+     ],
+     [
+      16462,
+      17283
+     ],
+     [
+      16493,
+      17277
+     ],
+     [
+      16515,
+      17269
+     ],
+     [
+      16544,
+      17253
+     ],
+     [
+      16585,
+      17230
+     ],
+     [
+      16627,
+      17215
+     ],
+     [
+      16663,
+      17197
+     ],
+     [
+      16683,
+      17181
+     ],
+     [
+      16731,
+      17158
+     ],
+     [
+      16762,
+      17152
+     ],
+     [
+      16777,
+      17131
+     ],
+     [
+      16810,
+      17119
+     ],
+     [
+      16829,
+      17115
+     ],
+     [
+      16846,
+      17114
+     ],
+     [
+      16865,
+      17129
+     ],
+     [
+      16884,
+      17127
+     ],
+     [
+      16899,
+      17126
+     ],
+     [
+      16920,
+      17116
+     ],
+     [
+      16946,
+      17097
+     ],
+     [
+      16999,
+      17084
+     ],
+     [
+      17023,
+      17085
+     ],
+     [
+      17061,
+      17080
+     ],
+     [
+      17082,
+      17079
+     ],
+     [
+      17099,
+      17060
+     ],
+     [
+      17114,
+      17047
+     ],
+     [
+      17131,
+      17014
+     ],
+     [
+      17159,
+      16995
+     ],
+     [
+      17177,
+      16973
+     ],
+     [
+      17207,
+      16937
+     ],
+     [
+      17257,
+      16910
+     ],
+     [
+      17292,
+      16889
+     ],
+     [
+      17298,
+      16861
+     ],
+     [
+      17299,
+      16828
+     ],
+     [
+      17295,
+      16803
+     ],
+     [
+      17290,
+      16768
+     ],
+     [
+      17303,
+      16732
+     ],
+     [
+      17322,
+      16714
+     ],
+     [
+      17331,
+      16683
+     ],
+     [
+      17342,
+      16631
+     ],
+     [
+      17361,
+      16582
+     ],
+     [
+      17368,
+      16545
+     ],
+     [
+      17382,
+      16528
+     ],
+     [
+      17395,
+      16504
+     ],
+     [
+      17416,
+      16489
+     ],
+     [
+      17454,
+      16472
+     ],
+     [
+      17487,
+      16448
+     ],
+     [
+      17524,
+      16431
+     ],
+     [
+      17553,
+      16417
+     ],
+     [
+      17590,
+      16410
+     ],
+     [
+      17598,
+      16397
+     ],
+     [
+      17599,
+      16387
+     ],
+     [
+      17606,
+      16373
+     ],
+     [
+      17612,
+      16358
+     ],
+     [
+      17616,
+      16353
+     ],
+     [
+      17647,
+      16355
+     ],
+     [
+      17669,
+      16353
+     ],
+     [
+      17711,
+      16339
+     ],
+     [
+      17726,
+      16335
+     ],
+     [
+      17765,
+      16319
+     ],
+     [
+      17776,
+      16305
+     ],
+     [
+      17786,
+      16313
+     ],
+     [
+      17797,
+      16320
+     ],
+     [
+      17825,
+      16319
+     ],
+     [
+      17864,
+      16321
+     ],
+     [
+      17871,
+      16328
+     ],
+     [
+      17872,
+      16327
+     ],
+     [
+      17898,
+      16308
+     ],
+     [
+      17936,
+      16284
+     ],
+     [
+      17954,
+      16283
+     ],
+     [
+      17965,
+      16280
+     ],
+     [
+      17984,
+      16273
+     ],
+     [
+      18004,
+      16264
+     ],
+     [
+      18044,
+      16234
+     ],
+     [
+      18064,
+      16214
+     ],
+     [
+      18102,
+      16185
+     ],
+     [
+      18129,
+      16147
+     ],
+     [
+      18158,
+      16113
+     ],
+     [
+      18197,
+      16061
+     ],
+     [
+      18213,
+      15996
+     ],
+     [
+      18240,
+      15952
+     ],
+     [
+      18249,
+      15924
+     ],
+     [
+      18267,
+      15890
+     ],
+     [
+      18280,
+      15880
+     ],
+     [
+      18282,
+      15897
+     ],
+     [
+      18273,
+      15899
+     ],
+     [
+      18293,
+      15900
+     ],
+     [
+      18341,
+      15873
+     ],
+     [
+      18368,
+      15837
+     ],
+     [
+      18403,
+      15799
+     ],
+     [
+      18446,
+      15744
+     ],
+     [
+      18450,
+      15705
+     ],
+     [
+      18471,
+      15675
+     ],
+     [
+      18490,
+      15654
+     ],
+     [
+      18499,
+      15643
+     ],
+     [
+      18525,
+      15619
+     ],
+     [
+      18533,
+      15588
+     ],
+     [
+      18557,
+      15550
+     ],
+     [
+      18590,
+      15534
+     ],
+     [
+      18614,
+      15527
+     ],
+     [
+      18625,
+      15528
+     ],
+     [
+      18638,
+      15536
+     ],
+     [
+      18619,
+      15539
+     ],
+     [
+      18619,
+      15521
+     ],
+     [
+      18626,
+      15506
+     ],
+     [
+      18638,
+      15502
+     ],
+     [
+      18650,
+      15486
+     ],
+     [
+      18679,
+      15462
+     ],
+     [
+      18691,
+      15428
+     ],
+     [
+      18726,
+      15402
+     ],
+     [
+      18752,
+      15368
+     ],
+     [
+      18783,
+      15339
+     ],
+     [
+      18831,
+      15297
+     ],
+     [
+      18903,
+      15213
+     ],
+     [
+      18956,
+      15169
+     ],
+     [
+      18965,
+      15178
+     ],
+     [
+      18983,
+      15196
+     ],
+     [
+      19003,
+      15205
+     ],
+     [
+      19012,
+      15219
+     ],
+     [
+      19017,
+      15232
+     ],
+     [
+      19025,
+      15246
+     ],
+     [
+      19051,
+      15249
+     ],
+     [
+      19074,
+      15254
+     ],
+     [
+      19100,
+      15266
+     ],
+     [
+      19121,
+      15260
+     ],
+     [
+      19117,
+      15248
+     ],
+     [
+      19139,
+      15233
+     ],
+     [
+      19171,
+      15220
+     ],
+     [
+      19189,
+      15193
+     ],
+     [
+      19225,
+      15155
+     ],
+     [
+      19250,
+      15125
+     ],
+     [
+      19283,
+      15079
+     ],
+     [
+      19343,
+      15047
+     ],
+     [
+      19370,
+      15024
+     ],
+     [
+      19399,
+      15007
+     ],
+     [
+      19453,
+      14978
+     ],
+     [
+      19517,
+      14933
+     ],
+     [
+      19567,
+      14898
+     ],
+     [
+      19589,
+      14881
+     ],
+     [
+      19623,
+      14854
+     ],
+     [
+      19662,
+      14836
+     ],
+     [
+      19703,
+      14801
+     ],
+     [
+      19750,
+      14771
+     ],
+     [
+      19782,
+      14751
+     ],
+     [
+      19850,
+      14715
+     ],
+     [
+      19919,
+      14657
+     ],
+     [
+      19983,
+      14603
+     ],
+     [
+      20044,
+      14557
+     ],
+     [
+      20078,
+      14511
+     ],
+     [
+      20123,
+      14460
+     ],
+     [
+      20167,
+      14402
+     ],
+     [
+      20216,
+      14330
+     ],
+     [
+      20261,
+      14269
+     ],
+     [
+      20290,
+      14205
+     ],
+     [
+      20286,
+      14187
+     ],
+     [
+      20317,
+      14144
+     ],
+     [
+      20338,
+      14114
+     ],
+     [
+      20356,
+      14101
+     ],
+     [
+      20355,
+      14064
+     ],
+     [
+      20360,
+      14002
+     ],
+     [
+      20373,
+      13944
+     ],
+     [
+      20381,
+      13901
+     ],
+     [
+      20361,
+      13863
+     ],
+     [
+      20357,
+      13803
+     ],
+     [
+      20352,
+      13732
+     ],
+     [
+      20358,
+      13644
+     ],
+     [
+      20321,
+      13579
+     ],
+     [
+      20297,
+      13522
+     ],
+     [
+      20286,
+      13448
+     ],
+     [
+      20269,
+      13408
+     ],
+     [
+      20271,
+      13380
+     ],
+     [
+      20268,
+      13346
+     ],
+     [
+      20237,
+      13346
+     ],
+     [
+      20186,
+      13377
+     ],
+     [
+      20173,
+      13349
+     ],
+     [
+      20163,
+      13351
+     ],
+     [
+      20141,
+      13321
+     ],
+     [
+      20140,
+      13303
+     ],
+     [
+      20128,
+      13300
+     ],
+     [
+      20129,
+      13271
+     ],
+     [
+      20111,
+      13234
+     ],
+     [
+      20059,
+      13189
+     ],
+     [
+      19998,
+      13144
+     ],
+     [
+      19911,
+      13082
+     ],
+     [
+      19765,
+      13054
+     ],
+     [
+      19653,
+      12950
+     ],
+     [
+      19535,
+      12895
+     ],
+     [
+      19415,
+      12890
+     ],
+     [
+      19331,
+      12815
+     ],
+     [
+      19172,
+      12695
+     ],
+     [
+      18976,
+      12621
+     ],
+     [
+      18814,
+      12638
+     ],
+     [
+      18747,
+      12571
+     ],
+     [
+      18628,
+      12437
+     ],
+     [
+      18484,
+      12091
+     ],
+     [
+      18391,
+      11902
+     ],
+     [
+      18308,
+      11795
+     ],
+     [
+      18207,
+      11668
+     ],
+     [
+      18177,
+      11626
+     ],
+     [
+      18151,
+      11650
+     ],
+     [
+      18120,
+      11571
+     ],
+     [
+      18073,
+      11614
+     ],
+     [
+      18010,
+      11621
+     ],
+     [
+      17926,
+      11607
+     ],
+     [
+      17831,
+      11591
+     ],
+     [
+      17768,
+      11552
+     ],
+     [
+      17640,
+      11532
+     ],
+     [
+      17484,
+      11551
+     ],
+     [
+      17284,
+      11626
+     ],
+     [
+      17222,
+      11673
+     ],
+     [
+      17240,
+      11727
+     ],
+     [
+      17240,
+      11727
+     ]
+    ]
    }
   }
  },
@@ -65317,6 +73709,48 @@
       "90": 146.85663831858233,
       "95": 155.31092099670846
      }
+    },
+    "PHercParis4": {
+     "scan": "20260411134726",
+     "level": 2,
+     "n": 13653,
+     "p": {
+      "10": 38.9,
+      "75": 109.2
+     },
+     "ct_thresholds": [
+      60,
+      80,
+      22
+     ]
+    },
+    "PHerc1667": {
+     "scan": "20251217075048",
+     "level": 2,
+     "n": 14514,
+     "p": {
+      "10": 34.3,
+      "75": 99.8
+     },
+     "ct_thresholds": [
+      60,
+      80,
+      20
+     ]
+    },
+    "PHerc0172": {
+     "scan": "20261206143101",
+     "level": 0,
+     "n": 90815,
+     "p": {
+      "10": 53.9,
+      "75": 131.3
+     },
+     "ct_thresholds": [
+      70,
+      90,
+      24
+     ]
     }
    }
   },

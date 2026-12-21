@@ -56,6 +56,95 @@ def prize_guard_z(cat: dict, scroll: str, margin: Optional[int] = None) -> Optio
     return None if f is None else f - int(m)
 
 
+# physical series: the scans of one beam energy and voxel size live on their own shelf folder; a model trained on one
+# series is not silently fed another (query.load reads the 9 um prize scans unless a series is named)
+SERIES = {"8.64um": "prize_9um", "9.36um": "prize_9um", "2.40um": "fine_2.4um", "7.91um": "low_kev_7.91um"}
+SERIES_NAMES = ("prize_9um", "fine_2.4um", "low_kev_7.91um")
+DEFAULT_SERIES = "prize_9um"
+
+
+def series_of(path: str) -> str:
+    """The series of a shelf path (3d/<res>/..., 2d/<res>/..., letters/3d/<res>/...)."""
+    parts = path.split("/")
+    for part in parts[:3]:
+        if part in SERIES:
+            return SERIES[part]
+    raise ValueError(f"{path}: no known resolution folder (one of {sorted(SERIES)})")
+
+
+def series_of_um(um: float) -> str:
+    """The series of a scan by its voxel size: 2.40 um (78 keV), 7.91 um (53 keV), 8.64 / 9.36 um (the prize scans)."""
+    if 2.3 < um < 2.5:
+        return "fine_2.4um"
+    if 7.8 < um < 8.0:
+        return "low_kev_7.91um"
+    if 8.5 < um < 9.5:
+        return "prize_9um"
+    raise ValueError(f"no series for a {um} um scan")
+
+
+def file_series(cat: dict, f: dict) -> str:
+    """A catalogue file's series: from its shelf folder, or from its scroll's scan where the path has none."""
+    try:
+        return series_of(f["path"])
+    except ValueError:
+        return zone_series(cat, zone(cat, f["zone"]))
+
+
+def series_set(series) -> set:
+    """A series name, a list of them, or "all" -> the set of names; ValueError for an unknown one."""
+    names = set(SERIES_NAMES) if series == "all" else ({series} if isinstance(series, str) else set(series))
+    bad = names - set(SERIES_NAMES)
+    if bad:
+        raise ValueError(f"unknown series {sorted(bad)}; one of {SERIES_NAMES} or 'all'")
+    return names
+
+
+def zone_scan(cat: dict, z: dict) -> dict:
+    """The scan a zone's rows lie in: the one its `volume` names (the scroll's catalogued scan or one of its
+    `other_volumes`), else the scroll's catalogued scan."""
+    main = cat["volumes"][z["scroll"]]
+    want = z.get("volume")
+    if want is None or want == main["volume"]:
+        return main
+    for v in cat.get("other_volumes", {}).get(z["scroll"], []):
+        if v["volume"] == want:
+            return v
+    raise KeyError(f"zone {z.get('id')}: scan {want} of {z['scroll']} is not catalogued")
+
+
+def zone_series(cat: dict, z: dict) -> str:
+    """The physical series of a zone: the series of its scan's voxel size."""
+    return series_of_um(zone_scan(cat, z)["um"])
+
+
+def scan_problems(cat: dict) -> list:
+    """A zone whose scan is not catalogued, whose declared series is not its scan's, or a file on a shelf of another
+    series than its zone's: one line per problem."""
+    out, series = [], {}
+    for z in cat["zones"]:
+        zid = z.get("id") or "?"
+        if z.get("scroll") not in cat["volumes"]:
+            continue                                   # catalogue_problems names it
+        try:
+            s = zone_series(cat, z)
+        except (KeyError, ValueError) as e:
+            out.append(str(e))
+            continue
+        if z.get("series") not in (None, s):
+            out.append(f"{zid}: series {z['series']!r} but its scan is {s!r}")
+        series[zid] = s
+    for f in cat.get("files", []):
+        s = series.get(f.get("zone"))
+        try:
+            fs = series_of(f["path"])
+        except ValueError:
+            continue                                   # a path with no resolution folder takes its zone's series
+        if s is not None and fs != s:
+            out.append(f"{f['path']}: on a {fs} shelf but zone {f['zone']} is {s}")
+    return out
+
+
 RESERVED_MODEL = ("no", "not recorded", "yes")
 
 
@@ -83,4 +172,4 @@ def catalogue_problems(cat: dict) -> list:
             out.append(f"{zid}: reserved_model must be one of {RESERVED_MODEL}, with its evidence")
         elif z["reserved_model"] != "not recorded" and not str(z.get("reserved_model_evidence") or "").strip():
             out.append(f"{zid}: reserved_model {z['reserved_model']!r} needs its evidence")
-    return out
+    return out + scan_problems(cat)

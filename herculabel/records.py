@@ -108,8 +108,8 @@ def check(cat: dict, table: pa.Table) -> List[str]:
             bad.append(f"{where}: {scroll} is on the Grand Prize list but its volume says gp false")
         if z["scroll"] != scroll:
             bad.append(f"{where}: scroll {scroll} but zone {zid} is on {z['scroll']}")
-        elif cols["volume"][i] != cat["volumes"][scroll]["volume"]:
-            bad.append(f"{where}: volume {cols['volume'][i]} is not the catalogued scan of {scroll}")
+        elif cols["volume"][i] != C.zone_scan(cat, z)["volume"]:
+            bad.append(f"{where}: volume {cols['volume'][i]} is not the catalogued scan of zone {zid} ({scroll})")
         if cols["prize_3d"][i] is not bool(ok[i]) or (cols["prize_3d_reason"][i] or "") != why[i]:
             bad.append(f"{where}: 3D-prize flag {cols['prize_3d'][i]} but the rule gives {bool(ok[i])} ({why[i]!r})")
         if cat_ in cat["categories"] and cat_ not in z["categories"]:

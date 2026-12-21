@@ -226,8 +226,8 @@ def prune_square_ends(skel: np.ndarray, half_width: np.ndarray, factor: float = 
     at the fork, open by less than 120 degrees, and (cut_edge) the straight segment between their two ends runs
     along the edge of the paint (CUT_EDGE_DEPTH, CUT_EDGE_OUT): that segment is the cut. The pen never went to those corners (the library's author, 2026-12-07, on PHerc.
     0139). half_width: distance of each paint pixel to the edge of the paint. Without the last condition the rule
-    took the two short arms of real letters, which are parted by blank papyrus (Gemini's audit, channel 066: 19 of
-    the 23 forks removed in the first build). One pass on the skeleton as given."""
+    took the two short arms of real letters, which are parted by blank papyrus (a review of the first build: 19 of
+    the 23 forks removed there). One pass on the skeleton as given."""
     sk = np.asarray(skel, bool).copy()
     half = np.asarray(half_width, np.float64)
     H, W = sk.shape

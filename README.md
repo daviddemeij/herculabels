@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.20.4.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.21.1.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
@@ -40,6 +40,14 @@ Scan 20250728140407, 9.36 µm, 113 keV; 12 canvases, 5,873 rows, 4,834 allowed f
 | `organisers_fine_pherc0139_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 39 | 39 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | `organisers_pherc0139` | Vesuvius Challenge annotation team | hand_strokes | 5 | 2,042 | 2,042 | inferred |  | CC BY-NC 4.0 |
 | `stos_pherc0139` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 1,936 | 1,936 | documented |  | MIT |
+
+### PHerc. 0172
+
+Scan 20261206143101, 7.91 µm, 53 keV; 2 canvases, 5,389 rows, 0 allowed for the 3D prize.
+
+| Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
+| :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
+| `chen_pherc0172_hand` | Jeff Chen, David Chen | hand_strokes | 2 | 5,389 | 0 | not recorded |  | MIT |
 
 ### PHerc. 0211
 
@@ -123,12 +131,13 @@ Scan 20250728152254, 9.36 µm, 113 keV; 18 canvases, 24,851 rows, 0 allowed for 
 
 ### PHerc. 0846B
 
-Scan 20250804142305, 9.36 µm, 113 keV; 3 canvases, 1,661 rows, 829 allowed for the 3D prize.
+Scan 20250804142305, 9.36 µm, 113 keV; 4 canvases, 3,079 rows, 829 allowed for the 3D prize.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `chen_pherc0846b_hand` | Jeff Chen, David Chen | hand_strokes | 2 | 832 | 0 | not recorded |  | MIT |
 | `pherc0846b_koenders` | Brian Koenders | raw_winner_map | 1 | 829 | 829 | documented |  | not stated; published under the First Letters open-source rule |
+| `pherc0846b_vskinox` | VSkinox | hand_strokes | 1 | 1,418 | 0 | not recorded |  | CC BY-NC 4.0 |
 
 ### PHerc. 1447
 
@@ -139,7 +148,26 @@ Scan 20250521151220, 8.64 µm, 116 keV; 2 canvases, 1,994 rows, 1,994 allowed fo
 | `nader_pherc1447_w058` | Youssef Nader | hand_strokes | 1 | 1,078 | 1,078 | documented |  | CC BY-NC 4.0 |
 | `nader_pherc1447_w060` | Youssef Nader | hand_strokes | 1 | 916 | 916 | documented |  | CC BY-NC 4.0 |
 
-**All scrolls: 253 canvases, 173,713 rows, 121,126 allowed for the 3D prize.**
+### PHerc. 1667
+
+Scan 20251217075048, 2.40 µm, 78 keV; 12 canvases, 27,488 rows, 27,488 allowed for the 3D prize.
+
+| Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
+| :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
+| `organisers_2um_pherc1667` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 6 | 10,882 | 10,882 | inferred |  | CC BY-NC 4.0 |
+| `organisers_2um_pherc1667_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 5 | 1,480 | 1,480 | inferred | organisers' validation part | CC BY-NC 4.0 |
+| `stos_2um_pherc1667` | Vesuvius Challenge team (stos labels) | fine_scan_labels | 1 | 15,126 | 15,126 | documented |  | MIT |
+
+### PHerc. Paris4
+
+Scan 20260411134726, 2.40 µm, 78 keV; 9 canvases, 35,402 rows, 35,402 allowed for the 3D prize.
+
+| Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
+| :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
+| `organisers_2um_phercparis4` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 8 | 33,566 | 33,566 | inferred |  | CC BY-NC 4.0 |
+| `stos_2um_phercparis4` | Vesuvius Challenge team (stos labels) | fine_scan_labels | 1 | 1,836 | 1,836 | documented |  | MIT |
+
+**Prize scans (8.64 / 9.36 um): 254 canvases, 175,131 rows, 121,126 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows.**
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
@@ -156,11 +184,10 @@ Published annotations not converted yet, with links:
 **Several scrolls or other scans**
 
 - HerculeX letter-mark sheets on PHerc0846A / 0846B (about 380 sheets, two exports of 11-18 and 11-21): https://github.com/jeff-j-chen/HercUeNet (dilated_inklabels/20261118010001-..., 20261121010001-...) (MIT (repository)); who traced the marks is not stated; meshes in the authors' archive
-- J. and D. Chen's other donor labels (PHerc0172 at 7.91 um, PHerc1667 fine scan) and two PHerc0257 prize sheets of 13 and 16 Dec named in their code: https://github.com/jeff-j-chen/HercUeNet (dilated_inklabels/, train_masks/, assemble_training_segments.py) (MIT (repository)); 0172 and 1667 are not on an 8.64 / 9.36 um prize scan; the 0257 labels are not in the published tree (commit a6825784); their 13 donor patches on 0009B, 0841, 0500P2, 0814, 0139 and 0306B are in the rows
+- J. and D. Chen's other donor labels (PHerc1667 fine scan) and two PHerc0257 prize sheets of 13 and 16 Dec named in their code: https://github.com/jeff-j-chen/HercUeNet (dilated_inklabels/, train_masks/, assemble_training_segments.py) (MIT (repository)); the 1667 donor labels are not converted yet (their two PHerc0172 sheets are, on 3d/7.91um/); the 0257 labels are not in the published tree (commit a6825784); their 13 donor patches on 0009B, 0841, 0500P2, 0814, 0139 and 0306B are in the rows
 - Youssef Nader's v8-in training patches (PHerc0139 w033 / w035 / w041 / w044, 0814, 0500P2, 0009B, at about 8 um): https://huggingface.co/datasets/YoussefMoNader/ink-8um-v8-patchpack (CC BY-NC 4.0); 64 x 64 patches placed in the canvases of Nader's own segment versions (0139 w033v5 / w035v8 / w041v8 / w044v8, 0814_46527n9, 0500P2_front, 0009B_ag132115); the meshes of those versions are not published with the pack, so the labels cannot be placed in 3D yet
 - Studio thin-stroke training data (thin15, w96) and approved expansions of 0814 / 0841 / 0009B: https://huggingface.co/datasets/paranke/vesuvius-814-841-9b-studio-thin15-w96-training-data (other (see card)); 99 GB; overlap with the Studio set not measured yet
 - Legibility judgements of about 1 cm windows of ink maps (PHerc0139, 0814, 1667, 0172, Paris 4): https://huggingface.co/datasets/LimeGS/herculaneum-legibility-proxy-labels-v5 (CC BY-NC 4.0); judgements of windows, not strokes
-- Ink labels resampled to one 9.362 um grid in five styles (VSkinox): https://huggingface.co/datasets/vincentl065/herculaneum-ink-labels (CC BY-NC 4.0); 2D resampled copies of sets mostly already here; overlap not measured
 - Reader v2 teacher maps (model output, no depth): https://huggingface.co/datasets/domenicor046/reader-v2-labels (MIT); model maps, not annotations
 - Grand Prize 2023 label images (Scroll 1, 7.91 um): https://github.com/ScrollPrize/villa (deprecated/ink-detection/all_labels) (MIT); outside the 8.64 / 9.36 um scans
 - Parts of the organisers' label set 20260918 that hold no published labels: `organisers_fine_pherc0009b`, `organisers_fine_pherc0009b_validation`, `organisers_fine_pherc0139_heldout`, `organisers_fine_pherc0500p2`, `organisers_fine_pherc0500p2_heldout`, `organisers_fine_pherc0814_heldout`, `organisers_fine_pherc0841`, `organisers_fine_pherc0841_heldout`
@@ -169,13 +196,14 @@ Published annotations not converted yet, with links:
 ## Row format (`3d/`)
 
 `3d/<series>/<scroll>/<zone>/<canvas>.parquet` holds one row per polyline. The series is `8.64um` (116 keV) or
-`9.36um` (113 keV). The schema is the stos label schema plus the library's columns:
+`9.36um` (113 keV) on the prize scans, `2.40um` (78 keV) or `7.91um` (53 keV) on the separate shelves (see Other scan
+series). The schema is the stos label schema plus the library's columns:
 
 | Column | Meaning |
 | :--- | :--- |
 | `scroll`, `scribble_id`, `label`, `grown`, `parent_id`, `points_zyx` | as in stos; `points_zyx` in level-0 voxels |
 | `volume` | the native scan the points are in (bucket volume id) |
-| `normals_zyx` | the unit normal of the annotated surface at each point, from the surface the annotation was drawn on or, for scribbles drawn in a volume (`stos_*`) and labels published as points (`jonathan8520_*`), measured on the CT; empty on the few rows of those six files where no normal could be measured. A row holds either no normal or exactly one per point: the build refuses any other row. The catalogue gives `has_normals` (some rows have normals) and `rows_with_normals` per file |
+| `normals_zyx` | the unit normal of the annotated surface at each point, from the surface the annotation was drawn on or, for scribbles drawn in a volume (`stos_*`, `stos_2um_*` included) and labels published as points (`jonathan8520_*`), measured on the CT; empty on the few rows of those eight files where no normal could be measured. A row holds either no normal or exactly one per point: the build refuses any other row. The catalogue gives `has_normals` (some rows have normals) and `rows_with_normals` per file |
 | `canvas` | the surface the annotator drew on (for 3D scribbles: the volume they were drawn in) |
 | `category` | the kind of evidence (table below) |
 | `zone` | one source on one scroll (catalogue entry) |
@@ -189,6 +217,27 @@ Strokes read from a skeleton of a 2D mask leave, where two junction pixels touch
 voxels of another ink row of the same file, so no ink is lost; the catalogue counts them per file
 (`junction_stubs_removed`), and the earlier rows stay in `versions/`.
 
+## Other scan series (`2.40um/`, `7.91um/`)
+
+Some papyri carry labels on scans that are not the 8.64 / 9.36 um prize scans. They sit on shelves of their own and
+are never mixed with the prize scans:
+
+| Shelf | Series (`query.load(series=...)`) | Scans | What is there |
+| :--- | :--- | :--- | :--- |
+| `3d/2.40um/` | `fine_2.4um` | PHercParis4 20260411134726, PHerc1667 20251217075048 (2.40 um, 78 keV) | the organisers' label set 20260918 (ink and the blank it vouches for, read on their segments), its validation part on PHerc1667, and the stos scribbles of both scans (`fine_scan_labels`) |
+| `3d/7.91um/` | `low_kev_7.91um` | PHerc0172 20261206143101 (7.91 um, 53 keV) | J. and D. Chen's two hand-labelled donor sheets, drawn on the older reconstruction and placed on the organisers' meshes of the same segments on this one (same grid of nodes, moved 2 to 3 voxels) |
+
+- `query.load` reads the prize scans unless a series is named; a scroll or zone of another series asked without it is
+  an error that names the series. Zones of two series asked together are refused: ask them apart, or `series="all"`.
+- Points and every length (`ink_depth_vx`, the geometry's faces, gaps and thicknesses) are in level-0 voxels of their
+  own scan. On the 2.40 um scans the CT is read at pyramid level 2 (9.6 um, the prize scans' scale) and the lengths
+  are written back in level-0 voxels; `query.rescale(table, 2)` gives points and lengths in level-2 voxels, once.
+- The sheet geometry of these scans is measured with their own CT thresholds (catalogue `volumes`, `ct_thresholds`:
+  air, papyrus, minimum edge), set from the grey levels of each scan along the normals of its labels.
+- `prize_3d` follows the same rule as on the prize scans (a model chain cleared of the reserved thirds, outside the
+  reserved top third of a Grand Prize scroll); none of these scrolls is on the Grand Prize list. The Chens' PHerc0172
+  sheets are `false` (their model chain is not recorded).
+
 ## Provenance categories
 
 Categories that hold rows in this release, with their labels (generated from the rows):
@@ -196,12 +245,13 @@ Categories that hold rows in this release, with their labels (generated from the
 <!-- CATEGORIES -->
 | Category | Evidence | Rows | Labels in the rows |
 | :--- | :--- | ---: | :--- |
-| `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 43,786 | no_ink 41,256, ink 2,530 |
+| `hand_strokes` | strokes drawn by a person on the surface, and the blank that person vouched for | 50,593 | no_ink 47,710, ink 2,883 |
 | `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 109,078 | no_ink 100,954, ink 8,124 |
 | `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 104 | ink 104 |
 | `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,127 | ink 1,127 |
 | `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 12,296 | no_ink 11,700, ink 596 |
 | `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration | 7,322 | no_ink 5,937, ink 1,385 |
+| `fine_scan_labels` | labels drawn on a 2.4 um scan, kept in that scan's level-0 voxels (no registration to another scan); on the separate 2.40um shelf, never mixed with the 9 um prize scans | 62,890 | no_ink 48,565, ink 7,660, verso 4,945, verso_fibre 1,534, air 186 |
 <!-- /CATEGORIES -->
 
 The catalogue defines further categories (`categories` in `catalogue.json`) that hold no rows in this release.
@@ -293,7 +343,7 @@ lies about 1.5 voxels further toward the written side, but it does not decide on
 
 It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
 `ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
-surface. <!-- DEPTHCHECK -->In this release, 135 files agree and 66 disagree (52 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
+surface. <!-- DEPTHCHECK -->In this release, 154 files agree and 68 disagree (55 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
 on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
@@ -389,6 +439,7 @@ the written face; behind the sheet: air or a neighbouring sheet behind it):
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | PHerc. 0009B | 98,831 | 31 % | 16 % | 32 % | 52 % | 39 % | 55 % |
 | PHerc. 0139 | 335,927 | 96 % | 74 % | 2 % | 24 % | 43 % | 23 % |
+| PHerc. 0172 | 11,595 | 44 % | 19 % | 29 % | 52 % | 52 % | 37 % |
 | PHerc. 0211 | 8,527 | 57 % | 33 % | 30 % | 36 % | 39 % | 54 % |
 | PHerc. 0306B | 14,367 | 37 % | 22 % | 16 % | 62 % | 55 % | 35 % |
 | PHerc. 0343 | 2,227 | 31 % | 18 % | 28 % | 53 % | 42 % | 50 % |
@@ -397,8 +448,10 @@ the written face; behind the sheet: air or a neighbouring sheet behind it):
 | PHerc. 0814 | 156,535 | 47 % | 21 % | 28 % | 51 % | 52 % | 43 % |
 | PHerc. 0841 | 158,472 | 36 % | 14 % | 27 % | 58 % | 55 % | 40 % |
 | PHerc. 0846A | 64,970 | 4 % | 1 % | 78 % | 21 % | 9 % | 81 % |
-| PHerc. 0846B | 10,483 | 18 % | 3 % | 55 % | 42 % | 23 % | 69 % |
+| PHerc. 0846B | 14,502 | 17 % | 4 % | 57 % | 39 % | 22 % | 70 % |
 | PHerc. 1447 | 7,048 | 19 % | 12 % | 27 % | 61 % | 59 % | 31 % |
+| PHerc. 1667 | 2,470,396 | 100 % | 88 % | 1 % | 11 % | 37 % | 31 % |
+| PHerc. Paris4 | 200,326 | 64 % | 37 % | 16 % | 48 % | 51 % | 36 % |
 <!-- /GEOMETRY -->
 
 The cut points are fixed and stated here; `written_gap` and `written_contrast` are published so that another cut can
@@ -407,7 +460,9 @@ be drawn. Limits:
   smoothed CT stays above the air level between them;
 - the rules that set aside ambiguous points remove packed contacts more often than air, so the packed share is a
   lower bound;
-- the air and papyrus levels (grey 70 and 90) are the same for both scans;
+- the air and papyrus levels are set per scan from its grey levels along the labels' normals (catalogue `volumes`,
+  `ct_thresholds`): grey 70 and 90 on the 8.64 / 9.36 um prize scans and on PHerc0172, 60 and 80 on the two 2.40 um
+  scans;
 - a 2D canvas whose file has no written side has no written-frame raster.
 
 ## 2D shelf (`2d/`)
@@ -528,8 +583,9 @@ rows = query.with_geometry(root, query.load(root, scroll="PHerc0814", prize_3d=T
 **Density.** Sources are drawn at different densities, and a loss summed per point weights them by it: the 3D scribbles
 seeded on a 2.4 µm scan keep about five points per voxel of path, the grown scribbles fill the width of the stroke, and
 the converted 2D canvases keep one point about every 3 voxels along each stroke's centre line, with blank lines every
-0.25 mm. In this release one file (`stos_pherc0139`) holds 41 % of the ink points allowed for the 3D prize and the
-three Studio zones 48 %. `ink_point_spacing_vx` in `catalogue.json` (per file: the median distance between
+0.25 mm. In this release, on the 9 um prize scans, one file (`stos_pherc0139`) holds 41 % of the ink points allowed for
+the 3D prize and the three Studio zones 48 %; on the 2.40 um shelf, `stos_2um_pherc1667` holds 2.43 million ink
+points, 91 % of that shelf's. `ink_point_spacing_vx` in `catalogue.json` (per file: the median distance between
 consecutive ink points of a row, steps over 6 voxels left out) gives the factor to weight by.
 
 ## Contributing

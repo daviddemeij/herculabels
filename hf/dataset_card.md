@@ -13,9 +13,11 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.20.4** · latest change: [d57940a](https://github.com/dreamskid/herculabels/commit/d57940a) Version 2026.12.20.4: PHerc. 0211 (Priyank Aranke), 96 letters on six scrolls, the author's ink map on every letter<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.21.1** · latest change: [5375766](https://github.com/dreamskid/herculabels/commit/5375766) Release data 2026.12.20.4: PHerc. 0211, letters, authors' ink maps<!-- /RELEASE -->
 
-Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D.
+Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
+the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
+`3d/2.40um/` and `3d/7.91um/`, read only when their series is named (`query.load(root, series="fine_2.4um")`).
 
 - `3d/<series>/<scroll>/<zone>/<canvas>.parquet`: one row per polyline, in level-0 voxels of the native scan. The
   columns are those of the stos labels plus `volume`, `normals_zyx`, `canvas`, `category`, `zone`, `prize_3d`,
@@ -32,6 +34,8 @@ Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, 
   undecided where the measure does not hold); `<canvas>.packing.parquet` gives one class per row.
 - `2d/.../<canvas>/geometry/`: the same on the canvas lattice (`face_offset.tif`, `face_basis.png`, `packing.png`,
   faces, gaps and contrast as rasters).
+- Lengths are in level-0 voxels of each scan; on the 2.40 µm scans the CT is measured at pyramid level 2 (9.6 µm)
+  and the lengths written back in level-0 voxels.
 - `catalogue.json`: zones, scans, categories, files with sha256, row counts, overlaps between zones, 3D-prize evidence.
 
 ## Sheet geometry by scroll
@@ -44,6 +48,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | PHerc. 0009B | 98,831 | 31 % | 16 % | 32 % | 52 % | 39 % | 55 % |
 | PHerc. 0139 | 335,927 | 96 % | 74 % | 2 % | 24 % | 43 % | 23 % |
+| PHerc. 0172 | 11,595 | 44 % | 19 % | 29 % | 52 % | 52 % | 37 % |
 | PHerc. 0211 | 8,527 | 57 % | 33 % | 30 % | 36 % | 39 % | 54 % |
 | PHerc. 0306B | 14,367 | 37 % | 22 % | 16 % | 62 % | 55 % | 35 % |
 | PHerc. 0343 | 2,227 | 31 % | 18 % | 28 % | 53 % | 42 % | 50 % |
@@ -52,8 +57,10 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0814 | 156,535 | 47 % | 21 % | 28 % | 51 % | 52 % | 43 % |
 | PHerc. 0841 | 158,472 | 36 % | 14 % | 27 % | 58 % | 55 % | 40 % |
 | PHerc. 0846A | 64,970 | 4 % | 1 % | 78 % | 21 % | 9 % | 81 % |
-| PHerc. 0846B | 10,483 | 18 % | 3 % | 55 % | 42 % | 23 % | 69 % |
+| PHerc. 0846B | 14,502 | 17 % | 4 % | 57 % | 39 % | 22 % | 70 % |
 | PHerc. 1447 | 7,048 | 19 % | 12 % | 27 % | 61 % | 59 % | 31 % |
+| PHerc. 1667 | 2,470,396 | 100 % | 88 % | 1 % | 11 % | 37 % | 31 % |
+| PHerc. Paris4 | 200,326 | 64 % | 37 % | 16 % | 48 % | 51 % | 36 % |
 <!-- /GEOMETRY -->
 
 ## By scroll
@@ -63,6 +70,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | :--- | :--- | :--- | ---: | ---: | ---: |
 | PHerc. 0009B | 20250521125136, 8.64 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 56 | 26,151 | 20,666 |
 | PHerc. 0139 | 20250728140407, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 5,873 | 4,834 |
+| PHerc. 0172 | 20261206143101, 7.91 µm | Jeff Chen, David Chen | 2 | 5,389 | 0 |
 | PHerc. 0211 | 20250821151803, 9.36 µm | Priyank Aranke | 1 | 298 | 298 |
 | PHerc. 0306B | 20250521133212, 8.64 µm | David de Meij, Nicolas Brown, Nataliia Bazaka; Jeff Chen, David Chen; Liam Warner, Nicola Bodill | 8 | 12,810 | 66 |
 | PHerc. 0343 | 20250521140437, 8.64 µm | Erwin Nieuwlaar (zone, letter boxes, surface); Jeff Chen, David Chen (strokes) | 1 | 986 | 0 |
@@ -71,8 +79,10 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0814 | 20250804134230, 9.36 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 69 | 41,578 | 40,701 |
 | PHerc. 0841 | 20250821151531, 9.37 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918) | 75 | 51,573 | 50,067 |
 | PHerc. 0846A | 20250728152254, 9.36 µm | Jeff Chen, David Chen; Jonathan8520 | 18 | 24,851 | 0 |
-| PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; Jeff Chen, David Chen | 3 | 1,661 | 829 |
+| PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; Jeff Chen, David Chen; VSkinox | 4 | 3,079 | 829 |
 | PHerc. 1447 | 20250521151220, 8.64 µm | Youssef Nader | 2 | 1,994 | 1,994 |
+| PHerc. 1667 | 20251217075048, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 27,488 | 27,488 |
+| PHerc. Paris4 | 20260411134726, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 9 | 35,402 | 35,402 |
 <!-- /SCROLLS -->
 
 The zones of each scroll, with their categories, licences and who holds them out: the README of the code repository.

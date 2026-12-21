@@ -45,8 +45,23 @@ def fetch(key: str, dst: Path, missing_ok: bool = False, opener: Callable = urll
     return True
 
 
+def decode(raw: bytes, size: int, compressor=None) -> np.ndarray:
+    """A chunk's bytes as uint8: raw (compressor None) or Blosc-compressed (the PHerc0172 scans: blosc / zstd)."""
+    if compressor in (None, "raw"):
+        out = np.frombuffer(raw, np.uint8)
+    elif compressor == "blosc":
+        import numcodecs
+        out = np.frombuffer(numcodecs.Blosc().decode(raw), np.uint8)
+    else:
+        raise ValueError(f"unknown compressor {compressor!r}; raw or blosc")
+    if out.size != size:
+        raise ValueError(f"{out.size} bytes, expected {size}")
+    return out
+
+
 def read_box(key: str, lo: Sequence[int], hi: Sequence[int], cache: Path, chunk: Sequence[int] = (128, 128, 128),
-             max_chunks: int = 200, opener: Callable = urllib.request.urlopen) -> Tuple[np.ndarray, np.ndarray, int]:
+             max_chunks: int = 200, opener: Callable = urllib.request.urlopen,
+             compressor=None) -> Tuple[np.ndarray, np.ndarray, int]:
     """The chunks covering voxels lo..hi (inclusive, array order) of the level folder `key`.
 
     Returns (block, origin, absent): block[i, j, k] is voxel origin + (i, j, k); absent = chunks the bucket lacks.
@@ -75,9 +90,10 @@ def read_box(key: str, lo: Sequence[int], hi: Sequence[int], cache: Path, chunk:
                     gone.touch()
                     absent += 1
                     continue
-                raw = np.frombuffer(path.read_bytes(), np.uint8)
-                if raw.size != size:
-                    raise ValueError(f"{path}: {raw.size} bytes, expected {size} (uncompressed chunk {chunk.tolist()})")
+                try:
+                    raw = decode(path.read_bytes(), size, compressor)
+                except ValueError as e:
+                    raise ValueError(f"{path}: {e} (chunk {chunk.tolist()}, compressor {compressor})") from e
                 o = (np.array([a, b, c]) - c0) * chunk
                 block[o[0]:o[0] + chunk[0], o[1]:o[1] + chunk[1], o[2]:o[2] + chunk[2]] = raw.reshape(tuple(chunk))
     return block, c0 * chunk, absent
@@ -89,6 +105,24 @@ INK_RGB = np.array([150, 30, 30], np.float32)     # dark red, sober
 
 
 BLANK_RGB = np.array([150, 185, 215], np.float32)  # pale blue
+
+
+COMPRESSORS: dict = {}      # volume folder (…/<name>.zarr) -> chunk compressor ("blosc" for PHerc0172); raw when absent
+
+
+def level_key(scan_key: str, level: int) -> str:
+    """The folder of pyramid level `level` counted from the level `scan_key` names: a 2.40 um scan shown at level 2
+    (9.6 um) passes ".../2", and its level 1 is then ".../3"."""
+    root, base = scan_key.rsplit("/", 1)
+    return f"{root}/{int(base) + level}"
+
+
+TOP_LEVEL = 5      # the bucket's pyramids hold levels 0..5
+
+
+def capped_level(scan_key: str, level: int) -> int:
+    """`level` counted from the level `scan_key` names, capped so the folder read exists (never above level 5)."""
+    return max(0, min(int(level), TOP_LEVEL - int(scan_key.rsplit("/", 1)[1])))
 
 
 def sample_volume(key: str, zyx: np.ndarray, cache: Path, chunk: int = 128) -> np.ndarray:
@@ -108,7 +142,8 @@ def sample_volume(key: str, zyx: np.ndarray, cache: Path, chunk: int = 128) -> n
     for k, c in enumerate(keys):
         sel = inv == k
         block, origin, _ = read_box(key, (c * chunk).tolist(), (c * chunk + chunk - 1).tolist(), cache,
-                                         chunk=(chunk, chunk, chunk), max_chunks=1)
+                                         chunk=(chunk, chunk, chunk), max_chunks=1,
+                                         compressor=COMPRESSORS.get(key.rsplit("/", 1)[0]))
         local = v[sel] - origin
         out[idx[sel]] = block[local[:, 0], local[:, 1], local[:, 2]]
     return out
@@ -148,14 +183,16 @@ def prefetch(key: str, chunk_ids: np.ndarray, cache: Path, workers: int = 16, tr
 
 def flat_ct_stack(surf: Surface, scan_key0: str, shape: Sequence[int], cache: Path, level: int = 2, step: int = 4,
                   offsets: Sequence[float] = (0.0,), box: Optional[Sequence[int]] = None):
-    """The CT on the surface at each of `offsets` (level-0 voxels along the surface normal): (len(offsets), H, W) float32,
-    one pixel every `step` canvas pixels, read at pyramid `level` (coordinates divided by 2**level); box = (y0, x0, y1, x1)
+    """The CT on the surface at each of `offsets` (voxels of the level `scan_key0` names, along the surface normal): (len(offsets), H, W) float32,
+    one pixel every `step` canvas pixels, read at pyramid `level` above it (coordinates divided by 2**level; capped so
+    the folder exists, capped_level); box = (y0, x0, y1, x1)
     canvas pixels (end excluded), by default the whole canvas of `shape`. Also returns `good`, the pixels valid at every
     offset (elsewhere the planes are 0)."""
     y0, x0, y1, x1 = box if box is not None else (0, 0, shape[0], shape[1])
     yy, xx = np.meshgrid(np.arange(y0, y1, step), np.arange(x0, x1, step), indexing="ij")
     yx = np.stack([yy.ravel(), xx.ravel()], 1).astype(np.float64)
-    key = scan_key0.rsplit("/", 1)[0] + f"/{level}"
+    level = capped_level(scan_key0, level)
+    key = level_key(scan_key0, level)
     good = np.ones(len(yx), bool)
     pts = []
     for off in offsets:
@@ -319,7 +356,8 @@ def scan_cut(surf: Surface, scan_key0: str, ink: np.ndarray, at_yx: Sequence[int
     lo, hi = c - half, c + half
     lo[axis] = hi[axis] = c[axis]
     lo = np.maximum(lo, 0)
-    block, origin, _ = read_box(scan_key0, lo.tolist(), hi.tolist(), cache, max_chunks=64)
+    block, origin, _ = read_box(scan_key0, lo.tolist(), hi.tolist(), cache, max_chunks=64,
+                                   compressor=COMPRESSORS.get(scan_key0.rsplit("/", 1)[0]))
     sl = [slice(None)] * 3
     sl[axis] = int(c[axis] - origin[axis])
     plane = block[tuple(sl)]
@@ -407,7 +445,7 @@ def canvas_pictures(out_dir: Path, surf: Surface, scan_key0: str, ink: np.ndarra
             layers["depths"][f"{int(d):+d}"] = f
         prof = depth_profile(st, depths, ink_d, known_d)
         rec = {"layers": layers, "shape": list(ct.shape), "box_canvas_yx": [y0, x0, y1, x1], "step_canvas_px": step,
-               "ct_level": level, "ct_mean_of_offsets_vx": [int(depths[i]) for i in mid], "depth": prof,
+               "ct_level": capped_level(scan_key0, level), "ct_mean_of_offsets_vx": [int(depths[i]) for i in mid], "depth": prof,
                "ink_px": int(ink[sub].sum())}
         try:
             cy, cx = stroke_centre(ink[sub])
@@ -429,6 +467,19 @@ def canvas_pictures(out_dir: Path, surf: Surface, scan_key0: str, ink: np.ndarra
     return {"overview_png": "overview.png", "overview_step_canvas_px": step, "zones": recs}
 
 
+
+
+def scan_view(cat: dict, scroll: str, surf, key: str):
+    """The surface, folder and level the pictures read: the 2.40 um scans at level 2 (9.6 um a voxel, the prize scans'
+    scale, so the depths in voxels keep their micrometres); a scan of compressed chunks (PHerc0172) registered."""
+    v = cat["volumes"][scroll]
+    if v.get("compressor"):
+        COMPRESSORS[key.rsplit("/", 1)[0]] = v["compressor"]
+    level = 2 if 2.3 < float(v["um"]) < 2.5 else 0
+    if not level:
+        return surf, key, 0
+    zyx = np.where(surf.valid[..., None], (surf.zyx + 0.5) / 2 ** level - 0.5, surf.zyx)
+    return type(surf)(zyx=zyx, valid=surf.valid, scale=surf.scale), level_key(key, level), level
 
 
 def scan_key(cat: dict, scroll: str) -> str:
@@ -466,7 +517,9 @@ def main(argv=None) -> int:
         surf = type(surf)(zyx=surf.zyx[:, ::-1], valid=surf.valid[:, ::-1], scale=surf.scale)
     t0 = time.time()
     out = Path(o.out)
-    rec = canvas_pictures(out, surf, scan_key(cat, o.scroll), ink, known, Path(o.cache), reading=reading)
+    surf, key, level = scan_view(cat, o.scroll, surf, scan_key(cat, o.scroll))
+    rec = canvas_pictures(out, surf, key, ink, known, Path(o.cache), reading=reading)
+    rec["depth_level"] = level
     rec.update(zone=o.zone, canvas=o.canvas, scroll=o.scroll, mirrored_for_display=o.mirror,
                flipped_top_bottom_for_display=False, ink_px=int(ink.sum()), vouched_px=int(known.sum()),
                seconds=round(time.time() - t0, 1))

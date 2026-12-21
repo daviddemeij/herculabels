@@ -16,17 +16,33 @@ from .records import SCHEMA, STOS_COLUMNS
 
 def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = None,
           exclude_held_out: bool = False, exclude_overlapping: Optional[Iterable[str]] = None,
-          min_overlap_share: float = 0.0) -> list:
+          min_overlap_share: float = 0.0, series=C.DEFAULT_SERIES) -> list:
     """The file entries of the catalogue that pass the choices. exclude_held_out: drop zones someone holds out of their
     training (`held_out_by`) or that are the organisers' validation part (`team_split`). exclude_overlapping: drop files
-    lying on the papyrus of these zones (a share of points within 4 voxels above `min_overlap_share`)."""
+    lying on the papyrus of these zones (a share of points within 4 voxels above `min_overlap_share`). series: the
+    physical series read ("prize_9um", the 8.64 / 9.36 um scans, by default; "fine_2.4um", "low_kev_7.91um", a list,
+    or "all"); a scroll or zone asked that lies only in another series is a ValueError naming it."""
     cat = cat or C.load(root)
+    want = C.series_set(series)
+    if scroll or zones is not None:
+        asked = [f for f in cat["files"] if (not scroll or C.zone(cat, f["zone"])["scroll"] == scroll)
+                 and (zones is None or f["zone"] in set(zones))]
+        other = sorted({C.file_series(cat, f) for f in asked} - want)
+        if asked and not any(C.file_series(cat, f) in want for f in asked):
+            raise ValueError(f"{scroll or sorted(set(zones))} lies in series {other}: pass series={other[0]!r} "
+                             "(or series='all')")
+        if other and zones is not None:                 # some asked zones in the series, others not: never drop silently
+            off = sorted({f["zone"] for f in asked if C.file_series(cat, f) not in want})
+            raise ValueError(f"zones {off} lie in series {other}, the others in {sorted(want)}: ask them apart, or "
+                             "pass series='all'")
     zmap = {z["id"]: z for z in cat["zones"]}
     zones = set(zones) if zones is not None else None
     avoid = set(exclude_overlapping or [])
     out = []
     for f in cat["files"]:
         z = zmap[f["zone"]]
+        if C.file_series(cat, f) not in want:
+            continue
         if scroll and z["scroll"] != scroll:
             continue
         if zones is not None and f["zone"] not in zones:
@@ -34,7 +50,7 @@ def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones:
         if exclude_held_out and (z.get("held_out_by") or z.get("team_split") == "validation"):
             continue
         if avoid and any(o["zone"] in avoid and o["share_of_points_within_4vx"] > min_overlap_share
-                         for o in f.get("overlaps", [])):
+                         for o in (f.get("overlaps") if isinstance(f.get("overlaps"), list) else [])):
             continue
         out.append(f)
     return out
@@ -44,7 +60,8 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
          categories: Optional[Iterable[str]] = None, prize_3d: Optional[bool] = None, exclude_held_out: bool = False,
          exclude_overlapping: Optional[Iterable[str]] = None, min_overlap_share: float = 0.0,
          documented_only: bool = False, one_per_place: bool = False,
-         prefer: Optional[Iterable[str]] = None, versions: Optional[Dict[str, int]] = None) -> pa.Table:
+         prefer: Optional[Iterable[str]] = None, versions: Optional[Dict[str, int]] = None,
+         series=C.DEFAULT_SERIES) -> pa.Table:
     """Rows of the chosen files, filtered by category and by the 3D-prize flag (None: both). documented_only: keep only
     zones whose clean model chain is documented (reserved_model_basis "documented"), not inferred. one_per_place: where
     several sources annotate the same papyrus, keep one (the zones in `prefer` first; see `one_per_place`).
@@ -62,7 +79,7 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     for aid, n in pins.items():
         V.entry(vs, aid, n)                              # KeyError for an unknown annotation or version
     tables = []
-    for f in files(root, cat, scroll, zones, exclude_held_out, exclude_overlapping, min_overlap_share):
+    for f in files(root, cat, scroll, zones, exclude_held_out, exclude_overlapping, min_overlap_share, series):
         aid = aid_of[f["path"]]
         e = V.entry(vs, aid, pins.get(aid))
         x = pq.read_table(root / e["files"]["rows"]["path"]).select(SCHEMA.names).cast(SCHEMA)
@@ -79,7 +96,7 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     if prize_3d is not None:
         t = t.filter(pc.equal(t.column("prize_3d"), prize_3d))
     if one_per_place:
-        t = _keep_one_per_place(t, prefer)
+        t = _keep_one_per_place(t, prefer, cat=cat)
     return t
 
 
@@ -99,6 +116,8 @@ def with_geometry(root, table: pa.Table, columns: Iterable[str] = GEOMETRY_COLUM
     points_zyx; null where the annotation version read has no geometry or the point was not measured (rows without
     normals). Joined on (source_row, k) in the geometry file of the version each row was read at."""
     import numpy as np
+    if LEVEL_KEY in (table.schema.metadata or {}):
+        raise ValueError("the geometry files are in level-0 voxels: call with_geometry before rescale")
     root = Path(root)
     vs = V.load(root)
     columns = list(columns)
@@ -132,6 +151,48 @@ def with_geometry(root, table: pa.Table, columns: Iterable[str] = GEOMETRY_COLUM
     return out
 
 
+# lengths in voxels along the normal or in depth: rescaled with the points (the sheet-geometry columns of with_geometry,
+# and ink_depth_vx); every other column (classes, shares, contrasts, bases) has no unit of length
+LENGTH_COLUMNS = ("plus_face", "minus_face", "thickness", "plus_neighbour_face", "minus_neighbour_face", "plus_gap",
+                  "minus_gap", "plus_pitch", "minus_pitch", "sheet_distance", "written_face", "back_face", "written_gap",
+                  "nearest_neighbour_face", "face_offset", "face_back_offset", "face_thickness", "ink_depth_vx")
+LEVEL_KEY = b"herculabel_level"
+
+
+def rescale(table: pa.Table, level: int = 2) -> pa.Table:
+    """points_zyx and every length column (LENGTH_COLUMNS present) from level-0 voxels to the voxels of pyramid level
+    `level` (each level halves the grid): points (p + 0.5) / 2**level - 0.5, lengths / 2**level; normals and every other
+    column unchanged. For a model read at ~9.6 um on the 2.40 um scans (level 2). Call with_geometry BEFORE rescale (the
+    geometry files are in level-0 voxels); a table is rescaled once (its schema metadata records the level)."""
+    import numpy as np
+    if isinstance(level, bool) or not isinstance(level, int) or level < 1:
+        raise ValueError(f"level {level!r}: a pyramid level above 0 (an integer, 2 for ~9.6 um on the 2.40 um scans)")
+    meta = dict(table.schema.metadata or {})
+    if LEVEL_KEY in meta:
+        raise ValueError(f"table already rescaled to level {meta[LEVEL_KEY].decode()}")
+    k = float(2 ** level)
+
+    def scaled(v, offset):
+        if v is None:
+            return None
+        if isinstance(v, list):
+            return [scaled(x, offset) for x in v]
+        return (v + offset) / k - offset
+    for name in ("points_zyx",) + LENGTH_COLUMNS:
+        if name not in table.column_names:
+            continue
+        off = 0.5 if name == "points_zyx" else 0.0
+        if name == "points_zyx":
+            vals = [None if p is None else ((np.asarray(p, np.float64) + 0.5) / k - 0.5).tolist()
+                    for p in table.column(name).to_pylist()]
+        else:
+            vals = [scaled(v, off) for v in table.column(name).to_pylist()]
+        f = table.schema.field(name)
+        table = table.set_column(table.column_names.index(name), f, pa.array(vals, f.type))
+    meta[LEVEL_KEY] = str(level).encode()
+    return table.replace_schema_metadata(meta)
+
+
 def versions_read(table: pa.Table) -> Dict[str, int]:
     """Annotation id -> version, for every annotation present in loaded rows: what a training records."""
     out = {}
@@ -142,19 +203,36 @@ def versions_read(table: pa.Table) -> Dict[str, int]:
 
 # Default preference where several sources annotate the same papyrus: ink drawn on a fine scan, where the letters are
 # legible, first; then what a person drew or read on the 9 um scan; what a program placed last. `prefer` overrides it.
-CATEGORY_ORDER = ("fine_scan_transfer", "hand_strokes", "read_letters", "model_assisted_strokes", "raw_winner_map",
+CATEGORY_ORDER = ("fine_scan_transfer", "fine_scan_labels", "hand_strokes", "read_letters", "model_assisted_strokes", "raw_winner_map",
                   "model_labels")
 
 
+def voxel_factor(table: pa.Table, scroll: str, cat: Optional[dict], zone: Optional[str] = None) -> float:
+    """How many of the table's voxels make one voxel of the 9 um prize scans, for `zone` on `scroll`: 9 / um on a scan
+    of another series (about 3.75 on the 2.40 um scans), 1 on the prize scans, divided by 2**level when the table was
+    rescaled. The zone's own scan counts (C.zone_scan: a zone may lie in another catalogued scan of its scroll)."""
+    cat = C.load() if cat is None else cat
+    z = next((x for x in cat.get("zones", []) if x.get("id") == zone), None) if zone else None
+    try:
+        v = C.zone_scan(cat, z) if z is not None else cat.get("volumes", {}).get(scroll)
+    except KeyError:
+        v = cat.get("volumes", {}).get(scroll)
+    f = 1.0 if v is None or C.series_of_um(v["um"]) == "prize_9um" else 9.0 / v["um"]
+    lv = (table.schema.metadata or {}).get(LEVEL_KEY)
+    return f / 2 ** int(lv) if lv else f
+
+
 def one_per_place(table: pa.Table, prefer: Optional[Iterable[str]] = None, near_vx: float = 14.0,
-                  across_vx: float = 2.5, max_share: float = 0.5) -> pa.Table:
+                  across_vx: float = 2.5, max_share: float = 0.5, cat: Optional[dict] = None) -> pa.Table:
     """One annotation per place. Sources (zones) are taken in order: the zones named in `prefer` first, in that order,
     then the others by CATEGORY_ORDER of their rows and by zone id. A row is dropped when more than `max_share` of its
     points lie near a point of a source already kept on the same scroll. "Near" is measured on the sheet: within
     `across_vx` voxels along the normal (sheets lie 5 to 6 voxels apart, so the next sheet is another place) and within
     `near_vx` voxels along the sheet (a source whose lines lie up to about 2 near_vx apart still holds the papyrus
     between them). A point without a normal on either side is near within `across_vx` in every direction. Rows of the
-    same source never remove each other. Needs scipy."""
+    same source never remove each other. `near_vx` and `across_vx` are voxels of the 9 um prize scans: on a scan of
+    another series, or a rescaled table, they are turned into the table's voxels (voxel_factor; `cat` gives the scans'
+    voxel sizes, the package's catalogue by default). Needs scipy."""
     import numpy as np
     from scipy.spatial import cKDTree
     if table.num_rows == 0:
@@ -175,9 +253,12 @@ def one_per_place(table: pa.Table, prefer: Optional[Iterable[str]] = None, near_
     zone_rows = {}
     for i, z in enumerate(zones):
         zone_rows.setdefault(z, []).append(i)
-    radius = float(np.hypot(near_vx, across_vx))
+    base_near, base_across = near_vx, across_vx
     for z in order:
         for scroll in sorted({scrolls[i] for i in zone_rows[z]}):
+            f = voxel_factor(table, scroll, cat, z)
+            near_vx, across_vx = base_near * f, base_across * f
+            radius = float(np.hypot(near_vx, across_vx))
             rows = [i for i in zone_rows[z] if scrolls[i] == scroll]
             arrs = [np.asarray(pts[i], float).reshape(-1, 3) for i in rows]
             nrms = [np.asarray(nrm[i], float).reshape(-1, 3) if nrm[i] else np.full((len(a), 3), np.nan)
