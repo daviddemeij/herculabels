@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.21.8.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.21.9.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
@@ -131,13 +131,14 @@ Scan 20250728152254, 9.36 µm, 113 keV; 18 canvases, 24,851 rows, 0 allowed for 
 
 ### PHerc. 0846B
 
-Scan 20250804142305, 9.36 µm, 113 keV; 4 canvases, 3,079 rows, 829 allowed for the 3D prize.
+Scan 20250804142305, 9.36 µm, 113 keV; 5 canvases, 3,408 rows, 1,158 allowed for the 3D prize.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `chen_pherc0846b_hand` | Jeff Chen, David Chen | hand_strokes | 2 | 832 | 0 | not recorded |  | MIT |
 | `pherc0846b_koenders` | Brian Koenders | raw_winner_map | 1 | 829 | 829 | documented |  | not stated; published under the First Letters open-source rule |
 | `pherc0846b_vskinox` | VSkinox | hand_strokes | 1 | 1,418 | 0 | not recorded |  | CC BY-NC 4.0 |
+| `pherc0846b_wsmv3_hand` | David de Meij | hand_strokes | 1 | 329 | 329 | inferred |  | CC BY-NC 4.0 |
 
 ### PHerc. 1447
 
@@ -487,8 +488,8 @@ be drawn. Limits:
 ## Letters (`letters/`)
 
 Every letter a published reading names on a canvas of the library, one row per sign, in
-`letters/<res>/<scroll>/<zone>/<canvas>.letters.parquet`: 96 letters on six scrolls (PHerc. 0211 13, 0306B 21,
-0343 11, 0358 11, 0846A 20, 0846B 20), 21 of the 24 Greek letters (no Β, Ζ, Ξ yet), 39 allowed for the 3D Ink Prize.
+`letters/<res>/<scroll>/<zone>/<canvas>.letters.parquet`: 163 letters on six scrolls (PHerc. 0211 13, 0306B 21,
+0343 11, 0358 11, 0846A 20, 0846B 87), 22 of the 24 Greek letters (no Ζ, Ξ yet), 106 allowed for the 3D Ink Prize.
 
 - `letter`: the reading kept first, as a Greek capital (accents removed, lunate and final sigma as Σ); one row is one
   letter: a source box that covers two letters is left out, and the zone's notes say so (box 8 of PHerc. 0358 X5c
@@ -523,8 +524,8 @@ PRIZESHEET_11_19.
 
 Where the label's author published no ink map, the viewer shows a preview, named as such above the picture and in its
 details: a Vesuvius Studio reading (`studio_softloss`, Priyank Aranke; weights and maps CC BY-NC 4.0) on 36 canvases
-of the 9 um scans, a Reader V4 reading (`domenicor046/reader-v4`, MIT) on the other 6. Every 9 um canvas outside the
-`studio_*` patches thus has a map: 10 by their authors, 42 previews. A preview is a picture only; no label is read from
+of the 9 um scans, a Reader V4 reading (`domenicor046/reader-v4`, MIT) on the other 7. Every 9 um canvas outside the
+`studio_*` patches thus has a map: 10 by their authors, 43 previews. A preview is a picture only; no label is read from
 it. A reader takes the CT planes in one order or the other; the order shown is the one where the annotated strokes
 stand out most from the blank beside them (`reading_source`, `reading_order` and `reading_contrast` in the canvas's
 `canvas.json` under `pictures/`).

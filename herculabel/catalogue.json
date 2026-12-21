@@ -1672,7 +1672,7 @@
    "urls": [
     "https://github.com/daviddemeij/pherc0846b-wsmv3-herculabels"
    ],
-   "status": "proposed",
+   "status": "built",
    "note": "pure-CT WSM v3 re-flattening (pas=5, 15.12 cm2, 0 folded cells, 0 self-contacts) of Brian Koenders's First Letters area on PHerc. 0846B, with 67 hand-traced letters across 9 lines (20 confirmed First Letters, 6 verifying Vincent Lemonnier's reading, 41 new preliminary readings); strokes drawn by hand over Studio (parent/soft) and Reader v3 maps; ink rows only (vouched blank left empty so gaps are not treated as negatives); companion boxes.json and letters.parquet included",
    "credits": {
     "hand_strokes": "David de Meij",
@@ -1681,7 +1681,7 @@
    "reserved_model": "no",
    "reserved_model_evidence": "pure-CT WSM v3 surface (zero ink guidance) on PHerc. 0846B (not a Grand Prize scroll); strokes drawn by hand over the public maps of Studio (karansaptarshi/vesuvius-studio-multiscroll-cpt: parent.safetensors sha256 ec1f239a..., soft.safetensors sha256 96b32628...; training data published on 0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll) and reader-v3 (domenicor046/reader-v3 sha256 ea405417..., named allowed on the prize page) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 0
+   "files_in_build": 1
   }
  ],
  "files": [
@@ -11347,7 +11347,18 @@
    "rows_with_normals": 829,
    "normals_source": "the surface the annotation was drawn on",
    "duplicates_removed": 0,
-   "overlaps": [],
+   "overlaps": [
+    {
+     "zone": "pherc0846b_wsmv3_hand",
+     "share_of_points_within_4vx": 0.07663841470693565,
+     "opposite_label_points_within_1vx": 0
+    },
+    {
+     "zone": "pherc0846b_vskinox",
+     "share_of_points_within_4vx": 0.05610600453623015,
+     "opposite_label_points_within_1vx": 4
+    }
+   ],
    "version": null,
    "rows_by_category": {
     "raw_winner_map": 829
@@ -42598,6 +42609,11 @@
    "duplicates_removed": 0,
    "overlaps": [
     {
+     "zone": "pherc0846b_wsmv3_hand",
+     "share_of_points_within_4vx": 0.009799154729401204,
+     "opposite_label_points_within_1vx": 5
+    },
+    {
      "zone": "pherc0846b_koenders",
      "share_of_points_within_4vx": 0.005622670207328172,
      "opposite_label_points_within_1vx": 4
@@ -42662,6 +42678,44 @@
     "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0846B/pherc0846b_vskinox/vskinox-PHerc0846B-z11lasagna-hand-strokes-v1.geometry.parquet"
    }
+  },
+  {
+   "path": "3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-b03-wsmv3.parquet",
+   "rows": 329,
+   "sha256": "74f545aff64f1d7fda3e3b307e5c44d2fbc21f5d00328d6b26f7ffe7b8a8a082",
+   "prize_3d_rows": 329,
+   "ink_depth_vx": null,
+   "has_normals": true,
+   "rows_with_normals": 329,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": [
+    {
+     "zone": "pherc0846b_vskinox",
+     "share_of_points_within_4vx": 0.04863001270186899,
+     "opposite_label_points_within_1vx": 5
+    },
+    {
+     "zone": "pherc0846b_koenders",
+     "share_of_points_within_4vx": 0.03792415169660679,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
+   "version": null,
+   "rows_by_category": {
+    "hand_strokes": 329
+   },
+   "rows_by_label": {
+    "ink": 329
+   },
+   "zone": "pherc0846b_wsmv3_hand",
+   "ink_point_spacing_vx": 2.815,
+   "junction_stubs_removed": 0,
+   "written_side": null,
+   "written_side_detail": null,
+   "written_side_sidecar": null,
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": null
   }
  ],
  "inventory": [
@@ -42721,9 +42775,9 @@
   }
  ],
  "totals": {
-  "files": 277,
-  "rows": 243410,
-  "prize_3d_rows": 184016,
+  "files": 278,
+  "rows": 243739,
+  "prize_3d_rows": 184345,
   "duplicates_removed": 654
  },
  "columns": {

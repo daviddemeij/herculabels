@@ -51,4 +51,7 @@
   uses the commands below and names the issue.
 - Contributions: a 2D canvas -> rows with `herculabel.canvas.convert_canvas(ink, vouched, surface_folder, catalogue,
   scroll, canvas, zone, category)`, pictures with `python -m herculabel.picture`; `herculabel.contribute.prepare(
-  catalogue, rows)` and `herculabel.catalogue.catalogue_problems(catalogue)` must return no problems.
+  catalogue, rows)` and `herculabel.catalogue.catalogue_problems(catalogue)` must return no problems. Leave inferred
+  letter strokes with no visible signal unlabelled (neither `ink` nor `vouched` blank; optional `assumed.png`). Include
+  `canvas_shape` in `record.json` and, optionally, the grayscale ink map aligned to `ink.png` as `reading.png` for the
+  viewer.

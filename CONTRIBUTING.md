@@ -54,6 +54,16 @@ along the axis of each painted form, a point every 0.028 mm with its surface nor
 vouched blank at least 0.15 mm from ink. `herculabel.picture` draws the pages of the viewer (CT, depths, layers, cut,
 overview); it reads the CT from the Vesuvius Challenge open data bucket.
 
+**Drawing guidance (inferred / missing parts of a letter):** trace `ink` only where ink is actually evidenced (on the
+ink maps or nearby CT planes). Where a stroke is inferred from the word but shows no signal, leave it unlabelled
+(`ink = 0`, `vouched = 0`, or paint it in an optional `assumed.png`, which the library keeps out of both `ink` and
+`no_ink`): tracing invisible strokes teaches a model to hallucinate, while marking them blank penalises a stronger
+model that recovers faint ink. The `letters.parquet` box may still cover the full extent of the read letter.
+
+**Optional author ink map for the viewer:** if you can share the grayscale ink probability map you traced over (aligned
+to `ink.png`), include it as `reading.png` in your `2d/.../<canvas>/` folder (or your linked repo) so the viewer displays
+your map directly; otherwise the library renders a Studio or Reader v4 preview for the viewer.
+
 ### Ink labels as 3D rows
 
 Write rows in the library format (see the README): `points_zyx` in level-0 voxels of the catalogued scan,
