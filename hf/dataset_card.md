@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.21.11** · latest change: [f0310fd](https://github.com/dreamskid/herculabels/commit/f0310fd) Version 2026.12.21.11: match opened zone to thumbnail, add 3D pan (Shift/right-drag), and Shift+click segment isolation; label data unchanged<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.21.12** · latest change: [5bc7b51](https://github.com/dreamskid/herculabels/commit/5bc7b51) Version 2026.12.21.12: 2D workbench single-pane ink-map overlay on CT with Space toggle (Compare kept); label data unchanged<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
