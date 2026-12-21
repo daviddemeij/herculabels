@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.21.7** · latest change: [6329653](https://github.com/dreamskid/herculabels/commit/6329653) Version 2026.12.21.7: Explore 3D scroll atlas (all 15 scrolls, 277 segments, tri-planar CT slices and 3D view) and Data tab; label data unchanged<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.21.8** · latest change: [795aed8](https://github.com/dreamskid/herculabels/commit/795aed8) Version 2026.12.21.8: Explore defaults to PHerc. Paris 4, uppercase Greek letters, uniform focus styling; label data unchanged<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
