@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.21.8** · latest change: [795aed8](https://github.com/dreamskid/herculabels/commit/795aed8) Version 2026.12.21.8: Explore defaults to PHerc. Paris 4, uppercase Greek letters, uniform focus styling; label data unchanged<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.21.9** · latest change: [7036234](https://github.com/dreamskid/herculabels/commit/7036234) Version 2026.12.21.9: Community PR #1 (David de Meij): PHerc. 0846B WSM v3 hand-traced strokes and 67 Greek letters<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
@@ -81,7 +81,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0814 | 20250804134230, 9.36 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 69 | 41,578 | 40,701 |
 | PHerc. 0841 | 20250821151531, 9.37 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918) | 75 | 51,573 | 50,067 |
 | PHerc. 0846A | 20250728152254, 9.36 µm | Jeff Chen, David Chen; Jonathan8520 | 18 | 24,851 | 0 |
-| PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; Jeff Chen, David Chen; VSkinox | 4 | 3,079 | 829 |
+| PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; David de Meij; Jeff Chen, David Chen; VSkinox | 5 | 3,408 | 1,158 |
 | PHerc. 1447 | 20250521151220, 8.64 µm | Youssef Nader | 2 | 1,994 | 1,994 |
 | PHerc. 1667 | 20251217075048, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 27,488 | 27,488 |
 | PHerc. Paris4 | 20260411134726, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 9 | 35,402 | 35,402 |
@@ -105,7 +105,7 @@ rows = query.load(root, scroll="PHerc0814", prize_3d=True)
 Each annotation has a version (`versions.json`; rows carry `annotation`, `annotation_version`, `geometry_version`);
 old versions stay readable under `versions/`, and `query.load(root, versions={"<annotation>": n})` pins one. `query.with_geometry(root, rows)` joins the written face per point. Details in the repository's README.
 
-The letters read on the canvases (96 on six scrolls, one row per sign, box in canvas pixels) are under
+The letters read on the canvases (163 on six scrolls, one row per sign, box in canvas pixels) are under
 `letters/`: `query.letters(root, letter="ε")`.
 
 ## Licence and credits
@@ -116,6 +116,6 @@ CC BY-NC 4.0. The data derive from the Vesuvius Challenge open data and from the
 Preview ink maps under `pictures/`: where a label's author published no ink map, the viewer shows a preview reading,
 named as such above the picture. On 36 canvases it is a Vesuvius Studio reading (`studio_softloss`, Priyank Aranke,
 [vesuvius-studio-multiscroll-cpt](https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt); weights and
-probability maps CC BY-NC 4.0); on 6 canvases a Reader V4 reading
+probability maps CC BY-NC 4.0); on 7 canvases a Reader V4 reading
 ([domenicor046/reader-v4](https://huggingface.co/domenicor046/reader-v4), MIT). Credit these readers with the pictures.
 A preview is a picture only; no label is read from it.
