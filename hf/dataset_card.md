@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.21.9** · latest change: [7036234](https://github.com/dreamskid/herculabels/commit/7036234) Version 2026.12.21.9: Community PR #1 (David de Meij): PHerc. 0846B WSM v3 hand-traced strokes and 67 Greek letters<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.21.10** · latest change: [049480c](https://github.com/dreamskid/herculabels/commit/049480c) Version 2026.12.21.10: Explore 3D per-segment visibility (eye toggle, Only this isolation, Show/Hide all); label data unchanged<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
