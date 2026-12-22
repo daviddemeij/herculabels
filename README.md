@@ -338,8 +338,10 @@ person drew or checked them.
   the zone this file lies on, with the share of its own points that do (so a small file wholly on a large one has a
   share of 1 there, and the large one a small share back). A point lies on another file's sheet when that file has a
   point within 28 µm of it along the normal and within 56 µm in its plane; one point in ten is measured, and shares
-  under 2 % are not listed. Nothing is removed, and `one_per_place` never removes rows of one zone: to keep one label
-  per place, leave out one file of a pair.
+  under 2 % are not listed. A share of a few percent is not by itself a second trace: on PHerc. 1667 neighbouring
+  segments lie a median 113 to 130 µm apart, and about a tenth of the footprint two of them have in common is closer
+  than 28 µm. Nothing is removed, and `one_per_place` never removes rows of one zone: to keep one label per place,
+  leave out one file of a pair.
 
 <!-- SAME_SHEET -->
 <!-- /SAME_SHEET -->
