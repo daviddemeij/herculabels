@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.22.2** · latest change: [f1082ec](https://github.com/dreamskid/herculabels/commit/f1082ec) Version 2026.12.22.2: ink maps on all 258 viewer canvases (21 official S3 maps + 184 Studio Reader v4 previews); 3D label rows unchanged<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.22.3** · latest change: [b38f2d7](https://github.com/dreamskid/herculabels/commit/b38f2d7) Version 2026.12.22.3: trust modes for every row (sure_human, sure_model, not_sure, junk); on PHerc. 1667 a person's labels judge 16,264 model-map rows (checks/hand_checks.parquet)<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
@@ -39,6 +39,9 @@ the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) s
 - `scores/<series>/<scroll>/<zone>/<canvas>.scores.parquet`: for the model maps only (zones `team_2um_map_*`, a
   model's ink map turned into rows by a program, loaded only when asked: `query.load(root, include_model_maps=True)`),
   the map's own 0-255 value at every point (`source_file`, `source_row`, `score`).
+- `checks/hand_checks.parquet`: the model-map rows that a person's labels of the same segment confirm or contradict
+  (`annotation`, `annotation_version`, `source_row`, `verdict`, `by`). `query.with_mode(root, rows)` reads it and gives
+  every row its trust mode: `sure_human`, `sure_model`, `not_sure` or `junk` (README, « Trust modes »).
 - Lengths are in level-0 voxels of each scan; on the 2.40 µm scans the CT is measured at pyramid level 2 (9.6 µm)
   and the lengths written back in level-0 voxels.
 - `catalogue.json`: zones, scans, categories, files with sha256, row counts, overlaps between zones, 3D-prize evidence.
