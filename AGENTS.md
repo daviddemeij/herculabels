@@ -43,11 +43,20 @@
   `query.files` unless `include_cautioned=True` or the zone is named in `zones`. `query.cautions(root)` lists them. Do
   not train on such a zone without saying so.
 - Model maps: zones `team_2um_map_<scroll>` (kind `team_model_map`, category `model_labels`) are a model's ink map
-  turned into rows by a program; no person checked them. Never loaded by default: `include_model_maps=True`, the zone
+  turned into rows by a program; no person drew or approved them (a person's labels judge the rows of the segments
+  that person also labelled: trust modes, below). Never loaded by default: `include_model_maps=True`, the zone
   named, or `categories=["model_labels"]`; one scroll at a time. The map's 0-255 value per point:
   `scores/<rows path>.scores.parquet`, joined by `herculabel.query.with_scores(root, rows)`. Ink is >= 128, blank is
   <= 50 and 0.15 mm from ink, 51-127 is unlabelled. Do not mix them with hand labels without saying so.
   In `catalogue.json` their files are under `model_map_files`, not `files` (`herculabel.catalogue.load` joins both).
+- Trust modes: `query.with_mode(root, rows)` appends `mode` (`sure_human`: drawn, read or approved by a person, the
+  viewer's « Sure · human » line; `sure_model`: a model-map row a person's labels of the same segment confirm;
+  `not_sure`: a model's label nobody checked, or a zone under its author's caution; `junk`: a model-map row a
+  person's labels contradict) and `mode_basis`.
+  `query.load(root, modes=[...])` keeps these modes among what the other arguments loaded; a mode opens nothing by
+  itself (`include_model_maps`, `include_cautioned` still apply). The model-map rows a person's labels judged are in
+  `checks/hand_checks.parquet` (`query.checks(root)`). A score, or two models agreeing, is not a mode. To train on
+  what a person stands behind: `modes=["sure_human", "sure_model"]`.
 - Density: sources differ in points per voxel of stroke (`ink_point_spacing_vx` per file in the catalogue); weight per
   point only after accounting for it.
 - One per place: `one_per_place=True` (needs scipy) compares points on the sheet: 2.5 voxels across, 14 along.

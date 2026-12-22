@@ -75110,5 +75110,26 @@
    }
   },
   "caution": "use face_offset for the depth of the ink: the written face read once per stroke (the points of a row lie on one sheet). face_basis 1: measured on the CT; 0: no edge stands out (packed papyrus), the face is the annotator's trace. written_face and back_face are the raw point-by-point reads behind it: in packed papyrus they can jump to the next boundary"
+ },
+ "checks": {
+  "path": "checks/hand_checks.parquet",
+  "sha256": "2aaae4b9c66dfef9ac07f03c695396c9b5778dd425b79b2eeb7f5fd03d814105",
+  "rule": {
+   "on_ink_mm": 0.25,
+   "blank_on_ink_mm": 0.1,
+   "edge_mm": 0.15,
+   "in_blank_mm": 0.18,
+   "verdict": "at least half of the row's points judged, and most of the judged ones on one side",
+   "judges": "the organisers' fine-scan labels of the same segment, zones under their author's caution left out"
+  },
+  "rows": 16264,
+  "confirmed": 15276,
+  "contradicted": 988,
+  "by_zone": {
+   "team_2um_map_pherc1667": {
+    "confirmed": 15276,
+    "contradicted": 988
+   }
+  }
  }
 }

@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.22.2.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.22.3.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
@@ -308,8 +308,9 @@ person drew or checked them.
 - **Loading.** Never loaded by default: `query.load(root, include_model_maps=True, ...)`, naming the zone, or
   `categories=["model_labels"]`. They are large (table above, their per-point geometry about twice as much again):
   the documented downloads leave them out (`ignore_patterns=["*team_2um_map_*"]` of `snapshot_download`, `--exclude`
-  of `huggingface-cli download`), and `--include "*team_2um_map_pherc1667*"` fetches one scroll's. `one_per_place`
-  compares every point with the other sources of the scroll: load one scroll at a time.
+  of `huggingface-cli download`), and `--include "*team_2um_map_pherc1667*" --include "checks/*"` fetches one
+  scroll's, with the rows a person's labels judged. `one_per_place` compares every point with the other sources of
+  the scroll: load one scroll at a time.
 - **In the catalogue.** `catalogue.json` lists the model maps' files apart, under `model_map_files` (counted in
   `model_map_totals`): `files` and `totals` keep describing what people annotated, and a reader written before the
   model maps never meets them. `herculabel.catalogue.load` returns both lists as one; reading the model maps takes
@@ -317,6 +318,12 @@ person drew or checked them.
 - **Where the map is wrong.** Over damaged papyrus the map spreads into square-edged patches (the model reads
   256-pixel tiles); nothing is filtered out. On the six PHerc. 1667 segments that also carry the organisers' labels,
   the map's ink against theirs inside the labelled area: precision 0.79, recall 0.73 (pixels of the 2.399 um canvas).
+- **Judged by a person's labels.** On those six segments every row of the map is put against the organisers'
+  labels in the scan's voxels (rule under « Trust modes »): of 653,853 rows, 15,276 are confirmed (`sure_model`:
+  1,283 ink, 13,993 blank) and 988 contradicted (`junk`: 862 ink, 126 blank); the others lie where the person
+  labelled nothing, or in the band around a stroke, and stay `not_sure`. The map's score does not tell the two apart: of the judged ink strokes, 74 %
+  of the length is confirmed at the map's cut of 128, 82 % at 224 (92 % of the confirmed length kept) and 91 % at 240
+  (39 % kept).
 - **Placement.** PHerc. 1667: lifted on each segment's own mesh on the 2.399 um scan and kept in that scan's level-0
   voxels (shelf `3d/2.40um/`, `series="fine_2.4um"`). The written face is `face_offset`, measured as for every zone.
 - **3D prize.** `reserved_model` is `no` on the word of the organisers (Paul Henderson, rules thread, 2026-12-21,
@@ -378,6 +385,8 @@ not a ruling.
   public readers hold out.
 - `version`, per file: the source commit when a newer version replaced an earlier one.
 - `author_caution`, per zone: what the zone's own author says against using it (next section).
+- `mode`, per row at load: who stands behind the row, a person, a model a person's labels confirm, a model nobody
+  checked, or a model a person's labels contradict (section « Trust modes »).
 
 ## Author's cautions
 
@@ -399,6 +408,43 @@ library as they were published, but `query.load` and `query.files` leave such a 
 | `chen_pherc0841_hand` | PHerc. 0841 | 2 | 1,506 |
 | `pherc0846a_chen` | PHerc. 0846A | 15 | 21,158 |
 <!-- /CAUTIONS -->
+
+## Trust modes
+
+Every row that says ink or blank falls in one of four modes, by who stands behind it. A mode is not stored in the
+rows files: `query.with_mode(root, rows)` derives it at load from the row's provenance category, from its zone's
+author caution and, for a model map, from the table of its rows that a person's labels judged; `mode_basis` names
+the fact behind each row's mode.
+
+<!-- MODES -->
+| Mode | What it holds | Rows | of which in the model maps |
+| :--- | :--- | ---: | ---: |
+| `sure_human` | drawn, read or approved by a person, with no caution from its author | 189,858 | 0 |
+| `sure_model` | a model's label that a person's labels of the same segment confirm | 15,276 | 15,276 |
+| `not_sure` | a model's label nobody checked, or a person's labels their author cautions against | 691,707 | 637,589 |
+| `junk` | a model's label that a person's labels of the same segment contradict | 988 | 988 |
+<!-- /MODES -->
+
+- **A person's rows** are `sure_human`: what a person drew, read or approved (the viewer's « Sure · human » line: hand
+  strokes, fine-scan labels, a reader's ink inside a letter a person read and marked, a model's paint a person
+  approved), unless their own author cautions against them (`not_sure`, previous section).
+- **A model's rows** are `not_sure` (the viewer's « Not sure » line) until a person's labels confirm or contradict
+  them, row by row. A model map is judged where a person labelled the
+  same segment (the organisers' fine-scan labels): in the scan's voxels, a map ink row is confirmed on a drawn
+  stroke (its centre line within 0.25 mm) and contradicted in the blank the person vouched for (a blank line within
+  0.18 mm). A map blank row is confirmed in the vouched blank and contradicted on a drawn stroke, there within
+  0.10 mm of its centre line only: the map's blank starts 0.15 mm from the edge of its own ink, so further out it may
+  be the flank of a stroke the map did draw, and is left unjudged. A row has a verdict when at least half of its
+  points are judged and most of the judged ones fall on one side; every other row stays `not_sure`. The judged rows
+  are listed in `checks/hand_checks.parquet` (0.3 MB, in every download; `query.checks(root)`: `annotation`,
+  `annotation_version`, `source_row`, `verdict`, `by`, and the counts of points behind the verdict; the rule and the
+  files checked are in its metadata); a verdict applies to that version of the row only.
+- **A score is not a mode.** A high score of the map, or two models agreeing, is not taken as a confirmation: it
+  is a fact to cut on (`query.with_scores`), measured against a person's labels under « Model maps ».
+- **Loading.** `query.load(root, modes=["sure_human", "sure_model"])` keeps the rows of these modes among what the
+  other arguments loaded, with their `mode` and `mode_basis` columns; `query.mode_counts(root, rows)` counts them.
+  A mode opens nothing by itself: a cautioned zone still needs `include_cautioned=True`, a model map
+  `include_model_maps=True`, and `modes=["junk"]` with nothing else returns no row. The default load is unchanged.
 
 ## Direction and depth
 
@@ -705,6 +751,15 @@ rows = query.with_geometry(root, query.load(root, scroll="PHerc0814", prize_3d=T
 ```python
 maps = query.load(root, series="fine_2.4um", zones=["team_2um_map_pherc1667"])    # the zone named: its maps only
 maps = query.with_scores(root, maps)            # adds `score`: the map's 0-255 value at every point
+```
+
+**Trust modes.** Who stands behind each row, and a load by mode:
+
+```python
+rows = query.with_mode(root, query.load(root, scroll="PHerc0814"))        # adds `mode` and `mode_basis`
+query.mode_counts(root, rows)                   # {"sure_human": ..., "sure_model": ..., "not_sure": ..., "junk": ...}
+maps = query.load(root, series="fine_2.4um", zones=["team_2um_map_pherc1667"], modes=["sure_model"])
+# the rows of the PHerc. 1667 model maps that a person's labels of the same segment confirm
 ```
 
 **Density.** Sources are drawn at different densities, and a loss summed per point weights them by it: the 3D scribbles
