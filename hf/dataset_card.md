@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.22.1** · latest change: [65e23e5](https://github.com/dreamskid/herculabels/commit/65e23e5) Version 2026.12.22.1: the team's model maps of PHerc. 1667 (19 segments, 653,853 rows, loaded only when asked, listed apart in the catalogue) with the map's score at every point; documented_only no longer raises across series<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.22.2** · latest change: [f1082ec](https://github.com/dreamskid/herculabels/commit/f1082ec) Version 2026.12.22.2: ink maps on all 258 viewer canvases (21 official S3 maps + 184 Studio Reader v4 previews); 3D label rows unchanged<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
@@ -119,9 +119,12 @@ The letters read on the canvases (163 on six scrolls, one row per sign, box in c
 CC BY-NC 4.0. The data derive from the Vesuvius Challenge open data and from the sources named per zone in
 `catalogue.json`, each under its own licence. Credit the authors of each zone you use.
 
-Preview ink maps under `pictures/`: where a label's author published no ink map, the viewer shows a preview reading,
-named as such above the picture. On 36 canvases it is a Vesuvius Studio reading (`studio_softloss`, Priyank Aranke,
+Ink maps under `pictures/`: all 258 viewer canvases carry an ink map (a picture only; no label is read from it): 29
+published by the label's author (10 on the 9 µm scans, plus 19 official 2.40 µm canonical maps of PHerc. Paris 4 and
+PHerc. 1667 from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172
+(`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 227 preview readings named as
+such above the picture: 36 Vesuvius Studio readings (`studio_softloss`, Priyank Aranke,
 [vesuvius-studio-multiscroll-cpt](https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt); weights and
-probability maps CC BY-NC 4.0); on 7 canvases a Reader V4 reading
-([domenicor046/reader-v4](https://huggingface.co/domenicor046/reader-v4), MIT). Credit these readers with the pictures.
-A preview is a picture only; no label is read from it.
+probability maps CC BY-NC 4.0) and 191 Reader V4 readings
+([domenicor046/reader-v4](https://huggingface.co/domenicor046/reader-v4), MIT; 7 hand-labelled canvases plus all 184
+`studio_*` patches). Credit these readers with the pictures.
