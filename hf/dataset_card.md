@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.21.16** · latest change: [ba91b1c](https://github.com/dreamskid/herculabels/commit/ba91b1c) Version 2026.12.21.16: translucent gold ink-map overlay over raw CT (black background transparent, zero CT darkening); label data unchanged<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.21.17** · latest change: [051174c](https://github.com/dreamskid/herculabels/commit/051174c) Version 2026.12.21.17: the organisers' fine-scan labels of PHerc. 0009B, 0500P2 and 0841 placed again on the canvas they were drawn on (six files, version 3: about 0.1 mm in the sheet's plane)<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
@@ -48,16 +48,16 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 <!-- GEOMETRY -->
 | Scroll | Ink points | Face measured | Air against the ink | Packed | Undecided | Air behind the sheet | Packed behind |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| PHerc. 0009B | 98,831 | 31 % | 16 % | 32 % | 52 % | 39 % | 55 % |
+| PHerc. 0009B | 98,834 | 31 % | 16 % | 32 % | 52 % | 39 % | 55 % |
 | PHerc. 0139 | 335,927 | 96 % | 74 % | 2 % | 24 % | 43 % | 23 % |
 | PHerc. 0172 | 11,595 | 44 % | 19 % | 29 % | 52 % | 52 % | 37 % |
 | PHerc. 0211 | 8,527 | 57 % | 33 % | 30 % | 36 % | 39 % | 54 % |
 | PHerc. 0306B | 14,367 | 37 % | 22 % | 16 % | 62 % | 55 % | 35 % |
 | PHerc. 0343 | 2,227 | 31 % | 18 % | 28 % | 53 % | 42 % | 50 % |
 | PHerc. 0358 | 6,426 | 76 % | 57 % | 13 % | 30 % | 57 % | 35 % |
-| PHerc. 0500P2 | 18,852 | 53 % | 19 % | 18 % | 63 % | 55 % | 11 % |
+| PHerc. 0500P2 | 18,860 | 53 % | 19 % | 17 % | 63 % | 54 % | 11 % |
 | PHerc. 0814 | 156,535 | 47 % | 21 % | 28 % | 51 % | 52 % | 43 % |
-| PHerc. 0841 | 158,472 | 36 % | 14 % | 27 % | 58 % | 55 % | 40 % |
+| PHerc. 0841 | 158,478 | 36 % | 14 % | 27 % | 58 % | 55 % | 40 % |
 | PHerc. 0846A | 65,993 | 4 % | 1 % | 78 % | 21 % | 8 % | 82 % |
 | PHerc. 0846B | 31,035 | 16 % | 4 % | 61 % | 34 % | 20 % | 73 % |
 | PHerc. 1447 | 7,048 | 19 % | 12 % | 27 % | 61 % | 59 % | 31 % |
@@ -70,16 +70,16 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 <!-- SCROLLS -->
 | Scroll | Scan | Sources | Canvases | Rows | Allowed for the 3D prize |
 | :--- | :--- | :--- | ---: | ---: | ---: |
-| PHerc. 0009B | 20250521125136, 8.64 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 56 | 26,151 | 20,666 |
+| PHerc. 0009B | 20250521125136, 8.64 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 56 | 26,142 | 20,657 |
 | PHerc. 0139 | 20250728140407, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 5,873 | 4,834 |
 | PHerc. 0172 | 20261206143101, 7.91 µm | Jeff Chen, David Chen | 2 | 5,389 | 0 |
 | PHerc. 0211 | 20250821151803, 9.36 µm | Priyank Aranke | 1 | 298 | 298 |
 | PHerc. 0306B | 20250521133212, 8.64 µm | David de Meij, Nicolas Brown, Nataliia Bazaka; Jeff Chen, David Chen; Liam Warner, Nicola Bodill | 8 | 12,810 | 66 |
 | PHerc. 0343 | 20250521140437, 8.64 µm | Erwin Nieuwlaar (zone, letter boxes, surface); Jeff Chen, David Chen (strokes) | 1 | 986 | 0 |
 | PHerc. 0358 | 20250821151737, 9.36 µm | Jules Deret, Thibault Wagret, Luc Pommeret; Yohann Tschudi | 3 | 767 | 226 |
-| PHerc. 0500P2 | 20250820143440, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 5 | 5,171 | 1,445 |
+| PHerc. 0500P2 | 20250820143440, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 5 | 5,164 | 1,438 |
 | PHerc. 0814 | 20250804134230, 9.36 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 69 | 41,578 | 40,701 |
-| PHerc. 0841 | 20250821151531, 9.37 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918) | 75 | 51,573 | 50,067 |
+| PHerc. 0841 | 20250821151531, 9.37 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918) | 75 | 51,563 | 50,057 |
 | PHerc. 0846A | 20250728152254, 9.36 µm | Jeff Chen, David Chen; Jonathan8520 | 18 | 25,114 | 0 |
 | PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; David de Meij; Jeff Chen, David Chen; VSkinox | 5 | 3,408 | 1,158 |
 | PHerc. 1447 | 20250521151220, 8.64 µm | Youssef Nader | 2 | 1,994 | 1,994 |
