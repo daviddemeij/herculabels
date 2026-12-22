@@ -313,8 +313,12 @@
     "surface": "Erwin Nieuwlaar"
    },
    "reserved_model": "not recorded",
-   "reserved_model_evidence": "strokes drawn by the Chens: the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "reserved_model_evidence": "strokes drawn by the Chens from the winning annotations and their own assumptions (J. Chen, Discord, 2026-12-22, asked which model outputs each of his label sets was drawn on); the model behind the winning annotations is not recorded here",
    "reserved_model_basis": null,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 1
   },
   {
@@ -342,7 +346,22 @@
    "reserved_model": "not recorded",
    "reserved_model_evidence": "strokes drawn by hand over the claim image, TRACE v3B x A-hn (A-hn trained on the machine labels of pherc0306b_warner_bodill_machine_labels): the training data of TRACE v3B is not recorded here",
    "reserved_model_basis": null,
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "TRACE v3B",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "A-hn",
+     "used_as": "guide",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "pherc0306b_warner_bodill_machine_labels",
@@ -366,7 +385,32 @@
    "reserved_model": "not recorded",
    "reserved_model_evidence": "teachers v8-in (clean: model card), Reader V3 (named allowed on the prize page), Reader v2 (its labels' teacher is the team's ink_canonical recipe) and TRACE v3B (Jashann): the training data of TRACE v3B is not recorded here",
    "reserved_model_basis": null,
-   "files_in_build": 4
+   "files_in_build": 4,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "v8-in",
+     "used_as": "map",
+     "weights": "not recorded"
+    },
+    {
+     "name": "reader-v3",
+     "used_as": "map",
+     "weights": "not recorded"
+    },
+    {
+     "name": "reader-v2",
+     "used_as": "map",
+     "weights": "not recorded"
+    },
+    {
+     "name": "TRACE v3B",
+     "used_as": "map",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "pherc0211_aranke",
@@ -394,7 +438,17 @@
    "reserved_model": "no",
    "reserved_model_evidence": "the map of Studio alone (studio-softloss-20261023, his inference-record.json: checkpoint sha256 96b32628...), whose training data are published (0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll; reader-v2-labels) and do not hold PHerc. 0211 [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]; the mesh lies under the 12,432 guard of PHerc. 0211",
    "reserved_model_basis": "inferred",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "Studio",
+     "used_as": "map",
+     "weights": "studio-softloss-20261023, sha256 96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "pherc0846a_chen",
@@ -423,8 +477,23 @@
    },
    "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
-   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "reserved_model_evidence": "strokes drawn on Studio's maps, but for the one canvas at the bottom of the scroll, chen-20260921094413 (z 1,955-4,876), whose letters come from Hecate run on a 2.4 um representation of the segment (J. Chen, Discord, 2026-12-22, asked which model outputs each of his label sets was drawn on: PHerc. 0846A and 0846B « are all studio », with the exception of the bottom section of 0846A); what Hecate was trained on is not recorded here, and the zone holds both",
    "reserved_model_basis": null,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "Studio",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "Hecate",
+     "used_as": "guide",
+     "weights": "run on a 2.4 um representation of the segment; its file is not recorded"
+    }
+   ],
+   "models_complete": false,
    "files_in_build": 15
   },
   {
@@ -448,9 +517,19 @@
     "hand_strokes": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
-   "reserved_model": "not recorded",
-   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
-   "reserved_model_basis": null,
+   "reserved_model": "no",
+   "reserved_model_evidence": "strokes drawn on Studio's maps (J. Chen, Discord, 2026-12-22, asked which model outputs each of his label sets was drawn on: PHerc. 0846A and 0846B « are all studio », the bottom section of 0846A apart; this sheet lies at z 11,821-13,763, the bottom section at z 1,955-4,876); the author's ensemble map of this sheet, one of whose models is his own HercUeNet (pretrained on reserved surfaces, by the same answer), is a separate product; his answer names Studio alone for the labels; Studio's training data are published (0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]; 0846A is not a Grand Prize scroll; until that answer the zone stood as not recorded, his notes naming « outputs of models (researchers' and my own) » without saying which",
+   "reserved_model_basis": "inferred",
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "Studio",
+     "used_as": "guide",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true,
    "files_in_build": 1
   },
   {
@@ -477,7 +556,17 @@
    "reserved_model": "no",
    "reserved_model_evidence": "the map of reader-v3 alone (README of the repository: domenicor046/reader-v3 @ 39f626e5), named allowed on the prize page (« reader-v3, reader-v4, ink_9um and the m7 surface prediction model »); 0846B is not a Grand Prize scroll",
    "reserved_model_basis": "documented",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "NOASSERTION",
+   "licence_notes": "not stated; published under the First Letters open-source rule",
+   "models": [
+    {
+     "name": "reader-v3",
+     "used_as": "map",
+     "weights": "domenicor046/reader-v3 @ 39f626e5"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "pherc0358_siteB_X5c",
@@ -503,7 +592,17 @@
    "reserved_model": "no",
    "reserved_model_evidence": "the map of reader-v3 alone, frozen (README of submission 04: domenicor046/reader-v3, SHA-256 ea405417..., mean of four passes of the same weights), named allowed on the prize page; the two other readers of the team (Studio, a reader-v3 fine-tune on 1447) are not used here",
    "reserved_model_basis": "documented",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": "CC BY-NC 4.0 (data); MIT (code)",
+   "models": [
+    {
+     "name": "reader-v3",
+     "used_as": "map",
+     "weights": "domenicor046/reader-v3, sha256 ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "tschudi_pherc0358_h87",
@@ -529,7 +628,22 @@
    "reserved_model": "no",
    "reserved_model_evidence": "ink proposed from the maps of Studio (public; its training data are published and PHerc. 0358 is not in them) and reader-v3 (named allowed on the prize page), each cell then accepted by eye; the blank cells carry no mark of either reader [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "Studio",
+     "used_as": "map",
+     "weights": "not recorded"
+    },
+    {
+     "name": "reader-v3",
+     "used_as": "map",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "tschudi_pherc0358_h91",
@@ -555,7 +669,22 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same as tschudi_pherc0358_h87: ink proposed from the maps of Studio (public; its training data are published and PHerc. 0358 is not in them) and reader-v3 (named allowed on the prize page), each cell then accepted by eye; the blank cells carry no mark of either reader [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "Studio",
+     "used_as": "map",
+     "weights": "not recorded"
+    },
+    {
+     "name": "reader-v3",
+     "used_as": "map",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "pherc0306b_demeij_w040",
@@ -581,7 +710,32 @@
    "reserved_model": "no",
    "reserved_model_evidence": "letters marked by hand on reader-v3 maps (README: domenicor046/reader-v3 @aee1d64, SHA-256 ea405417..., named allowed on the prize page); the team also looked at Reader v2, ink_9um and v8-in on this scroll, none trained on a reserved third, but the marks and the ink kept here are reader-v3's",
    "reserved_model_basis": "documented",
-   "files_in_build": 2
+   "files_in_build": 2,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": "CC BY-NC 4.0 (labels, segments, predictions); MIT (code)",
+   "models": [
+    {
+     "name": "reader-v3",
+     "used_as": "map",
+     "weights": "domenicor046/reader-v3 @ aee1d64, sha256 ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"
+    },
+    {
+     "name": "reader-v2",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "ink_9um",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "v8-in",
+     "used_as": "guide",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "chen_pherc0846b_hand",
@@ -608,9 +762,19 @@
     "depth_negatives": "Jeff Chen, David Chen",
     "surface": "Jeff Chen, David Chen"
    },
-   "reserved_model": "not recorded",
-   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
-   "reserved_model_basis": null,
+   "reserved_model": "no",
+   "reserved_model_evidence": "strokes drawn on Studio's maps (J. Chen, Discord, 2026-12-22, asked which model outputs each of his label sets was drawn on: PHerc. 0846A and 0846B « are all studio », the bottom section of 0846A apart); Studio's training data are published (0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]; 0846B is not a Grand Prize scroll; until that answer the zone stood as not recorded, his notes naming « outputs of models (researchers' and my own) » without saying which",
+   "reserved_model_basis": "inferred",
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "Studio",
+     "used_as": "guide",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true,
    "files_in_build": 2
   },
   {
@@ -640,8 +804,12 @@
    },
    "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
-   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "reserved_model_evidence": "drawn or estimated from the scroll's original sources (J. Chen, Discord, 2026-12-22, asked which model outputs each of his label sets was drawn on; he names those sources for two sets only: the team's official model outputs for PHerc. 0139, the winning annotations for PHerc. 0343); which sources, for this set, is not recorded; additional letters come from examining the raw CT, by the same answer",
    "reserved_model_basis": null,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 4
   },
   {
@@ -671,8 +839,12 @@
    },
    "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
-   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "reserved_model_evidence": "drawn or estimated from the scroll's original sources (J. Chen, Discord, 2026-12-22, asked which model outputs each of his label sets was drawn on; he names those sources for two sets only: the team's official model outputs for PHerc. 0139, the winning annotations for PHerc. 0343); which sources, for this set, is not recorded",
    "reserved_model_basis": null,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 3
   },
   {
@@ -702,8 +874,12 @@
    },
    "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
-   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "reserved_model_evidence": "drawn or estimated from the scroll's original sources (J. Chen, Discord, 2026-12-22, asked which model outputs each of his label sets was drawn on; he names those sources for two sets only: the team's official model outputs for PHerc. 0139, the winning annotations for PHerc. 0343); which sources, for this set, is not recorded",
    "reserved_model_basis": null,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 1
   },
   {
@@ -733,8 +909,12 @@
    },
    "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
-   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "reserved_model_evidence": "drawn or estimated from the scroll's original sources (J. Chen, Discord, 2026-12-22, asked which model outputs each of his label sets was drawn on; he names those sources for two sets only: the team's official model outputs for PHerc. 0139, the winning annotations for PHerc. 0343); which sources, for this set, is not recorded",
    "reserved_model_basis": null,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 2
   },
   {
@@ -763,9 +943,19 @@
     "surface": "Jeff Chen, David Chen"
    },
    "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
-   "reserved_model": "not recorded",
-   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
-   "reserved_model_basis": null,
+   "reserved_model": "no",
+   "reserved_model_evidence": "drawn over the team's official model outputs (J. Chen, Discord, 2026-12-22, asked which model outputs each of his label sets was drawn on: « 0139 is literally just me drawing over the team's official model outputs »); the organisers name their readers (reader-v3, reader-v4, ink_9um) as allowed on the prize page and ruled their canonical 2 um model fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21) [inferred: which of the team's outputs is not named]; 0139 is not a Grand Prize scroll; until that answer the zone stood as not recorded, his notes naming « outputs of models (researchers' and my own) » without saying which",
+   "reserved_model_basis": "inferred",
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "the team's official model outputs",
+     "used_as": "guide",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": false,
    "files_in_build": 2
   },
   {
@@ -795,8 +985,12 @@
    },
    "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
-   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "reserved_model_evidence": "drawn or estimated from the scroll's original sources (J. Chen, Discord, 2026-12-22, asked which model outputs each of his label sets was drawn on; he names those sources for two sets only: the team's official model outputs for PHerc. 0139, the winning annotations for PHerc. 0343); which sources, for this set, is not recorded",
    "reserved_model_basis": null,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 1
   },
   {
@@ -827,7 +1021,32 @@
    "reserved_model": "no",
    "reserved_model_evidence": "painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 65
+   "files_in_build": 65,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "scrollprize/ink_canonical_2um",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "Aranke's 814/841/9B native baseline",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "Expanded 9um",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "PS48",
+     "used_as": "guide",
+     "weights": "ps48 ckpt 130000"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "studio_pherc0841",
@@ -857,7 +1076,32 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same as studio_pherc0814: painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 70
+   "files_in_build": 70,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "scrollprize/ink_canonical_2um",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "Aranke's 814/841/9B native baseline",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "Expanded 9um",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "PS48",
+     "used_as": "guide",
+     "weights": "ps48 ckpt 130000"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "studio_pherc0009b",
@@ -887,7 +1131,32 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same as studio_pherc0814: painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 49
+   "files_in_build": 49,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "scrollprize/ink_canonical_2um",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "Aranke's 814/841/9B native baseline",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "Expanded 9um",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "PS48",
+     "used_as": "guide",
+     "weights": "ps48 ckpt 130000"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "organisers_pherc0139",
@@ -917,7 +1186,27 @@
    "reserved_model": "no",
    "reserved_model_evidence": "the team's own labels on a non-Grand-Prize scroll, drawn at 9.36 um; the readers the team used (reader-v3 / v4, ink_9um) are named allowed on the prize page [inferred: the model each annotator looked at is not recorded]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 5
+   "files_in_build": 5,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "reader-v3",
+     "used_as": "possible guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "reader-v4",
+     "used_as": "possible guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "ink_9um",
+     "used_as": "possible guide",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": false
   },
   {
    "id": "nader_pherc1447_w058",
@@ -947,7 +1236,22 @@
    "reserved_model": "no",
    "reserved_model_evidence": "drawn on Nader's v8-in (taught on Scroll 1, Scroll 5, 1667, 0139, 0814, 0500P2 and a fragment; model card read 2026-12-18) and its fine-tune on 1447 w058 / w060 / w062 (z 11,000-14,500, under the 15,686 guard)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "v8-in",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "v8-in fine-tuned on PHerc. 1447 w058 / w060 / w062",
+     "used_as": "guide",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "nader_pherc1447_w060",
@@ -973,7 +1277,22 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same as nader_pherc1447_w058 (the same author, models and band z 11,000-14,500; its ink lies at z 11,160-13,957, under the 15,686 guard): drawn on Nader's v8-in (taught on Scroll 1, Scroll 5, 1667, 0139, 0814, 0500P2 and a fragment; model card read 2026-12-18) and its fine-tune on 1447 w058 / w060 / w062 (z 11,000-14,500, under the 15,686 guard)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "v8-in",
+     "used_as": "guide",
+     "weights": "not recorded"
+    },
+    {
+     "name": "v8-in fine-tuned on PHerc. 1447 w058 / w060 / w062",
+     "used_as": "guide",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "jonathan8520_pherc0846a_prize_sheet",
@@ -994,9 +1313,29 @@
    "credits": {
     "model_labels": "Jeff Chen, David Chen (ink map and surface); lifted to 3D by Jonathan8520"
    },
-   "reserved_model": "not recorded",
-   "reserved_model_evidence": "lifted from the Chens' ensemble map, one of whose three models is HercUeNet: the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "reserved_model": "yes",
+   "reserved_model_evidence": "lifted from the Chens' ensemble map of the prize sheet, one of whose three models is HercUeNet; HercUeNet starts from an MAE whose pretraining includes surfaces of Grand Prize reserved regions (J. Chen, Discord, 2026-12-22: it « does indeed »; its record (models/mae_nnunet_192_campaign34_..._campaign40_2k) lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893)); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher",
    "reserved_model_basis": null,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": "CC BY-NC 4.0 (labels; tools MIT)",
+   "models": [
+    {
+     "name": "reader-v3 fine-tuned by the Chens",
+     "used_as": "map",
+     "weights": "not recorded"
+    },
+    {
+     "name": "v8-in fine-tuned by the Chens",
+     "used_as": "map",
+     "weights": "not recorded"
+    },
+    {
+     "name": "HercUeNet",
+     "used_as": "map",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true,
    "files_in_build": 1
   },
   {
@@ -1018,9 +1357,29 @@
    "credits": {
     "model_labels": "Jeff Chen, David Chen (ink map and surface); lifted to 3D by Jonathan8520"
    },
-   "reserved_model": "not recorded",
-   "reserved_model_evidence": "lifted from the Chens' ensemble map, one of whose three models is HercUeNet: the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "reserved_model": "yes",
+   "reserved_model_evidence": "lifted from the Chens' ensemble map of the prize sheet, one of whose three models is HercUeNet; HercUeNet starts from an MAE whose pretraining includes surfaces of Grand Prize reserved regions (J. Chen, Discord, 2026-12-22: it « does indeed »; its record (models/mae_nnunet_192_campaign34_..._campaign40_2k) lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893)); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher",
    "reserved_model_basis": null,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": "CC BY-NC 4.0 (labels; tools MIT)",
+   "models": [
+    {
+     "name": "reader-v3 fine-tuned by the Chens",
+     "used_as": "map",
+     "weights": "not recorded"
+    },
+    {
+     "name": "v8-in fine-tuned by the Chens",
+     "used_as": "map",
+     "weights": "not recorded"
+    },
+    {
+     "name": "HercUeNet",
+     "used_as": "map",
+     "weights": "not recorded"
+    }
+   ],
+   "models_complete": true,
    "files_in_build": 1
   },
   {
@@ -1049,7 +1408,17 @@
    "reserved_model": "no",
    "reserved_model_evidence": "the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "stos grow",
+     "used_as": "grow",
+     "weights": "the team's checkpoint; its file is not recorded"
+    }
+   ],
+   "models_complete": false
   },
   {
    "id": "stos_pherc0814",
@@ -1077,7 +1446,17 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "stos grow",
+     "used_as": "grow",
+     "weights": "the team's checkpoint; its file is not recorded"
+    }
+   ],
+   "models_complete": false
   },
   {
    "id": "stos_pherc0009b",
@@ -1105,7 +1484,17 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "stos grow",
+     "used_as": "grow",
+     "weights": "the team's checkpoint; its file is not recorded"
+    }
+   ],
+   "models_complete": false
   },
   {
    "id": "stos_pherc0500p2",
@@ -1133,7 +1522,17 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "stos grow",
+     "used_as": "grow",
+     "weights": "the team's checkpoint; its file is not recorded"
+    }
+   ],
+   "models_complete": false
   },
   {
    "id": "organisers_fine_pherc0139",
@@ -1155,8 +1554,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 3
   },
   {
@@ -1179,8 +1582,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 1
   },
   {
@@ -1203,8 +1610,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 0
   },
   {
@@ -1227,8 +1638,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 0
   },
   {
@@ -1251,8 +1666,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 0
   },
   {
@@ -1275,8 +1694,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 2
   },
   {
@@ -1299,8 +1722,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 0
   },
   {
@@ -1323,8 +1750,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 1
   },
   {
@@ -1347,8 +1778,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 0
   },
   {
@@ -1371,8 +1806,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 1
   },
   {
@@ -1395,8 +1834,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 1
   },
   {
@@ -1419,8 +1862,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 0
   },
   {
@@ -1443,8 +1890,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 0
   },
   {
@@ -1467,8 +1918,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 3
   },
   {
@@ -1491,8 +1946,12 @@
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 0
   },
   {
@@ -1522,8 +1981,12 @@
    },
    "author_caution": "Jeff Chen (2026-12-21) advises against 3D use: early experimentation and unfixed sheet switches.",
    "reserved_model": "not recorded",
-   "reserved_model_evidence": "the Chens drew their labels « based on outputs of models (researchers' and my own) » (HercUeNet old/KNOWLEDGE.md, « Eroded labels »); their own models start from an MAE (models/mae_nnunet_192_campaign34_..._campaign40_2k, « from_scratch »: true) whose record lists surface 20260928000002 = PHerc0125_z15344_w040_abf, bbox z 15,279-16,334, wholly in the reserved third of PHerc0125 (floor 13,893); the prize page forbids self-supervised pretraining on reserved data and any model trained on it as a teacher. Which model each stroke was drawn on is not recorded (history squashed on 2026-11-09)",
+   "reserved_model_evidence": "drawn or estimated from the scroll's original sources (J. Chen, Discord, 2026-12-22, asked which model outputs each of his label sets was drawn on; he names those sources for two sets only: the team's official model outputs for PHerc. 0139, the winning annotations for PHerc. 0343); which sources, for this set, is not recorded",
    "reserved_model_basis": null,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 2
   },
   {
@@ -1546,8 +2009,12 @@
     "fine_scan_labels": "Vesuvius Challenge annotation team (labels); turned into rows by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 8
   },
   {
@@ -1572,7 +2039,17 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "stos grow",
+     "used_as": "grow",
+     "weights": "the team's checkpoint; its file is not recorded"
+    }
+   ],
+   "models_complete": false
   },
   {
    "id": "organisers_2um_pherc1667",
@@ -1594,8 +2071,12 @@
     "fine_scan_labels": "Vesuvius Challenge annotation team (labels); turned into rows by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 6
   },
   {
@@ -1618,8 +2099,12 @@
     "fine_scan_labels": "Vesuvius Challenge annotation team (labels); turned into rows by this library"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "the team's own labels on a scroll outside the Grand Prize list; the readers the team uses (reader-v3 / v4, ink_9um) are named allowed [inferred]",
+   "reserved_model_evidence": "the team's own labels (label set 20260918), drawn on the fine scan of a scroll outside the Grand Prize list; which model the annotators looked at is not recorded [inferred: the team's ink model on the fine scans is its canonical 2 um model, which the organisers ruled fine for the prize (Paul Henderson, #ink-detection rules thread, 2026-12-21)]",
    "reserved_model_basis": "inferred",
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false,
    "files_in_build": 5
   },
   {
@@ -1644,7 +2129,17 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "MIT",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "stos grow",
+     "used_as": "grow",
+     "weights": "the team's checkpoint; its file is not recorded"
+    }
+   ],
+   "models_complete": false
   },
   {
    "id": "pherc0846b_vskinox",
@@ -1670,7 +2165,11 @@
    "reserved_model": "not recorded",
    "reserved_model_evidence": null,
    "reserved_model_basis": null,
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [],
+   "models_complete": false
   },
   {
    "id": "pherc0846b_wsmv3_hand",
@@ -1696,7 +2195,22 @@
    "reserved_model": "no",
    "reserved_model_evidence": "pure-CT WSM v3 surface (zero ink guidance) on PHerc. 0846B (not a Grand Prize scroll); strokes drawn by hand over the public maps of Studio (karansaptarshi/vesuvius-studio-multiscroll-cpt: parent.safetensors sha256 ec1f239a..., soft.safetensors sha256 96b32628...; training data published on 0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll) and reader-v3 (domenicor046/reader-v3 sha256 ea405417..., named allowed on the prize page) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 1
+   "files_in_build": 1,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "Studio",
+     "used_as": "guide",
+     "weights": "karansaptarshi/vesuvius-studio-multiscroll-cpt: parent.safetensors sha256 ec1f239a... (as its source writes it), soft.safetensors sha256 96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90"
+    },
+    {
+     "name": "reader-v3",
+     "used_as": "guide",
+     "weights": "domenicor046/reader-v3, sha256 ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "team_2um_map_pherc1667",
@@ -1721,7 +2235,17 @@
    "reserved_model_evidence": "Paul Henderson, #ink-detection rules thread, 2026-12-21 13:20 UTC: the released ink maps of these scrolls come from the canonical 2 um ink model, fine for the prize; 0139 and 1667 are not reserved scrolls, their full height may be used",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "documented",
-   "files_in_build": 19
+   "files_in_build": 19,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "20260417190342-new_canon_autoresearch_recipe",
+     "used_as": "map",
+     "weights": "the map the organisers released (zone `urls`)"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "team_2um_map_phercparis4",
@@ -1746,7 +2270,17 @@
    "reserved_model_evidence": "[inferred] the same canonical 2 um model Paul Henderson ruled fine for the prize (#ink-detection rules thread, 2026-12-21 13:20 UTC, asked about PHerc0139 and PHerc1667 only, « since they aren't reserved scrolls you can use their full height »); this scroll is not on the Grand Prize list",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "inferred",
-   "files_in_build": null
+   "files_in_build": null,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "20260417190342-new_canon_autoresearch_recipe",
+     "used_as": "map",
+     "weights": "the map the organisers released (zone `urls`)"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "team_2um_map_pherc0139",
@@ -1771,7 +2305,17 @@
    "reserved_model_evidence": "Paul Henderson, #ink-detection rules thread, 2026-12-21 13:20 UTC: the released ink maps of these scrolls come from the canonical 2 um ink model, fine for the prize; 0139 and 1667 are not reserved scrolls, their full height may be used",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "documented",
-   "files_in_build": 0
+   "files_in_build": 0,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "20260417190342-new_canon_autoresearch_recipe",
+     "used_as": "map",
+     "weights": "the map the organisers released (zone `urls`)"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "team_2um_map_pherc0500p2",
@@ -1796,7 +2340,17 @@
    "reserved_model_evidence": "[inferred] the same canonical 2 um model Paul Henderson ruled fine for the prize (#ink-detection rules thread, 2026-12-21 13:20 UTC, asked about PHerc0139 and PHerc1667 only, « since they aren't reserved scrolls you can use their full height »); this scroll is not on the Grand Prize list",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "inferred",
-   "files_in_build": 0
+   "files_in_build": 0,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "20260417190342-new_canon_autoresearch_recipe",
+     "used_as": "map",
+     "weights": "the map the organisers released (zone `urls`)"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "team_2um_map_pherc0814",
@@ -1821,7 +2375,17 @@
    "reserved_model_evidence": "[inferred] the same canonical 2 um model Paul Henderson ruled fine for the prize (#ink-detection rules thread, 2026-12-21 13:20 UTC, asked about PHerc0139 and PHerc1667 only, « since they aren't reserved scrolls you can use their full height »); this scroll is not on the Grand Prize list",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "inferred",
-   "files_in_build": 0
+   "files_in_build": 0,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "20260417190342-new_canon_autoresearch_recipe",
+     "used_as": "map",
+     "weights": "the map the organisers released (zone `urls`)"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "team_2um_map_pherc0009b",
@@ -1846,7 +2410,17 @@
    "reserved_model_evidence": "[inferred] the same canonical 2 um model Paul Henderson ruled fine for the prize (#ink-detection rules thread, 2026-12-21 13:20 UTC, asked about PHerc0139 and PHerc1667 only, « since they aren't reserved scrolls you can use their full height »); this scroll is not on the Grand Prize list",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "inferred",
-   "files_in_build": 0
+   "files_in_build": 0,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "20260417190342-new_canon_autoresearch_recipe",
+     "used_as": "map",
+     "weights": "the map the organisers released (zone `urls`)"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "team_2um_map_pherc0343p",
@@ -1871,7 +2445,17 @@
    "reserved_model_evidence": "[inferred] the same canonical 2 um model Paul Henderson ruled fine for the prize (#ink-detection rules thread, 2026-12-21 13:20 UTC, asked about PHerc0139 and PHerc1667 only, « since they aren't reserved scrolls you can use their full height »); this scroll is not on the Grand Prize list",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "inferred",
-   "files_in_build": 0
+   "files_in_build": 0,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "20260417190342-new_canon_autoresearch_recipe",
+     "used_as": "map",
+     "weights": "the map the organisers released (zone `urls`)"
+    }
+   ],
+   "models_complete": true
   },
   {
    "id": "team_2um_map_pherc0841",
@@ -1896,7 +2480,17 @@
    "reserved_model_evidence": "[inferred] the same canonical 2 um model Paul Henderson ruled fine for the prize (#ink-detection rules thread, 2026-12-21 13:20 UTC, asked about PHerc0139 and PHerc1667 only, « since they aren't reserved scrolls you can use their full height »); this scroll is not on the Grand Prize list",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "inferred",
-   "files_in_build": 0
+   "files_in_build": 0,
+   "licence_spdx": "CC-BY-NC-4.0",
+   "licence_notes": null,
+   "models": [
+    {
+     "name": "20260417190342-new_canon_autoresearch_recipe",
+     "used_as": "map",
+     "weights": "the map the organisers released (zone `urls`)"
+    }
+   ],
+   "models_complete": true
   }
  ],
  "files": [
@@ -2050,7 +2644,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250510172639.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 7048032,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250919125754.parquet",
@@ -2218,7 +2814,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250919125754.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 9724602,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250919130642.parquet",
@@ -2375,7 +2973,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250919130642.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 10152147,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250919132115.parquet",
@@ -2533,13 +3133,15 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/chen_pherc0009b_hand/chen-20250919132115.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 7029345,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0139/chen_pherc0139_hand/chen-20250108000005.parquet",
    "rows": 574,
-   "sha256": "8df6b0423be44644f605614662953e91998f254d6d6bd123e75819c4151fdd34",
-   "prize_3d_rows": 0,
+   "sha256": "6b1dbf3990e4ec51fc73738ca15c98d01aea33c6e59be81c3c6f3dd93e3f6fa1",
+   "prize_3d_rows": 574,
    "ink_depth_vx": 2.0,
    "has_normals": true,
    "rows_with_normals": 574,
@@ -2691,13 +3293,15 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/chen_pherc0139_hand/chen-20250108000005.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3660459,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0139/chen_pherc0139_hand/chen-20260422000000.parquet",
    "rows": 465,
-   "sha256": "de061b1c9ae68ee0179145e1d3f200613a56a36c929628184cba5e450b90c7d2",
-   "prize_3d_rows": 0,
+   "sha256": "1fa22a83d49b12d32ec9761c1d5305cbb0dd1a3f529f2c463b1d090dd4b637ff",
+   "prize_3d_rows": 465,
    "ink_depth_vx": 4.0,
    "has_normals": true,
    "rows_with_normals": 465,
@@ -2843,7 +3447,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/chen_pherc0139_hand/chen-20260422000000.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1961846,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0306B/chen_pherc0306b_hand/chen-20261104000001.parquet",
@@ -3001,7 +3607,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/chen_pherc0306b_hand/chen-20261104000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 8796597,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0500P2/chen_pherc0500p2_hand/chen-20250628074500.parquet",
@@ -3153,7 +3761,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0500P2/chen_pherc0500p2_hand/chen-20250628074500.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1965857,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0500P2/chen_pherc0500p2_hand/chen-20250825181859.parquet",
@@ -3311,7 +3921,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0500P2/chen_pherc0500p2_hand/chen-20250825181859.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 4890925,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0500P2/chen_pherc0500p2_hand/chen-20250825181917.parquet",
@@ -3469,7 +4081,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0500P2/chen_pherc0500p2_hand/chen-20250825181917.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 6175498,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/chen_pherc0814_hand/chen-20250925222237.parquet",
@@ -3632,7 +4246,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/chen_pherc0814_hand/chen-20250925222237.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3783636,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/chen_pherc0841_hand/chen-20260220213127.parquet",
@@ -3795,7 +4411,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/chen_pherc0841_hand/chen-20260220213127.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 4120470,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/chen_pherc0841_hand/chen-20260221022814.parquet",
@@ -3958,13 +4576,15 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/chen_pherc0841_hand/chen-20260221022814.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2881961,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846B/chen_pherc0846b_hand/chen-20261118030001.parquet",
    "rows": 385,
-   "sha256": "94562c9a3f62254d734c85f2366e736ce2ae4af6c9ed787bdb6bccb9f19c2eb3",
-   "prize_3d_rows": 0,
+   "sha256": "6379c1499033921b410d9b4ae3bf707a65d042bfd9a3bde832d995954ad12314",
+   "prize_3d_rows": 385,
    "ink_depth_vx": null,
    "has_normals": true,
    "rows_with_normals": 385,
@@ -4114,13 +4734,15 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846B/chen_pherc0846b_hand/chen-20261118030001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1034852,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846B/chen_pherc0846b_hand/chen-20261118030002.parquet",
    "rows": 447,
-   "sha256": "bf4e0d9dd5acd7f54186149bd1290d2005f6a55a37779258b3698bf831f1b9ba",
-   "prize_3d_rows": 0,
+   "sha256": "aeea9194bd64f09d42b1c8f2c81cb9060b00aa0c031ed617a5cf1c72b27931d1",
+   "prize_3d_rows": 447,
    "ink_depth_vx": 4.0,
    "has_normals": true,
    "rows_with_normals": 447,
@@ -4270,12 +4892,14 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846B/chen_pherc0846b_hand/chen-20261118030002.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1123655,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/jonathan8520_pherc0846a_prize_sheet/j8520-PHerc0846A_prizesheet_train.parquet",
    "rows": 936,
-   "sha256": "512e0ec00316ea2816c7577ab64e45f6eee455ae720d57377141de315a8baab3",
+   "sha256": "320cdd83838e534bbbbabcf53fc0a33647bb3f2368272c77f8f06f0aefbc9d3b",
    "prize_3d_rows": 0,
    "ink_depth_vx": null,
    "has_normals": true,
@@ -4438,7 +5062,7 @@
   {
    "path": "3d/9.36um/PHerc0846A/jonathan8520_pherc0846a_prize_sheet_eval/j8520-PHerc0846A_prizesheet_eval.parquet",
    "rows": 284,
-   "sha256": "11c266301324a4004a9a0de7cdd6c7bd8d86f979a5d574ce9f67352e27fa6a41",
+   "sha256": "e0deab02401956309892bd7295881c5d95a19d8509e34aa77655438b345d2dcf",
    "prize_3d_rows": 0,
    "ink_depth_vx": null,
    "has_normals": true,
@@ -4747,7 +5371,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc1447/nader_pherc1447_w058/nader-w058.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2897967,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc1447/nader_pherc1447_w060/nader-w060.parquet",
@@ -4899,7 +5525,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc1447/nader_pherc1447_w060/nader-w060.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2360952,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/organisers_fine_pherc0009b_heldout/20250919125754-2.401um-20260918-validation.parquet",
@@ -6527,7 +7155,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_pherc0139/org-w035.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 737086,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w039.parquet",
@@ -6685,7 +7315,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_pherc0139/org-w039.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 393791,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w040.parquet",
@@ -6843,7 +7475,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_pherc0139/org-w040.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 913009,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w041.parquet",
@@ -7001,7 +7635,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_pherc0139/org-w041.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 325745,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0139/organisers_pherc0139/org-w044.parquet",
@@ -7153,7 +7789,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0139/organisers_pherc0139/org-w044.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 739010,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_demeij_w040/demeij-w040-letters-maybe.parquet",
@@ -7303,7 +7941,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_demeij_w040/demeij-w040-letters-maybe.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_demeij_w040/demeij-w040-letters-sure.parquet",
@@ -7454,7 +8094,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_demeij_w040/demeij-w040-letters-sure.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill/warner-bodill-papyrologist-tracing.parquet",
@@ -7610,7 +8252,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_warner_bodill/warner-bodill-papyrologist-tracing.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-A6.parquet",
@@ -7762,7 +8406,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-A6.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 15915774,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w052.parquet",
@@ -7914,7 +8560,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w052.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3362103,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w053.parquet",
@@ -8066,7 +8714,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w053.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2498396,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w059.parquet",
@@ -8217,7 +8867,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0306B/pherc0306b_warner_bodill_machine_labels/warner-bodill-w059.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1613649,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0343/pherc0343_nieuwlaar/chen-343-20261007000000.parquet",
@@ -8373,7 +9025,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0343/pherc0343_nieuwlaar/chen-343-20261007000000.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2374749,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0358/pherc0358_siteB_X5c/pommeret-PHerc0358_siteB_X5c.parquet",
@@ -8523,7 +9177,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0358/pherc0358_siteB_X5c/pommeret-PHerc0358_siteB_X5c.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20260921094413.parquet",
@@ -8679,7 +9335,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20260921094413.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 4094808,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20260927134928.parquet",
@@ -8841,7 +9499,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20260927134928.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3311920,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065813.parquet",
@@ -9008,7 +9668,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065813.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2640995,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065817.parquet",
@@ -9175,7 +9837,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065817.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3626106,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065819.parquet",
@@ -9342,7 +10006,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065819.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3359756,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065821.parquet",
@@ -9509,7 +10175,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065821.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2511598,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065823.parquet",
@@ -9671,7 +10339,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012065823.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2478980,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012073244.parquet",
@@ -9838,7 +10508,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261012073244.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3838831,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261014084611.parquet",
@@ -10005,7 +10677,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-20261014084611.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1549567,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_in_1.parquet",
@@ -10161,7 +10835,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_in_1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3765079,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_in_2.parquet",
@@ -10317,7 +10993,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_in_2.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2716061,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_out_1.parquet",
@@ -10484,7 +11162,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_out_1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 5079552,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_out_2.parquet",
@@ -10640,7 +11320,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_20261029d_flatboi_out_2.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3098034,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_abf2_20261029c_flatboi.parquet",
@@ -10796,7 +11478,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_abf2_20261029c_flatboi.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3377804,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_abf2_20261029c_flatboi_p28.parquet",
@@ -10952,13 +11636,15 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen/chen-fiber_only_abf2_20261029c_flatboi_p28.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1873543,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846A/pherc0846a_chen_prize_sheet/chen-20261119120000.parquet",
    "rows": 2736,
-   "sha256": "8b88cd404c4b716dba6b31b2fbcffbaab5f848054954ead7ec22370ac04fede6",
-   "prize_3d_rows": 0,
+   "sha256": "bed7145cd910986e7ad50a95052e5eca2cf9267feeeb85334a2e3b15d286c4b6",
+   "prize_3d_rows": 2736,
    "ink_depth_vx": 0.0,
    "has_normals": true,
    "rows_with_normals": 2736,
@@ -11051,7 +11737,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0846A/pherc0846a_chen_prize_sheet/chen-20261119120000.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 6655696,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846B/pherc0846b_koenders/koenders-PHerc0846B-s20mm-b03-g08-t2-01-grow20261020153902-grow20261021205750.parquet",
@@ -11213,7 +11901,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0846B/pherc0846b_koenders/koenders-PHerc0846B-s20mm-b03-g08-t2-01-grow20261020153902-grow20261021205750.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
   },
   {
    "path": "3d/8.64um/PHerc0009B/stos_pherc0009b/labels.parquet",
@@ -12006,7 +12696,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/detail-grown-9b-native-20260922-interior-s001-r01-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 441246,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-hr-20260923-wide025-boundary-down-r001-legacyuv20-v1.parquet",
@@ -12158,7 +12850,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-hr-20260923-wide025-boundary-down-r001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 268116,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260921-s009-legacyuv20-v1.parquet",
@@ -12309,7 +13003,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260921-s009-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 149205,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-30642-gap-s001-legacyuv20-v1.parquet",
@@ -12461,7 +13157,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-30642-gap-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1252543,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-30642-lamina-s001-legacyuv20-v1.parquet",
@@ -12612,7 +13310,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-30642-lamina-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1765476,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-interior-s001-legacyuv20-v1.parquet",
@@ -12763,7 +13463,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260922-interior-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 409242,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-30642-lamina-s002-legacyuv20-v1.parquet",
@@ -12921,7 +13623,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-30642-lamina-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1094907,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-30642-lamina-s003-legacyuv20-v1.parquet",
@@ -13078,7 +13782,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-30642-lamina-s003-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 579603,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-32115-extension-s001-legacyuv20-v1.parquet",
@@ -13236,7 +13942,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260923-32115-extension-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1309338,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b04-s001-legacyuv20-v1.parquet",
@@ -13388,7 +14096,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b04-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 218619,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s001-legacyuv20-v1.parquet",
@@ -13540,7 +14250,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 767614,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s006-legacyuv20-v1.parquet",
@@ -13692,7 +14404,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s006-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 267899,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s007-legacyuv20-v1.parquet",
@@ -13844,7 +14558,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b07-s007-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 284225,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b08-s001-legacyuv20-v1.parquet",
@@ -13996,7 +14712,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-20260924-b08-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 414076,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-061027-p100-s002-legacyuv20-v1.parquet",
@@ -14148,7 +14866,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-061027-p100-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 265964,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-084044-p50-s002-legacyuv20-v1.parquet",
@@ -14300,7 +15020,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-084044-p50-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 502229,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-090842-p100-s001-legacyuv20-v1.parquet",
@@ -14451,7 +15173,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-090842-p100-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 237417,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-093417-p100-f50-s002-legacyuv20-v1.parquet",
@@ -14603,7 +15327,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-093417-p100-f50-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 676282,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-151259-p50-s004-legacyuv20-v1.parquet",
@@ -14755,7 +15481,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-151259-p50-s004-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 593007,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-154139-p50-s012-legacyuv20-v1.parquet",
@@ -14906,7 +15634,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-154139-p50-s012-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 410469,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-155708-p50-s007-legacyuv20-v1.parquet",
@@ -15058,7 +15788,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-155708-p50-s007-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 158582,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-161014-p50-s002-legacyuv20-v1.parquet",
@@ -15210,7 +15942,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-161014-p50-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 58326,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s002-legacyuv20-v1.parquet",
@@ -15362,7 +16096,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 67210,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s003-legacyuv20-v1.parquet",
@@ -15513,7 +16249,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s003-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 72807,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s005-legacyuv20-v1.parquet",
@@ -15664,7 +16402,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-162604-p50-s005-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 251448,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-164016-p50-s001-legacyuv20-v1.parquet",
@@ -15816,7 +16556,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-164016-p50-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 125773,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-164016-p50-s003-legacyuv20-v1.parquet",
@@ -15967,7 +16709,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-164016-p50-s003-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 89950,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-170020-p50-s006-legacyuv20-v1.parquet",
@@ -16119,7 +16863,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-170020-p50-s006-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 473324,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s002-legacyuv20-v1.parquet",
@@ -16271,7 +17017,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 795727,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s006-legacyuv20-v1.parquet",
@@ -16422,7 +17170,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s006-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 112326,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s009-legacyuv20-v1.parquet",
@@ -16573,7 +17323,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s009-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 282044,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s010-legacyuv20-v1.parquet",
@@ -16731,7 +17483,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s010-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1175047,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s016-legacyuv20-v1.parquet",
@@ -16883,7 +17637,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-175414-p100-s016-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 66880,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-184401-p100-s001-legacyuv20-v1.parquet",
@@ -17046,7 +17802,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-184401-p100-s001-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1646054,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-193922-p100-f50-s003-legacyuv20-v1.parquet",
@@ -17198,7 +17956,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-193922-p100-f50-s003-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 75659,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-203242-p100-f25-s002-legacyuv20-v1.parquet",
@@ -17349,7 +18109,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-grown-9b-native-auto-20260924-203242-p100-f25-s002-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 215601,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-published-20250919130642-legacyuv20-v1.parquet",
@@ -17507,7 +18269,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-published-20250919130642-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3493758,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-published-20250919131642-legacyuv20-v1.parquet",
@@ -17659,7 +18423,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/full-9b-published-20250919131642-legacyuv20-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 57389,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919125754-approved-r000001.parquet",
@@ -17827,7 +18593,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919125754-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3176886,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919131352-approved-r000002.parquet",
@@ -17995,7 +18763,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919131352-approved-r000002.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3980390,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919132115-approved-r000001.parquet",
@@ -18153,7 +18923,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-expanded-20250919132115-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2340827,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-001-approved-r000002.parquet",
@@ -18311,7 +19083,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-001-approved-r000002.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 509578,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-002-approved-r000004.parquet",
@@ -18469,7 +19243,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-002-approved-r000004.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2113274,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-003-approved-r000007.parquet",
@@ -18627,7 +19403,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-003-approved-r000007.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1327138,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-004-approved-r000004.parquet",
@@ -18779,7 +19557,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-004-approved-r000004.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 349654,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-005-approved-r000007.parquet",
@@ -18937,7 +19717,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-005-approved-r000007.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 468302,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-010-approved-r000006.parquet",
@@ -19095,7 +19877,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-more-20260907-010-approved-r000006.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 672680,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-wide-20260908-024-approved-r000001.parquet",
@@ -19246,7 +20030,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-wide-20260908-024-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 105160,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-wide-20260908-025-approved-r000001.parquet",
@@ -19398,7 +20184,9 @@
      }
     },
     "sidecar": "geometry/3d/8.64um/PHerc0009B/studio_pherc0009b/older-9b-wide-20260908-025-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 235334,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w019.parquet",
@@ -19549,7 +20337,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w019.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 194173,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w020.parquet",
@@ -19701,7 +20491,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w020.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 678159,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w021.parquet",
@@ -19852,7 +20644,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w021.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 389686,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w022.parquet",
@@ -20009,7 +20803,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w022.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1265830,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w023.parquet",
@@ -20166,7 +20962,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w023.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 645369,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w024.parquet",
@@ -20328,7 +21126,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w024.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 469310,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w025.parquet",
@@ -20479,7 +21279,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w025.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 455518,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w026.parquet",
@@ -20630,7 +21432,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w026.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 917378,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w027.parquet",
@@ -20782,7 +21586,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w027.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1174228,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w028.parquet",
@@ -20934,7 +21740,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w028.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 965422,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w029.parquet",
@@ -21086,7 +21894,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w029.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1028933,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w030.parquet",
@@ -21238,7 +22048,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w030.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1567495,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w031.parquet",
@@ -21390,7 +22202,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w031.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1615794,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w032.parquet",
@@ -21542,7 +22356,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w032.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 681748,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w033.parquet",
@@ -21694,7 +22510,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w033.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 749806,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w034.parquet",
@@ -21846,7 +22664,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w034.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 926380,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w035.parquet",
@@ -21998,7 +22818,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w035.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1218245,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w036.parquet",
@@ -22149,7 +22971,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w036.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1481844,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w037.parquet",
@@ -22300,7 +23124,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w037.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 800647,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w038.parquet",
@@ -22452,7 +23278,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w038.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1268352,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w039.parquet",
@@ -22604,7 +23432,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w039.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1295149,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w040.parquet",
@@ -22756,7 +23586,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w040.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1036301,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w041.parquet",
@@ -22908,7 +23740,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w041.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 960588,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w042.parquet",
@@ -23060,7 +23894,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w042.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1170295,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w043.parquet",
@@ -23211,7 +24047,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w043.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 829038,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w044.parquet",
@@ -23363,7 +24201,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w044.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 696300,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w045.parquet",
@@ -23515,7 +24355,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w045.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 656259,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w046.parquet",
@@ -23666,7 +24508,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w046.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 545804,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w048.parquet",
@@ -23818,7 +24662,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w048.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 367240,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w049.parquet",
@@ -23970,7 +24816,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w049.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 360203,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w050.parquet",
@@ -24122,7 +24970,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w050.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 577111,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w051.parquet",
@@ -24274,7 +25124,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w051.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1141685,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w052.parquet",
@@ -24425,7 +25277,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w052.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1069272,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w053.parquet",
@@ -24582,7 +25436,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w053.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1501011,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w054.parquet",
@@ -24734,7 +25590,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w054.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 770723,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w055.parquet",
@@ -24885,7 +25743,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w055.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 51797,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w056.parquet",
@@ -25036,7 +25896,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w056.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 666014,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w057.parquet",
@@ -25193,7 +26055,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w057.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 492726,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w058.parquet",
@@ -25350,7 +26214,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w058.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2214838,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w059.parquet",
@@ -25502,7 +26368,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w059.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1827980,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w060.parquet",
@@ -25653,7 +26521,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w060.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1448809,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w061.parquet",
@@ -25804,7 +26674,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w061.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1229440,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w062.parquet",
@@ -25956,7 +26828,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w062.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 727201,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w063.parquet",
@@ -26108,7 +26982,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w063.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 455700,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w064.parquet",
@@ -26260,7 +27136,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w064.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1516826,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w065.parquet",
@@ -26412,7 +27290,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w065.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1768732,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w066.parquet",
@@ -26563,7 +27443,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w066.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1021316,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w067.parquet",
@@ -26715,7 +27597,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w067.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 854654,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w068.parquet",
@@ -26867,7 +27751,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w068.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 597366,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w069.parquet",
@@ -27018,7 +27904,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w069.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 338904,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w070.parquet",
@@ -27169,7 +28057,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w070.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 504173,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w071.parquet",
@@ -27320,7 +28210,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w071.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 646309,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w072.parquet",
@@ -27472,7 +28364,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w072.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 538522,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w073.parquet",
@@ -27624,7 +28518,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w073.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 300444,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w074.parquet",
@@ -27776,7 +28672,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w074.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1487138,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w075.parquet",
@@ -27927,7 +28825,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w075.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 940413,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w076.parquet",
@@ -28078,7 +28978,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/full-814-native-acw-20260921-w076.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 634157,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-expanded-20250926051122-approved-r000001.parquet",
@@ -28235,7 +29137,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-expanded-20250926051122-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2777948,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-expanded-20250928235953.parquet",
@@ -28392,7 +29296,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-expanded-20250928235953.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1043736,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-reviewgrow-20260908-002-large-approved-r000003.parquet",
@@ -28544,7 +29450,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-reviewgrow-20260908-002-large-approved-r000003.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 96571,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-004-approved-r000004.parquet",
@@ -28695,7 +29603,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-004-approved-r000004.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 413354,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-014-approved-r000002.parquet",
@@ -28847,7 +29757,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-014-approved-r000002.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 291503,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-028-approved-r000001.parquet",
@@ -28998,7 +29910,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-028-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 834365,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-032-approved-r000001.parquet",
@@ -29149,7 +30063,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-032-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 320224,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-035-approved-r000001.parquet",
@@ -29300,7 +30216,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0814/studio_pherc0814/older-814-wide-20260908-035-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 362093,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w017.parquet",
@@ -29452,7 +30370,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w017.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 526225,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w019.parquet",
@@ -29604,7 +30524,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w019.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 138365,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w020.parquet",
@@ -29756,7 +30678,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w020.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 609535,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w021.parquet",
@@ -29908,7 +30832,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w021.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 622344,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w022.parquet",
@@ -30060,7 +30986,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w022.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 118281,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w028.parquet",
@@ -30211,7 +31139,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w028.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 78501,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w030.parquet",
@@ -30363,7 +31293,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w030.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 480813,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w031.parquet",
@@ -30515,7 +31447,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w031.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1062915,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w032.parquet",
@@ -30667,7 +31601,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w032.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 860697,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w033.parquet",
@@ -30818,7 +31754,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w033.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 48264,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w034.parquet",
@@ -30970,7 +31908,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w034.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 284656,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w035.parquet",
@@ -31122,7 +32062,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w035.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 254460,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w036.parquet",
@@ -31274,7 +32216,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w036.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1747547,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w037.parquet",
@@ -31426,7 +32370,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w037.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 822364,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w038.parquet",
@@ -31577,7 +32523,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w038.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 630971,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w039.parquet",
@@ -31728,7 +32676,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w039.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 789811,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w040.parquet",
@@ -31879,7 +32829,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w040.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2007580,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w041.parquet",
@@ -32030,7 +32982,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w041.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 376461,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w042.parquet",
@@ -32181,7 +33135,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w042.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 603103,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w043.parquet",
@@ -32333,7 +33289,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w043.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1096722,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w044.parquet",
@@ -32484,7 +33442,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w044.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1127677,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w045.parquet",
@@ -32636,7 +33596,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w045.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3287645,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w046.parquet",
@@ -32788,7 +33750,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w046.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1384978,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w047.parquet",
@@ -32939,7 +33903,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w047.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1657705,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w048.parquet",
@@ -33096,7 +34062,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w048.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1873344,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w049.parquet",
@@ -33254,7 +34222,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w049.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2118111,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w050.parquet",
@@ -33416,7 +34386,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w050.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 4092545,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w051.parquet",
@@ -33568,7 +34540,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w051.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 6646613,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w052.parquet",
@@ -33720,7 +34694,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w052.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3228648,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w053.parquet",
@@ -33871,7 +34847,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w053.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1424934,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w054.parquet",
@@ -34023,7 +35001,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w054.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1244670,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w055.parquet",
@@ -34186,7 +35166,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w055.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2408804,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w056.parquet",
@@ -34349,7 +35331,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w056.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1822849,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w057.parquet",
@@ -34501,7 +35485,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w057.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 498757,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w058.parquet",
@@ -34653,7 +35639,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w058.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2668176,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w059.parquet",
@@ -34804,7 +35792,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w059.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1493016,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w060.parquet",
@@ -34956,7 +35946,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w060.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 803928,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w061.parquet",
@@ -35108,7 +36100,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w061.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1455503,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w062.parquet",
@@ -35259,7 +36253,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w062.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2107497,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w063.parquet",
@@ -35410,7 +36406,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w063.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1069451,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w064.parquet",
@@ -35562,7 +36560,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w064.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1712773,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w065.parquet",
@@ -35713,7 +36713,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w065.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1881648,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w066.parquet",
@@ -35865,7 +36867,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w066.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1413394,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w067.parquet",
@@ -36017,7 +37021,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w067.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1544642,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w068.parquet",
@@ -36168,7 +37174,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w068.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2050480,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w069.parquet",
@@ -36319,7 +37327,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w069.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1154961,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w070.parquet",
@@ -36471,7 +37481,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w070.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 809936,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w071.parquet",
@@ -36622,7 +37634,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w071.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2687235,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w072.parquet",
@@ -36774,7 +37788,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w072.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1555301,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w073.parquet",
@@ -36925,7 +37941,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w073.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2826842,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w074.parquet",
@@ -37076,7 +38094,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w074.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3273667,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w075.parquet",
@@ -37228,7 +38248,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w075.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 992324,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w076.parquet",
@@ -37380,7 +38402,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w076.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2785829,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w077.parquet",
@@ -37531,7 +38555,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w077.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1622765,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w078.parquet",
@@ -37682,7 +38708,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/full-841-native-acw-20260921-w078.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 581451,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-grown-a-approved-r000002.parquet",
@@ -37844,7 +38872,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-grown-a-approved-r000002.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 811199,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-grown-b-approved-r000001.parquet",
@@ -38007,7 +39037,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-grown-b-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1053022,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-05-approved-r000002.parquet",
@@ -38159,7 +39191,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-05-approved-r000002.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 600076,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-08-approved-r000004.parquet",
@@ -38310,7 +39344,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-08-approved-r000004.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 710936,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-10.parquet",
@@ -38461,7 +39497,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-10.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 746467,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-11.parquet",
@@ -38613,7 +39651,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-layer-11.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 332089,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-w00.parquet",
@@ -38775,7 +39815,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-expanded-w00.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1174871,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-030-approved-r000006.parquet",
@@ -38926,7 +39968,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-030-approved-r000006.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 326303,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-050-approved-r000002.parquet",
@@ -39078,7 +40122,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-050-approved-r000002.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 80473,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-113-approved-r000001.parquet",
@@ -39229,7 +40275,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-more-20260907-113-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1249594,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-026-approved-r000001.parquet",
@@ -39381,7 +40429,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-026-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 155709,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-040-approved-r000001.parquet",
@@ -39532,7 +40582,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-040-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 119373,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-120-approved-r000001.parquet",
@@ -39684,7 +40736,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-120-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 594437,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-138-approved-r000001.parquet",
@@ -39836,7 +40890,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-138-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 90680,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-160-approved-r000001.parquet",
@@ -39988,7 +41044,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0841/studio_pherc0841/older-841-wide-20260908-160-approved-r000001.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 579561,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0358/tschudi_pherc0358_h87/tschudi-0358-H87.parquet",
@@ -40140,7 +41198,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0358/tschudi_pherc0358_h87/tschudi-0358-H87.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 209790,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0358/tschudi_pherc0358_h91/tschudi-0358-H91.parquet",
@@ -40293,7 +41353,9 @@
      }
     },
     "sidecar": "geometry/3d/9.36um/PHerc0358/tschudi_pherc0358_h91/tschudi-0358-H91.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 234294,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0211/pherc0211_aranke/aranke-PHerc0211-crop1711-lines123-manual-20261028-1316-legacyuv20-v9.parquet",
@@ -40373,7 +41435,9 @@
     "scan_key": "PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/0",
     "voxel_um": 9.362,
     "sidecar": "geometry/3d/9.36um/PHerc0211/pherc0211_aranke/aranke-PHerc0211-crop1711-lines123-manual-20261028-1316-legacyuv20-v9.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
   },
   {
    "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304141531-2.399um-20260918.parquet",
@@ -40459,7 +41523,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304141531-2.399um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2349981,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304144031-2.399um-20260918.parquet",
@@ -40545,7 +41611,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304144031-2.399um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 10739012,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304161941-2.399um-20260918.parquet",
@@ -40631,7 +41699,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20240304161941-2.399um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 4108366,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251208130119-2.399um-20260918.parquet",
@@ -40722,7 +41792,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251208130119-2.399um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 614076,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251212185248-2.399um-20260918.parquet",
@@ -40813,7 +41885,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251212185248-2.399um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 857581,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251223230000-2.399um-20260918.parquet",
@@ -40899,7 +41973,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667/20251223230000-2.399um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 2005936,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20240304144031-2.399um-20260918-validation.parquet",
@@ -40985,7 +42061,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20240304144031-2.399um-20260918-validation.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 1524241,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20240304161941-2.399um-20260918-validation.parquet",
@@ -41071,7 +42149,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20240304161941-2.399um-20260918-validation.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 467289,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251208130119-2.399um-20260918-validation.parquet",
@@ -41151,7 +42231,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251208130119-2.399um-20260918-validation.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 301924,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251212185248-2.399um-20260918-validation.parquet",
@@ -41237,7 +42319,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251212185248-2.399um-20260918-validation.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 294136,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251223230000-2.399um-20260918-validation.parquet",
@@ -41317,7 +42401,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/organisers_2um_pherc1667_validation/20251223230000-2.399um-20260918-validation.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 440014,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHerc1667/stos_2um_pherc1667/labels.parquet",
@@ -41497,7 +42583,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20230702185753-2.4um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 6112474,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20230929220926-2.4um-20260918.parquet",
@@ -41577,7 +42665,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20230929220926-2.4um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3756587,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231007101619-2.4um-20260918.parquet",
@@ -41657,7 +42747,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231007101619-2.4um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 11009962,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231012184424-2.4um-20260918.parquet",
@@ -41737,7 +42829,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231012184424-2.4um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 25251803,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231016151002-2.4um-20260918.parquet",
@@ -41817,7 +42911,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231016151002-2.4um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 4467749,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231031143852-2.4um-20260918.parquet",
@@ -41897,7 +42993,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231031143852-2.4um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3561817,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231106155351-2.4um-20260918.parquet",
@@ -41977,7 +43075,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231106155351-2.4um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 4055563,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231210121321-2.4um-20260918.parquet",
@@ -42057,7 +43157,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHercParis4/organisers_2um_phercparis4/20231210121321-2.4um-20260918.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 7648826,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/2.40um/PHercParis4/stos_2um_phercparis4/labels.parquet",
@@ -42223,7 +43325,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/7.91um/PHerc0172/chen_pherc0172_hand/chen-20251111010954.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 17674833,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/7.91um/PHerc0172/chen_pherc0172_hand/chen-20251112000002.parquet",
@@ -42303,7 +43407,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/7.91um/PHerc0172/chen_pherc0172_hand/chen-20251112000002.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 16160596,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846B/pherc0846b_vskinox/vskinox-PHerc0846B-z11lasagna-hand-strokes-v1.parquet",
@@ -42393,7 +43499,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0846B/pherc0846b_vskinox/vskinox-PHerc0846B-z11lasagna-hand-strokes-v1.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 3091048,
+   "has_vouched_blank": true
   },
   {
    "path": "3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-b03-wsmv3.parquet",
@@ -42482,7 +43590,9 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0846B/pherc0846b_wsmv3_hand/pherc0846b-koenders-b03-wsmv3.geometry.parquet"
-   }
+   },
+   "vouched_blank_px": 0,
+   "has_vouched_blank": false
   }
  ],
  "model_map_files": [
@@ -42563,7 +43673,13 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304141531-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304144031-2.399um-20260417190342.parquet",
+     "share": 0.027
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304144031-2.399um-20260417190342.parquet",
@@ -42642,7 +43758,17 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304144031-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304161941-2.399um-20260417190342.parquet",
+     "share": 0.028
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304141531-2.399um-20260417190342.parquet",
+     "share": 0.021
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304161941-2.399um-20260417190342.parquet",
@@ -42721,7 +43847,17 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304161941-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304144031-2.399um-20260417190342.parquet",
+     "share": 0.028
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251208130119-2.399um-20260417190342.parquet",
+     "share": 0.026
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251206103305-2.399um-20260417190342.parquet",
@@ -42800,7 +43936,17 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251206103305-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304141531-2.399um-20260417190342.parquet",
+     "share": 0.076
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260108140509-2.399um-20260417190342.parquet",
+     "share": 0.06
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251208130119-2.399um-20260417190342.parquet",
@@ -42879,7 +44025,17 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251208130119-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20240304161941-2.399um-20260417190342.parquet",
+     "share": 0.123
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251212185248-2.399um-20260417190342.parquet",
+     "share": 0.079
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251212185248-2.399um-20260417190342.parquet",
@@ -42958,7 +44114,17 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251212185248-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251220020000-2.399um-20260417190342.parquet",
+     "share": 0.1
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251208130119-2.399um-20260417190342.parquet",
+     "share": 0.075
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251220020000-2.399um-20260417190342.parquet",
@@ -43037,7 +44203,17 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251220020000-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251212185248-2.399um-20260417190342.parquet",
+     "share": 0.085
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251223230000-2.399um-20260417190342.parquet",
+     "share": 0.053
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251223230000-2.399um-20260417190342.parquet",
@@ -43116,7 +44292,17 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251223230000-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260105050000-2.399um-20260417190342.parquet",
+     "share": 0.069
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251220020000-2.399um-20260417190342.parquet",
+     "share": 0.06
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260105050000-2.399um-20260417190342.parquet",
@@ -43195,7 +44381,17 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260105050000-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251223230000-2.399um-20260417190342.parquet",
+     "share": 0.067
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260110010000-2.399um-20260417190342.parquet",
+     "share": 0.044
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260108140509-2.399um-20260417190342.parquet",
@@ -43274,7 +44470,13 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260108140509-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20251206103305-2.399um-20260417190342.parquet",
+     "share": 0.065
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260110010000-2.399um-20260417190342.parquet",
@@ -43353,7 +44555,17 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260110010000-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260105050000-2.399um-20260417190342.parquet",
+     "share": 0.048
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260115160000-2.399um-20260417190342.parquet",
+     "share": 0.042
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260115160000-2.399um-20260417190342.parquet",
@@ -43432,7 +44644,21 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260115160000-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260116230000-2.399um-20260417190342.parquet",
+     "share": 0.068
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260110010000-2.399um-20260417190342.parquet",
+     "share": 0.042
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260119120000-2.399um-20260417190342.parquet",
+     "share": 0.024
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260116230000-2.399um-20260417190342.parquet",
@@ -43511,7 +44737,21 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260116230000-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260115160000-2.399um-20260417190342.parquet",
+     "share": 0.063
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260119120000-2.399um-20260417190342.parquet",
+     "share": 0.062
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260123230000-2.399um-20260417190342.parquet",
+     "share": 0.023
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260119120000-2.399um-20260417190342.parquet",
@@ -43590,7 +44830,25 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260119120000-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260116230000-2.399um-20260417190342.parquet",
+     "share": 0.063
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260123230000-2.399um-20260417190342.parquet",
+     "share": 0.054
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260128140000-2.399um-20260417190342.parquet",
+     "share": 0.025
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260115160000-2.399um-20260417190342.parquet",
+     "share": 0.023
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260123230000-2.399um-20260417190342.parquet",
@@ -43669,7 +44927,29 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260123230000-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260119120000-2.399um-20260417190342.parquet",
+     "share": 0.063
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260128140000-2.399um-20260417190342.parquet",
+     "share": 0.062
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260116230000-2.399um-20260417190342.parquet",
+     "share": 0.028
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260130150000-2.399um-20260417190342.parquet",
+     "share": 0.027
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260203210000-2.399um-20260417190342.parquet",
+     "share": 0.023
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260128140000-2.399um-20260417190342.parquet",
@@ -43748,7 +45028,29 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260128140000-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260130150000-2.399um-20260417190342.parquet",
+     "share": 0.068
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260123230000-2.399um-20260417190342.parquet",
+     "share": 0.057
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260203210000-2.399um-20260417190342.parquet",
+     "share": 0.037
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260205070000-2.399um-20260417190342.parquet",
+     "share": 0.032
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260119120000-2.399um-20260417190342.parquet",
+     "share": 0.026
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260130150000-2.399um-20260417190342.parquet",
@@ -43827,7 +45129,25 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260130150000-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260128140000-2.399um-20260417190342.parquet",
+     "share": 0.065
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260203210000-2.399um-20260417190342.parquet",
+     "share": 0.053
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260205070000-2.399um-20260417190342.parquet",
+     "share": 0.041
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260123230000-2.399um-20260417190342.parquet",
+     "share": 0.025
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260203210000-2.399um-20260417190342.parquet",
@@ -43906,7 +45226,25 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260203210000-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260205070000-2.399um-20260417190342.parquet",
+     "share": 0.064
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260130150000-2.399um-20260417190342.parquet",
+     "share": 0.063
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260128140000-2.399um-20260417190342.parquet",
+     "share": 0.041
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260123230000-2.399um-20260417190342.parquet",
+     "share": 0.025
+    }
+   ]
   },
   {
    "path": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260205070000-2.399um-20260417190342.parquet",
@@ -43985,7 +45323,25 @@
     },
     "every_point": true,
     "sidecar": "geometry/3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260205070000-2.399um-20260417190342.geometry.parquet"
-   }
+   },
+   "same_sheet": [
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260203210000-2.399um-20260417190342.parquet",
+     "share": 0.078
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260130150000-2.399um-20260417190342.parquet",
+     "share": 0.059
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260128140000-2.399um-20260417190342.parquet",
+     "share": 0.043
+    },
+    {
+     "file": "3d/2.40um/PHerc1667/team_2um_map_pherc1667/20260123230000-2.399um-20260417190342.parquet",
+     "share": 0.021
+    }
+   ]
   }
  ],
  "inventory": [
@@ -44047,7 +45403,7 @@
  "totals": {
   "files": 278,
   "rows": 243976,
-  "prize_3d_rows": 184319,
+  "prize_3d_rows": 188926,
   "duplicates_removed": 654
  },
  "model_map_totals": {
@@ -75111,9 +76467,23 @@
   },
   "caution": "use face_offset for the depth of the ink: the written face read once per stroke (the points of a row lie on one sheet). face_basis 1: measured on the CT; 0: no edge stands out (packed papyrus), the face is the annotator's trace. written_face and back_face are the raw point-by-point reads behind it: in packed papyrus they can jump to the next boundary"
  },
+ "model_uses": {
+  "map": "the labels are this model's ink map: whole, inside the letters a person read, or accepted cell by cell",
+  "guide": "a person drew or painted the labels while looking at this model's map",
+  "possible guide": "the authors say they draw on this model's maps; whether these labels were is not recorded",
+  "grow": "extended a person's scribbles along the ink"
+ },
+ "same_sheet": {
+  "along_normal_um": 28.0,
+  "in_plane_um": 56.0,
+  "points": "one in 10",
+  "floor": 0.02,
+  "share": "the share of this file's points that lie on the other file's sheet",
+  "scope": "files of one model-map zone, each against the others"
+ },
  "checks": {
   "path": "checks/hand_checks.parquet",
-  "sha256": "2aaae4b9c66dfef9ac07f03c695396c9b5778dd425b79b2eeb7f5fd03d814105",
+  "sha256": "3df5e650847c7176a8bb8b1724dd27bb909521790a920d5032f1a575720c5c96",
   "rule": {
    "on_ink_mm": 0.25,
    "blank_on_ink_mm": 0.1,

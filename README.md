@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.22.3.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.22.4.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
@@ -33,11 +33,11 @@ Scan 20250521125136, 8.64 µm, 116 keV; 56 canvases, 26,142 rows, 20,657 allowed
 
 ### PHerc. 0139
 
-Scan 20250728140407, 9.36 µm, 113 keV; 12 canvases, 5,873 rows, 4,834 allowed for the 3D prize.
+Scan 20250728140407, 9.36 µm, 113 keV; 12 canvases, 5,873 rows, 5,873 allowed for the 3D prize.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
-| `chen_pherc0139_hand` † | Jeff Chen, David Chen | hand_strokes | 2 | 1,039 | 0 | not recorded |  | MIT |
+| `chen_pherc0139_hand` † | Jeff Chen, David Chen | hand_strokes | 2 | 1,039 | 1,039 | inferred |  | MIT |
 | `organisers_fine_pherc0139` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 3 | 817 | 817 | inferred |  | CC BY-NC 4.0 |
 | `organisers_fine_pherc0139_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 39 | 39 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | `organisers_pherc0139` | Vesuvius Challenge annotation team | hand_strokes | 5 | 2,042 | 2,042 | inferred |  | CC BY-NC 4.0 |
@@ -134,24 +134,24 @@ Scan 20250821151531, 9.37 µm, 113 keV; 75 canvases, 51,563 rows, 50,057 allowed
 
 ### PHerc. 0846A
 
-Scan 20250728152254, 9.36 µm, 113 keV; 18 canvases, 25,114 rows, 0 allowed for the 3D prize.
+Scan 20250728152254, 9.36 µm, 113 keV; 18 canvases, 25,114 rows, 2,736 allowed for the 3D prize.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
-| `jonathan8520_pherc0846a_prize_sheet` | Jonathan8520 | model_labels | 1 | 936 | 0 | not recorded |  | CC BY-NC 4.0 (labels; tools MIT) |
-| `jonathan8520_pherc0846a_prize_sheet_eval` | Jonathan8520 | model_labels | 1 | 284 | 0 | not recorded | Jonathan8520 | CC BY-NC 4.0 (labels; tools MIT) |
+| `jonathan8520_pherc0846a_prize_sheet` | Jonathan8520 | model_labels | 1 | 936 | 0 | yes |  | CC BY-NC 4.0 (labels; tools MIT) |
+| `jonathan8520_pherc0846a_prize_sheet_eval` | Jonathan8520 | model_labels | 1 | 284 | 0 | yes | Jonathan8520 | CC BY-NC 4.0 (labels; tools MIT) |
 | `pherc0846a_chen` † | Jeff Chen, David Chen | hand_strokes | 15 | 21,158 | 0 | not recorded |  | MIT |
-| `pherc0846a_chen_prize_sheet` | Jeff Chen, David Chen | hand_strokes | 1 | 2,736 | 0 | not recorded | Jeff Chen, David Chen | MIT |
+| `pherc0846a_chen_prize_sheet` | Jeff Chen, David Chen | hand_strokes | 1 | 2,736 | 2,736 | inferred | Jeff Chen, David Chen | MIT |
 
 † The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
 
 ### PHerc. 0846B
 
-Scan 20250804142305, 9.36 µm, 113 keV; 5 canvases, 3,408 rows, 1,158 allowed for the 3D prize.
+Scan 20250804142305, 9.36 µm, 113 keV; 5 canvases, 3,408 rows, 1,990 allowed for the 3D prize.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
-| `chen_pherc0846b_hand` | Jeff Chen, David Chen | hand_strokes | 2 | 832 | 0 | not recorded |  | MIT |
+| `chen_pherc0846b_hand` | Jeff Chen, David Chen | hand_strokes | 2 | 832 | 832 | inferred |  | MIT |
 | `pherc0846b_koenders` | Brian Koenders | raw_winner_map | 1 | 829 | 829 | documented |  | not stated; published under the First Letters open-source rule |
 | `pherc0846b_vskinox` | VSkinox | hand_strokes | 1 | 1,418 | 0 | not recorded |  | CC BY-NC 4.0 |
 | `pherc0846b_wsmv3_hand` | David de Meij | hand_strokes | 1 | 329 | 329 | inferred |  | CC BY-NC 4.0 |
@@ -185,7 +185,7 @@ Scan 20260411134726, 2.40 µm, 78 keV; 9 canvases, 35,402 rows, 35,402 allowed f
 | `organisers_2um_phercparis4` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 8 | 33,566 | 33,566 | inferred |  | CC BY-NC 4.0 |
 | `stos_2um_phercparis4` | Vesuvius Challenge team (stos labels) | fine_scan_labels | 1 | 1,836 | 1,836 | documented |  | MIT |
 
-**Prize scans (8.64 / 9.36 um): 255 canvases, 175,697 rows, 121,429 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows. Model maps (loaded only when asked): 19 segments, 653,853 rows.**
+**Prize scans (8.64 / 9.36 um): 255 canvases, 175,697 rows, 126,036 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows. Model maps (loaded only when asked): 19 segments, 653,853 rows.**
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
@@ -321,9 +321,9 @@ person drew or checked them.
 - **Judged by a person's labels.** On those six segments every row of the map is put against the organisers'
   labels in the scan's voxels (rule under « Trust modes »): of 653,853 rows, 15,276 are confirmed (`sure_model`:
   1,283 ink, 13,993 blank) and 988 contradicted (`junk`: 862 ink, 126 blank); the others lie where the person
-  labelled nothing, or in the band around a stroke, and stay `not_sure`. The map's score does not tell the two apart: of the judged ink strokes, 74 %
-  of the length is confirmed at the map's cut of 128, 82 % at 224 (92 % of the confirmed length kept) and 91 % at 240
-  (39 % kept).
+  labelled nothing, or in the band around a stroke, and stay `not_sure`. The map's score does not tell the two
+  apart: of the judged ink strokes, 74 % of the length is confirmed at the map's cut of 128, 82 % at 224 (92 % of the
+  confirmed length kept) and 91 % at 240 (39 % kept).
 - **Placement.** PHerc. 1667: lifted on each segment's own mesh on the 2.399 um scan and kept in that scan's level-0
   voxels (shelf `3d/2.40um/`, `series="fine_2.4um"`). The written face is `face_offset`, measured as for every zone.
 - **3D prize.** `reserved_model` is `no` on the word of the organisers (Paul Henderson, rules thread, 2026-12-21,
@@ -344,6 +344,9 @@ person drew or checked them.
   leave out one file of a pair.
 
 <!-- SAME_SHEET -->
+| Zone | Files | On one sheet for a fifth or more (share of each file) | Other files within 28 µm of a neighbour in places (largest share) |
+| :--- | ---: | :--- | :--- |
+| `team_2um_map_pherc1667` | 19 | none | 19 files, 3 to 12 % |
 <!-- /SAME_SHEET -->
 
 ## Provenance categories
@@ -423,7 +426,7 @@ not a ruling.
   `reserved_model` does.
 - `has_vouched_blank` and `vouched_blank_px`, per file that has a 2D canvas: whether, and over how many canvas
   pixels, the annotator vouched for blank outside the paint (`vouched.png` and not `ink.png`). A canvas of ink alone
-  gives no negative. <!-- NO_BLANK --><!-- /NO_BLANK -->
+  gives no negative. <!-- NO_BLANK -->Of the 258 canvases of this release, 7 in 6 zones hold ink alone (`has_vouched_blank` false): `pherc0211_aranke`, `pherc0306b_demeij_w040`, `pherc0306b_warner_bodill`, `pherc0358_siteB_X5c`, `pherc0846b_koenders`, `pherc0846b_wsmv3_hand`.<!-- /NO_BLANK -->
 
 ## Author's cautions
 
