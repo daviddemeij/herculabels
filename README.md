@@ -401,6 +401,21 @@ not a ruling.
 - `author_caution`, per zone: what the zone's own author says against using it (next section).
 - `mode`, per row at load: who stands behind the row, a person, a model a person's labels confirm, a model nobody
   checked, or a model a person's labels contradict (section « Trust modes »).
+- `licence_spdx`, per zone: the licence of the labels as one SPDX identifier (`MIT`, `CC-BY-NC-4.0`, or `NOASSERTION`
+  where the source states none). `licence` keeps the source's wording, and `licence_notes` repeats it where it says
+  more than the identifier (code under another licence, no licence stated).
+- `models`, per zone: the models recorded behind the labels, one entry each, with `name`, `used_as` and `weights`
+  (the file, hash or commit the source gives, or `not recorded`). `used_as` is `map` (the labels are the model's ink
+  map: whole, inside the letters a person read, or accepted cell by cell), `guide` (a person drew or painted while
+  looking at its map), `possible guide` (the authors say they draw on its maps; whether these labels were is not
+  recorded) or `grow` (it extended a person's scribbles); `model_uses` in the catalogue says the same.
+  `models_complete` is true when these are all the models behind the labels and each label's model is known; an
+  empty list with `models_complete` false means that no model is recorded for these labels, as for the team's labels
+  drawn on the 2.2 to 2.4 µm scans. The list restates `reserved_model_evidence` model by model and decides nothing:
+  `reserved_model` does.
+- `has_vouched_blank` and `vouched_blank_px`, per file that has a 2D canvas: whether, and over how many canvas
+  pixels, the annotator vouched for blank outside the paint (`vouched.png` and not `ink.png`). A canvas of ink alone
+  gives no negative. <!-- NO_BLANK --><!-- /NO_BLANK -->
 
 ## Author's cautions
 
@@ -464,6 +479,16 @@ the fact behind each row's mode.
 
 `normals_zyx` is `normalize(∂P/∂row × ∂P/∂col)` on the surface grid, with P = (z, y, x) in level-0 voxels. This is the
 normal of Volume Cartographer's renderer (`vc_render_tifxyz`, without `--flip-normals`).
+
+**Importing a surface.** A row's points lie on the surface its annotation was drawn on, as the source gives it: 2D
+labels are lifted on the canvas's mesh, scribbles and labels published as points stay where they were drawn, and
+labels drawn on a fine scan are carried to the prize scan by the team's registration (`transform` per zone). No
+surface is moved toward a face of the sheet and no surface's normal is turned; the files that have no surface
+(scribbles drawn in a volume, labels published as points) carry normals measured on the CT and turned into the roll
+(`normals_source` per file). What a snap would compute is published instead:
+`written_side` is the sign that turns `normals_zyx` toward the written face (multiply by it; null where undecided),
+and the distance from the surface to the written face is measured on the CT, per point in `geometry/` and per line of
+cells in `geometry/face_offset.tif` on the 2D shelf (section « Sheet geometry »).
 
 **Written side**, per file in the catalogue (`written_side`): +1 when the written face lies along `normals_zyx`, −1
 when it lies against it, null when undecided. A Herculaneum roll was rolled with its writing inside, so the written

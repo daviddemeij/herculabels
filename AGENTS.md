@@ -42,6 +42,15 @@
   older labels of J. Chen, who names sheet switches and experimental models) is NOT loaded by `query.load` /
   `query.files` unless `include_cautioned=True` or the zone is named in `zones`. `query.cautions(root)` lists them. Do
   not train on such a zone without saying so.
+- Fields to filter on, in `catalogue.json`: per zone `licence_spdx` (`MIT`, `CC-BY-NC-4.0`, `NOASSERTION`; the
+  source's wording stays in `licence`, more in `licence_notes`) and `models` (each `name`, `used_as`: `map`, `guide`,
+  `possible guide` or `grow`, and `weights` or `not recorded`), with `models_complete`; per file that has a 2D canvas
+  `has_vouched_blank` and `vouched_blank_px` (false and 0: ink alone, no negative on that canvas). `models` restates
+  `reserved_model_evidence` (an empty list with `models_complete` false: no model recorded); the 3D-prize answer is
+  `reserved_model`, not the list.
+- Surfaces are the sources' own: nothing is snapped to a face and no surface's normal is turned (files without a
+  surface carry normals measured on the CT and turned into the roll: `normals_source`). `written_side` is the sign
+  that turns `normals_zyx` toward the written face; the surface-to-face distance is `face_offset` (`geometry/`).
 - Model maps: zones `team_2um_map_<scroll>` (kind `team_model_map`, category `model_labels`) are a model's ink map
   turned into rows by a program; no person drew or approved them (a person's labels judge the rows of the segments
   that person also labelled: trust modes, below). Never loaded by default: `include_model_maps=True`, the zone
