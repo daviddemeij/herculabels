@@ -66,6 +66,20 @@ class Series(unittest.TestCase):
         t = Q.load(self.root, series=["prize_9um", "fine_2.4um"])
         self.assertEqual(set(t.column("scroll").to_pylist()), {"PHercB", "PHercF"})
 
+    def test_documented_only_names_no_zone(self):
+        """documented_only narrows the zones by a rule of the library: the caller named none, so the documented zones
+        of another series are left out without an error (2026-12-22: it raised as if the caller had asked them)."""
+        cat = json.loads((self.root / "catalogue.json").read_text())
+        for z in cat["zones"]:
+            z.update(reserved_model="no", reserved_model_basis="documented")
+        (self.root / "catalogue.json").write_text(json.dumps(cat))
+        t = Q.load(self.root, documented_only=True)
+        self.assertEqual(set(t.column("scroll").to_pylist()), {"PHercB"})
+        t = Q.load(self.root, series="fine_2.4um", documented_only=True)
+        self.assertEqual(set(t.column("scroll").to_pylist()), {"PHercF"})
+        with self.assertRaises(ValueError):                       # zones the caller did name are still never dropped
+            Q.load(self.root, zones=["za", "zf"], documented_only=True)
+
     def test_a_scroll_of_another_series_needs_its_series(self):
         with self.assertRaises(ValueError) as e:
             Q.load(self.root, scroll="PHercF")

@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.21.17.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.22.1.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
@@ -167,13 +167,14 @@ Scan 20250521151220, 8.64 µm, 116 keV; 2 canvases, 1,994 rows, 1,994 allowed fo
 
 ### PHerc. 1667
 
-Scan 20251217075048, 2.40 µm, 78 keV; 12 canvases, 27,488 rows, 27,488 allowed for the 3D prize.
+Scan 20251217075048, 2.40 µm, 78 keV; 12 canvases, 27,488 rows, 27,488 allowed for the 3D prize. Model maps, loaded only when asked: 19 segments, 653,853 rows.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `organisers_2um_pherc1667` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 6 | 10,882 | 10,882 | inferred |  | CC BY-NC 4.0 |
 | `organisers_2um_pherc1667_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 5 | 1,480 | 1,480 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | `stos_2um_pherc1667` | Vesuvius Challenge team (stos labels) | fine_scan_labels | 1 | 15,126 | 15,126 | documented |  | MIT |
+| `team_2um_map_pherc1667` | Vesuvius Challenge team (ink detection) | model_labels | 19 | 653,853 | 653,853 | documented |  | CC BY-NC 4.0 |
 
 ### PHerc. Paris 4
 
@@ -184,19 +185,47 @@ Scan 20260411134726, 2.40 µm, 78 keV; 9 canvases, 35,402 rows, 35,402 allowed f
 | `organisers_2um_phercparis4` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 8 | 33,566 | 33,566 | inferred |  | CC BY-NC 4.0 |
 | `stos_2um_phercparis4` | Vesuvius Challenge team (stos labels) | fine_scan_labels | 1 | 1,836 | 1,836 | documented |  | MIT |
 
-**Prize scans (8.64 / 9.36 um): 255 canvases, 175,697 rows, 121,429 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows.**
+**Prize scans (8.64 / 9.36 um): 255 canvases, 175,697 rows, 121,429 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows. Model maps (loaded only when asked): 19 segments, 653,853 rows.**
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
 
 <!-- NOT_BUILT -->
+**PHerc. 0009B**
+
+- `team_2um_map_pherc0009b`: ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.401 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.401 um scan 20250820154339 and carried to the 8.64 um scan by the team's registration 20250521125136-to-20250820154339-r2 (run backward), the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added; https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/
+
+**PHerc. 0139**
+
+- `team_2um_map_pherc0139`: ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.399 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan and carried to the 9.362 um scan by the team's registration 20260102150214-to-20250728140407-r2; the points lie about 3 voxels from the written face (face_offset in geometry/ corrects it). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added; https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/
+
 **PHerc. 0306B**
 
 - PHerc0306B claim map of Warner and Bodill (TRACE v3B x their A-hn models) on the claim surface: https://huggingface.co/datasets/Prodigle/pherc0306b-first-letters (results/), https://github.com/SirProdigle/pherc0306b-first-letters (CC BY-NC 4.0 / MIT); a fusion of model maps, not an annotation; their machine labels on four other surfaces are in the library
 
+**PHerc. 0343P**
+
+- `team_2um_map_pherc0343p`: ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.215 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.215 um scan 20260304131111 and carried to the 8.64 um scan by the team's registration 20250521134555-to-20260304131111-r2 (run backward), the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added; https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0343P/segments/
+
+**PHerc. 0500P2**
+
+- `team_2um_map_pherc0500p2`: ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.215 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.215 um scan 20250526151718 and carried to the 9.362 um scan by the team's registration 20250526151718-to-20250820143440-r2, the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added; https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/
+
+**PHerc. 0814**
+
+- `team_2um_map_pherc0814`: ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.399 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan 20260309142202 and carried to the 9.362 um scan by the team's registration 20260309142202-to-20250804134230-r2, the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added; https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0814/segments/
+
+**PHerc. 0841**
+
+- `team_2um_map_pherc0841`: ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.403 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.403 um scan 20260319124803 and carried to the 9.366 um scan by the team's registration 20260319124803-to-20250821151531-r2, the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added; https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/
+
 **PHerc. 0846B**
 
 - A third hand-labelled PHerc0846B sheet by J. and D. Chen (20261118030003, PRIZESHEET_B_3): https://github.com/jeff-j-chen/HercUeNet (MIT (repository)); its mesh is not in the authors' public archive
+
+**PHerc. Paris 4**
+
+- `team_2um_map_phercparis4`: ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.4 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.4 um scan 20260411134726 and kept there, in its level-0 voxels (no registration). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added; https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHercParis4/segments/
 
 **Several scrolls or other scans**
 
@@ -241,7 +270,7 @@ are never mixed with the prize scans:
 
 | Shelf | Series (`query.load(series=...)`) | Scans | What is there |
 | :--- | :--- | :--- | :--- |
-| `3d/2.40um/` | `fine_2.4um` | PHercParis4 20260411134726, PHerc1667 20251217075048 (2.40 um, 78 keV) | the organisers' label set 20260918 (ink and the blank it vouches for, read on their segments), its validation part on PHerc1667, and the stos scribbles of both scans (`fine_scan_labels`) |
+| `3d/2.40um/` | `fine_2.4um` | PHercParis4 20260411134726, PHerc1667 20251217075048 (2.40 um, 78 keV) | the organisers' label set 20260918 (ink and the blank it vouches for, read on their segments), its validation part on PHerc1667, and the stos scribbles of both scans (`fine_scan_labels`); the team's model maps of PHerc1667 (`model_labels`, loaded only when asked) |
 | `3d/7.91um/` | `low_kev_7.91um` | PHerc0172 20261206143101 (7.91 um, 53 keV) | J. and D. Chen's two hand-labelled donor sheets, drawn on the older reconstruction and placed on the organisers' meshes of the same segments on this one (same grid of nodes, moved 2 to 3 voxels) |
 
 - `query.load` reads the prize scans unless a series is named; a scroll or zone of another series asked without it is
@@ -255,6 +284,47 @@ are never mixed with the prize scans:
   reserved top third of a Grand Prize scroll); none of these scrolls is on the Grand Prize list. The Chens' PHerc0172
   sheets are `false` (their model chain is not recorded).
 
+## Model maps (`team_2um_map_*`, `scores/`)
+
+For each segment of some scrolls, the Vesuvius Challenge team released the 8-bit ink map of its canonical 2 um ink
+model (`20260417190342-new_canon_autoresearch_recipe`), read on the segment's fine scan (2.2 to 2.4 um). The zones
+`team_2um_map_<scroll>` hold these maps as rows of category `model_labels`: a program placed them from the map; no
+person drew or checked them.
+
+<!-- MODELMAPS -->
+| Zone | Scroll | Shelf | Segments | Rows | Ink rows | Blank rows | Rows + scores | Per-point geometry | Ink points under 128 |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `team_2um_map_pherc1667` | PHerc. 1667 | `3d/2.40um/` | 19 | 653,853 | 75,612 | 578,241 | 830.2 MB | 1.47 GB | 2,130 of 889,569 (0.24 %) |
+<!-- /MODELMAPS -->
+
+- **What is labelled.** Ink where the map is at least 128, blank where it is at most 50 and at least 0.15 mm from
+  ink; the band 51 to 127 is never labelled. The rows are made as for any 2D canvas of the library (stroke centre
+  lines and blank lines, lifted on the segment's mesh). Holes of a stroke narrower than 0.10 mm are filled before
+  its centre line is taken, as for hand labels, so a few ink points lie where the map is under 128 (last column of
+  the table); no blank point is above 50.
+- **Scores.** The map's own value (0 to 255) at every point is in `scores/<rows path>.scores.parquet` (`source_file`,
+  `source_row`, `score`: one list per row, aligned with `points_zyx`); `query.with_scores(root, rows)` appends it to
+  loaded rows. A stricter cut can be drawn from it; a looser one cannot (no point exists in the unlabelled band).
+- **Loading.** Never loaded by default: `query.load(root, include_model_maps=True, ...)`, naming the zone, or
+  `categories=["model_labels"]`. They are large (table above, their per-point geometry about twice as much again):
+  the documented downloads leave them out (`ignore_patterns=["*team_2um_map_*"]` of `snapshot_download`, `--exclude`
+  of `huggingface-cli download`), and `--include "*team_2um_map_pherc1667*"` fetches one scroll's. `one_per_place`
+  compares every point with the other sources of the scroll: load one scroll at a time.
+- **In the catalogue.** `catalogue.json` lists the model maps' files apart, under `model_map_files` (counted in
+  `model_map_totals`): `files` and `totals` keep describing what people annotated, and a reader written before the
+  model maps never meets them. `herculabel.catalogue.load` returns both lists as one; reading the model maps takes
+  the package of 2026.12.22.1 or later.
+- **Where the map is wrong.** Over damaged papyrus the map spreads into square-edged patches (the model reads
+  256-pixel tiles); nothing is filtered out. On the six PHerc. 1667 segments that also carry the organisers' labels,
+  the map's ink against theirs inside the labelled area: precision 0.79, recall 0.73 (pixels of the 2.399 um canvas).
+- **Placement.** PHerc. 1667: lifted on each segment's own mesh on the 2.399 um scan and kept in that scan's level-0
+  voxels (shelf `3d/2.40um/`, `series="fine_2.4um"`). The written face is `face_offset`, measured as for every zone.
+- **3D prize.** `reserved_model` is `no` on the word of the organisers (Paul Henderson, rules thread, 2026-12-21,
+  asked about PHerc. 0139 and PHerc. 1667: « the released ink maps for those use the canonical 2um ink model which is
+  fine for prize. and since they aren't reserved scrolls you can use their full height »).
+- **Not converted yet.** The same maps exist for other scrolls; they are named above under
+  « Published annotations not converted yet », scroll by scroll.
+
 ## Provenance categories
 
 Categories that hold rows in this release, with their labels (generated from the rows):
@@ -266,7 +336,7 @@ Categories that hold rows in this release, with their labels (generated from the
 | `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 109,078 | no_ink 100,954, ink 8,124 |
 | `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 104 | ink 104 |
 | `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,127 | ink 1,127 |
-| `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 12,296 | no_ink 11,700, ink 596 |
+| `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 666,149 | no_ink 589,941, ink 76,208 |
 | `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration | 7,296 | no_ink 5,914, ink 1,382 |
 | `fine_scan_labels` | labels drawn on a 2.4 um scan, kept in that scan's level-0 voxels (no registration to another scan); on the separate 2.40um shelf, never mixed with the 9 um prize scans | 62,890 | no_ink 48,565, ink 7,660, verso 4,945, verso_fibre 1,534, air 186 |
 <!-- /CATEGORIES -->
@@ -382,7 +452,7 @@ lies about 1.5 voxels further toward the written side, but it does not decide on
 
 It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
 `ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
-surface. <!-- DEPTHCHECK -->In this release, 154 files agree and 68 disagree (56 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
+surface. <!-- DEPTHCHECK -->In this release, 154 files agree and 68 disagree (75 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
 on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
@@ -490,6 +560,7 @@ the written face; behind the sheet: air or a neighbouring sheet behind it):
 | PHerc. 0846B | 31,035 | 16 % | 4 % | 61 % | 34 % | 20 % | 73 % |
 | PHerc. 1447 | 7,048 | 19 % | 12 % | 27 % | 61 % | 59 % | 31 % |
 | PHerc. 1667 | 2,470,396 | 100 % | 88 % | 1 % | 11 % | 37 % | 31 % |
+| PHerc. 1667, model maps | 889,569 | 64 % | 41 % | 10 % | 49 % | 38 % | 26 % |
 | PHerc. Paris 4 | 200,326 | 64 % | 37 % | 16 % | 48 % | 51 % | 36 % |
 <!-- /GEOMETRY -->
 
@@ -627,12 +698,19 @@ rows = query.with_geometry(root, query.load(root, scroll="PHerc0814", prize_3d=T
 # the written face: points_zyx + face_offset * normals_zyx (face_offset is 0, the trace, where face_basis is 0)
 ```
 
+**Model maps.** Asked for explicitly, one scroll at a time, with the map's own score of every point when wanted:
+
+```python
+maps = query.load(root, series="fine_2.4um", zones=["team_2um_map_pherc1667"])    # the zone named: its maps only
+maps = query.with_scores(root, maps)            # adds `score`: the map's 0-255 value at every point
+```
+
 **Density.** Sources are drawn at different densities, and a loss summed per point weights them by it: the 3D scribbles
 seeded on a 2.4 µm scan keep about five points per voxel of path, the grown scribbles fill the width of the stroke, and
 the converted 2D canvases keep one point about every 3 voxels along each stroke's centre line, with blank lines every
 0.25 mm. In this release, on the 9 um prize scans, one file (`stos_pherc0139`) holds 41 % of the ink points allowed for
 the 3D prize and the three Studio zones 48 %; on the 2.40 um shelf, `stos_2um_pherc1667` holds 2.43 million ink
-points, 91 % of that shelf's. `ink_point_spacing_vx` in `catalogue.json` (per file: the median distance between
+points, 91 % of that shelf's (model maps apart). `ink_point_spacing_vx` in `catalogue.json` (per file: the median distance between
 consecutive ink points of a row, steps over 6 voxels left out) gives the factor to weight by.
 
 ## Contributing

@@ -20,6 +20,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from . import catalogue as C
+
 FORMAT = "herculabels versions 1"
 CHANGES = ("initial", "drawing", "geometry", "provenance")
 CANVAS_MASKS = ("ink.png", "vouched.png")   # the files of a 2D canvas checked one by one
@@ -59,7 +61,8 @@ def files_of(root: Path, f: dict) -> Dict[str, dict]:
             "canvas_2d": "2d/" + p[len("3d/"):-len(".parquet")] if p.startswith("3d/") else None,
             "geometry": _rel(p, "geometry", ".geometry.parquet"),
             "packing": _rel(p, "geometry", ".packing.parquet"),
-            "written_side": f.get("written_side_sidecar") or _rel(p, "written_side", ".side.parquet")}
+            "written_side": f.get("written_side_sidecar") or _rel(p, "written_side", ".side.parquet"),
+            "scores": _rel(p, "scores", ".scores.parquet")}       # a model map's own 0-255 score of every point
     out = {}
     for role, rel in cand.items():
         if rel and (root / rel).exists():
@@ -77,7 +80,7 @@ def initial(root, date: str, by: str, commit: str, geometry_version: Optional[in
             geometry_versions: Optional[dict] = None, cat: Optional[dict] = None) -> dict:
     """Version 1 of every annotation of the catalogue, with the files it has today."""
     root = Path(root)
-    cat = cat or json.loads((root / "catalogue.json").read_text())
+    cat = cat or C.load(root)
     ann = {}
     for path, aid in ids(cat).items():
         f = next(x for x in cat["files"] if x["path"] == path)
@@ -122,7 +125,7 @@ def load(root) -> dict:
     p = root / "versions.json"
     if p.exists():
         return json.loads(p.read_text())
-    cat = json.loads((root / "catalogue.json").read_text())
+    cat = C.load(root)
     aid_of = ids(cat)
 
     def files_on_disk(path: str) -> dict:

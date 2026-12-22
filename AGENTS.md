@@ -2,7 +2,7 @@
 
 - Data root: a local copy of the Hugging Face dataset `Dreamskid/herculabels` (`snapshot_download(..., repo_type="dataset")`); take
   `versions.json` with the rows (without it every annotation reads as version 1), and `geometry/`, `written_side/` when
-  you use them.
+  you use them. Pass `ignore_patterns=["*team_2um_map_*"]` unless you want the model maps (gigabytes).
 - Index: `catalogue.json` (zones, scans, categories, files with sha256, row counts, overlaps, written side, sheet
   geometry summary). Read it before loading rows.
 - Sort: `herculabel.query.load(root, scroll=..., zones=..., categories=..., prize_3d=..., exclude_held_out=...,
@@ -42,6 +42,12 @@
   older labels of J. Chen, who names sheet switches and experimental models) is NOT loaded by `query.load` /
   `query.files` unless `include_cautioned=True` or the zone is named in `zones`. `query.cautions(root)` lists them. Do
   not train on such a zone without saying so.
+- Model maps: zones `team_2um_map_<scroll>` (kind `team_model_map`, category `model_labels`) are a model's ink map
+  turned into rows by a program; no person checked them. Never loaded by default: `include_model_maps=True`, the zone
+  named, or `categories=["model_labels"]`; one scroll at a time. The map's 0-255 value per point:
+  `scores/<rows path>.scores.parquet`, joined by `herculabel.query.with_scores(root, rows)`. Ink is >= 128, blank is
+  <= 50 and 0.15 mm from ink, 51-127 is unlabelled. Do not mix them with hand labels without saying so.
+  In `catalogue.json` their files are under `model_map_files`, not `files` (`herculabel.catalogue.load` joins both).
 - Density: sources differ in points per voxel of stroke (`ink_point_spacing_vx` per file in the catalogue); weight per
   point only after accounting for it.
 - One per place: `one_per_place=True` (needs scipy) compares points on the sheet: 2.5 voxels across, 14 along.

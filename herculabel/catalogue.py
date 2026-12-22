@@ -9,12 +9,27 @@ from typing import Optional
 HERE = Path(__file__).resolve().parent
 
 
+MODEL_MAP_FILES = "model_map_files"
+
+
 def load(path=None) -> dict:
-    """The catalogue: `path` (a catalogue.json, or a data folder holding one), else the copy shipped with the package."""
+    """The catalogue: `path` (a catalogue.json, or a data folder holding one), else the copy shipped with the package.
+    The file lists the model maps' files apart (`model_map_files`, counted in `model_map_totals`), so that a reader
+    written before them walks `files` and never meets them; here both lists come back as one, in `files`, and `query`
+    leaves the model maps out unless they are asked for."""
     p = Path(path) if path is not None else HERE / "catalogue.json"
     if p.is_dir():
         p = p / "catalogue.json"
-    return json.loads(p.read_text())
+    return as_one(json.loads(p.read_text()))
+
+
+def as_one(cat: dict) -> dict:
+    """A catalogue read from its file, with the files listed apart joined to `files`."""
+    if MODEL_MAP_FILES not in cat:
+        return cat
+    out = {k: v for k, v in cat.items() if k != MODEL_MAP_FILES}
+    out["files"] = list(cat["files"]) + list(cat[MODEL_MAP_FILES])
+    return out
 
 
 def zone(cat: dict, zid: str) -> dict:

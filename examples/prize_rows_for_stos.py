@@ -20,7 +20,8 @@ cat = catalogue.load()                                       # the copy shipped 
 folder = "8.64um" if cat["volumes"][scroll]["um"] < 9 else "9.36um"
 root = snapshot_download("Dreamskid/herculabels", repo_type="dataset",
                          allow_patterns=["catalogue.json", "versions.json", f"3d/{folder}/{scroll}/**",
-                                         f"geometry/3d/{folder}/{scroll}/**"])
+                                         f"geometry/3d/{folder}/{scroll}/**"],
+                         ignore_patterns=["*team_2um_map_*"])   # the model maps: large, loaded only when asked
 
 # Your choices, not the library's: here every row allowed for the prize, without the zones someone holds out of their
 # training or the organisers' validation parts, and without files lying on those held-out zones' papyrus.

@@ -33,20 +33,20 @@ def files(root, cat: Optional[dict] = None, scroll: Optional[str] = None, zones:
     or "all"); a scroll or zone asked that lies only in another series is a ValueError naming it."""
     cat = cat or C.load(root)
     want = C.series_set(series)
-    if scroll or zones is not None:
+    zones = set(zones) if zones is not None else None
+    named = zones if named is None else set(named)      # what the caller named: only that can be "asked" of a series
+    if scroll or named:
         asked = [f for f in cat["files"] if (not scroll or C.zone(cat, f["zone"])["scroll"] == scroll)
-                 and (zones is None or f["zone"] in set(zones))]
+                 and (not named or f["zone"] in named)]
         other = sorted({C.file_series(cat, f) for f in asked} - want)
         if asked and not any(C.file_series(cat, f) in want for f in asked):
-            raise ValueError(f"{scroll or sorted(set(zones))} lies in series {other}: pass series={other[0]!r} "
+            raise ValueError(f"{scroll or sorted(named)} lies in series {other}: pass series={other[0]!r} "
                              "(or series='all')")
-        if other and zones is not None:                 # some asked zones in the series, others not: never drop silently
+        if other and named:                             # some asked zones in the series, others not: never drop silently
             off = sorted({f["zone"] for f in asked if C.file_series(cat, f) not in want})
             raise ValueError(f"zones {off} lie in series {other}, the others in {sorted(want)}: ask them apart, or "
                              "pass series='all'")
     zmap = {z["id"]: z for z in cat["zones"]}
-    zones = set(zones) if zones is not None else None
-    named = zones if named is None else set(named)
     avoid = set(exclude_overlapping or [])
     out = []
     for f in cat["files"]:
@@ -104,11 +104,18 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
         V.entry(vs, aid, n)                              # KeyError for an unknown annotation or version
     tables = []
     maps = include_model_maps or (categories is not None and "model_labels" in set(categories))
+    map_zones = {z["id"] for z in cat["zones"] if z.get("kind") in MODEL_MAP_KINDS}
     for f in files(root, cat, scroll, zones, exclude_held_out, exclude_overlapping, min_overlap_share, series,
                    include_cautioned, named, maps):
         aid = aid_of[f["path"]]
         e = V.entry(vs, aid, pins.get(aid))
-        x = pq.read_table(root / e["files"]["rows"]["path"]).select(SCHEMA.names).cast(SCHEMA)
+        rows_path = root / e["files"]["rows"]["path"]
+        if not rows_path.exists() and f["zone"] in map_zones:
+            raise FileNotFoundError(
+                f"{rows_path}: the model maps are not in this copy of the data (the documented download leaves them "
+                f"out). Fetch them with: huggingface-cli download Dreamskid/herculabels --repo-type dataset "
+                f"--local-dir {root} --include \"*{f['zone']}*\"")
+        x = pq.read_table(rows_path).select(SCHEMA.names).cast(SCHEMA)
         x = x.append_column("source_row", pa.array(range(x.num_rows), pa.int32()))
         n = x.num_rows
         x = x.append_column("source_file", pa.array([f["path"]] * n, pa.string()))
@@ -175,6 +182,32 @@ def with_geometry(root, table: pa.Table, columns: Iterable[str] = GEOMETRY_COLUM
     for c in columns:
         out = out.append_column(c, pa.array(vals[c], pa.list_(types[c])))
     return out
+
+
+def with_scores(root, table: pa.Table) -> pa.Table:
+    """The loaded rows with the model's own score of every point appended (`score`: a list of 0-255 values aligned with
+    points_zyx), for the rows of a model map (`scores/<rows path>.scores.parquet`, joined on source_row in the scores
+    file of the version each row was read at); null for every other row (a hand label carries no score)."""
+    root = Path(root)
+    vs = V.load(root)
+    vals = [None] * table.num_rows
+    groups: Dict[tuple, list] = {}
+    for i, key in enumerate(zip(table.column("annotation").to_pylist(), table.column("annotation_version").to_pylist())):
+        groups.setdefault(key, []).append(i)
+    rows_of = table.column("source_row").to_pylist()
+    n_pts = pc.list_value_length(table.column("points_zyx")).to_pylist()
+    for (aid, ver), idx in groups.items():
+        s = V.entry(vs, aid, ver)["files"].get("scores")
+        if not s:
+            continue
+        sc = pq.read_table(root / s["path"], columns=["source_row", "score"])
+        by_row = dict(zip(sc.column("source_row").to_pylist(), sc.column("score").to_pylist()))
+        for i in idx:
+            v = by_row.get(rows_of[i])
+            if v is None or len(v) != n_pts[i]:
+                raise ValueError(f"{aid} v{ver} row {rows_of[i]}: {0 if v is None else len(v)} scores for {n_pts[i]} points")
+            vals[i] = v
+    return table.append_column("score", pa.array(vals, pa.list_(pa.uint8())))
 
 
 # lengths in voxels along the normal or in depth: rescaled with the points (the sheet-geometry columns of with_geometry,
