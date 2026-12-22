@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.22.3** · latest change: [b38f2d7](https://github.com/dreamskid/herculabels/commit/b38f2d7) Version 2026.12.22.3: trust modes for every row (sure_human, sure_model, not_sure, junk); on PHerc. 1667 a person's labels judge 16,264 model-map rows (checks/hand_checks.parquet)<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.22.4** · latest change: [91e187c](https://github.com/dreamskid/herculabels/commit/91e187c) Version 2026.12.22.4: fields to filter on (per zone licence_spdx and the models recorded behind its labels, per canvas has_vouched_blank); J. Chen's answer of 2026-12-22 on what his label sets were drawn from (three zones cleared for the 3D prize, two marked yes, the others restated); per model-map file, the files on the same sheet<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
@@ -45,6 +45,10 @@ the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) s
 - Lengths are in level-0 voxels of each scan; on the 2.40 µm scans the CT is measured at pyramid level 2 (9.6 µm)
   and the lengths written back in level-0 voxels.
 - `catalogue.json`: zones, scans, categories, files with sha256, row counts, overlaps between zones, 3D-prize evidence.
+  Fields to filter on: per zone `licence_spdx` and `models` (the models recorded behind its labels, with
+  `models_complete`), per file that has a 2D canvas `has_vouched_blank`, per model-map file `same_sheet` (README,
+  « Facts for choosing training and evaluation data »). Per zone, `reserved_model` is `no`, `yes` or `not recorded`,
+  with its evidence; only `no` allows a row for the 3D prize.
 
 ## Sheet geometry by scroll
 
@@ -78,7 +82,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | Scroll | Scan | Sources | Canvases | Rows | Allowed for the 3D prize |
 | :--- | :--- | :--- | ---: | ---: | ---: |
 | PHerc. 0009B | 20250521125136, 8.64 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 56 | 26,142 | 20,657 |
-| PHerc. 0139 | 20250728140407, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 5,873 | 4,834 |
+| PHerc. 0139 | 20250728140407, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 5,873 | 5,873 |
 | PHerc. 0172 | 20261206143101, 7.91 µm | Jeff Chen, David Chen | 2 | 5,389 | 0 |
 | PHerc. 0211 | 20250821151803, 9.36 µm | Priyank Aranke | 1 | 298 | 298 |
 | PHerc. 0306B | 20250521133212, 8.64 µm | David de Meij, Nicolas Brown, Nataliia Bazaka; Jeff Chen, David Chen; Liam Warner, Nicola Bodill | 8 | 12,810 | 66 |
@@ -87,8 +91,8 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0500P2 | 20250820143440, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 5 | 5,164 | 1,438 |
 | PHerc. 0814 | 20250804134230, 9.36 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 69 | 41,578 | 40,701 |
 | PHerc. 0841 | 20250821151531, 9.37 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918) | 75 | 51,563 | 50,057 |
-| PHerc. 0846A | 20250728152254, 9.36 µm | Jeff Chen, David Chen; Jonathan8520 | 18 | 25,114 | 0 |
-| PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; David de Meij; Jeff Chen, David Chen; VSkinox | 5 | 3,408 | 1,158 |
+| PHerc. 0846A | 20250728152254, 9.36 µm | Jeff Chen, David Chen; Jonathan8520 | 18 | 25,114 | 2,736 |
+| PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; David de Meij; Jeff Chen, David Chen; VSkinox | 5 | 3,408 | 1,990 |
 | PHerc. 1447 | 20250521151220, 8.64 µm | Youssef Nader | 2 | 1,994 | 1,994 |
 | PHerc. 1667 | 20251217075048, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 27,488 | 27,488 |
 | PHerc. 1667, model maps | 20251217075048, 2.40 µm | Vesuvius Challenge team (ink detection) | 19 | 653,853 | 653,853 |
