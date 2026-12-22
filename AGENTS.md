@@ -49,6 +49,8 @@
   `scores/<rows path>.scores.parquet`, joined by `herculabel.query.with_scores(root, rows)`. Ink is >= 128, blank is
   <= 50 and 0.15 mm from ink, 51-127 is unlabelled. Do not mix them with hand labels without saying so.
   In `catalogue.json` their files are under `model_map_files`, not `files` (`herculabel.catalogue.load` joins both).
+  Two files of a zone can lie on one sheet (the same ink twice): per file, `same_sheet` in the catalogue lists the
+  other files it lies on and the share of its points that do. `one_per_place` never removes rows of one zone.
 - Trust modes: `query.with_mode(root, rows)` appends `mode` (`sure_human`: drawn, read or approved by a person, the
   viewer's « Sure · human » line; `sure_model`: a model-map row a person's labels of the same segment confirm;
   `not_sure`: a model's label nobody checked, or a zone under its author's caution; `junk`: a model-map row a

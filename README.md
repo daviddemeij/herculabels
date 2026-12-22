@@ -332,6 +332,18 @@ person drew or checked them.
 - **Not converted yet.** The same maps exist for other scrolls; they are named above under
   « Published annotations not converted yet », scroll by scroll.
 
+- **On one sheet twice.** A file is one segment, and a segment is meant to be one turn of the sheet. Where two of the
+  team's meshes run on one sheet (the same turn traced twice, or the end of one mesh on its neighbour's sheet), the
+  map's ink of that place is in the zone twice. The catalogue says it per file: `same_sheet` lists the other files of
+  the zone this file lies on, with the share of its own points that do (so a small file wholly on a large one has a
+  share of 1 there, and the large one a small share back). A point lies on another file's sheet when that file has a
+  point within 28 µm of it along the normal and within 56 µm in its plane; one point in ten is measured, and shares
+  under 2 % are not listed. Nothing is removed, and `one_per_place` never removes rows of one zone: to keep one label
+  per place, leave out one file of a pair.
+
+<!-- SAME_SHEET -->
+<!-- /SAME_SHEET -->
+
 ## Provenance categories
 
 Categories that hold rows in this release, with their labels (generated from the rows):
@@ -436,7 +448,7 @@ the fact behind each row's mode.
   0.10 mm of its centre line only: the map's blank starts 0.15 mm from the edge of its own ink, so further out it may
   be the flank of a stroke the map did draw, and is left unjudged. A row has a verdict when at least half of its
   points are judged and most of the judged ones fall on one side; every other row stays `not_sure`. The judged rows
-  are listed in `checks/hand_checks.parquet` (0.3 MB, in every download; `query.checks(root)`: `annotation`,
+  are listed in `checks/hand_checks.parquet` (small, in every download; `query.checks(root)`: `annotation`,
   `annotation_version`, `source_row`, `verdict`, `by`, and the counts of points behind the verdict; the rule and the
   files checked are in its metadata); a verdict applies to that version of the row only.
 - **A score is not a mode.** A high score of the map, or two models agreeing, is not taken as a confirmation: it
