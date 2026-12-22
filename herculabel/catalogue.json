@@ -2291,13 +2291,13 @@
     "https://github.com/daviddemeij/pherc0846b-wsmv3-herculabels"
    ],
    "status": "built",
-   "note": "pure-CT WSM v3 re-flattening (pas=5, 15.12 cm2, 0 folded cells, 0 self-contacts) of Brian Koenders's First Letters area on PHerc. 0846B, with 67 hand-traced letters across 9 lines (20 confirmed First Letters, 6 verifying Vincent Lemonnier's reading, 41 new preliminary readings); strokes drawn by hand over Studio (parent/soft) and Reader v3 maps; ink rows only (vouched blank left empty so gaps are not treated as negatives); companion boxes.json and letters.parquet included",
+   "note": "two full pure-CT WSM v3 surfaces on PHerc. 0846B (superseding the initial 15.12 cm2 67-letter b03-wsmv3 canvas): (1) b03_merged_v2 (43.69 cm2, +0.82 cm2 right hairpin wing, E/A wrap jumps repaired, 0 self-contacts) with 79 hand-traced strokes (78 named Greek letters + 1 '?' trace) across 13 rows (20 confirmed First Letters, 6 verifying Vincent Lemonnier's reading, 53 new preliminary readings); (2) second column g161_v2 (21.39 cm2, ~35-45 wraps deeper, 0 self-contacts) with 62 hand-traced Greek letters across 12 rows (all new preliminary readings). Combined: 141 traced strokes / 140 named Greek letters across 25 rows. Ink-only (vouched == ink, no blank gaps marked negative); companion boxes.json, reading.png maps, and letters.parquet included.",
    "credits": {
     "hand_strokes": "David de Meij",
     "surface": "David de Meij"
    },
    "reserved_model": "no",
-   "reserved_model_evidence": "pure-CT WSM v3 surface (zero ink guidance) on PHerc. 0846B (not a Grand Prize scroll); strokes drawn by hand over the public maps of Studio (karansaptarshi/vesuvius-studio-multiscroll-cpt: parent.safetensors sha256 ec1f239a..., soft.safetensors sha256 96b32628...; training data published on 0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll) and reader-v3 (domenicor046/reader-v3 sha256 ea405417..., named allowed on the prize page) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]",
+   "reserved_model_evidence": "pure-CT WSM v3 surfaces (zero ink guidance) on PHerc. 0846B (not a Grand Prize scroll); strokes drawn by hand over public maps of Studio (karansaptarshi/vesuvius-studio-multiscroll-cpt: parent.safetensors sha256 ec1f239a..., soft.safetensors sha256 96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90; training data published on 0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll), reader-v3 (domenicor046/reader-v3 sha256 ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a, named allowed on the prize page), and reader-v4 (sha256 d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)].",
    "reserved_model_basis": "inferred",
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
@@ -2305,16 +2305,21 @@
     {
      "name": "Studio",
      "used_as": "guide",
-     "weights": "karansaptarshi/vesuvius-studio-multiscroll-cpt: parent.safetensors sha256 ec1f239a... (as its source writes it), soft.safetensors sha256 96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90"
+     "weights": "karansaptarshi/vesuvius-studio-multiscroll-cpt: parent.safetensors sha256 ec1f239a9764a6f5d5ed8ec5c217db07cc6c524ededa2467adbc4afd0c0606f5, soft.safetensors sha256 96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90"
     },
     {
      "name": "reader-v3",
      "used_as": "guide",
      "weights": "domenicor046/reader-v3, sha256 ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"
+    },
+    {
+     "name": "reader-v4",
+     "used_as": "guide",
+     "weights": "reader-v4, sha256 d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb"
     }
    ],
    "models_complete": true,
-   "surface_snapped": "not recorded",
+   "surface_snapped": "no",
    "surface_snap_method": null,
    "files_in_build": 1
   },
