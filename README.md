@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.22.4.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.22.5.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
@@ -33,7 +33,7 @@ Scan 20250521125136, 8.64 µm, 116 keV; 56 canvases, 26,142 rows, 20,657 allowed
 
 ### PHerc. 0139
 
-Scan 20250728140407, 9.36 µm, 113 keV; 12 canvases, 5,873 rows, 5,873 allowed for the 3D prize.
+Scan 20250728140407, 9.36 µm, 113 keV; 12 canvases, 5,873 rows, 5,873 allowed for the 3D prize. Model maps, loaded only when asked: 38 segments, 744,774 rows.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
@@ -42,6 +42,7 @@ Scan 20250728140407, 9.36 µm, 113 keV; 12 canvases, 5,873 rows, 5,873 allowed f
 | `organisers_fine_pherc0139_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 39 | 39 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | `organisers_pherc0139` | Vesuvius Challenge annotation team | hand_strokes | 5 | 2,042 | 2,042 | inferred |  | CC BY-NC 4.0 |
 | `stos_pherc0139` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 1,936 | 1,936 | documented |  | MIT |
+| `team_2um_map_pherc0139` | Vesuvius Challenge team (ink detection) | model_labels | 38 | 744,774 | 744,774 | documented |  | CC BY-NC 4.0 |
 
 † The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
 
@@ -185,7 +186,7 @@ Scan 20260411134726, 2.40 µm, 78 keV; 9 canvases, 35,402 rows, 35,402 allowed f
 | `organisers_2um_phercparis4` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 8 | 33,566 | 33,566 | inferred |  | CC BY-NC 4.0 |
 | `stos_2um_phercparis4` | Vesuvius Challenge team (stos labels) | fine_scan_labels | 1 | 1,836 | 1,836 | documented |  | MIT |
 
-**Prize scans (8.64 / 9.36 um): 255 canvases, 175,697 rows, 126,036 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows. Model maps (loaded only when asked): 19 segments, 653,853 rows.**
+**Prize scans (8.64 / 9.36 um): 255 canvases, 175,697 rows, 126,036 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows. Model maps (loaded only when asked): 57 segments, 1,398,627 rows.**
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
@@ -194,10 +195,6 @@ Published annotations not converted yet, with links:
 **PHerc. 0009B**
 
 - `team_2um_map_pherc0009b`: ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.401 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.401 um scan 20250820154339 and carried to the 8.64 um scan by the team's registration 20250521125136-to-20250820154339-r2 (run backward), the one this library uses for the scroll's fine labels; the distance to the written face is measured per point (face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added; https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/
-
-**PHerc. 0139**
-
-- `team_2um_map_pherc0139`: ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.399 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan and carried to the 9.362 um scan by the team's registration 20260102150214-to-20250728140407-r2; the points lie about 3 voxels from the written face (face_offset in geometry/ corrects it). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added; https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/
 
 **PHerc. 0306B**
 
@@ -294,6 +291,7 @@ person drew or checked them.
 <!-- MODELMAPS -->
 | Zone | Scroll | Shelf | Segments | Rows | Ink rows | Blank rows | Rows + scores | Per-point geometry | Ink points under 128 |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `team_2um_map_pherc0139` | PHerc. 0139 | `3d/9.36um/` | 38 | 744,774 | 85,431 | 659,343 | 927.7 MB | 2.16 GB | 653 of 1,165,916 (0.06 %) |
 | `team_2um_map_pherc1667` | PHerc. 1667 | `3d/2.40um/` | 19 | 653,853 | 75,612 | 578,241 | 830.2 MB | 1.47 GB | 2,130 of 889,569 (0.24 %) |
 <!-- /MODELMAPS -->
 
@@ -356,6 +354,7 @@ person drew or checked them.
 <!-- SAME_SHEET -->
 | Zone | Files | On one sheet for a fifth or more (share of each file) | Other files within 28 µm of a neighbour in places (largest share) |
 | :--- | ---: | :--- | :--- |
+| `team_2um_map_pherc0139` | 38 | `20260126000000` and `20260325000000` (72 % and 71 %); `20260108000000` and `20260206000000` (34 % and 36 %) | 31 files, 2 to 11 % |
 | `team_2um_map_pherc1667` | 19 | none | 19 files, 3 to 12 % |
 <!-- /SAME_SHEET -->
 
@@ -370,7 +369,7 @@ Categories that hold rows in this release, with their labels (generated from the
 | `model_assisted_strokes` | strokes painted with a model's help and approved by a person (e.g. the Studio training labels) | 109,078 | no_ink 100,954, ink 8,124 |
 | `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 104 | ink 104 |
 | `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,127 | ink 1,127 |
-| `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 666,149 | no_ink 589,941, ink 76,208 |
+| `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 1,410,923 | no_ink 1,249,284, ink 161,639 |
 | `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration | 7,296 | no_ink 5,914, ink 1,382 |
 | `fine_scan_labels` | labels drawn on a 2.4 um scan, kept in that scan's level-0 voxels (no registration to another scan); on the separate 2.40um shelf, never mixed with the 9 um prize scans | 62,890 | no_ink 48,565, ink 7,660, verso 4,945, verso_fibre 1,534, air 186 |
 <!-- /CATEGORIES -->
@@ -439,7 +438,7 @@ not a ruling.
   gives no negative. <!-- NO_BLANK -->Of the 258 canvases of this release, 7 in 6 zones hold ink alone (`has_vouched_blank` false): `pherc0211_aranke`, `pherc0306b_demeij_w040`, `pherc0306b_warner_bodill`, `pherc0358_siteB_X5c`, `pherc0846b_koenders`, `pherc0846b_wsmv3_hand`.<!-- /NO_BLANK -->
 - `surface_snapped`, per zone: `yes` when the source says its surface was moved onto the written face (snapped)
   before the labels were drawn, with the tool in `surface_snap_method`; `no` when it says the surface is as traced;
-  else `not recorded`. <!-- SNAPPED --><!-- /SNAPPED --> The library moves no surface; where
+  else `not recorded`. <!-- SNAPPED -->No source of the 61 zones of this release says either: every zone is `not recorded`.<!-- /SNAPPED --> The library moves no surface; where
   the written face lies from each surface is measured (`written_side`, `face_offset`, section « Sheet geometry »).
 
 ## Author's cautions
@@ -474,9 +473,9 @@ the fact behind each row's mode.
 | Mode | What it holds | Rows | of which in the model maps |
 | :--- | :--- | ---: | ---: |
 | `sure_human` | drawn, read or approved by a person, with no caution from its author | 189,858 | 0 |
-| `sure_model` | a model's label that a person's labels of the same segment confirm | 15,276 | 15,276 |
-| `not_sure` | a model's label nobody checked, or a person's labels their author cautions against | 691,707 | 637,589 |
-| `junk` | a model's label that a person's labels of the same segment contradict | 988 | 988 |
+| `sure_model` | a model's label that a person's labels of the same segment confirm | 15,937 | 15,937 |
+| `not_sure` | a model's label nobody checked, or a person's labels their author cautions against | 1,435,754 | 1,381,636 |
+| `junk` | a model's label that a person's labels of the same segment contradict | 1,054 | 1,054 |
 <!-- /MODES -->
 
 - **A person's rows** are `sure_human`: what a person drew, read or approved (the viewer's « Sure · human » line: hand
@@ -563,7 +562,7 @@ lies about 1.5 voxels further toward the written side, but it does not decide on
 
 It is a measurement to look at, not a correction. The profile of every zone is drawn on the viewer. Per file,
 `ink_depth_on_written_side` says whether the measured depth lies on the written side, or within a voxel of the
-surface. <!-- DEPTHCHECK -->In this release, 154 files agree and 68 disagree (75 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
+surface. <!-- DEPTHCHECK -->In this release, 154 files agree and 68 disagree (113 have no depth or no side).<!-- /DEPTHCHECK --> Where they disagree, the grey of the blank depends on where it sits
 on the sheet more than the ink does: trust the written side, not the depth.
 
 ## Sheet geometry (`geometry/`)
@@ -659,6 +658,7 @@ the written face; behind the sheet: air or a neighbouring sheet behind it):
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | PHerc. 0009B | 98,834 | 31 % | 16 % | 32 % | 52 % | 39 % | 55 % |
 | PHerc. 0139 | 335,927 | 96 % | 74 % | 2 % | 24 % | 43 % | 23 % |
+| PHerc. 0139, model maps | 1,165,916 | 61 % | 41 % | 11 % | 48 % | 55 % | 27 % |
 | PHerc. 0172 | 11,595 | 44 % | 19 % | 29 % | 52 % | 52 % | 37 % |
 | PHerc. 0211 | 8,527 | 57 % | 33 % | 30 % | 36 % | 39 % | 54 % |
 | PHerc. 0306B | 14,367 | 37 % | 22 % | 16 % | 62 % | 55 % | 35 % |

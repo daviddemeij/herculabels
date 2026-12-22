@@ -161,6 +161,29 @@ def scan_problems(cat: dict) -> list:
 
 
 RESERVED_MODEL = ("no", "not recorded", "yes")
+SURFACE_SNAPPED = ("no", "not recorded", "yes")
+# Categories whose labels a model made or helped make: such a zone names the model.
+MODEL_MADE = ("model_assisted_strokes", "raw_winner_map", "model_labels")
+
+
+def _model_problems(zid: str, z: dict, uses) -> list:
+    """The models behind a zone's labels: a list (empty when none is recorded), each entry with its name, how it was
+    used and its weights (the file, hash or commit the source gives, or "not recorded")."""
+    out, models = [], z.get("models")
+    if not isinstance(models, list):
+        return [f"{zid}: models must be a list of the models behind the labels (empty when none is recorded)"]
+    for m in models:
+        if not (isinstance(m, dict) and str(m.get("name") or "").strip() and m.get("used_as") in uses
+                and str(m.get("weights") or "").strip()):
+            out.append(f"{zid}: each entry of models gives a name, used_as (one of {sorted(uses)}) and weights "
+                       f"(the file, hash or commit, or 'not recorded'): {m!r}")
+    if not isinstance(z.get("models_complete"), bool):
+        out.append(f"{zid}: models_complete must be true (these are all the models, and each label's model is known) "
+                   "or false")
+    if not models and set(z.get("categories") or []) & set(MODEL_MADE):
+        out.append(f"{zid}: its labels were made with a model ({sorted(set(z['categories']) & set(MODEL_MADE))}) and "
+                   "it names no model in models")
+    return out
 
 
 def catalogue_problems(cat: dict) -> list:
@@ -187,6 +210,15 @@ def catalogue_problems(cat: dict) -> list:
             out.append(f"{zid}: reserved_model must be one of {RESERVED_MODEL}, with its evidence")
         elif z["reserved_model"] != "not recorded" and not str(z.get("reserved_model_evidence") or "").strip():
             out.append(f"{zid}: reserved_model {z['reserved_model']!r} needs its evidence")
+        if not str(z.get("licence_spdx") or "").strip():
+            out.append(f"{zid}: no licence_spdx: the licence as one identifier (e.g. MIT, CC-BY-NC-4.0, CC-BY-4.0; "
+                       "NOASSERTION where the source states none)")
+        out += _model_problems(zid, z, set(cat.get("model_uses") or ()))
+        if z.get("surface_snapped") not in SURFACE_SNAPPED:
+            out.append(f"{zid}: surface_snapped must be one of {SURFACE_SNAPPED}: whether the surface was moved onto "
+                       "the written face before it was published")
+        elif z["surface_snapped"] == "yes" and not str(z.get("surface_snap_method") or "").strip():
+            out.append(f"{zid}: surface_snapped 'yes' needs surface_snap_method (the tool, with its link)")
         ac = z.get("author_caution")
         if ac is not None and not (isinstance(ac, str) and ac.strip()):
             out.append(f"{zid}: author_caution is the author's own dated, sourced caution about the zone (text), or "

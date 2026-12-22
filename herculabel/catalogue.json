@@ -319,6 +319,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 1
   },
   {
@@ -346,7 +348,6 @@
    "reserved_model": "not recorded",
    "reserved_model_evidence": "strokes drawn by hand over the claim image, TRACE v3B x A-hn (A-hn trained on the machine labels of pherc0306b_warner_bodill_machine_labels): the training data of TRACE v3B is not recorded here",
    "reserved_model_basis": null,
-   "files_in_build": 1,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -361,7 +362,10 @@
      "weights": "not recorded"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "pherc0306b_warner_bodill_machine_labels",
@@ -385,7 +389,6 @@
    "reserved_model": "not recorded",
    "reserved_model_evidence": "teachers v8-in (clean: model card), Reader V3 (named allowed on the prize page), Reader v2 (its labels' teacher is the team's ink_canonical recipe) and TRACE v3B (Jashann): the training data of TRACE v3B is not recorded here",
    "reserved_model_basis": null,
-   "files_in_build": 4,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -410,7 +413,10 @@
      "weights": "not recorded"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 4
   },
   {
    "id": "pherc0211_aranke",
@@ -438,7 +444,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "the map of Studio alone (studio-softloss-20261023, his inference-record.json: checkpoint sha256 96b32628...), whose training data are published (0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll; reader-v2-labels) and do not hold PHerc. 0211 [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]; the mesh lies under the 12,432 guard of PHerc. 0211",
    "reserved_model_basis": "inferred",
-   "files_in_build": 1,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -448,7 +453,10 @@
      "weights": "studio-softloss-20261023, sha256 96b326286e38de99047f7cab36170c53749a18d5f43e5fde0c7c20f2980b0e90"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "pherc0846a_chen",
@@ -468,7 +476,7 @@
     "https://github.com/jeff-j-chen/HercUeNet"
    ],
    "status": "built",
-   "note": "14 hand-labelled sheets; 62 % packed; surfaces snapped with github.com/jeff-j-chen/fiber-sheet (licence not stated); the canvas chen-20260921094413 (z 1,955-4,876, the only one at the bottom of the scroll) was labelled by another process: the author ran Hecate on a 2.4 um representation of that segment to get its letters (his word, 2026-12-21)",
+   "note": "14 hand-labelled sheets; 62 % packed; the six sheets named fiber_only_* are surfaces fitted to the sheet's traced fibres, at the mid-plane between its two plies, by the authors' tool github.com/jeff-j-chen/fiber-sheet (its README; licence not stated); the canvas chen-20260921094413 (z 1,955-4,876, the only one at the bottom of the scroll) was labelled by another process: the author ran Hecate on a 2.4 um representation of that segment to get its letters (his word, 2026-12-21)",
    "credits": {
     "hand_strokes": "Jeff Chen, David Chen",
     "halo": "Jeff Chen, David Chen",
@@ -494,6 +502,8 @@
     }
    ],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 15
   },
   {
@@ -530,6 +540,8 @@
     }
    ],
    "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 1
   },
   {
@@ -556,7 +568,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "the map of reader-v3 alone (README of the repository: domenicor046/reader-v3 @ 39f626e5), named allowed on the prize page (« reader-v3, reader-v4, ink_9um and the m7 surface prediction model »); 0846B is not a Grand Prize scroll",
    "reserved_model_basis": "documented",
-   "files_in_build": 1,
    "licence_spdx": "NOASSERTION",
    "licence_notes": "not stated; published under the First Letters open-source rule",
    "models": [
@@ -566,7 +577,10 @@
      "weights": "domenicor046/reader-v3 @ 39f626e5"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "pherc0358_siteB_X5c",
@@ -592,7 +606,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "the map of reader-v3 alone, frozen (README of submission 04: domenicor046/reader-v3, SHA-256 ea405417..., mean of four passes of the same weights), named allowed on the prize page; the two other readers of the team (Studio, a reader-v3 fine-tune on 1447) are not used here",
    "reserved_model_basis": "documented",
-   "files_in_build": 1,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": "CC BY-NC 4.0 (data); MIT (code)",
    "models": [
@@ -602,7 +615,10 @@
      "weights": "domenicor046/reader-v3, sha256 ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "tschudi_pherc0358_h87",
@@ -628,7 +644,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "ink proposed from the maps of Studio (public; its training data are published and PHerc. 0358 is not in them) and reader-v3 (named allowed on the prize page), each cell then accepted by eye; the blank cells carry no mark of either reader [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 1,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -643,7 +658,10 @@
      "weights": "not recorded"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "tschudi_pherc0358_h91",
@@ -669,7 +687,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same as tschudi_pherc0358_h87: ink proposed from the maps of Studio (public; its training data are published and PHerc. 0358 is not in them) and reader-v3 (named allowed on the prize page), each cell then accepted by eye; the blank cells carry no mark of either reader [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 1,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -684,7 +701,10 @@
      "weights": "not recorded"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "pherc0306b_demeij_w040",
@@ -710,7 +730,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "letters marked by hand on reader-v3 maps (README: domenicor046/reader-v3 @aee1d64, SHA-256 ea405417..., named allowed on the prize page); the team also looked at Reader v2, ink_9um and v8-in on this scroll, none trained on a reserved third, but the marks and the ink kept here are reader-v3's",
    "reserved_model_basis": "documented",
-   "files_in_build": 2,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": "CC BY-NC 4.0 (labels, segments, predictions); MIT (code)",
    "models": [
@@ -735,7 +754,10 @@
      "weights": "not recorded"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 2
   },
   {
    "id": "chen_pherc0846b_hand",
@@ -775,6 +797,8 @@
     }
    ],
    "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 2
   },
   {
@@ -810,6 +834,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 4
   },
   {
@@ -845,6 +871,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 3
   },
   {
@@ -880,6 +908,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 1
   },
   {
@@ -915,6 +945,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 2
   },
   {
@@ -956,6 +988,8 @@
     }
    ],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 2
   },
   {
@@ -991,6 +1025,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 1
   },
   {
@@ -1021,7 +1057,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 65,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -1046,7 +1081,10 @@
      "weights": "ps48 ckpt 130000"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 65
   },
   {
    "id": "studio_pherc0841",
@@ -1076,7 +1114,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same as studio_pherc0814: painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 70,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -1101,7 +1138,10 @@
      "weights": "ps48 ckpt 130000"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 70
   },
   {
    "id": "studio_pherc0009b",
@@ -1131,7 +1171,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same as studio_pherc0814: painted 2026-09 with these teachers (label-snapshot.json of github.com/priyankaranke/vesuvius-studio-multiscroll-cpt, run donor-studio-resunet-scratch-20260926, read 2026-12-19): scrollprize/ink_canonical_2um (the team's recipe, whose maps also teach reader-v2-labels, hence reader-v3 / v4, named allowed on the prize page); Aranke's 814/841/9B native baseline (trained from scratch on 0814, 0841, 0009B); Expanded 9um (no Grand Prize scroll in its file list); and PS48 (ps48 ckpt 130000, an organisers' prediction in the bucket) [inferred for PS48: its training data is not published]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 49,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -1156,7 +1195,10 @@
      "weights": "ps48 ckpt 130000"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 49
   },
   {
    "id": "organisers_pherc0139",
@@ -1186,7 +1228,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "the team's own labels on a non-Grand-Prize scroll, drawn at 9.36 um; the readers the team used (reader-v3 / v4, ink_9um) are named allowed on the prize page [inferred: the model each annotator looked at is not recorded]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 5,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -1206,7 +1247,10 @@
      "weights": "not recorded"
     }
    ],
-   "models_complete": false
+   "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 5
   },
   {
    "id": "nader_pherc1447_w058",
@@ -1236,7 +1280,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "drawn on Nader's v8-in (taught on Scroll 1, Scroll 5, 1667, 0139, 0814, 0500P2 and a fragment; model card read 2026-12-18) and its fine-tune on 1447 w058 / w060 / w062 (z 11,000-14,500, under the 15,686 guard)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -1251,7 +1294,10 @@
      "weights": "not recorded"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "nader_pherc1447_w060",
@@ -1277,7 +1323,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same as nader_pherc1447_w058 (the same author, models and band z 11,000-14,500; its ink lies at z 11,160-13,957, under the 15,686 guard): drawn on Nader's v8-in (taught on Scroll 1, Scroll 5, 1667, 0139, 0814, 0500P2 and a fragment; model card read 2026-12-18) and its fine-tune on 1447 w058 / w060 / w062 (z 11,000-14,500, under the 15,686 guard)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -1292,7 +1337,10 @@
      "weights": "not recorded"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "jonathan8520_pherc0846a_prize_sheet",
@@ -1336,6 +1384,8 @@
     }
    ],
    "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 1
   },
   {
@@ -1380,6 +1430,8 @@
     }
    ],
    "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 1
   },
   {
@@ -1408,7 +1460,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1,
    "licence_spdx": "MIT",
    "licence_notes": null,
    "models": [
@@ -1418,7 +1469,10 @@
      "weights": "the team's checkpoint; its file is not recorded"
     }
    ],
-   "models_complete": false
+   "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "stos_pherc0814",
@@ -1446,7 +1500,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1,
    "licence_spdx": "MIT",
    "licence_notes": null,
    "models": [
@@ -1456,7 +1509,10 @@
      "weights": "the team's checkpoint; its file is not recorded"
     }
    ],
-   "models_complete": false
+   "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "stos_pherc0009b",
@@ -1484,7 +1540,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1,
    "licence_spdx": "MIT",
    "licence_notes": null,
    "models": [
@@ -1494,7 +1549,10 @@
      "weights": "the team's checkpoint; its file is not recorded"
     }
    ],
-   "models_complete": false
+   "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "stos_pherc0500p2",
@@ -1522,7 +1580,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1,
    "licence_spdx": "MIT",
    "licence_notes": null,
    "models": [
@@ -1532,7 +1589,10 @@
      "weights": "the team's checkpoint; its file is not recorded"
     }
    ],
-   "models_complete": false
+   "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "organisers_fine_pherc0139",
@@ -1560,6 +1620,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 3
   },
   {
@@ -1588,6 +1650,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 1
   },
   {
@@ -1616,6 +1680,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 0
   },
   {
@@ -1644,6 +1710,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 0
   },
   {
@@ -1672,6 +1740,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 0
   },
   {
@@ -1700,6 +1770,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 2
   },
   {
@@ -1728,6 +1800,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 0
   },
   {
@@ -1756,6 +1830,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 1
   },
   {
@@ -1784,6 +1860,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 0
   },
   {
@@ -1812,6 +1890,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 1
   },
   {
@@ -1840,6 +1920,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 1
   },
   {
@@ -1868,6 +1950,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 0
   },
   {
@@ -1896,6 +1980,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 0
   },
   {
@@ -1924,6 +2010,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 3
   },
   {
@@ -1952,6 +2040,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 0
   },
   {
@@ -1987,6 +2077,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 2
   },
   {
@@ -2015,6 +2107,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 8
   },
   {
@@ -2039,7 +2133,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1,
    "licence_spdx": "MIT",
    "licence_notes": null,
    "models": [
@@ -2049,7 +2142,10 @@
      "weights": "the team's checkpoint; its file is not recorded"
     }
    ],
-   "models_complete": false
+   "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "organisers_2um_pherc1667",
@@ -2077,6 +2173,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 6
   },
   {
@@ -2105,6 +2203,8 @@
    "licence_notes": null,
    "models": [],
    "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
    "files_in_build": 5
   },
   {
@@ -2129,7 +2229,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "same ruling as stos_pherc0139: the team's stos scribbles as published, grown rows (grown = true, extended by stos grow with the team's checkpoint) included, ruled usable for the 3D prize (err, rules thread, 2026-12-11: « yes, you can »)",
    "reserved_model_basis": "documented",
-   "files_in_build": 1,
    "licence_spdx": "MIT",
    "licence_notes": null,
    "models": [
@@ -2139,7 +2238,10 @@
      "weights": "the team's checkpoint; its file is not recorded"
     }
    ],
-   "models_complete": false
+   "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "pherc0846b_vskinox",
@@ -2165,11 +2267,13 @@
    "reserved_model": "not recorded",
    "reserved_model_evidence": null,
    "reserved_model_basis": null,
-   "files_in_build": 1,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [],
-   "models_complete": false
+   "models_complete": false,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "pherc0846b_wsmv3_hand",
@@ -2195,7 +2299,6 @@
    "reserved_model": "no",
    "reserved_model_evidence": "pure-CT WSM v3 surface (zero ink guidance) on PHerc. 0846B (not a Grand Prize scroll); strokes drawn by hand over the public maps of Studio (karansaptarshi/vesuvius-studio-multiscroll-cpt: parent.safetensors sha256 ec1f239a..., soft.safetensors sha256 96b32628...; training data published on 0814, 0841, 0009B and Expanded 9um, no Grand Prize scroll) and reader-v3 (domenicor046/reader-v3 sha256 ea405417..., named allowed on the prize page) [inferred: Studio's training labels were painted with the help of four teachers, one of them PS48, whose training data are not published (see studio_pherc0814)]",
    "reserved_model_basis": "inferred",
-   "files_in_build": 1,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -2210,7 +2313,10 @@
      "weights": "domenicor046/reader-v3, sha256 ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 1
   },
   {
    "id": "team_2um_map_pherc1667",
@@ -2235,7 +2341,6 @@
    "reserved_model_evidence": "Paul Henderson, #ink-detection rules thread, 2026-12-21 13:20 UTC: the released ink maps of these scrolls come from the canonical 2 um ink model, fine for the prize; 0139 and 1667 are not reserved scrolls, their full height may be used",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "documented",
-   "files_in_build": 19,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -2245,7 +2350,10 @@
      "weights": "the map the organisers released (zone `urls`)"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 19
   },
   {
    "id": "team_2um_map_phercparis4",
@@ -2270,7 +2378,6 @@
    "reserved_model_evidence": "[inferred] the same canonical 2 um model Paul Henderson ruled fine for the prize (#ink-detection rules thread, 2026-12-21 13:20 UTC, asked about PHerc0139 and PHerc1667 only, « since they aren't reserved scrolls you can use their full height »); this scroll is not on the Grand Prize list",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "inferred",
-   "files_in_build": null,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -2280,7 +2387,10 @@
      "weights": "the map the organisers released (zone `urls`)"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": null
   },
   {
    "id": "team_2um_map_pherc0139",
@@ -2296,8 +2406,8 @@
    "urls": [
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/segments/"
    ],
-   "status": "ready",
-   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.399 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan and carried to the 9.362 um scan by the team's registration 20260102150214-to-20250728140407-r2; the points lie about 3 voxels from the written face (face_offset in geometry/ corrects it). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
+   "status": "built",
+   "note": "ink and blank placed by a program from the team's released ink map of each segment (canonical 2 um model 20260417190342-new_canon_autoresearch_recipe, 8-bit, read on the segment's 2.399 um canvas); no person drew or checked them. Ink where the map is >= 128, blank where it is <= 50 and 0.15 mm or more from ink; 51-127 is never labelled (holes of a stroke narrower than 0.10 mm are filled before its centre line is taken, so a few ink points score under 128); the 0-255 score of every point is in scores/ (same source_file, source_row, point). Lifted on the segment's plain mesh on the 2.399 um scan and carried to the 9.362 um scan by the team's registration 20260102150214-to-20250728140407-r2; the points lie a median 1 to 2 voxels from the written face, file by file (measured per point: face_offset in geometry/). Not loaded by default: query.load(..., include_model_maps=True), or name the zone, or categories=['model_labels']. Over damaged papyrus the map spreads into square-edged patches (its 256-pixel tiles); no filter is added",
    "credits": {
     "model_labels": "Vesuvius Challenge team (map); placed in 3D by this library"
    },
@@ -2305,7 +2415,6 @@
    "reserved_model_evidence": "Paul Henderson, #ink-detection rules thread, 2026-12-21 13:20 UTC: the released ink maps of these scrolls come from the canonical 2 um ink model, fine for the prize; 0139 and 1667 are not reserved scrolls, their full height may be used",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "documented",
-   "files_in_build": 0,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -2315,7 +2424,10 @@
      "weights": "the map the organisers released (zone `urls`)"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 38
   },
   {
    "id": "team_2um_map_pherc0500p2",
@@ -2340,7 +2452,6 @@
    "reserved_model_evidence": "[inferred] the same canonical 2 um model Paul Henderson ruled fine for the prize (#ink-detection rules thread, 2026-12-21 13:20 UTC, asked about PHerc0139 and PHerc1667 only, « since they aren't reserved scrolls you can use their full height »); this scroll is not on the Grand Prize list",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "inferred",
-   "files_in_build": 0,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -2350,7 +2461,10 @@
      "weights": "the map the organisers released (zone `urls`)"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 0
   },
   {
    "id": "team_2um_map_pherc0814",
@@ -2375,7 +2489,6 @@
    "reserved_model_evidence": "[inferred] the same canonical 2 um model Paul Henderson ruled fine for the prize (#ink-detection rules thread, 2026-12-21 13:20 UTC, asked about PHerc0139 and PHerc1667 only, « since they aren't reserved scrolls you can use their full height »); this scroll is not on the Grand Prize list",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "inferred",
-   "files_in_build": 0,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -2385,7 +2498,10 @@
      "weights": "the map the organisers released (zone `urls`)"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 0
   },
   {
    "id": "team_2um_map_pherc0009b",
@@ -2410,7 +2526,6 @@
    "reserved_model_evidence": "[inferred] the same canonical 2 um model Paul Henderson ruled fine for the prize (#ink-detection rules thread, 2026-12-21 13:20 UTC, asked about PHerc0139 and PHerc1667 only, « since they aren't reserved scrolls you can use their full height »); this scroll is not on the Grand Prize list",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "inferred",
-   "files_in_build": 0,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -2420,7 +2535,10 @@
      "weights": "the map the organisers released (zone `urls`)"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 0
   },
   {
    "id": "team_2um_map_pherc0343p",
@@ -2445,7 +2563,6 @@
    "reserved_model_evidence": "[inferred] the same canonical 2 um model Paul Henderson ruled fine for the prize (#ink-detection rules thread, 2026-12-21 13:20 UTC, asked about PHerc0139 and PHerc1667 only, « since they aren't reserved scrolls you can use their full height »); this scroll is not on the Grand Prize list",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "inferred",
-   "files_in_build": 0,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -2455,7 +2572,10 @@
      "weights": "the map the organisers released (zone `urls`)"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 0
   },
   {
    "id": "team_2um_map_pherc0841",
@@ -2480,7 +2600,6 @@
    "reserved_model_evidence": "[inferred] the same canonical 2 um model Paul Henderson ruled fine for the prize (#ink-detection rules thread, 2026-12-21 13:20 UTC, asked about PHerc0139 and PHerc1667 only, « since they aren't reserved scrolls you can use their full height »); this scroll is not on the Grand Prize list",
    "model": "20260417190342-new_canon_autoresearch_recipe",
    "reserved_model_basis": "inferred",
-   "files_in_build": 0,
    "licence_spdx": "CC-BY-NC-4.0",
    "licence_notes": null,
    "models": [
@@ -2490,7 +2609,10 @@
      "weights": "the map the organisers released (zone `urls`)"
     }
    ],
-   "models_complete": true
+   "models_complete": true,
+   "surface_snapped": "not recorded",
+   "surface_snap_method": null,
+   "files_in_build": 0
   }
  ],
  "files": [
@@ -45342,6 +45464,3341 @@
      "share": 0.021
     }
    ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000000-2.399um-20260417190342.parquet",
+   "rows": 16765,
+   "sha256": "f71c4e3508eacf39b60b70a70b48f308eeca1caf940a10fb9beee825dbe49423",
+   "prize_3d_rows": 16765,
+   "has_normals": true,
+   "rows_with_normals": 16765,
+   "ink_point_spacing_vx": 2.8,
+   "rows_by_category": {
+    "model_labels": 16765
+   },
+   "rows_by_label": {
+    "ink": 2599,
+    "no_ink": 14166
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.093,
+    "toward_axis_share": 0.035,
+    "measured": -1,
+    "source_states": null,
+    "points": 743624,
+    "toward_axis_voters": 0.864,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.942,
+     "local_plus": 0.088,
+     "local_minus": 0.855
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.6664292812347412,
+    "share_over_3vx": 0.42084045402717557,
+    "points": 743624,
+    "packing_points": {
+     "ink": {
+      "undecided": 19886,
+      "air": 16263,
+      "packed": 3837
+     },
+     "blank": {
+      "undecided": 378593,
+      "air": 262525,
+      "packed": 62520
+     }
+    },
+    "packing_rows": {
+     "undecided": 2100,
+     "air": 474,
+     "packed": 25
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.26,
+    "written_face_seen": 0.9930529407334889,
+    "steady": 0.5528708056759868,
+    "annotated_sheet": 0.8712602067711639,
+    "face_measured": {
+     "ink": 0.6146,
+     "blank": 0.5538
+    },
+    "packed_behind_ink": {
+     "air": 22618,
+     "packed": 11816,
+     "unknown": 5552
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000001-2.399um-20260417190342.parquet",
+     "share": 0.084
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260215000000-2.399um-20260417190342.parquet",
+     "share": 0.037
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000001-2.399um-20260417190342.parquet",
+   "rows": 18863,
+   "sha256": "b7d14536ee74cffaef19a4526ad31d1dfb933ad87b5da698276735a828e545d6",
+   "prize_3d_rows": 18863,
+   "has_normals": true,
+   "rows_with_normals": 18863,
+   "ink_point_spacing_vx": 2.779,
+   "rows_by_category": {
+    "model_labels": 18863
+   },
+   "rows_by_label": {
+    "ink": 1478,
+    "no_ink": 17385
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.072,
+    "toward_axis_share": 0.018,
+    "measured": -1,
+    "source_states": null,
+    "points": 1028019,
+    "toward_axis_voters": 0.888,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.949,
+     "local_plus": 0.063,
+     "local_minus": 0.886
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000001-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.7595059871673584,
+    "share_over_3vx": 0.43918942062188,
+    "points": 1028019,
+    "packing_points": {
+     "ink": {
+      "undecided": 10018,
+      "air": 4528,
+      "packed": 2022
+     },
+     "blank": {
+      "undecided": 570823,
+      "air": 329858,
+      "packed": 110770
+     }
+    },
+    "packing_rows": {
+     "undecided": 1307,
+     "air": 148,
+     "packed": 23
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 6.9,
+    "written_face_seen": 0.9939864924675517,
+    "steady": 0.5358743369529162,
+    "annotated_sheet": 0.8593450121058074,
+    "face_measured": {
+     "ink": 0.494,
+     "blank": 0.535
+    },
+    "packed_behind_ink": {
+     "air": 9379,
+     "packed": 4281,
+     "unknown": 2908
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000001-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000002-2.399um-20260417190342.parquet",
+     "share": 0.102
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000000-2.399um-20260417190342.parquet",
+     "share": 0.062
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000002-2.399um-20260417190342.parquet",
+   "rows": 18048,
+   "sha256": "8a3166b90a09c6fa3426e31feaba2d381b2d1d2a3a2ff36f45210d4bec12f4d4",
+   "prize_3d_rows": 18048,
+   "has_normals": true,
+   "rows_with_normals": 18048,
+   "ink_point_spacing_vx": 2.788,
+   "rows_by_category": {
+    "model_labels": 18048
+   },
+   "rows_by_label": {
+    "ink": 1899,
+    "no_ink": 16149
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.055,
+    "toward_axis_share": 0.014,
+    "measured": -1,
+    "source_states": null,
+    "points": 917421,
+    "toward_axis_voters": 0.888,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.945,
+     "local_plus": 0.058,
+     "local_minus": 0.887
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000002-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.670092225074768,
+    "share_over_3vx": 0.42020559681433334,
+    "points": 917421,
+    "packing_points": {
+     "ink": {
+      "undecided": 12550,
+      "air": 8066,
+      "packed": 2864
+     },
+     "blank": {
+      "undecided": 481314,
+      "air": 315310,
+      "packed": 97317
+     }
+    },
+    "packing_rows": {
+     "undecided": 1592,
+     "air": 283,
+     "packed": 24
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.22,
+    "written_face_seen": 0.9955527505910591,
+    "steady": 0.5523778069174349,
+    "annotated_sheet": 0.8786151614144433,
+    "face_measured": {
+     "ink": 0.5764,
+     "blank": 0.5588
+    },
+    "packed_behind_ink": {
+     "air": 11712,
+     "packed": 9248,
+     "unknown": 2520
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000002-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000001-2.399um-20260417190342.parquet",
+     "share": 0.113
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000003-2.399um-20260417190342.parquet",
+     "share": 0.076
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000003-2.399um-20260417190342.parquet",
+   "rows": 19262,
+   "sha256": "8f09c8e4b168d16dd39445262de78afe092a4051c9a08db314ea64bbc6377aa6",
+   "prize_3d_rows": 19262,
+   "has_normals": true,
+   "rows_with_normals": 19262,
+   "ink_point_spacing_vx": 2.784,
+   "rows_by_category": {
+    "model_labels": 19262
+   },
+   "rows_by_label": {
+    "ink": 2037,
+    "no_ink": 17225
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.042,
+    "toward_axis_share": 0.01,
+    "measured": -1,
+    "source_states": null,
+    "points": 928110,
+    "toward_axis_voters": 0.9,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.939,
+     "local_plus": 0.044,
+     "local_minus": 0.895
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000003-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.5823198556900024,
+    "share_over_3vx": 0.39028961259613765,
+    "points": 928110,
+    "packing_points": {
+     "ink": {
+      "undecided": 12152,
+      "air": 10597,
+      "packed": 2992
+     },
+     "blank": {
+      "undecided": 441626,
+      "air": 366429,
+      "packed": 94314
+     }
+    },
+    "packing_rows": {
+     "undecided": 1624,
+     "air": 395,
+     "packed": 18
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.29,
+    "written_face_seen": 0.99690338429712,
+    "steady": 0.5919363006540173,
+    "annotated_sheet": 0.8978149141804312,
+    "face_measured": {
+     "ink": 0.6385,
+     "blank": 0.6164
+    },
+    "packed_behind_ink": {
+     "air": 15469,
+     "packed": 7185,
+     "unknown": 3087
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000003-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000004-2.399um-20260417190342.parquet",
+     "share": 0.076
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000002-2.399um-20260417190342.parquet",
+     "share": 0.075
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000004-2.399um-20260417190342.parquet",
+   "rows": 18900,
+   "sha256": "22070f529e2c254fde8ab54976cf8294c26bb7a31ecaaa77382406476cdd630f",
+   "prize_3d_rows": 18900,
+   "has_normals": true,
+   "rows_with_normals": 18900,
+   "ink_point_spacing_vx": 2.78,
+   "rows_by_category": {
+    "model_labels": 18900
+   },
+   "rows_by_label": {
+    "ink": 1742,
+    "no_ink": 17158
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.044,
+    "toward_axis_share": 0.007,
+    "measured": -1,
+    "source_states": null,
+    "points": 959770,
+    "toward_axis_voters": 0.916,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.944,
+     "local_plus": 0.039,
+     "local_minus": 0.906
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000004-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.582047700881958,
+    "share_over_3vx": 0.3856045918660943,
+    "points": 959770,
+    "packing_points": {
+     "ink": {
+      "undecided": 9901,
+      "air": 9963,
+      "packed": 1774
+     },
+     "blank": {
+      "undecided": 474598,
+      "air": 370609,
+      "packed": 92925
+     }
+    },
+    "packing_rows": {
+     "undecided": 1397,
+     "air": 331,
+     "packed": 14
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.03,
+    "written_face_seen": 0.9958396282442669,
+    "steady": 0.587899184179543,
+    "annotated_sheet": 0.8959438198735113,
+    "face_measured": {
+     "ink": 0.6598,
+     "blank": 0.6104
+    },
+    "packed_behind_ink": {
+     "air": 11982,
+     "packed": 5486,
+     "unknown": 4170
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000004-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000005-2.399um-20260417190342.parquet",
+     "share": 0.077
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000003-2.399um-20260417190342.parquet",
+     "share": 0.073
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000005-2.399um-20260417190342.parquet",
+   "rows": 19769,
+   "sha256": "a709033fe671b1f2a23090ed4e044bf15e8526eae5c844b24ea8d771e61dd498",
+   "prize_3d_rows": 19769,
+   "has_normals": true,
+   "rows_with_normals": 19769,
+   "ink_point_spacing_vx": 2.79,
+   "rows_by_category": {
+    "model_labels": 19769
+   },
+   "rows_by_label": {
+    "ink": 2903,
+    "no_ink": 16866
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.032,
+    "toward_axis_share": 0.004,
+    "measured": -1,
+    "source_states": null,
+    "points": 836081,
+    "toward_axis_voters": 0.925,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.941,
+     "local_plus": 0.031,
+     "local_minus": 0.91
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000005-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.5351389646530151,
+    "share_over_3vx": 0.39097346597745464,
+    "points": 836081,
+    "packing_points": {
+     "ink": {
+      "undecided": 17250,
+      "air": 18620,
+      "packed": 4171
+     },
+     "blank": {
+      "undecided": 403611,
+      "air": 311901,
+      "packed": 80528
+     }
+    },
+    "packing_rows": {
+     "undecided": 2209,
+     "air": 659,
+     "packed": 35
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.21,
+    "written_face_seen": 0.9970433486707627,
+    "steady": 0.5865304916628892,
+    "annotated_sheet": 0.8879797531578878,
+    "face_measured": {
+     "ink": 0.6851,
+     "blank": 0.588
+    },
+    "packed_behind_ink": {
+     "air": 22822,
+     "packed": 12677,
+     "unknown": 4542
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000005-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000004-2.399um-20260417190342.parquet",
+     "share": 0.088
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260130000000-2.399um-20260417190342.parquet",
+     "share": 0.052
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250223000000-2.399um-20260417190342.parquet",
+   "rows": 26634,
+   "sha256": "974a04ce446f96b076093d2077144ab8be1bcfa26de01f4caf7541c7a7c6a294",
+   "prize_3d_rows": 26634,
+   "has_normals": true,
+   "rows_with_normals": 26634,
+   "ink_point_spacing_vx": 2.781,
+   "rows_by_category": {
+    "model_labels": 26634
+   },
+   "rows_by_label": {
+    "ink": 3431,
+    "no_ink": 23203
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 1201396,
+    "toward_axis_voters": 0.992,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.952,
+     "local_plus": 0.0,
+     "local_minus": 0.952
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250223000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.6571241617202759,
+    "share_over_3vx": 0.3671308815936456,
+    "points": 1201396,
+    "packing_points": {
+     "ink": {
+      "undecided": 21092,
+      "air": 19373,
+      "packed": 5819
+     },
+     "blank": {
+      "undecided": 608992,
+      "air": 384230,
+      "packed": 161890
+     }
+    },
+    "packing_rows": {
+     "undecided": 2611,
+     "air": 739,
+     "packed": 81
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.38,
+    "written_face_seen": 0.9366345484752737,
+    "steady": 0.5675614035671835,
+    "annotated_sheet": 0.8692570975764861,
+    "face_measured": {
+     "ink": 0.5499,
+     "blank": 0.4498
+    },
+    "packed_behind_ink": {
+     "air": 24308,
+     "packed": 13515,
+     "unknown": 8461
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250223000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260210000000-2.399um-20260417190342.parquet",
+     "share": 0.024
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250831000000-2.399um-20260417190342.parquet",
+   "rows": 18511,
+   "sha256": "645c9b4220d957268f4434b45260c856261e17aa4c5372f34d743f8f12a71ae6",
+   "prize_3d_rows": 18511,
+   "has_normals": true,
+   "rows_with_normals": 18511,
+   "ink_point_spacing_vx": 2.786,
+   "rows_by_category": {
+    "model_labels": 18511
+   },
+   "rows_by_label": {
+    "ink": 1929,
+    "no_ink": 16582
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.004,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 894491,
+    "toward_axis_voters": 0.979,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.953,
+     "local_plus": 0.003,
+     "local_minus": 0.95
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250831000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.695833683013916,
+    "share_over_3vx": 0.3933709052404164,
+    "points": 894491,
+    "packing_points": {
+     "ink": {
+      "undecided": 12046,
+      "air": 10837,
+      "packed": 2713
+     },
+     "blank": {
+      "undecided": 405956,
+      "air": 358650,
+      "packed": 104289
+     }
+    },
+    "packing_rows": {
+     "undecided": 1513,
+     "air": 380,
+     "packed": 36
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.38,
+    "written_face_seen": 0.9956042039550985,
+    "steady": 0.5977533591729822,
+    "annotated_sheet": 0.9137833695364179,
+    "face_measured": {
+     "ink": 0.6177,
+     "blank": 0.5881
+    },
+    "packed_behind_ink": {
+     "air": 14354,
+     "packed": 6328,
+     "unknown": 4914
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250831000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260108000000-2.399um-20260417190342.parquet",
+     "share": 0.045
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000000-2.399um-20260417190342.parquet",
+     "share": 0.042
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260302000000-2.399um-20260417190342.parquet",
+     "share": 0.036
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20251226000000-2.399um-20260417190342.parquet",
+   "rows": 28761,
+   "sha256": "a11a0e6757952c1462c5de80089f8afebeb04ab58c3f143900276e23d0e53dd7",
+   "prize_3d_rows": 28761,
+   "has_normals": true,
+   "rows_with_normals": 28761,
+   "ink_point_spacing_vx": 2.759,
+   "rows_by_category": {
+    "model_labels": 28761
+   },
+   "rows_by_label": {
+    "ink": 2685,
+    "no_ink": 26076
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.005,
+    "toward_axis_share": 0.006,
+    "measured": -1,
+    "source_states": null,
+    "points": 1433872,
+    "toward_axis_voters": 0.986,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.956,
+     "local_plus": 0.004,
+     "local_minus": 0.952
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20251226000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.150303602218628,
+    "share_over_3vx": 0.46896217643149607,
+    "points": 1433872,
+    "packing_points": {
+     "ink": {
+      "undecided": 18122,
+      "air": 10103,
+      "packed": 4149
+     },
+     "blank": {
+      "undecided": 839728,
+      "air": 341545,
+      "packed": 220225
+     }
+    },
+    "packing_rows": {
+     "undecided": 2244,
+     "air": 369,
+     "packed": 72
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.08,
+    "written_face_seen": 0.9833102257384202,
+    "steady": 0.49428331120211566,
+    "annotated_sheet": 0.8740940613946014,
+    "face_measured": {
+     "ink": 0.4678,
+     "blank": 0.3779
+    },
+    "packed_behind_ink": {
+     "air": 18978,
+     "packed": 7860,
+     "unknown": 5536
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20251226000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000002-2.399um-20260417190342.parquet",
+     "share": 0.062
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260115000001-2.399um-20260417190342.parquet",
+     "share": 0.04
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260108000000-2.399um-20260417190342.parquet",
+   "rows": 18453,
+   "sha256": "774896b3cf1a9893fffc9bdea4cf7a8a588ba469a51e76b22a4acd900f7a32a9",
+   "prize_3d_rows": 18453,
+   "has_normals": true,
+   "rows_with_normals": 18453,
+   "ink_point_spacing_vx": 2.782,
+   "rows_by_category": {
+    "model_labels": 18453
+   },
+   "rows_by_label": {
+    "ink": 2212,
+    "no_ink": 16241
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.005,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 850495,
+    "toward_axis_voters": 0.986,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.964,
+     "local_plus": 0.001,
+     "local_minus": 0.963
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260108000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.026775360107422,
+    "share_over_3vx": 0.4381121130972095,
+    "points": 850495,
+    "packing_points": {
+     "ink": {
+      "undecided": 14904,
+      "air": 11971,
+      "packed": 3422
+     },
+     "blank": {
+      "undecided": 441474,
+      "air": 278197,
+      "packed": 100527
+     }
+    },
+    "packing_rows": {
+     "undecided": 1784,
+     "air": 395,
+     "packed": 33
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.67,
+    "written_face_seen": 0.9940469961610592,
+    "steady": 0.5553895084627187,
+    "annotated_sheet": 0.8938676888165127,
+    "face_measured": {
+     "ink": 0.578,
+     "blank": 0.4928
+    },
+    "packed_behind_ink": {
+     "air": 16538,
+     "packed": 6847,
+     "unknown": 6912
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260108000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000000-2.399um-20260417190342.parquet",
+     "share": 0.341
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250831000000-2.399um-20260417190342.parquet",
+     "share": 0.046
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260112000000-2.399um-20260417190342.parquet",
+     "share": 0.035
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260112000000-2.399um-20260417190342.parquet",
+   "rows": 19222,
+   "sha256": "f3da34131689aac6136948817249cc2f018dd60e3c1c9325f65bad7a6164032a",
+   "prize_3d_rows": 19222,
+   "has_normals": true,
+   "rows_with_normals": 19222,
+   "ink_point_spacing_vx": 2.784,
+   "rows_by_category": {
+    "model_labels": 19222
+   },
+   "rows_by_label": {
+    "ink": 2800,
+    "no_ink": 16422
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.001,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 796395,
+    "toward_axis_voters": 0.986,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.961,
+     "local_plus": 0.002,
+     "local_minus": 0.959
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260112000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.117591142654419,
+    "share_over_3vx": 0.4212236106323853,
+    "points": 796395,
+    "packing_points": {
+     "ink": {
+      "undecided": 17805,
+      "air": 19697,
+      "packed": 4819
+     },
+     "blank": {
+      "undecided": 346330,
+      "air": 313414,
+      "packed": 94330
+     }
+    },
+    "packing_rows": {
+     "undecided": 2076,
+     "air": 675,
+     "packed": 49
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.94,
+    "written_face_seen": 0.9945228184506432,
+    "steady": 0.6173469195562503,
+    "annotated_sheet": 0.9242260436090132,
+    "face_measured": {
+     "ink": 0.6547,
+     "blank": 0.5804
+    },
+    "packed_behind_ink": {
+     "air": 21164,
+     "packed": 12162,
+     "unknown": 8995
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260112000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260108000000-2.399um-20260417190342.parquet",
+     "share": 0.038
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260115000000-2.399um-20260417190342.parquet",
+     "share": 0.027
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000000-2.399um-20260417190342.parquet",
+     "share": 0.026
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260115000000-2.399um-20260417190342.parquet",
+   "rows": 19180,
+   "sha256": "42001163a719a536b9762e0f22a3e86711be7a95deacd0eadb99d041188a0f23",
+   "prize_3d_rows": 19180,
+   "has_normals": true,
+   "rows_with_normals": 19180,
+   "ink_point_spacing_vx": 2.785,
+   "rows_by_category": {
+    "model_labels": 19180
+   },
+   "rows_by_label": {
+    "ink": 2592,
+    "no_ink": 16588
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.003,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 812667,
+    "toward_axis_voters": 0.989,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.965,
+     "local_plus": 0.001,
+     "local_minus": 0.963
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260115000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.2154955863952637,
+    "share_over_3vx": 0.42274268561581646,
+    "points": 812667,
+    "packing_points": {
+     "ink": {
+      "undecided": 16076,
+      "air": 18684,
+      "packed": 4657
+     },
+     "blank": {
+      "undecided": 354393,
+      "air": 311687,
+      "packed": 107170
+     }
+    },
+    "packing_rows": {
+     "undecided": 1913,
+     "air": 624,
+     "packed": 55
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.03,
+    "written_face_seen": 0.9961460229097527,
+    "steady": 0.6142232919510697,
+    "annotated_sheet": 0.9339692641635504,
+    "face_measured": {
+     "ink": 0.6648,
+     "blank": 0.569
+    },
+    "packed_behind_ink": {
+     "air": 21148,
+     "packed": 9716,
+     "unknown": 8553
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260115000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260112000000-2.399um-20260417190342.parquet",
+     "share": 0.026
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260115000001-2.399um-20260417190342.parquet",
+   "rows": 26134,
+   "sha256": "2f86eff7f8f14961d8260880a6aadce5031ec7326ea2a97149617541bc6351ac",
+   "prize_3d_rows": 26134,
+   "has_normals": true,
+   "rows_with_normals": 26134,
+   "ink_point_spacing_vx": 2.763,
+   "rows_by_category": {
+    "model_labels": 26134
+   },
+   "rows_by_label": {
+    "ink": 2533,
+    "no_ink": 23601
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.001,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 1260483,
+    "toward_axis_voters": 0.99,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.959,
+     "local_plus": 0.001,
+     "local_minus": 0.958
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260115000001-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.2037384510040283,
+    "share_over_3vx": 0.4479474682873737,
+    "points": 1260483,
+    "packing_points": {
+     "ink": {
+      "undecided": 15080,
+      "air": 11067,
+      "packed": 3492
+     },
+     "blank": {
+      "undecided": 663717,
+      "air": 368535,
+      "packed": 198592
+     }
+    },
+    "packing_rows": {
+     "undecided": 2059,
+     "air": 423,
+     "packed": 51
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.92,
+    "written_face_seen": 0.9884115850828611,
+    "steady": 0.5638957447264263,
+    "annotated_sheet": 0.9082510434492175,
+    "face_measured": {
+     "ink": 0.5351,
+     "blank": 0.4683
+    },
+    "packed_behind_ink": {
+     "air": 17786,
+     "packed": 7256,
+     "unknown": 4597
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260115000001-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20251226000000-2.399um-20260417190342.parquet",
+     "share": 0.045
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260127000000-2.399um-20260417190342.parquet",
+     "share": 0.021
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260126000000-2.399um-20260417190342.parquet",
+   "rows": 18640,
+   "sha256": "32a9d2b111bd88e8663a3f968e81565a3890b24466f79f3331a7664e1129579a",
+   "prize_3d_rows": 18640,
+   "has_normals": true,
+   "rows_with_normals": 18640,
+   "ink_point_spacing_vx": 2.788,
+   "rows_by_category": {
+    "model_labels": 18640
+   },
+   "rows_by_label": {
+    "ink": 2174,
+    "no_ink": 16466
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.002,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 853040,
+    "toward_axis_voters": 0.989,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.963,
+     "local_plus": 0.001,
+     "local_minus": 0.962
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260126000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.185720205307007,
+    "share_over_3vx": 0.42278895840758657,
+    "points": 853040,
+    "packing_points": {
+     "ink": {
+      "undecided": 13135,
+      "air": 14368,
+      "packed": 3152
+     },
+     "blank": {
+      "undecided": 374194,
+      "air": 346146,
+      "packed": 102045
+     }
+    },
+    "packing_rows": {
+     "undecided": 1623,
+     "air": 506,
+     "packed": 45
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.04,
+    "written_face_seen": 0.9965898433836632,
+    "steady": 0.607644424645972,
+    "annotated_sheet": 0.9369091719028416,
+    "face_measured": {
+     "ink": 0.6514,
+     "blank": 0.5834
+    },
+    "packed_behind_ink": {
+     "air": 15704,
+     "packed": 9372,
+     "unknown": 5579
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260126000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260325000000-2.399um-20260417190342.parquet",
+     "share": 0.715
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260127000000-2.399um-20260417190342.parquet",
+   "rows": 27077,
+   "sha256": "f153b6d0939d3e4b46b172ec18d011af20ff1b1b3d8a1b8c94009c300d3b0779",
+   "prize_3d_rows": 27077,
+   "has_normals": true,
+   "rows_with_normals": 27077,
+   "ink_point_spacing_vx": 2.754,
+   "rows_by_category": {
+    "model_labels": 27077
+   },
+   "rows_by_label": {
+    "ink": 1961,
+    "no_ink": 25116
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.001,
+    "toward_axis_share": 0.002,
+    "measured": -1,
+    "source_states": null,
+    "points": 1428226,
+    "toward_axis_voters": 0.989,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.957,
+     "local_plus": 0.002,
+     "local_minus": 0.955
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260127000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.2048511505126953,
+    "share_over_3vx": 0.41910078556386166,
+    "points": 1428226,
+    "packing_points": {
+     "ink": {
+      "undecided": 10187,
+      "air": 7264,
+      "packed": 2565
+     },
+     "blank": {
+      "undecided": 670372,
+      "air": 518030,
+      "packed": 219808
+     }
+    },
+    "packing_rows": {
+     "undecided": 1574,
+     "air": 344,
+     "packed": 43
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.02,
+    "written_face_seen": 0.9798008158372694,
+    "steady": 0.6112793073365139,
+    "annotated_sheet": 0.9237165546629175,
+    "face_measured": {
+     "ink": 0.5407,
+     "blank": 0.5327
+    },
+    "packed_behind_ink": {
+     "air": 11225,
+     "packed": 5288,
+     "unknown": 3503
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260127000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260210000000-2.399um-20260417190342.parquet",
+     "share": 0.024
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260130000000-2.399um-20260417190342.parquet",
+   "rows": 19615,
+   "sha256": "c0c9339312188d792dd9db437e3a1373f92676ea5a8ea81b3a88b2159175a857",
+   "prize_3d_rows": 19615,
+   "has_normals": true,
+   "rows_with_normals": 19615,
+   "ink_point_spacing_vx": 2.786,
+   "rows_by_category": {
+    "model_labels": 19615
+   },
+   "rows_by_label": {
+    "ink": 2651,
+    "no_ink": 16964
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.029,
+    "toward_axis_share": 0.002,
+    "measured": -1,
+    "source_states": null,
+    "points": 884332,
+    "toward_axis_voters": 0.929,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.949,
+     "local_plus": 0.025,
+     "local_minus": 0.924
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260130000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.6904739141464233,
+    "share_over_3vx": 0.4298778023319227,
+    "points": 884332,
+    "packing_points": {
+     "ink": {
+      "undecided": 17761,
+      "air": 12432,
+      "packed": 5057
+     },
+     "blank": {
+      "undecided": 466000,
+      "air": 301704,
+      "packed": 81378
+     }
+    },
+    "packing_rows": {
+     "undecided": 2193,
+     "air": 393,
+     "packed": 65
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 6.72,
+    "written_face_seen": 0.9932140870170931,
+    "steady": 0.5592469796411302,
+    "annotated_sheet": 0.8567031386402392,
+    "face_measured": {
+     "ink": 0.5809,
+     "blank": 0.5496
+    },
+    "packed_behind_ink": {
+     "air": 21075,
+     "packed": 10023,
+     "unknown": 4152
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260130000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260203000000-2.399um-20260417190342.parquet",
+     "share": 0.08
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000005-2.399um-20260417190342.parquet",
+     "share": 0.051
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260203000000-2.399um-20260417190342.parquet",
+   "rows": 19739,
+   "sha256": "9247f5ef64d3cecf03e617c95291c04544dbd7abb9e8ce270d1b4792045f1193",
+   "prize_3d_rows": 19739,
+   "has_normals": true,
+   "rows_with_normals": 19739,
+   "ink_point_spacing_vx": 2.795,
+   "rows_by_category": {
+    "model_labels": 19739
+   },
+   "rows_by_label": {
+    "ink": 3443,
+    "no_ink": 16296
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.024,
+    "toward_axis_share": 0.002,
+    "measured": -1,
+    "source_states": null,
+    "points": 817208,
+    "toward_axis_voters": 0.931,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.946,
+     "local_plus": 0.02,
+     "local_minus": 0.926
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260203000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.7199357748031616,
+    "share_over_3vx": 0.4105562194713047,
+    "points": 817208,
+    "packing_points": {
+     "ink": {
+      "undecided": 25219,
+      "air": 19912,
+      "packed": 6385
+     },
+     "blank": {
+      "undecided": 406587,
+      "air": 286347,
+      "packed": 72758
+     }
+    },
+    "packing_rows": {
+     "undecided": 2767,
+     "air": 607,
+     "packed": 69
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 6.89,
+    "written_face_seen": 0.9963106088046128,
+    "steady": 0.5665815802096896,
+    "annotated_sheet": 0.8894026979667355,
+    "face_measured": {
+     "ink": 0.5999,
+     "blank": 0.555
+    },
+    "packed_behind_ink": {
+     "air": 31442,
+     "packed": 15641,
+     "unknown": 4433
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260203000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260130000000-2.399um-20260417190342.parquet",
+     "share": 0.09
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260219000000-2.399um-20260417190342.parquet",
+     "share": 0.046
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000000-2.399um-20260417190342.parquet",
+   "rows": 17945,
+   "sha256": "e721dd5da57808acc29bace3f6cfa5d0be119d5de274745d7bb65a91ad704fe9",
+   "prize_3d_rows": 17945,
+   "has_normals": true,
+   "rows_with_normals": 17945,
+   "ink_point_spacing_vx": 2.783,
+   "rows_by_category": {
+    "model_labels": 17945
+   },
+   "rows_by_label": {
+    "ink": 2263,
+    "no_ink": 15682
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.003,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 810487,
+    "toward_axis_voters": 0.985,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.965,
+     "local_plus": 0.002,
+     "local_minus": 0.963
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.012399435043335,
+    "share_over_3vx": 0.4434232064222407,
+    "points": 810487,
+    "packing_points": {
+     "ink": {
+      "undecided": 15636,
+      "air": 11354,
+      "packed": 3225
+     },
+     "blank": {
+      "undecided": 415993,
+      "air": 270356,
+      "packed": 93923
+     }
+    },
+    "packing_rows": {
+     "undecided": 1864,
+     "air": 370,
+     "packed": 29
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.67,
+    "written_face_seen": 0.992710555505517,
+    "steady": 0.5580570693916127,
+    "annotated_sheet": 0.8876477969418387,
+    "face_measured": {
+     "ink": 0.5686,
+     "blank": 0.5022
+    },
+    "packed_behind_ink": {
+     "air": 15940,
+     "packed": 5852,
+     "unknown": 8423
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260108000000-2.399um-20260417190342.parquet",
+     "share": 0.358
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250831000000-2.399um-20260417190342.parquet",
+     "share": 0.046
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260112000000-2.399um-20260417190342.parquet",
+     "share": 0.025
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000001-2.399um-20260417190342.parquet",
+   "rows": 17788,
+   "sha256": "3b261246856dad73f629f56f5a1daf1d49935f604d6528d8fd876b6aac65f75f",
+   "prize_3d_rows": 17788,
+   "has_normals": true,
+   "rows_with_normals": 17788,
+   "ink_point_spacing_vx": 2.794,
+   "rows_by_category": {
+    "model_labels": 17788
+   },
+   "rows_by_label": {
+    "ink": 1847,
+    "no_ink": 15941
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.001,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 880425,
+    "toward_axis_voters": 0.99,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.97,
+     "local_plus": 0.001,
+     "local_minus": 0.969
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000001-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.9101771116256714,
+    "share_over_3vx": 0.42908467957169777,
+    "points": 880425,
+    "packing_points": {
+     "ink": {
+      "undecided": 13787,
+      "air": 11606,
+      "packed": 2780
+     },
+     "blank": {
+      "undecided": 464175,
+      "air": 281398,
+      "packed": 106679
+     }
+    },
+    "packing_rows": {
+     "undecided": 1486,
+     "air": 335,
+     "packed": 26
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.83,
+    "written_face_seen": 0.99584178095806,
+    "steady": 0.5479171990799898,
+    "annotated_sheet": 0.8979265695544766,
+    "face_measured": {
+     "ink": 0.5937,
+     "blank": 0.4838
+    },
+    "packed_behind_ink": {
+     "air": 14473,
+     "packed": 6055,
+     "unknown": 7645
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000001-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": []
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000002-2.399um-20260417190342.parquet",
+   "rows": 30933,
+   "sha256": "ce22a9379a80e2a28c3f80f90ba657803adfc5e27cb7cec2fba1f1c7900d2c46",
+   "prize_3d_rows": 30933,
+   "has_normals": true,
+   "rows_with_normals": 30933,
+   "ink_point_spacing_vx": 2.759,
+   "rows_by_category": {
+    "model_labels": 30933
+   },
+   "rows_by_label": {
+    "ink": 2772,
+    "no_ink": 28161
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.005,
+    "toward_axis_share": 0.005,
+    "measured": -1,
+    "source_states": null,
+    "points": 1516358,
+    "toward_axis_voters": 0.985,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.948,
+     "local_plus": 0.003,
+     "local_minus": 0.944
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000002-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.049280047416687,
+    "share_over_3vx": 0.44219237035279185,
+    "points": 1516358,
+    "packing_points": {
+     "ink": {
+      "undecided": 16894,
+      "air": 10889,
+      "packed": 3577
+     },
+     "blank": {
+      "undecided": 829426,
+      "air": 445358,
+      "packed": 210214
+     }
+    },
+    "packing_rows": {
+     "undecided": 2292,
+     "air": 420,
+     "packed": 60
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.78,
+    "written_face_seen": 0.9893099123030313,
+    "steady": 0.5209673441232215,
+    "annotated_sheet": 0.8941931918451975,
+    "face_measured": {
+     "ink": 0.4959,
+     "blank": 0.44
+    },
+    "packed_behind_ink": {
+     "air": 16288,
+     "packed": 8630,
+     "unknown": 6442
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000002-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260220000000-2.399um-20260417190342.parquet",
+     "share": 0.064
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20251226000000-2.399um-20260417190342.parquet",
+     "share": 0.059
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260210000000-2.399um-20260417190342.parquet",
+   "rows": 28152,
+   "sha256": "f3ab4df38eb82780e8a802f11795343c14263327843e5d7d0fada33133b290e5",
+   "prize_3d_rows": 28152,
+   "has_normals": true,
+   "rows_with_normals": 28152,
+   "ink_point_spacing_vx": 2.781,
+   "rows_by_category": {
+    "model_labels": 28152
+   },
+   "rows_by_label": {
+    "ink": 3448,
+    "no_ink": 24704
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.003,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 1246977,
+    "toward_axis_voters": 0.991,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.952,
+     "local_plus": 0.001,
+     "local_minus": 0.951
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260210000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.2045024633407593,
+    "share_over_3vx": 0.4302291524521143,
+    "points": 1246977,
+    "packing_points": {
+     "ink": {
+      "undecided": 22215,
+      "air": 18217,
+      "packed": 6106
+     },
+     "blank": {
+      "undecided": 637620,
+      "air": 374312,
+      "packed": 188507
+     }
+    },
+    "packing_rows": {
+     "undecided": 2819,
+     "air": 550,
+     "packed": 79
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.39,
+    "written_face_seen": 0.9637868220504467,
+    "steady": 0.5732832281589797,
+    "annotated_sheet": 0.8993742466781665,
+    "face_measured": {
+     "ink": 0.5589,
+     "blank": 0.4655
+    },
+    "packed_behind_ink": {
+     "air": 25229,
+     "packed": 11722,
+     "unknown": 9587
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260210000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260127000000-2.399um-20260417190342.parquet",
+     "share": 0.027
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250223000000-2.399um-20260417190342.parquet",
+     "share": 0.023
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260215000000-2.399um-20260417190342.parquet",
+   "rows": 15892,
+   "sha256": "e23524b0cb7501c7c2a7f69250e4733b414202bb0ad6b9780b332422c9a68714",
+   "prize_3d_rows": 15892,
+   "has_normals": true,
+   "rows_with_normals": 15892,
+   "ink_point_spacing_vx": 2.802,
+   "rows_by_category": {
+    "model_labels": 15892
+   },
+   "rows_by_label": {
+    "ink": 4477,
+    "no_ink": 11415
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.085,
+    "toward_axis_share": 0.031,
+    "measured": -1,
+    "source_states": null,
+    "points": 454159,
+    "toward_axis_voters": 0.896,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.94,
+     "local_plus": 0.074,
+     "local_minus": 0.866
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260215000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.6885992288589478,
+    "share_over_3vx": 0.3536912172464079,
+    "points": 454159,
+    "packing_points": {
+     "ink": {
+      "undecided": 34472,
+      "air": 38381,
+      "packed": 7667
+     },
+     "blank": {
+      "undecided": 175175,
+      "air": 167282,
+      "packed": 31182
+     }
+    },
+    "packing_rows": {
+     "undecided": 3310,
+     "air": 1117,
+     "packed": 50
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.22,
+    "written_face_seen": 0.995019365464518,
+    "steady": 0.6078421874277511,
+    "annotated_sheet": 0.9359585519608772,
+    "face_measured": {
+     "ink": 0.7004,
+     "blank": 0.6448
+    },
+    "packed_behind_ink": {
+     "air": 43214,
+     "packed": 22912,
+     "unknown": 14394
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260215000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250108000000-2.399um-20260417190342.parquet",
+     "share": 0.061
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260311000000-2.399um-20260417190342.parquet",
+     "share": 0.038
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260219000000-2.399um-20260417190342.parquet",
+   "rows": 20947,
+   "sha256": "ae4407ebafbf947adc0c60db9874b40f76eb9156d4fdc4a364fe6cca20cfdaba",
+   "prize_3d_rows": 20947,
+   "has_normals": true,
+   "rows_with_normals": 20947,
+   "ink_point_spacing_vx": 2.798,
+   "rows_by_category": {
+    "model_labels": 20947
+   },
+   "rows_by_label": {
+    "ink": 3917,
+    "no_ink": 17030
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.015,
+    "toward_axis_share": 0.002,
+    "measured": -1,
+    "source_states": null,
+    "points": 784844,
+    "toward_axis_voters": 0.949,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.946,
+     "local_plus": 0.016,
+     "local_minus": 0.93
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260219000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.7761591672897339,
+    "share_over_3vx": 0.4147912639728367,
+    "points": 784844,
+    "packing_points": {
+     "ink": {
+      "undecided": 31277,
+      "air": 21858,
+      "packed": 8151
+     },
+     "blank": {
+      "undecided": 407257,
+      "air": 222372,
+      "packed": 93929
+     }
+    },
+    "packing_rows": {
+     "undecided": 3334,
+     "air": 525,
+     "packed": 58
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.1,
+    "written_face_seen": 0.9966719500945411,
+    "steady": 0.5466347452487373,
+    "annotated_sheet": 0.8982842450219407,
+    "face_measured": {
+     "ink": 0.5926,
+     "blank": 0.5051
+    },
+    "packed_behind_ink": {
+     "air": 38833,
+     "packed": 16722,
+     "unknown": 5731
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260219000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260203000000-2.399um-20260417190342.parquet",
+     "share": 0.048
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260303000000-2.399um-20260417190342.parquet",
+     "share": 0.037
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260219000001-2.399um-20260417190342.parquet",
+   "rows": 17152,
+   "sha256": "86937b8511d24929ccb386aab64f72b14ce04c2c776b6586ea5138628a35723d",
+   "prize_3d_rows": 17152,
+   "has_normals": true,
+   "rows_with_normals": 17152,
+   "ink_point_spacing_vx": 2.775,
+   "rows_by_category": {
+    "model_labels": 17152
+   },
+   "rows_by_label": {
+    "ink": 1096,
+    "no_ink": 16056
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 974877,
+    "toward_axis_voters": 0.991,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.972,
+     "local_plus": 0.001,
+     "local_minus": 0.971
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260219000001-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.611343264579773,
+    "share_over_3vx": 0.3968509969571408,
+    "points": 974877,
+    "packing_points": {
+     "ink": {
+      "undecided": 6806,
+      "air": 4666,
+      "packed": 1002
+     },
+     "blank": {
+      "undecided": 518015,
+      "air": 347189,
+      "packed": 97199
+     }
+    },
+    "packing_rows": {
+     "undecided": 889,
+     "air": 194,
+     "packed": 13
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.94,
+    "written_face_seen": 0.9934555846532435,
+    "steady": 0.5716013404767986,
+    "annotated_sheet": 0.8853855409451654,
+    "face_measured": {
+     "ink": 0.5242,
+     "blank": 0.4888
+    },
+    "packed_behind_ink": {
+     "air": 6782,
+     "packed": 3012,
+     "unknown": 2680
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260219000001-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260318000000-2.399um-20260417190342.parquet",
+     "share": 0.049
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260220000000-2.399um-20260417190342.parquet",
+   "rows": 26454,
+   "sha256": "5d11ceb97d8897a107a97ecab61838fb66b7b2a99cbb22d3c023832f709148bc",
+   "prize_3d_rows": 26454,
+   "has_normals": true,
+   "rows_with_normals": 26454,
+   "ink_point_spacing_vx": 2.755,
+   "rows_by_category": {
+    "model_labels": 26454
+   },
+   "rows_by_label": {
+    "ink": 1630,
+    "no_ink": 24824
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.003,
+    "toward_axis_share": 0.003,
+    "measured": -1,
+    "source_states": null,
+    "points": 1506590,
+    "toward_axis_voters": 0.989,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.952,
+     "local_plus": 0.002,
+     "local_minus": 0.95
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260220000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.672561526298523,
+    "share_over_3vx": 0.3741394293390456,
+    "points": 1506590,
+    "packing_points": {
+     "ink": {
+      "undecided": 8222,
+      "air": 6206,
+      "packed": 2292
+     },
+     "blank": {
+      "undecided": 737149,
+      "air": 521659,
+      "packed": 231062
+     }
+    },
+    "packing_rows": {
+     "undecided": 1311,
+     "air": 277,
+     "packed": 42
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.46,
+    "written_face_seen": 0.9921697343006392,
+    "steady": 0.5749075727304708,
+    "annotated_sheet": 0.9092619757200034,
+    "face_measured": {
+     "ink": 0.541,
+     "blank": 0.5044
+    },
+    "packed_behind_ink": {
+     "air": 8734,
+     "packed": 3757,
+     "unknown": 4229
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260220000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260206000002-2.399um-20260417190342.parquet",
+     "share": 0.064
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260227000000-2.399um-20260417190342.parquet",
+     "share": 0.063
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260227000000-2.399um-20260417190342.parquet",
+   "rows": 28127,
+   "sha256": "9d33cb8a69e51d9a2bd9cd095934d41ed580667cfdfa7f1e6e6975c29b7122c6",
+   "prize_3d_rows": 28127,
+   "has_normals": true,
+   "rows_with_normals": 28127,
+   "ink_point_spacing_vx": 2.772,
+   "rows_by_category": {
+    "model_labels": 28127
+   },
+   "rows_by_label": {
+    "ink": 2588,
+    "no_ink": 25539
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.006,
+    "toward_axis_share": 0.003,
+    "measured": -1,
+    "source_states": null,
+    "points": 1421226,
+    "toward_axis_voters": 0.986,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.946,
+     "local_plus": 0.003,
+     "local_minus": 0.943
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260227000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.7290245294570923,
+    "share_over_3vx": 0.3726887815628676,
+    "points": 1421226,
+    "packing_points": {
+     "ink": {
+      "undecided": 15096,
+      "air": 14519,
+      "packed": 4318
+     },
+     "blank": {
+      "undecided": 724392,
+      "air": 415774,
+      "packed": 247127
+     }
+    },
+    "packing_rows": {
+     "undecided": 2068,
+     "air": 468,
+     "packed": 52
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.97,
+    "written_face_seen": 0.9922707577823654,
+    "steady": 0.5490414613861553,
+    "annotated_sheet": 0.9316181944321311,
+    "face_measured": {
+     "ink": 0.6223,
+     "blank": 0.4644
+    },
+    "packed_behind_ink": {
+     "air": 17291,
+     "packed": 10754,
+     "unknown": 5888
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260227000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260220000000-2.399um-20260417190342.parquet",
+     "share": 0.066
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260306000001-2.399um-20260417190342.parquet",
+     "share": 0.054
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260302000000-2.399um-20260417190342.parquet",
+   "rows": 17475,
+   "sha256": "4b2b5e79db0b0a7c97a5004c52ab8d2baf60b79bc63709286a0f1da8e29441df",
+   "prize_3d_rows": 17475,
+   "has_normals": true,
+   "rows_with_normals": 17475,
+   "ink_point_spacing_vx": 2.77,
+   "rows_by_category": {
+    "model_labels": 17475
+   },
+   "rows_by_label": {
+    "no_ink": 15993,
+    "ink": 1482
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.006,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 889812,
+    "toward_axis_voters": 0.977,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.951,
+     "local_plus": 0.004,
+     "local_minus": 0.947
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260302000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.73550546169281,
+    "share_over_3vx": 0.3638230946114232,
+    "points": 889812,
+    "packing_points": {
+     "ink": {
+      "undecided": 8250,
+      "air": 7856,
+      "packed": 1684
+     },
+     "blank": {
+      "undecided": 382200,
+      "air": 401103,
+      "packed": 88719
+     }
+    },
+    "packing_rows": {
+     "undecided": 1116,
+     "air": 335,
+     "packed": 31
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.55,
+    "written_face_seen": 0.9935930286397576,
+    "steady": 0.620074802317793,
+    "annotated_sheet": 0.9331825149582159,
+    "face_measured": {
+     "ink": 0.6197,
+     "blank": 0.6377
+    },
+    "packed_behind_ink": {
+     "air": 7817,
+     "packed": 6099,
+     "unknown": 3874
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260302000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20250831000000-2.399um-20260417190342.parquet",
+     "share": 0.036
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260302000001-2.399um-20260417190342.parquet",
+   "rows": 7110,
+   "sha256": "fed617c97209ec6b01fc16fd16c67b5d818d7d0c6604dc65f69252431814164b",
+   "prize_3d_rows": 7110,
+   "has_normals": true,
+   "rows_with_normals": 7110,
+   "ink_point_spacing_vx": 2.765,
+   "rows_by_category": {
+    "model_labels": 7110
+   },
+   "rows_by_label": {
+    "ink": 408,
+    "no_ink": 6702
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.0,
+    "toward_axis_share": 0.0,
+    "measured": -1,
+    "source_states": null,
+    "points": 414211,
+    "toward_axis_voters": 0.99,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.983,
+     "local_plus": 0.0,
+     "local_minus": 0.983
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260302000001-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.5603632926940918,
+    "share_over_3vx": 0.3177575063207305,
+    "points": 414211,
+    "packing_points": {
+     "ink": {
+      "undecided": 2183,
+      "air": 2301,
+      "packed": 624
+     },
+     "blank": {
+      "undecided": 188195,
+      "air": 160833,
+      "packed": 60075
+     }
+    },
+    "packing_rows": {
+     "undecided": 321,
+     "air": 82,
+     "packed": 5
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.38,
+    "written_face_seen": 0.9988097853509443,
+    "steady": 0.6221563406090133,
+    "annotated_sheet": 0.9660728469306706,
+    "face_measured": {
+     "ink": 0.6192,
+     "blank": 0.5607
+    },
+    "packed_behind_ink": {
+     "air": 2714,
+     "packed": 1825,
+     "unknown": 569
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260302000001-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260318000000-2.399um-20260417190342.parquet",
+     "share": 0.087
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260306000001-2.399um-20260417190342.parquet",
+     "share": 0.054
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260303000000-2.399um-20260417190342.parquet",
+   "rows": 19857,
+   "sha256": "61b0f2401321a36b69fc9b5323013d5205a3fc365e9429c401246a2d58dc2335",
+   "prize_3d_rows": 19857,
+   "has_normals": true,
+   "rows_with_normals": 19857,
+   "ink_point_spacing_vx": 2.778,
+   "rows_by_category": {
+    "model_labels": 19857
+   },
+   "rows_by_label": {
+    "ink": 2358,
+    "no_ink": 17499
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.013,
+    "toward_axis_share": 0.002,
+    "measured": -1,
+    "source_states": null,
+    "points": 917940,
+    "toward_axis_voters": 0.953,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.95,
+     "local_plus": 0.015,
+     "local_minus": 0.934
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260303000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.6066290140151978,
+    "share_over_3vx": 0.37209863784686076,
+    "points": 917940,
+    "packing_points": {
+     "ink": {
+      "undecided": 15848,
+      "air": 11443,
+      "packed": 3574
+     },
+     "blank": {
+      "undecided": 451787,
+      "air": 326249,
+      "packed": 109039
+     }
+    },
+    "packing_rows": {
+     "undecided": 1916,
+     "air": 398,
+     "packed": 44
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.22,
+    "written_face_seen": 0.997220951260431,
+    "steady": 0.583608950476066,
+    "annotated_sheet": 0.921652831339739,
+    "face_measured": {
+     "ink": 0.5836,
+     "blank": 0.5711
+    },
+    "packed_behind_ink": {
+     "air": 19379,
+     "packed": 6964,
+     "unknown": 4522
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260303000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260317000000-2.399um-20260417190342.parquet",
+     "share": 0.059
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260316000000-2.399um-20260417190342.parquet",
+     "share": 0.044
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260219000000-2.399um-20260417190342.parquet",
+     "share": 0.031
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260306000000-2.399um-20260417190342.parquet",
+   "rows": 16993,
+   "sha256": "616aec33aad8765291a794d453c0a3ddb188b301ac27ff62a9d4a39d84db8848",
+   "prize_3d_rows": 16993,
+   "has_normals": true,
+   "rows_with_normals": 16993,
+   "ink_point_spacing_vx": 2.763,
+   "rows_by_category": {
+    "model_labels": 16993
+   },
+   "rows_by_label": {
+    "ink": 1685,
+    "no_ink": 15308
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.006,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 818525,
+    "toward_axis_voters": 0.97,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.954,
+     "local_plus": 0.004,
+     "local_minus": 0.95
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260306000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.162207007408142,
+    "share_over_3vx": 0.41786807483640576,
+    "points": 818525,
+    "packing_points": {
+     "ink": {
+      "undecided": 9722,
+      "air": 8635,
+      "packed": 1751
+     },
+     "blank": {
+      "undecided": 347101,
+      "air": 372915,
+      "packed": 78401
+     }
+    },
+    "packing_rows": {
+     "undecided": 1324,
+     "air": 344,
+     "packed": 17
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.4,
+    "written_face_seen": 0.9962212516416725,
+    "steady": 0.6208826853181026,
+    "annotated_sheet": 0.9352774808344277,
+    "face_measured": {
+     "ink": 0.6205,
+     "blank": 0.6696
+    },
+    "packed_behind_ink": {
+     "air": 10960,
+     "packed": 4509,
+     "unknown": 4639
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260306000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": []
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260306000001-2.399um-20260417190342.parquet",
+   "rows": 26286,
+   "sha256": "24dd9b3c1dee784583b966c2e148c8230a6a86f12e7dcd10256a3f66f947dc75",
+   "prize_3d_rows": 26286,
+   "has_normals": true,
+   "rows_with_normals": 26286,
+   "ink_point_spacing_vx": 2.756,
+   "rows_by_category": {
+    "model_labels": 26286
+   },
+   "rows_by_label": {
+    "no_ink": 24575,
+    "ink": 1711
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.004,
+    "toward_axis_share": 0.004,
+    "measured": -1,
+    "source_states": null,
+    "points": 1472938,
+    "toward_axis_voters": 0.985,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.951,
+     "local_plus": 0.003,
+     "local_minus": 0.947
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260306000001-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.6436302661895752,
+    "share_over_3vx": 0.3741878366820221,
+    "points": 1472938,
+    "packing_points": {
+     "ink": {
+      "undecided": 9335,
+      "air": 6188,
+      "packed": 2137
+     },
+     "blank": {
+      "undecided": 767591,
+      "air": 454334,
+      "packed": 233353
+     }
+    },
+    "packing_rows": {
+     "undecided": 1403,
+     "air": 278,
+     "packed": 30
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.8,
+    "written_face_seen": 0.9953888079471098,
+    "steady": 0.5498955149503917,
+    "annotated_sheet": 0.9171689507637117,
+    "face_measured": {
+     "ink": 0.5113,
+     "blank": 0.4641
+    },
+    "packed_behind_ink": {
+     "air": 10094,
+     "packed": 5497,
+     "unknown": 2069
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260306000001-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260227000000-2.399um-20260417190342.parquet",
+     "share": 0.052
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260310000000-2.399um-20260417190342.parquet",
+   "rows": 16540,
+   "sha256": "5ae4e1a7c14a31d872b9b9ce592743fbd35a9dbdffd275a1eb971c204a01ff63",
+   "prize_3d_rows": 16540,
+   "has_normals": true,
+   "rows_with_normals": 16540,
+   "ink_point_spacing_vx": 2.774,
+   "rows_by_category": {
+    "model_labels": 16540
+   },
+   "rows_by_label": {
+    "ink": 1826,
+    "no_ink": 14714
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.01,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 756096,
+    "toward_axis_voters": 0.966,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.951,
+     "local_plus": 0.007,
+     "local_minus": 0.944
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260310000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.1044273376464844,
+    "share_over_3vx": 0.4123540742159648,
+    "points": 756096,
+    "packing_points": {
+     "ink": {
+      "undecided": 11310,
+      "air": 8724,
+      "packed": 2483
+     },
+     "blank": {
+      "undecided": 347020,
+      "air": 295815,
+      "packed": 90744
+     }
+    },
+    "packing_rows": {
+     "undecided": 1482,
+     "air": 323,
+     "packed": 21
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 6.97,
+    "written_face_seen": 0.9942546978161503,
+    "steady": 0.5795586803792111,
+    "annotated_sheet": 0.9266931712375148,
+    "face_measured": {
+     "ink": 0.5865,
+     "blank": 0.6012
+    },
+    "packed_behind_ink": {
+     "air": 14413,
+     "packed": 3352,
+     "unknown": 4752
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260310000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260303000000-2.399um-20260417190342.parquet",
+     "share": 0.021
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260311000000-2.399um-20260417190342.parquet",
+   "rows": 15966,
+   "sha256": "7f7fc7a16da462f8230e65851d4cbc9dfe73d5c836135b2577c3fe7ed2ed2494",
+   "prize_3d_rows": 15966,
+   "has_normals": true,
+   "rows_with_normals": 15966,
+   "ink_point_spacing_vx": 2.804,
+   "rows_by_category": {
+    "model_labels": 15966
+   },
+   "rows_by_label": {
+    "ink": 4118,
+    "no_ink": 11848
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.095,
+    "toward_axis_share": 0.048,
+    "measured": -1,
+    "source_states": null,
+    "points": 459286,
+    "toward_axis_voters": 0.89,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.937,
+     "local_plus": 0.092,
+     "local_minus": 0.845
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260311000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.6013574004173279,
+    "share_over_3vx": 0.3034729324557033,
+    "points": 459286,
+    "packing_points": {
+     "ink": {
+      "undecided": 27350,
+      "air": 37597,
+      "packed": 5602
+     },
+     "blank": {
+      "undecided": 152149,
+      "air": 202143,
+      "packed": 34445
+     }
+    },
+    "packing_rows": {
+     "undecided": 2852,
+     "air": 1242,
+     "packed": 24
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.66,
+    "written_face_seen": 0.9963203755394242,
+    "steady": 0.6748104666808916,
+    "annotated_sheet": 0.9614880488410271,
+    "face_measured": {
+     "ink": 0.7232,
+     "blank": 0.724
+    },
+    "packed_behind_ink": {
+     "air": 33925,
+     "packed": 18163,
+     "unknown": 18461
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260311000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260215000000-2.399um-20260417190342.parquet",
+     "share": 0.039
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260316000000-2.399um-20260417190342.parquet",
+   "rows": 15544,
+   "sha256": "1bb4a0aaa5f722cb16edfd6b73b1587a1a168836af13303f1fe30b608594895c",
+   "prize_3d_rows": 15544,
+   "has_normals": true,
+   "rows_with_normals": 15544,
+   "ink_point_spacing_vx": 2.77,
+   "rows_by_category": {
+    "model_labels": 15544
+   },
+   "rows_by_label": {
+    "ink": 1766,
+    "no_ink": 13778
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.01,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 704361,
+    "toward_axis_voters": 0.961,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.96,
+     "local_plus": 0.009,
+     "local_minus": 0.951
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260316000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.0807621479034424,
+    "share_over_3vx": 0.4123209458641929,
+    "points": 704361,
+    "packing_points": {
+     "ink": {
+      "undecided": 10364,
+      "air": 8191,
+      "packed": 1999
+     },
+     "blank": {
+      "undecided": 339422,
+      "air": 266491,
+      "packed": 77894
+     }
+    },
+    "packing_rows": {
+     "undecided": 1423,
+     "air": 315,
+     "packed": 28
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 7.31,
+    "written_face_seen": 0.9973735059152906,
+    "steady": 0.5591124437610827,
+    "annotated_sheet": 0.9309657973681109,
+    "face_measured": {
+     "ink": 0.5909,
+     "blank": 0.5776
+    },
+    "packed_behind_ink": {
+     "air": 12798,
+     "packed": 5201,
+     "unknown": 2555
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260316000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260303000000-2.399um-20260417190342.parquet",
+     "share": 0.057
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260219000000-2.399um-20260417190342.parquet",
+     "share": 0.021
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260317000000-2.399um-20260417190342.parquet",
+   "rows": 11068,
+   "sha256": "d4efebc776c7db6c4b9dfba212d184fe91d546bc0807d01e33cfb89c6391f473",
+   "prize_3d_rows": 11068,
+   "has_normals": true,
+   "rows_with_normals": 11068,
+   "ink_point_spacing_vx": 2.773,
+   "rows_by_category": {
+    "model_labels": 11068
+   },
+   "rows_by_label": {
+    "ink": 1249,
+    "no_ink": 9819
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.016,
+    "toward_axis_share": 0.002,
+    "measured": -1,
+    "source_states": null,
+    "points": 504827,
+    "toward_axis_voters": 0.97,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.969,
+     "local_plus": 0.015,
+     "local_minus": 0.954
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260317000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.0564944744110107,
+    "share_over_3vx": 0.44981110142400466,
+    "points": 504827,
+    "packing_points": {
+     "ink": {
+      "undecided": 9640,
+      "air": 5956,
+      "packed": 1446
+     },
+     "blank": {
+      "undecided": 280584,
+      "air": 168144,
+      "packed": 39057
+     }
+    },
+    "packing_rows": {
+     "undecided": 1061,
+     "air": 178,
+     "packed": 10
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 6.43,
+    "written_face_seen": 0.9883484837379934,
+    "steady": 0.5249144756520551,
+    "annotated_sheet": 0.8563587129848443,
+    "face_measured": {
+     "ink": 0.5493,
+     "blank": 0.5368
+    },
+    "packed_behind_ink": {
+     "air": 10189,
+     "packed": 2805,
+     "unknown": 4048
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260317000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260303000000-2.399um-20260417190342.parquet",
+     "share": 0.108
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260318000000-2.399um-20260417190342.parquet",
+   "rows": 18896,
+   "sha256": "b8ec40cc237b0d801fcf7fa606717954e744977c6a2325a65489c397195d92c6",
+   "prize_3d_rows": 18896,
+   "has_normals": true,
+   "rows_with_normals": 18896,
+   "ink_point_spacing_vx": 2.79,
+   "rows_by_category": {
+    "model_labels": 18896
+   },
+   "rows_by_label": {
+    "ink": 1272,
+    "no_ink": 17624
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.001,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 1049165,
+    "toward_axis_voters": 0.991,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.97,
+     "local_plus": 0.001,
+     "local_minus": 0.969
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260318000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.813524305820465,
+    "share_over_3vx": 0.4162273116831441,
+    "points": 1049165,
+    "packing_points": {
+     "ink": {
+      "undecided": 9022,
+      "air": 5604,
+      "packed": 1339
+     },
+     "blank": {
+      "undecided": 569810,
+      "air": 344935,
+      "packed": 118455
+     }
+    },
+    "packing_rows": {
+     "undecided": 1089,
+     "air": 174,
+     "packed": 9
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.02,
+    "written_face_seen": 0.9964800579508466,
+    "steady": 0.5447999123112189,
+    "annotated_sheet": 0.9007486906254021,
+    "face_measured": {
+     "ink": 0.4968,
+     "blank": 0.4747
+    },
+    "packed_behind_ink": {
+     "air": 9663,
+     "packed": 3907,
+     "unknown": 2395
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260318000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260219000001-2.399um-20260417190342.parquet",
+     "share": 0.045
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260302000001-2.399um-20260417190342.parquet",
+     "share": 0.035
+    },
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260306000001-2.399um-20260417190342.parquet",
+     "share": 0.025
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260325000000-2.399um-20260417190342.parquet",
+   "rows": 18582,
+   "sha256": "75b7bb0010388c00bfecebd58cabd7b003b41236f6a9dd9fa2ec706f6aef2f6a",
+   "prize_3d_rows": 18582,
+   "has_normals": true,
+   "rows_with_normals": 18582,
+   "ink_point_spacing_vx": 2.786,
+   "rows_by_category": {
+    "model_labels": 18582
+   },
+   "rows_by_label": {
+    "ink": 2086,
+    "no_ink": 16496
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.001,
+    "toward_axis_share": 0.001,
+    "measured": -1,
+    "source_states": null,
+    "points": 860397,
+    "toward_axis_voters": 0.99,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.963,
+     "local_plus": 0.001,
+     "local_minus": 0.962
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260325000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 2.1030967235565186,
+    "share_over_3vx": 0.4177075512346407,
+    "points": 860397,
+    "packing_points": {
+     "ink": {
+      "undecided": 12600,
+      "air": 14984,
+      "packed": 2835
+     },
+     "blank": {
+      "undecided": 383350,
+      "air": 339508,
+      "packed": 107120
+     }
+    },
+    "packing_rows": {
+     "undecided": 1520,
+     "air": 531,
+     "packed": 35
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 8.03,
+    "written_face_seen": 0.9953579568501517,
+    "steady": 0.6060795191057151,
+    "annotated_sheet": 0.9280227615856401,
+    "face_measured": {
+     "ink": 0.6764,
+     "blank": 0.5722
+    },
+    "packed_behind_ink": {
+     "air": 15861,
+     "packed": 9182,
+     "unknown": 5376
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260325000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": [
+    {
+     "file": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260126000000-2.399um-20260417190342.parquet",
+     "share": 0.711
+    }
+   ]
+  },
+  {
+   "path": "3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260422000000-2.399um-20260417190342.parquet",
+   "rows": 3494,
+   "sha256": "bece2a80f6f8b730544895512bab51755a78dd58327cb533e3aa90f27715993d",
+   "prize_3d_rows": 3494,
+   "has_normals": true,
+   "rows_with_normals": 3494,
+   "ink_point_spacing_vx": 2.788,
+   "rows_by_category": {
+    "model_labels": 3494
+   },
+   "rows_by_label": {
+    "ink": 363,
+    "no_ink": 3131
+   },
+   "ink_depth_vx": null,
+   "normals_source": "the surface the annotation was drawn on",
+   "duplicates_removed": 0,
+   "overlaps": "not measured",
+   "junction_stubs_removed": 0,
+   "version": null,
+   "zone": "team_2um_map_pherc0139",
+   "written_side": -1,
+   "written_side_detail": {
+    "basis": "measured; the source does not state it",
+    "inward_share": 0.096,
+    "toward_axis_share": 0.172,
+    "measured": -1,
+    "source_states": null,
+    "points": 168855,
+    "toward_axis_voters": 0.686,
+    "axis_basis": null,
+    "per_point": {
+     "points_with_local_side": 0.858,
+     "local_plus": 0.082,
+     "local_minus": 0.776
+    }
+   },
+   "written_side_sidecar": "written_side/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260422000000-2.399um-20260417190342.side.parquet",
+   "ink_depth_on_written_side": null,
+   "sheet_geometry": {
+    "surface_to_written_face_median_vx": 1.0350322723388672,
+    "share_over_3vx": 0.3047442859700424,
+    "points": 168855,
+    "packing_points": {
+     "ink": {
+      "undecided": 1516,
+      "air": 3482,
+      "packed": 303
+     },
+     "blank": {
+      "undecided": 58181,
+      "air": 96606,
+      "packed": 8767
+     }
+    },
+    "packing_rows": {
+     "undecided": 205,
+     "air": 154,
+     "packed": 4
+    },
+    "ink_rows_without_normals": 0,
+    "thickness_limit_vx": 6.41,
+    "written_face_seen": 0.9923899203458588,
+    "steady": 0.6901720411003524,
+    "annotated_sheet": 0.9154007876580498,
+    "face_measured": {
+     "ink": 0.7974,
+     "blank": 0.7841
+    },
+    "packed_behind_ink": {
+     "air": 2130,
+     "packed": 792,
+     "unknown": 2379
+    },
+    "every_point": true,
+    "sidecar": "geometry/3d/9.36um/PHerc0139/team_2um_map_pherc0139/20260422000000-2.399um-20260417190342.geometry.parquet"
+   },
+   "same_sheet": []
   }
  ],
  "inventory": [
@@ -45407,9 +48864,9 @@
   "duplicates_removed": 654
  },
  "model_map_totals": {
-  "files": 19,
-  "rows": 653853,
-  "prize_3d_rows": 653853
+  "files": 57,
+  "rows": 1398627,
+  "prize_3d_rows": 1398627
  },
  "columns": {
   "canvas": "what the annotator drew on: a surface canvas, or for 3D scribbles (zones stos_*) the fine-scan volume they were drawn in; the points are always in `volume`, the library scan",
@@ -46629,6 +50086,7 @@
    },
    "PHerc0139": {
     "volume": "20250728140407-9.362um-1.2m-113keV-masked.zarr",
+    "coarse_level": 5,
     "axis_yx_level0_every_32_slices": [
      [
       3319,
@@ -76483,7 +79941,7 @@
  },
  "checks": {
   "path": "checks/hand_checks.parquet",
-  "sha256": "3df5e650847c7176a8bb8b1724dd27bb909521790a920d5032f1a575720c5c96",
+  "sha256": "2ad85aa14645e9a0cb63d6ca075acc53d3000f4199dc8b557bb397a8c5026a89",
   "rule": {
    "on_ink_mm": 0.25,
    "blank_on_ink_mm": 0.1,
@@ -76492,10 +79950,14 @@
    "verdict": "at least half of the row's points judged, and most of the judged ones on one side",
    "judges": "the organisers' fine-scan labels of the same segment, zones under their author's caution left out"
   },
-  "rows": 16264,
-  "confirmed": 15276,
-  "contradicted": 988,
+  "rows": 16991,
+  "confirmed": 15937,
+  "contradicted": 1054,
   "by_zone": {
+   "team_2um_map_pherc0139": {
+    "confirmed": 661,
+    "contradicted": 66
+   },
    "team_2um_map_pherc1667": {
     "confirmed": 15276,
     "contradicted": 988

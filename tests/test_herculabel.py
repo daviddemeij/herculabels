@@ -218,10 +218,16 @@ class CatalogueCheck(unittest.TestCase):
 
     def zone(self, **kw):
         z = {"id": "new_zone", "scroll": "PHerc0139", "winners": "A. Author", "categories": ["hand_strokes"],
-             "licence": "CC BY-NC 4.0", "urls": ["https://example.org/labels"], "reserved_model": "no",
-             "reserved_model_evidence": "drawn by hand on the CT"}
+             "licence": "CC BY-NC 4.0", "licence_spdx": "CC-BY-NC-4.0", "urls": ["https://example.org/labels"],
+             "reserved_model": "no", "reserved_model_evidence": "drawn by hand on the CT", "models": [],
+             "models_complete": True, "surface_snapped": "no"}
         z.update(kw)
         return z
+
+    def with_zone(self, **kw):
+        cat = C.load()
+        cat["zones"] = cat["zones"] + [self.zone(**kw)]
+        return C.catalogue_problems(cat)
 
     def test_the_published_catalogue_passes(self):
         cat = C.load()
@@ -240,3 +246,37 @@ class CatalogueCheck(unittest.TestCase):
             c = dict(cat); c["zones"] = cat["zones"] + [bad]
             p = C.catalogue_problems(c)
             self.assertTrue(any(word in x for x in p), (word, p))
+
+    # What a training pipeline filters on (a reader maker's feedback, 2026-12-22): asked of every new zone.
+    def test_the_licence_identifier_is_asked(self):
+        z = self.zone()
+        del z["licence_spdx"]
+        cat = C.load(); cat["zones"] = cat["zones"] + [z]
+        self.assertTrue(any("licence_spdx" in x for x in C.catalogue_problems(cat)))
+
+    def test_labels_made_with_a_model_name_it(self):
+        guide = {"name": "some-reader", "used_as": "guide", "weights": "not recorded"}
+        for category in ("model_assisted_strokes", "raw_winner_map", "model_labels"):
+            p = self.with_zone(categories=[category], models=[], models_complete=False)
+            self.assertTrue(any("names no model" in x for x in p), (category, p))
+            self.assertEqual(self.with_zone(categories=[category], models=[guide], models_complete=True), [])
+        self.assertEqual(self.with_zone(categories=["hand_strokes"], models=[], models_complete=True), [])
+
+    def test_a_model_entry_says_its_name_its_use_and_its_weights(self):
+        ok = {"name": "some-reader", "used_as": "map", "weights": "sha256 abc"}
+        for bad in (dict(ok, used_as="teacher"), dict(ok, name=""), {k: v for k, v in ok.items() if k != "weights"},
+                    "some-reader"):
+            p = self.with_zone(models=[bad])
+            self.assertTrue(any("models" in x for x in p), (bad, p))
+        self.assertTrue(any("models" in x for x in self.with_zone(models=None)))
+        self.assertTrue(any("models_complete" in x for x in self.with_zone(models=[ok], models_complete="yes")))
+        self.assertEqual(self.with_zone(models=[dict(ok, weights="not recorded")]), [])
+
+    def test_whether_the_surface_was_snapped_is_said(self):
+        self.assertTrue(any("surface_snapped" in x for x in self.with_zone(surface_snapped="maybe")))
+        z = self.zone(); del z["surface_snapped"]
+        cat = C.load(); cat["zones"] = cat["zones"] + [z]
+        self.assertTrue(any("surface_snapped" in x for x in C.catalogue_problems(cat)))
+        self.assertTrue(any("surface_snap_method" in x for x in self.with_zone(surface_snapped="yes")))      # with what
+        self.assertEqual(self.with_zone(surface_snapped="yes", surface_snap_method="a tool, its link"), [])
+        self.assertEqual(self.with_zone(surface_snapped="not recorded"), [])
