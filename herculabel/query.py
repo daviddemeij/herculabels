@@ -10,6 +10,7 @@ import pyarrow.parquet as pq
 
 from . import catalogue as C
 from . import letters as LT
+from . import modes as M
 from . import versions as V
 from .records import SCHEMA, STOS_COLUMNS
 
@@ -81,7 +82,8 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
          exclude_overlapping: Optional[Iterable[str]] = None, min_overlap_share: float = 0.0,
          documented_only: bool = False, one_per_place: bool = False,
          prefer: Optional[Iterable[str]] = None, versions: Optional[Dict[str, int]] = None,
-         series=C.DEFAULT_SERIES, include_cautioned: bool = False, include_model_maps: bool = False) -> pa.Table:
+         series=C.DEFAULT_SERIES, include_cautioned: bool = False, include_model_maps: bool = False,
+         modes: Optional[Iterable[str]] = None) -> pa.Table:
     """Rows of the chosen files, filtered by category and by the 3D-prize flag (None: both). include_cautioned: also
     the zones whose author advises against their use (`author_caution`, see `cautions`); they are left out unless this
     is set or `zones` names them. include_model_maps: also the team's model maps (see `files`); they are read too when
@@ -90,9 +92,17 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
     several sources annotate the same papyrus, keep one (the zones in `prefer` first; see `one_per_place`).
     versions: annotation id -> version to read (the latest elsewhere); every row carries `annotation`,
     `annotation_version` and `geometry_version` (see `versions_read`), and `source_file` (the catalogue path) and
-    `source_row` (its row in that file), the keys of the per-point sidecars (`with_geometry`)."""
+    `source_row` (its row in that file), the keys of the per-point sidecars (`with_geometry`). modes: keep only the
+    rows of these trust modes (`with_mode`: sure_human, sure_model, not_sure, junk) among what the other choices
+    loaded, with their `mode` and `mode_basis` columns; a mode opens nothing by itself (a model map still has to be
+    asked for)."""
     root = Path(root)
     cat = C.load(root)
+    if modes is not None:
+        modes = list(modes)
+        unknown = [m for m in modes if m not in M.MODES]
+        if unknown:
+            raise ValueError(f"unknown mode(s) {unknown}; one of {list(M.MODES)}")
     named = set(zones) if zones is not None else set()      # what the caller named, before any other rule narrows it
     if documented_only:
         ok = {z["id"] for z in cat["zones"] if (z.get("reserved_model_basis") or C.basis(z)) == "documented"}
@@ -128,6 +138,9 @@ def load(root, scroll: Optional[str] = None, zones: Optional[Iterable[str]] = No
         t = t.filter(pc.is_in(t.column("category"), pa.array(list(categories), pa.string())))
     if prize_3d is not None:
         t = t.filter(pc.equal(t.column("prize_3d"), prize_3d))
+    if modes is not None:                                # before one_per_place: a row of another mode never takes
+        t = with_mode(root, t, cat)                      # the place of one that was asked for
+        t = t.filter(pc.is_in(t.column("mode"), pa.array(modes, pa.string())))
     if one_per_place:
         t = _keep_one_per_place(t, prefer, cat=cat)
     return t
@@ -182,6 +195,54 @@ def with_geometry(root, table: pa.Table, columns: Iterable[str] = GEOMETRY_COLUM
     for c in columns:
         out = out.append_column(c, pa.array(vals[c], pa.list_(types[c])))
     return out
+
+
+CHECKS = "checks/hand_checks.parquet"
+
+
+def checks(root) -> Optional[pa.Table]:
+    """The rows of the model maps that a person's labels of the same segment judged (`checks/hand_checks.parquet`), or
+    None where the data root holds no such table: one line per judged row, keyed by `annotation`,
+    `annotation_version` and `source_row`, with `verdict` (confirmed, contradicted), `by` (the person's annotations
+    that judged it) and the counts of points behind the verdict. The rule is in the file's metadata
+    (`herculabel_check_rule`)."""
+    p = Path(root) / CHECKS
+    return pq.read_table(p) if p.exists() else None
+
+
+def with_mode(root, table: pa.Table, cat: Optional[dict] = None) -> pa.Table:
+    """The loaded rows with their trust mode appended (`mode`: sure_human, sure_model, not_sure or junk; null where
+    nobody claimed ink or blank) and the fact it rests on (`mode_basis`). Derived here from the row's category and its
+    zone's `author_caution` (see `modes`); a row of a model that nobody had checked takes the verdict of a person's
+    labels where `checks` holds one for that very version of the row. Nothing is stored in the rows files."""
+    cat = cat or C.load(root)
+    cautioned = {z["id"] for z in cat["zones"] if z.get("author_caution")}
+    got = [M.of(c, z in cautioned) for c, z in zip(table.column("category").to_pylist(), table.column("zone").to_pylist())]
+    ck = checks(root)
+    if ck is not None and ck.num_rows and "annotation" in table.column_names:
+        judged = {k: (v, by) for k, v, by in zip(
+            zip(ck.column("annotation").to_pylist(), ck.column("annotation_version").to_pylist(),
+                ck.column("source_row").to_pylist()),
+            ck.column("verdict").to_pylist(), ck.column("by").to_pylist())}
+        keys = zip(table.column("annotation").to_pylist(), table.column("annotation_version").to_pylist(),
+                   table.column("source_row").to_pylist())
+        for i, k in enumerate(keys):
+            if got[i][0] == "not_sure" and got[i] != M.CAUTIONED and k in judged:
+                verdict, by = judged[k]
+                mode, basis = M.CHECKED[verdict]
+                got[i] = (mode, f"{basis} ({', '.join(by)})")
+    for name in ("mode", "mode_basis"):
+        if name in table.column_names:
+            table = table.drop_columns([name])
+    return (table.append_column("mode", pa.array([g[0] for g in got], pa.string()))
+            .append_column("mode_basis", pa.array([g[1] for g in got], pa.string())))
+
+
+def mode_counts(root, table: pa.Table, cat: Optional[dict] = None) -> Dict[str, int]:
+    """Mode -> number of rows of the loaded table (every mode listed, zero included; rows with no mode left out)."""
+    t = table if "mode" in table.column_names else with_mode(root, table, cat)
+    got = t.column("mode").to_pylist()
+    return {m: sum(1 for g in got if g == m) for m in M.MODES}
 
 
 def with_scores(root, table: pa.Table) -> pa.Table:
