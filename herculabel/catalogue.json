@@ -1215,7 +1215,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um",
+   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1239,7 +1239,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the pixels the organisers' label files mark for validation, carried to 9 um",
+   "note": "the pixels the organisers' label files mark for validation, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1263,7 +1263,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/"
    ],
    "status": "built",
-   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um",
+   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1287,7 +1287,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um",
+   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1311,7 +1311,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/"
    ],
    "status": "built",
-   "note": "the pixels the organisers' label files mark for validation, carried to 9 um",
+   "note": "the pixels the organisers' label files mark for validation, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1335,7 +1335,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0500P2/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um",
+   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1431,7 +1431,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um",
+   "note": "the organisers' 2D labels drawn on the fine scan, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1455,7 +1455,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/"
    ],
    "status": "built",
-   "note": "the pixels the organisers' label files mark for validation, carried to 9 um",
+   "note": "the pixels the organisers' label files mark for validation, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1479,7 +1479,7 @@
     "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/"
    ],
    "status": "empty: no labels of this part were published",
-   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um",
+   "note": "the organisers' labels of a segment the public readers hold out, carried to 9 um; lifted on the segment's plain fine mesh, the canvas the labels were drawn on (until 2026-12-21 on its -t2 mesh, which put the rows about 0.1 mm away in the sheet's plane, on the right sheet)",
    "credits": {
     "fine_scan_transfer": "Vesuvius Challenge team (labels and registration); carried by this library"
    },
@@ -1858,17 +1858,17 @@
    "overlaps": [
     {
      "zone": "studio_pherc0009b",
-     "share_of_points_within_4vx": 0.24249587021045138,
+     "share_of_points_within_4vx": 0.2420283795084842,
      "opposite_label_points_within_1vx": 24
     },
     {
      "zone": "organisers_fine_pherc0009b_heldout",
-     "share_of_points_within_4vx": 0.1985455082662942,
-     "opposite_label_points_within_1vx": 25
+     "share_of_points_within_4vx": 0.08492945587957593,
+     "opposite_label_points_within_1vx": 1
     },
     {
      "zone": "stos_pherc0009b",
-     "share_of_points_within_4vx": 0.0011415678427053814,
+     "share_of_points_within_4vx": 0.001106045482748388,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -2026,7 +2026,7 @@
    "overlaps": [
     {
      "zone": "studio_pherc0009b",
-     "share_of_points_within_4vx": 0.3386685711084972,
+     "share_of_points_within_4vx": 0.33874768557481905,
      "opposite_label_points_within_1vx": 28
     }
    ],
@@ -2183,8 +2183,8 @@
    "overlaps": [
     {
      "zone": "studio_pherc0009b",
-     "share_of_points_within_4vx": 0.3249943839728797,
-     "opposite_label_points_within_1vx": 78
+     "share_of_points_within_4vx": 0.3247952497952498,
+     "opposite_label_points_within_1vx": 72
     }
    ],
    "version": null,
@@ -2961,7 +2961,7 @@
    "overlaps": [
     {
      "zone": "organisers_fine_pherc0500p2_validation",
-     "share_of_points_within_4vx": 0.18848022812581838,
+     "share_of_points_within_4vx": 0.40738417551639633,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -3116,7 +3116,13 @@
    "rows_with_normals": 1331,
    "normals_source": "the surface the annotation was drawn on",
    "duplicates_removed": 0,
-   "overlaps": [],
+   "overlaps": [
+    {
+     "zone": "organisers_fine_pherc0500p2_validation",
+     "share_of_points_within_4vx": 1.2047176744130013e-05,
+     "opposite_label_points_within_1vx": 0
+    }
+   ],
    "version": null,
    "rows_by_category": {
     "hand_strokes": 1331
@@ -3434,12 +3440,12 @@
    "overlaps": [
     {
      "zone": "studio_pherc0841",
-     "share_of_points_within_4vx": 0.2626214966499953,
+     "share_of_points_within_4vx": 0.2625573795266071,
      "opposite_label_points_within_1vx": 11
     },
     {
      "zone": "organisers_fine_pherc0841_validation",
-     "share_of_points_within_4vx": 0.21362649806549022,
+     "share_of_points_within_4vx": 0.24634943423314506,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -3597,13 +3603,13 @@
    "overlaps": [
     {
      "zone": "studio_pherc0841",
-     "share_of_points_within_4vx": 0.22280547532337058,
+     "share_of_points_within_4vx": 0.22323789378257913,
      "opposite_label_points_within_1vx": 3
     },
     {
      "zone": "organisers_fine_pherc0841_validation",
-     "share_of_points_within_4vx": 0.15559462514127842,
-     "opposite_label_points_within_1vx": 23
+     "share_of_points_within_4vx": 0.13210445468509985,
+     "opposite_label_points_within_1vx": 3
     }
    ],
    "version": null,
@@ -4690,37 +4696,42 @@
   },
   {
    "path": "3d/8.64um/PHerc0009B/organisers_fine_pherc0009b_heldout/20250919125754-2.401um-20260918-validation.parquet",
-   "rows": 315,
-   "sha256": "dbe4a8da29f73a20d1eb44bf25fdba04c05398d926552b0a5e31640d30b9d85a",
-   "prize_3d_rows": 315,
+   "rows": 313,
+   "sha256": "4dd503179396046425f5265dd7f9d39b815d0f3067df60913b04bcbc2698bbbc",
+   "prize_3d_rows": 313,
    "ink_depth_vx": null,
    "has_normals": true,
-   "rows_with_normals": 315,
+   "rows_with_normals": 313,
    "normals_source": "the surface the annotation was drawn on",
    "duplicates_removed": 0,
    "overlaps": [
     {
-     "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.703793806298902,
-     "opposite_label_points_within_1vx": 5
+     "zone": "studio_pherc0009b",
+     "share_of_points_within_4vx": 0.3241035856573705,
+     "opposite_label_points_within_1vx": 1
     },
     {
-     "zone": "studio_pherc0009b",
-     "share_of_points_within_4vx": 0.37287132618844104,
-     "opposite_label_points_within_1vx": 2
+     "zone": "chen_pherc0009b_hand",
+     "share_of_points_within_4vx": 0.31201859229747675,
+     "opposite_label_points_within_1vx": 1
+    },
+    {
+     "zone": "stos_pherc0009b",
+     "share_of_points_within_4vx": 0.00019920318725099602,
+     "opposite_label_points_within_1vx": 0
     }
    ],
    "version": null,
    "rows_by_category": {
-    "fine_scan_transfer": 315
+    "fine_scan_transfer": 313
    },
    "rows_by_label": {
     "ink": 20,
-    "no_ink": 295
+    "no_ink": 293
    },
    "zone": "organisers_fine_pherc0009b_heldout",
-   "ink_point_spacing_vx": 3.033,
-   "junction_stubs_removed": 34,
+   "ink_point_spacing_vx": 3.036,
+   "junction_stubs_removed": 5,
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
@@ -4728,33 +4739,31 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 15209,
-    "toward_axis_voters": 0.999,
+    "points": 15060,
+    "toward_axis_voters": 0.997,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.995,
+     "points_with_local_side": 1.0,
      "local_plus": 0.0,
-     "local_minus": 0.995
+     "local_minus": 1.0
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/organisers_fine_pherc0009b_heldout/20250919125754-2.401um-20260918-validation.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "scan_key": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr/0",
-    "voxel_um": 8.64,
-    "surface_to_written_face_median_vx": 1.7912318706512451,
-    "share_over_3vx": 0.3970131500693848,
-    "points": 15141,
+    "surface_to_written_face_median_vx": 2.800382375717163,
+    "share_over_3vx": 0.5163455149501661,
+    "points": 15060,
     "packing_points": {
      "ink": {
-      "undecided": 572,
-      "air": 208,
-      "packed": 162
+      "undecided": 631,
+      "air": 174,
+      "packed": 137
      },
      "blank": {
-      "undecided": 10532,
-      "air": 1646,
-      "packed": 2021
+      "undecided": 10500,
+      "air": 1391,
+      "packed": 2227
      }
     },
     "packing_rows": {
@@ -4763,132 +4772,61 @@
      "packed": 0
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 8.8,
-    "written_face_seen": 0.9994716333135196,
-    "steady": 0.4621227131629351,
-    "annotated_sheet": 0.9326992933095568,
-    "every_point": true,
+    "thickness_limit_vx": 9.09,
+    "written_face_seen": 0.99933598937583,
+    "steady": 0.4274236387782204,
+    "annotated_sheet": 0.9529880478087649,
     "face_measured": {
-     "ink": 0.3715,
-     "blank": 0.1743
+     "ink": 0.3524,
+     "blank": 0.1584
     },
     "packed_behind_ink": {
-     "air": 406,
-     "packed": 474,
-     "unknown": 62
+     "air": 498,
+     "packed": 403,
+     "unknown": 41
     },
-    "sampled": {
-     "points_measured": 1216,
-     "points_with_normals": 15209,
-     "rows": 349,
-     "ct_median_on_profiles": 102.08993498962434,
-     "air_below": 70.0,
-     "papyrus_from": 90.0,
-     "quality": {
-      "no_sheet": 26,
-      "ok": 1081,
-      "open_minus": 36,
-      "open_plus": 71,
-      "open_plus,open_minus": 2
-     },
-     "plus_packed_share": 0.614145040512085,
-     "minus_packed_share": 0.5434027910232544,
-     "thickness": {
-      "median": 5.316902160644531,
-      "p10": 3.1634488105773926,
-      "p90": 11.268613815307617,
-      "n": 1179
-     },
-     "plus_face": {
-      "median": 2.9909729957580566,
-      "p10": -1.2772787809371948,
-      "p90": 8.931516647338867,
-      "n": 1180
-     },
-     "minus_face": {
-      "median": -2.837615966796875,
-      "p10": -7.3783345222473145,
-      "p90": 1.361458420753479,
-      "n": 1189
-     },
-     "plus_gap": {
-      "median": 0.0,
-      "p10": 0.0,
-      "p90": 4.0,
-      "n": 1117
-     },
-     "minus_gap": {
-      "median": 0.0,
-      "p10": 0.0,
-      "p90": 4.0,
-      "n": 1152
-     },
-     "plus_pitch": {
-      "median": 10.0,
-      "p10": 7.0,
-      "p90": 18.0,
-      "n": 1117
-     },
-     "minus_pitch": {
-      "median": 11.0,
-      "p10": 6.0,
-      "p90": 18.0,
-      "n": 1152
-     },
-     "plus_contrast": {
-      "median": 0.3205752372741699,
-      "p10": 0.1408015787601471,
-      "p90": 0.6361360549926758,
-      "n": 1117
-     },
-     "minus_contrast": {
-      "median": 0.3780288100242615,
-      "p10": 0.17153891921043396,
-      "p90": 0.6261064410209656,
-      "n": 1152
-     }
-    },
+    "every_point": true,
     "sidecar": "geometry/3d/8.64um/PHerc0009B/organisers_fine_pherc0009b_heldout/20250919125754-2.401um-20260918-validation.geometry.parquet"
    }
   },
   {
    "path": "3d/8.64um/PHerc0009B/organisers_fine_pherc0009b_heldout/20250919125754-2.401um-20260918.parquet",
-   "rows": 788,
-   "sha256": "6d1fed33813ce62652859f3b3f7f060b766006b4cf0b044bb23b4895ceb95e0e",
-   "prize_3d_rows": 788,
+   "rows": 781,
+   "sha256": "5696ff2f2081e61175333d73878992cfc89870965d87c9ce05dc5f4cf0c935cd",
+   "prize_3d_rows": 781,
    "ink_depth_vx": null,
    "has_normals": true,
-   "rows_with_normals": 788,
+   "rows_with_normals": 781,
    "normals_source": "the surface the annotation was drawn on",
    "duplicates_removed": 0,
    "overlaps": [
     {
-     "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.4792659982990129,
-     "opposite_label_points_within_1vx": 21
+     "zone": "studio_pherc0009b",
+     "share_of_points_within_4vx": 0.26730503300545305,
+     "opposite_label_points_within_1vx": 1
     },
     {
-     "zone": "studio_pherc0009b",
-     "share_of_points_within_4vx": 0.2932398649519342,
-     "opposite_label_points_within_1vx": 11
+     "zone": "chen_pherc0009b_hand",
+     "share_of_points_within_4vx": 0.20304224176168237,
+     "opposite_label_points_within_1vx": 0
     },
     {
      "zone": "stos_pherc0009b",
-     "share_of_points_within_4vx": 0.00239684544212778,
+     "share_of_points_within_4vx": 0.003261408406606309,
      "opposite_label_points_within_1vx": 0
     }
    ],
    "version": null,
    "rows_by_category": {
-    "fine_scan_transfer": 788
+    "fine_scan_transfer": 781
    },
    "rows_by_label": {
     "ink": 68,
-    "no_ink": 720
+    "no_ink": 713
    },
    "zone": "organisers_fine_pherc0009b_heldout",
-   "ink_point_spacing_vx": 3.041,
-   "junction_stubs_removed": 114,
+   "ink_point_spacing_vx": 3.037,
+   "junction_stubs_removed": 10,
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
@@ -4896,126 +4834,53 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 38801,
-    "toward_axis_voters": 0.994,
+    "points": 38327,
+    "toward_axis_voters": 0.992,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.993,
+     "points_with_local_side": 0.999,
      "local_plus": 0.0,
-     "local_minus": 0.993
+     "local_minus": 0.999
     }
    },
    "written_side_sidecar": "written_side/3d/8.64um/PHerc0009B/organisers_fine_pherc0009b_heldout/20250919125754-2.401um-20260918.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "scan_key": "PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr/0",
-    "voxel_um": 8.64,
-    "surface_to_written_face_median_vx": 1.6621654033660889,
-    "share_over_3vx": 0.37858980689762717,
-    "points": 38573,
+    "surface_to_written_face_median_vx": 2.6181750297546387,
+    "share_over_3vx": 0.4893433405685295,
+    "points": 38327,
     "packing_points": {
      "ink": {
-      "undecided": 1570,
-      "air": 786,
-      "packed": 270
+      "undecided": 1684,
+      "air": 594,
+      "packed": 351
      },
      "blank": {
-      "undecided": 26338,
-      "air": 4742,
-      "packed": 4867
+      "undecided": 25632,
+      "air": 4491,
+      "packed": 5575
      }
     },
     "packing_rows": {
-     "undecided": 57,
-     "air": 10,
+     "undecided": 63,
+     "air": 4,
      "packed": 1
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 9.07,
-    "written_face_seen": 0.9975112125061572,
-    "steady": 0.4909392580302284,
-    "annotated_sheet": 0.9405024239753196,
-    "every_point": true,
+    "thickness_limit_vx": 9.26,
+    "written_face_seen": 0.9977039684817491,
+    "steady": 0.4661465807394265,
+    "annotated_sheet": 0.9606543689827015,
     "face_measured": {
-     "ink": 0.4749,
-     "blank": 0.1936
+     "ink": 0.3579,
+     "blank": 0.1868
     },
     "packed_behind_ink": {
-     "air": 1022,
-     "packed": 1419,
-     "unknown": 185
+     "air": 1037,
+     "packed": 1406,
+     "unknown": 186
     },
-    "sampled": {
-     "points_measured": 1281,
-     "points_with_normals": 38801,
-     "rows": 902,
-     "ct_median_on_profiles": 98.60864415256465,
-     "air_below": 70.0,
-     "papyrus_from": 90.0,
-     "quality": {
-      "no_sheet": 35,
-      "ok": 1114,
-      "open_minus": 44,
-      "open_plus": 85,
-      "open_plus,open_minus": 3
-     },
-     "plus_packed_share": 0.6070811748504639,
-     "minus_packed_share": 0.2110091745853424,
-     "thickness": {
-      "median": 5.247371196746826,
-      "p10": 3.277249336242676,
-      "p90": 10.053040504455566,
-      "n": 1237
-     },
-     "plus_face": {
-      "median": 3.349966049194336,
-      "p10": -0.41998735070228577,
-      "p90": 9.124957084655762,
-      "n": 1237
-     },
-     "minus_face": {
-      "median": -2.3914849758148193,
-      "p10": -4.919842720031738,
-      "p90": 0.9744820594787598,
-      "n": 1246
-     },
-     "plus_gap": {
-      "median": 0.0,
-      "p10": 0.0,
-      "p90": 4.0,
-      "n": 1158
-     },
-     "minus_gap": {
-      "median": 4.0,
-      "p10": 0.0,
-      "p90": 10.0,
-      "n": 1199
-     },
-     "plus_pitch": {
-      "median": 9.0,
-      "p10": 6.0,
-      "p90": 15.0,
-      "n": 1158
-     },
-     "minus_pitch": {
-      "median": 13.0,
-      "p10": 7.0,
-      "p90": 21.0,
-      "n": 1199
-     },
-     "plus_contrast": {
-      "median": 0.33319801092147827,
-      "p10": 0.14673209190368652,
-      "p90": 0.6590473651885986,
-      "n": 1158
-     },
-     "minus_contrast": {
-      "median": 0.5945447087287903,
-      "p10": 0.2783145606517792,
-      "p90": 0.7191298604011536,
-      "n": 1199
-     }
-    },
+    "every_point": true,
     "sidecar": "geometry/3d/8.64um/PHerc0009B/organisers_fine_pherc0009b_heldout/20250919125754-2.401um-20260918.geometry.parquet"
    }
   },
@@ -5634,159 +5499,86 @@
   },
   {
    "path": "3d/9.36um/PHerc0500P2/organisers_fine_pherc0500p2_validation/20250825181859-2.215um-20260918-validation.parquet",
-   "rows": 1420,
-   "sha256": "d364e6d0d3976ac2b86d1fbf2f021ccbdbfc16d955c56a538ef8bf4a94ff491b",
-   "prize_3d_rows": 1420,
+   "rows": 1413,
+   "sha256": "b7ece952e2efc01c82a43287e19668efb220f9b4e79b6d0d84643876716b40b0",
+   "prize_3d_rows": 1413,
    "ink_depth_vx": null,
    "has_normals": true,
-   "rows_with_normals": 1420,
+   "rows_with_normals": 1413,
    "normals_source": "the surface the annotation was drawn on",
    "duplicates_removed": 0,
    "overlaps": [
     {
      "zone": "chen_pherc0500p2_hand",
-     "share_of_points_within_4vx": 0.257172131147541,
+     "share_of_points_within_4vx": 0.5570181543417311,
      "opposite_label_points_within_1vx": 0
     }
    ],
    "version": null,
    "rows_by_category": {
-    "fine_scan_transfer": 1420
+    "fine_scan_transfer": 1413
    },
    "rows_by_label": {
     "ink": 488,
-    "no_ink": 932
+    "no_ink": 925
    },
    "zone": "organisers_fine_pherc0500p2_validation",
-   "ink_point_spacing_vx": 2.833,
-   "junction_stubs_removed": 690,
+   "ink_point_spacing_vx": 2.835,
+   "junction_stubs_removed": 30,
    "written_side": 1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
-    "inward_share": 0.981,
+    "inward_share": 0.977,
     "toward_axis_share": null,
     "measured": 1,
     "source_states": null,
-    "points": 51728,
-    "toward_axis_voters": 0.399,
+    "points": 50291,
+    "toward_axis_voters": 0.397,
     "axis_basis": "only 40% of the points have a normal along the direction of the axis (at least 50% needed): the axis runs along the sheet here, as on a flattened or crumpled part of a roll or a detached fragment, and a few voxels of error on the axis would decide the sign",
     "per_point": {
-     "points_with_local_side": 0.695,
-     "local_plus": 0.669,
-     "local_minus": 0.027
+     "points_with_local_side": 0.723,
+     "local_plus": 0.695,
+     "local_minus": 0.028
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0500P2/organisers_fine_pherc0500p2_validation/20250825181859-2.215um-20260918-validation.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "scan_key": "PHerc0500P2/volumes/20250820143440-9.362um-1.2m-113keV-masked.zarr/0",
-    "voxel_um": 9.362,
-    "surface_to_written_face_median_vx": 2.463041067123413,
-    "share_over_3vx": 0.5198925266195641,
-    "points": 50348,
+    "surface_to_written_face_median_vx": 2.2475935220718384,
+    "share_over_3vx": 0.4975863719779781,
+    "points": 50291,
     "packing_points": {
      "ink": {
-      "undecided": 4324,
-      "air": 773,
-      "packed": 561
+      "undecided": 4342,
+      "air": 802,
+      "packed": 522
      },
      "blank": {
-      "undecided": 35132,
-      "air": 4618,
-      "packed": 4940
+      "undecided": 35159,
+      "air": 4606,
+      "packed": 4860
      }
     },
     "packing_rows": {
-     "undecided": 455,
-     "air": 31,
-     "packed": 2
+     "undecided": 458,
+     "air": 27,
+     "packed": 3
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 7.11,
-    "written_face_seen": 0.9979542385000397,
-    "steady": 0.3229721140859617,
-    "annotated_sheet": 0.8393580678477794,
-    "every_point": true,
+    "thickness_limit_vx": 7.12,
+    "written_face_seen": 0.9968384005090374,
+    "steady": 0.32443180688393547,
+    "annotated_sheet": 0.8380823606609532,
     "face_measured": {
-     "ink": 0.2453,
-     "blank": 0.1865
+     "ink": 0.2496,
+     "blank": 0.189
     },
     "packed_behind_ink": {
-     "air": 4074,
-     "packed": 1074,
-     "unknown": 510
+     "air": 4048,
+     "packed": 1133,
+     "unknown": 485
     },
-    "sampled": {
-     "points_measured": 1668,
-     "points_with_normals": 51728,
-     "rows": 2110,
-     "ct_median_on_profiles": 72.28689998246274,
-     "air_below": 70.0,
-     "papyrus_from": 90.0,
-     "quality": {
-      "no_sheet": 284,
-      "ok": 1117,
-      "open_minus": 169,
-      "open_plus": 85,
-      "open_plus,open_minus": 13
-     },
-     "plus_packed_share": 0.1399689018726349,
-     "minus_packed_share": 0.2570715546607971,
-     "thickness": {
-      "median": 4.543354034423828,
-      "p10": 3.0367000102996826,
-      "p90": 8.630838394165039,
-      "n": 1384
-     },
-     "plus_face": {
-      "median": 2.4342541694641113,
-      "p10": -1.2630903720855713,
-      "p90": 6.29844331741333,
-      "n": 1384
-     },
-     "minus_face": {
-      "median": -2.099158763885498,
-      "p10": -8.517641067504883,
-      "p90": 0.9393506050109863,
-      "n": 1384
-     },
-     "plus_gap": {
-      "median": 7.0,
-      "p10": 0.0,
-      "p90": 13.5,
-      "n": 1286
-     },
-     "minus_gap": {
-      "median": 3.0,
-      "p10": 0.0,
-      "p90": 7.0,
-      "n": 1202
-     },
-     "plus_pitch": {
-      "median": 14.0,
-      "p10": 6.0,
-      "p90": 21.0,
-      "n": 1286
-     },
-     "minus_pitch": {
-      "median": 10.0,
-      "p10": 6.0,
-      "p90": 15.0,
-      "n": 1202
-     },
-     "plus_contrast": {
-      "median": 0.6433581709861755,
-      "p10": 0.2938150465488434,
-      "p90": 0.7524667978286743,
-      "n": 1286
-     },
-     "minus_contrast": {
-      "median": 0.6077712774276733,
-      "p10": 0.20599426329135895,
-      "p90": 0.7663455605506897,
-      "n": 1202
-     }
-    },
+    "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0500P2/organisers_fine_pherc0500p2_validation/20250825181859-2.215um-20260918-validation.geometry.parquet"
    }
   },
@@ -6110,37 +5902,37 @@
   },
   {
    "path": "3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260220213127-2.403um-20260918-validation.parquet",
-   "rows": 580,
-   "sha256": "eba557a1f727767231a404c77d7751d660a9d542252490317cf389d503082725",
-   "prize_3d_rows": 580,
+   "rows": 572,
+   "sha256": "14401eeca4e7868cdc4ce3e2084b63c647043ac217e46dc66e86ab61ec48a620",
+   "prize_3d_rows": 572,
    "ink_depth_vx": null,
    "has_normals": true,
-   "rows_with_normals": 580,
+   "rows_with_normals": 572,
    "normals_source": "the surface the annotation was drawn on",
    "duplicates_removed": 0,
    "overlaps": [
     {
      "zone": "chen_pherc0841_hand",
-     "share_of_points_within_4vx": 0.3734321550741163,
+     "share_of_points_within_4vx": 0.41921367981688434,
      "opposite_label_points_within_1vx": 0
     },
     {
      "zone": "studio_pherc0841",
-     "share_of_points_within_4vx": 0.3430478234623382,
-     "opposite_label_points_within_1vx": 0
+     "share_of_points_within_4vx": 0.34293792917732596,
+     "opposite_label_points_within_1vx": 1
     }
    ],
    "version": null,
    "rows_by_category": {
-    "fine_scan_transfer": 580
+    "fine_scan_transfer": 572
    },
    "rows_by_label": {
     "ink": 47,
-    "no_ink": 533
+    "no_ink": 525
    },
    "zone": "organisers_fine_pherc0841_validation",
    "ink_point_spacing_vx": 2.816,
-   "junction_stubs_removed": 47,
+   "junction_stubs_removed": 3,
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
@@ -6148,162 +5940,89 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 29818,
-    "toward_axis_voters": 1.0,
+    "points": 29708,
+    "toward_axis_voters": 0.999,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.953,
+     "points_with_local_side": 0.957,
      "local_plus": 0.0,
-     "local_minus": 0.953
+     "local_minus": 0.957
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260220213127-2.403um-20260918-validation.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "scan_key": "PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/0",
-    "voxel_um": 9.366,
-    "surface_to_written_face_median_vx": 2.394341230392456,
-    "share_over_3vx": 0.4806180628183934,
-    "points": 29724,
+    "surface_to_written_face_median_vx": 2.420867443084717,
+    "share_over_3vx": 0.48558017020126976,
+    "points": 29708,
     "packing_points": {
      "ink": {
-      "undecided": 1038,
-      "air": 226,
-      "packed": 470
+      "undecided": 1098,
+      "air": 187,
+      "packed": 449
      },
      "blank": {
-      "undecided": 16170,
-      "air": 5223,
-      "packed": 6597
+      "undecided": 16168,
+      "air": 5153,
+      "packed": 6653
      }
     },
     "packing_rows": {
-     "undecided": 45,
-     "air": 1,
-     "packed": 1
+     "undecided": 47,
+     "air": 0,
+     "packed": 0
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 7.55,
-    "written_face_seen": 0.997207643654959,
-    "steady": 0.4425716592652402,
-    "annotated_sheet": 0.9201991656573812,
-    "every_point": true,
+    "thickness_limit_vx": 7.53,
+    "written_face_seen": 0.9967685471926754,
+    "steady": 0.4340918271172748,
+    "annotated_sheet": 0.9159822270095597,
     "face_measured": {
-     "ink": 0.3362,
-     "blank": 0.3796
+     "ink": 0.3247,
+     "blank": 0.3805
     },
     "packed_behind_ink": {
-     "air": 954,
-     "packed": 693,
-     "unknown": 87
+     "air": 1015,
+     "packed": 597,
+     "unknown": 122
     },
-    "sampled": {
-     "points_measured": 1630,
-     "points_with_normals": 29818,
-     "rows": 627,
-     "ct_median_on_profiles": 88.69690927666929,
-     "air_below": 70.0,
-     "papyrus_from": 90.0,
-     "quality": {
-      "no_sheet": 163,
-      "ok": 990,
-      "open_minus": 113,
-      "open_plus": 342,
-      "open_plus,open_minus": 22
-     },
-     "plus_packed_share": 0.3227561116218567,
-     "minus_packed_share": 0.38963964581489563,
-     "thickness": {
-      "median": 4.825310230255127,
-      "p10": 3.068706512451172,
-      "p90": 8.641861915588379,
-      "n": 1463
-     },
-     "plus_face": {
-      "median": 2.9224021434783936,
-      "p10": -1.4349699020385742,
-      "p90": 7.650129318237305,
-      "n": 1466
-     },
-     "minus_face": {
-      "median": -1.81235671043396,
-      "p10": -7.235952854156494,
-      "p90": 1.6045455932617188,
-      "n": 1464
-     },
-     "plus_gap": {
-      "median": 2.0,
-      "p10": 0.0,
-      "p90": 10.0,
-      "n": 1103
-     },
-     "minus_gap": {
-      "median": 2.0,
-      "p10": 0.0,
-      "p90": 7.0,
-      "n": 1332
-     },
-     "plus_pitch": {
-      "median": 10.0,
-      "p10": 6.0,
-      "p90": 17.0,
-      "n": 1103
-     },
-     "minus_pitch": {
-      "median": 10.0,
-      "p10": 6.0,
-      "p90": 16.0,
-      "n": 1332
-     },
-     "plus_contrast": {
-      "median": 0.651804506778717,
-      "p10": 0.20105662941932678,
-      "p90": 0.8304666876792908,
-      "n": 1103
-     },
-     "minus_contrast": {
-      "median": 0.5769816637039185,
-      "p10": 0.17890490591526031,
-      "p90": 0.8489992618560791,
-      "n": 1332
-     }
-    },
+    "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260220213127-2.403um-20260918-validation.geometry.parquet"
    }
   },
   {
    "path": "3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260220214732-2.403um-20260918-validation.parquet",
-   "rows": 431,
-   "sha256": "2a66a2bc77ead6fb5d207632582d72a2b4cd11f13eb0b281e623d6ad7d191999",
-   "prize_3d_rows": 431,
+   "rows": 429,
+   "sha256": "fbd2eac6d073bd500fa28781ced6a7360951e57a9032345d9572b8cdbab7efd1",
+   "prize_3d_rows": 429,
    "ink_depth_vx": null,
    "has_normals": true,
-   "rows_with_normals": 431,
+   "rows_with_normals": 429,
    "normals_source": "the surface the annotation was drawn on",
    "duplicates_removed": 0,
    "overlaps": [
     {
      "zone": "studio_pherc0841",
-     "share_of_points_within_4vx": 0.3577437858508604,
-     "opposite_label_points_within_1vx": 5
+     "share_of_points_within_4vx": 0.37790316231465687,
+     "opposite_label_points_within_1vx": 6
     },
     {
      "zone": "chen_pherc0841_hand",
-     "share_of_points_within_4vx": 0.014149139579349905,
+     "share_of_points_within_4vx": 0.04336701220312295,
      "opposite_label_points_within_1vx": 0
     }
    ],
    "version": null,
    "rows_by_category": {
-    "fine_scan_transfer": 431
+    "fine_scan_transfer": 429
    },
    "rows_by_label": {
-    "ink": 73,
-    "no_ink": 358
+    "ink": 69,
+    "no_ink": 360
    },
    "zone": "organisers_fine_pherc0841_validation",
-   "ink_point_spacing_vx": 2.767,
-   "junction_stubs_removed": 223,
+   "ink_point_spacing_vx": 2.768,
+   "junction_stubs_removed": 25,
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
@@ -6311,132 +6030,60 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 15690,
+    "points": 15242,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.958,
+     "points_with_local_side": 0.987,
      "local_plus": 0.0,
-     "local_minus": 0.958
+     "local_minus": 0.987
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260220214732-2.403um-20260918-validation.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "scan_key": "PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/0",
-    "voxel_um": 9.366,
-    "surface_to_written_face_median_vx": 2.1363463401794434,
-    "share_over_3vx": 0.4486380045946833,
-    "points": 15244,
+    "surface_to_written_face_median_vx": 2.2931969165802,
+    "share_over_3vx": 0.46280123448683436,
+    "points": 15242,
     "packing_points": {
      "ink": {
-      "undecided": 1041,
-      "air": 299,
-      "packed": 389
+      "undecided": 1034,
+      "air": 273,
+      "packed": 425
      },
      "blank": {
-      "undecided": 8799,
-      "air": 2268,
-      "packed": 2448
+      "undecided": 8721,
+      "air": 2350,
+      "packed": 2439
      }
     },
     "packing_rows": {
-     "undecided": 70,
+     "undecided": 65,
      "air": 2,
-     "packed": 1
+     "packed": 2
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 7.38,
-    "written_face_seen": 0.9994096037785358,
-    "steady": 0.4286276567829966,
-    "annotated_sheet": 0.931054841249016,
-    "every_point": true,
+    "thickness_limit_vx": 7.45,
+    "written_face_seen": 0.9991470935572759,
+    "steady": 0.4410182390762367,
+    "annotated_sheet": 0.9307833617635481,
     "face_measured": {
-     "ink": 0.3783,
-     "blank": 0.3538
+     "ink": 0.3522,
+     "blank": 0.373
     },
     "packed_behind_ink": {
-     "air": 1016,
-     "packed": 662,
-     "unknown": 51
+     "air": 1032,
+     "packed": 638,
+     "unknown": 62
     },
-    "sampled": {
-     "points_measured": 1393,
-     "points_with_normals": 15690,
-     "rows": 654,
-     "ct_median_on_profiles": 94.46859091412661,
-     "air_below": 70.0,
-     "papyrus_from": 90.0,
-     "quality": {
-      "no_sheet": 223,
-      "ok": 1089,
-      "open_minus": 20,
-      "open_plus": 61
-     },
-     "plus_packed_share": 0.34265103936195374,
-     "minus_packed_share": 0.28086957335472107,
-     "thickness": {
-      "median": 4.609884262084961,
-      "p10": 2.9130825996398926,
-      "p90": 8.714374542236328,
-      "n": 1170
-     },
-     "plus_face": {
-      "median": 2.199381113052368,
-      "p10": -1.137939214706421,
-      "p90": 6.906447410583496,
-      "n": 1170
-     },
-     "minus_face": {
-      "median": -2.535409450531006,
-      "p10": -6.8230509757995605,
-      "p90": 0.7862533926963806,
-      "n": 1170
-     },
-     "plus_gap": {
-      "median": 2.0,
-      "p10": 0.0,
-      "p90": 8.0,
-      "n": 1109
-     },
-     "minus_gap": {
-      "median": 3.0,
-      "p10": 0.0,
-      "p90": 8.0,
-      "n": 1150
-     },
-     "plus_pitch": {
-      "median": 9.0,
-      "p10": 6.0,
-      "p90": 16.0,
-      "n": 1109
-     },
-     "minus_pitch": {
-      "median": 9.0,
-      "p10": 6.0,
-      "p90": 16.0,
-      "n": 1150
-     },
-     "plus_contrast": {
-      "median": 0.5867539644241333,
-      "p10": 0.20381061732769012,
-      "p90": 0.7781267762184143,
-      "n": 1109
-     },
-     "minus_contrast": {
-      "median": 0.6735066175460815,
-      "p10": 0.24288682639598846,
-      "p90": 0.8093338012695312,
-      "n": 1150
-     }
-    },
+    "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260220214732-2.403um-20260918-validation.geometry.parquet"
    }
   },
   {
    "path": "3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260221022814-2.403um-20260918-validation.parquet",
    "rows": 497,
-   "sha256": "8524032f4cd3c7762d459ee6c6831b723eb20d890ae9a298233eae9c4661f18c",
+   "sha256": "4b23a12e66550a171aa9bdc4b1dbcdc39048edcc51da5ea77b445a9633a96e42",
    "prize_3d_rows": 497,
    "ink_depth_vx": null,
    "has_normals": true,
@@ -6446,13 +6093,13 @@
    "overlaps": [
     {
      "zone": "chen_pherc0841_hand",
-     "share_of_points_within_4vx": 0.25873891955176453,
-     "opposite_label_points_within_1vx": 30
+     "share_of_points_within_4vx": 0.22195359884633328,
+     "opposite_label_points_within_1vx": 3
     },
     {
      "zone": "studio_pherc0841",
-     "share_of_points_within_4vx": 0.22424318447900987,
-     "opposite_label_points_within_1vx": 3
+     "share_of_points_within_4vx": 0.21062900284175257,
+     "opposite_label_points_within_1vx": 2
     }
    ],
    "version": null,
@@ -6460,12 +6107,12 @@
     "fine_scan_transfer": 497
    },
    "rows_by_label": {
-    "ink": 58,
-    "no_ink": 439
+    "ink": 59,
+    "no_ink": 438
    },
    "zone": "organisers_fine_pherc0841_validation",
-   "ink_point_spacing_vx": 2.778,
-   "junction_stubs_removed": 180,
+   "ink_point_spacing_vx": 2.779,
+   "junction_stubs_removed": 28,
    "written_side": -1,
    "written_side_detail": {
     "basis": "measured; the source does not state it",
@@ -6473,126 +6120,53 @@
     "toward_axis_share": 0.0,
     "measured": -1,
     "source_states": null,
-    "points": 23916,
+    "points": 23577,
     "toward_axis_voters": 1.0,
     "axis_basis": null,
     "per_point": {
-     "points_with_local_side": 0.94,
+     "points_with_local_side": 0.952,
      "local_plus": 0.0,
-     "local_minus": 0.94
+     "local_minus": 0.952
     }
    },
    "written_side_sidecar": "written_side/3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260221022814-2.403um-20260918-validation.side.parquet",
    "ink_depth_on_written_side": null,
    "sheet_geometry": {
-    "scan_key": "PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr/0",
-    "voxel_um": 9.366,
-    "surface_to_written_face_median_vx": 1.9382872581481934,
-    "share_over_3vx": 0.44083546462063083,
-    "points": 23556,
+    "surface_to_written_face_median_vx": 2.0077478885650635,
+    "share_over_3vx": 0.4484745039470877,
+    "points": 23577,
     "packing_points": {
      "ink": {
-      "undecided": 1014,
-      "air": 256,
-      "packed": 327
+      "undecided": 1033,
+      "air": 282,
+      "packed": 285
      },
      "blank": {
-      "undecided": 13132,
-      "air": 5100,
-      "packed": 3727
+      "undecided": 13176,
+      "air": 5177,
+      "packed": 3624
      }
     },
     "packing_rows": {
      "undecided": 56,
-     "air": 1,
-     "packed": 1
+     "air": 3,
+     "packed": 0
     },
     "ink_rows_without_normals": 0,
-    "thickness_limit_vx": 7.39,
-    "written_face_seen": 0.9959246051961284,
-    "steady": 0.44396332144676515,
-    "annotated_sheet": 0.8949736797418917,
-    "every_point": true,
+    "thickness_limit_vx": 7.4,
+    "written_face_seen": 0.9939771811511219,
+    "steady": 0.44445858251685966,
+    "annotated_sheet": 0.898460363913984,
     "face_measured": {
-     "ink": 0.4289,
-     "blank": 0.4295
+     "ink": 0.4081,
+     "blank": 0.4299
     },
     "packed_behind_ink": {
-     "air": 1020,
-     "packed": 442,
-     "unknown": 135
+     "air": 1040,
+     "packed": 435,
+     "unknown": 125
     },
-    "sampled": {
-     "points_measured": 1599,
-     "points_with_normals": 23916,
-     "rows": 677,
-     "ct_median_on_profiles": 68.76628251242012,
-     "air_below": 70.0,
-     "papyrus_from": 90.0,
-     "quality": {
-      "no_sheet": 175,
-      "ok": 750,
-      "open_minus": 597,
-      "open_plus": 54,
-      "open_plus,open_minus": 23
-     },
-     "plus_packed_share": 0.43801039457321167,
-     "minus_packed_share": 0.26492536067962646,
-     "thickness": {
-      "median": 5.567740440368652,
-      "p10": 3.0461130142211914,
-      "p90": 10.030367851257324,
-      "n": 1421
-     },
-     "plus_face": {
-      "median": 3.589325428009033,
-      "p10": -0.6699105501174927,
-      "p90": 8.814541816711426,
-      "n": 1422
-     },
-     "minus_face": {
-      "median": -1.7702109813690186,
-      "p10": -6.8088836669921875,
-      "p90": 1.4152641296386719,
-      "n": 1423
-     },
-     "plus_gap": {
-      "median": 1.0,
-      "p10": 0.0,
-      "p90": 7.0,
-      "n": 1347
-     },
-     "minus_gap": {
-      "median": 3.0,
-      "p10": 0.0,
-      "p90": 12.0,
-      "n": 804
-     },
-     "plus_pitch": {
-      "median": 9.0,
-      "p10": 5.0,
-      "p90": 17.0,
-      "n": 1347
-     },
-     "minus_pitch": {
-      "median": 10.0,
-      "p10": 6.0,
-      "p90": 20.0,
-      "n": 804
-     },
-     "plus_contrast": {
-      "median": 0.49917447566986084,
-      "p10": 0.16786101460456848,
-      "p90": 0.8007609248161316,
-      "n": 1347
-     },
-     "minus_contrast": {
-      "median": 0.6658289432525635,
-      "p10": 0.21859368681907654,
-      "p90": 0.800586998462677,
-      "n": 804
-     }
-    },
+    "every_point": true,
     "sidecar": "geometry/3d/9.36um/PHerc0841/organisers_fine_pherc0841_validation/20260221022814-2.403um-20260918-validation.geometry.parquet"
    }
   },
@@ -11457,7 +11031,7 @@
     },
     {
      "zone": "organisers_fine_pherc0009b_heldout",
-     "share_of_points_within_4vx": 0.13275941684807704,
+     "share_of_points_within_4vx": 0.13866350023088594,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -12997,7 +12571,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.3588812376190925,
+     "share_of_points_within_4vx": 0.3595617529880478,
      "opposite_label_points_within_1vx": 3
     }
    ],
@@ -13155,7 +12729,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 8.99604174163368e-05,
+     "share_of_points_within_4vx": 9.012256669069935e-05,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -13312,8 +12886,8 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.06514817536125397,
-     "opposite_label_points_within_1vx": 10
+     "share_of_points_within_4vx": 0.06477533617579534,
+     "opposite_label_points_within_1vx": 9
     }
    ],
    "version": null,
@@ -16807,7 +16381,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.09285141992343987,
+     "share_of_points_within_4vx": 0.09313331547459594,
      "opposite_label_points_within_1vx": 2
     }
    ],
@@ -17117,12 +16691,12 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.08888817604413934,
+     "share_of_points_within_4vx": 0.0891245487364621,
      "opposite_label_points_within_1vx": 3
     },
     {
      "zone": "organisers_fine_pherc0009b_heldout",
-     "share_of_points_within_4vx": 0.00025662410983511903,
+     "share_of_points_within_4vx": 0.00029009798865394534,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -17583,7 +17157,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.3363760501083504,
+     "share_of_points_within_4vx": 0.33707430340557276,
      "opposite_label_points_within_1vx": 26
     }
    ],
@@ -17893,17 +17467,17 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.348653064644518,
-     "opposite_label_points_within_1vx": 22
+     "share_of_points_within_4vx": 0.34874672861881234,
+     "opposite_label_points_within_1vx": 19
     },
     {
      "zone": "organisers_fine_pherc0009b_heldout",
-     "share_of_points_within_4vx": 0.2065999134162861,
-     "opposite_label_points_within_1vx": 12
+     "share_of_points_within_4vx": 0.18514268120302857,
+     "opposite_label_points_within_1vx": 1
     },
     {
      "zone": "stos_pherc0009b",
-     "share_of_points_within_4vx": 0.001033418520535702,
+     "share_of_points_within_4vx": 0.0010356458091332764,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -18061,17 +17635,17 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.25895037957971173,
+     "share_of_points_within_4vx": 0.2591803857527475,
      "opposite_label_points_within_1vx": 26
     },
     {
      "zone": "organisers_fine_pherc0009b_heldout",
-     "share_of_points_within_4vx": 0.04109362966222907,
+     "share_of_points_within_4vx": 0.03549675596945756,
      "opposite_label_points_within_1vx": 1
     },
     {
      "zone": "stos_pherc0009b",
-     "share_of_points_within_4vx": 0.000616129387171306,
+     "share_of_points_within_4vx": 0.0006179105795118507,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -18229,7 +17803,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.3435983929654336,
+     "share_of_points_within_4vx": 0.34387817104663526,
      "opposite_label_points_within_1vx": 37
     }
    ],
@@ -18387,7 +17961,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.05287999300760423,
+     "share_of_points_within_4vx": 0.052954048140043765,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -18545,7 +18119,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.00014430906879419464,
+     "share_of_points_within_4vx": 0.00014460718491127316,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -18703,7 +18277,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.00023505708529214238,
+     "share_of_points_within_4vx": 0.00023546824542518838,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -19013,7 +18587,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.005873290968611593,
+     "share_of_points_within_4vx": 0.005877818462131432,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -19171,7 +18745,7 @@
    "overlaps": [
     {
      "zone": "chen_pherc0009b_hand",
-     "share_of_points_within_4vx": 0.02926047164139221,
+     "share_of_points_within_4vx": 0.029338870654430974,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -33173,7 +32747,7 @@
    "overlaps": [
     {
      "zone": "organisers_fine_pherc0841_validation",
-     "share_of_points_within_4vx": 0.002658260603636877,
+     "share_of_points_within_4vx": 0.002029785928391041,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -33330,8 +32904,8 @@
    "overlaps": [
     {
      "zone": "organisers_fine_pherc0841_validation",
-     "share_of_points_within_4vx": 0.018324444352211176,
-     "opposite_label_points_within_1vx": 0
+     "share_of_points_within_4vx": 0.021481003971802283,
+     "opposite_label_points_within_1vx": 2
     }
    ],
    "version": null,
@@ -33488,12 +33062,12 @@
    "overlaps": [
     {
      "zone": "organisers_fine_pherc0841_validation",
-     "share_of_points_within_4vx": 0.025134424098860672,
+     "share_of_points_within_4vx": 0.025067999705947218,
      "opposite_label_points_within_1vx": 0
     },
     {
      "zone": "chen_pherc0841_hand",
-     "share_of_points_within_4vx": 0.016015596339891202,
+     "share_of_points_within_4vx": 0.0160468804150345,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -34257,12 +33831,12 @@
    "overlaps": [
     {
      "zone": "chen_pherc0841_hand",
-     "share_of_points_within_4vx": 0.008845066337997535,
+     "share_of_points_within_4vx": 0.008857588848150433,
      "opposite_label_points_within_1vx": 0
     },
     {
      "zone": "organisers_fine_pherc0841_validation",
-     "share_of_points_within_4vx": 0.0033168998767490756,
+     "share_of_points_within_4vx": 0.0037572149417359423,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -34420,13 +33994,13 @@
    "overlaps": [
     {
      "zone": "chen_pherc0841_hand",
-     "share_of_points_within_4vx": 0.0706916406194919,
+     "share_of_points_within_4vx": 0.07060264230035561,
      "opposite_label_points_within_1vx": 0
     },
     {
      "zone": "organisers_fine_pherc0841_validation",
-     "share_of_points_within_4vx": 0.04852999929496369,
-     "opposite_label_points_within_1vx": 3
+     "share_of_points_within_4vx": 0.04151849845748063,
+     "opposite_label_points_within_1vx": 2
     }
    ],
    "version": null,
@@ -37916,12 +37490,12 @@
    "overlaps": [
     {
      "zone": "organisers_fine_pherc0841_validation",
-     "share_of_points_within_4vx": 0.25955756013745707,
-     "opposite_label_points_within_1vx": 5
+     "share_of_points_within_4vx": 0.27352687243686596,
+     "opposite_label_points_within_1vx": 3
     },
     {
      "zone": "chen_pherc0841_hand",
-     "share_of_points_within_4vx": 0.06491623711340207,
+     "share_of_points_within_4vx": 0.06523850636736456,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -38078,12 +37652,12 @@
    "overlaps": [
     {
      "zone": "chen_pherc0841_hand",
-     "share_of_points_within_4vx": 0.3017037681880363,
+     "share_of_points_within_4vx": 0.30234202753858314,
      "opposite_label_points_within_1vx": 3
     },
     {
      "zone": "organisers_fine_pherc0841_validation",
-     "share_of_points_within_4vx": 0.17493678232392323,
+     "share_of_points_within_4vx": 0.17209534506427057,
      "opposite_label_points_within_1vx": 0
     }
    ],
@@ -38847,13 +38421,13 @@
    "overlaps": [
     {
      "zone": "chen_pherc0841_hand",
-     "share_of_points_within_4vx": 0.4294404338744549,
+     "share_of_points_within_4vx": 0.4305448400014696,
      "opposite_label_points_within_1vx": 11
     },
     {
      "zone": "organisers_fine_pherc0841_validation",
-     "share_of_points_within_4vx": 0.3227307706401847,
-     "opposite_label_points_within_1vx": 0
+     "share_of_points_within_4vx": 0.3209890150262684,
+     "opposite_label_points_within_1vx": 1
     }
    ],
    "version": null,
@@ -42762,8 +42336,8 @@
  ],
  "totals": {
   "files": 278,
-  "rows": 244002,
-  "prize_3d_rows": 184345,
+  "rows": 243976,
+  "prize_3d_rows": 184319,
   "duplicates_removed": 654
  },
  "columns": {

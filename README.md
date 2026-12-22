@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.21.16.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.21.17.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
@@ -20,12 +20,12 @@ facts that let each user choose.
 <!-- ZONES -->
 ### PHerc. 0009B
 
-Scan 20250521125136, 8.64 µm, 116 keV; 56 canvases, 26,151 rows, 20,666 allowed for the 3D prize.
+Scan 20250521125136, 8.64 µm, 116 keV; 56 canvases, 26,142 rows, 20,657 allowed for the 3D prize.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `chen_pherc0009b_hand` † | Jeff Chen, David Chen | hand_strokes | 4 | 5,485 | 0 | not recorded |  | MIT |
-| `organisers_fine_pherc0009b_heldout` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 2 | 1,103 | 1,103 | inferred | the segment excluded from reader-v2-labels | CC BY-NC 4.0 |
+| `organisers_fine_pherc0009b_heldout` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 2 | 1,094 | 1,094 | inferred | the segment excluded from reader-v2-labels | CC BY-NC 4.0 |
 | `stos_pherc0009b` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 64 | 64 | documented | segment 20250919125754 excluded from reader-v2-labels | MIT |
 | `studio_pherc0009b` | Priyank Aranke (Studio training data) | model_assisted_strokes | 49 | 19,499 | 19,499 | inferred |  | CC BY-NC 4.0 |
 
@@ -96,12 +96,12 @@ Scan 20250821151737, 9.36 µm, 113 keV; 3 canvases, 767 rows, 226 allowed for th
 
 ### PHerc. 0500P2
 
-Scan 20250820143440, 9.36 µm, 113 keV; 5 canvases, 5,171 rows, 1,445 allowed for the 3D prize.
+Scan 20250820143440, 9.36 µm, 113 keV; 5 canvases, 5,164 rows, 1,438 allowed for the 3D prize.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `chen_pherc0500p2_hand` † | Jeff Chen, David Chen | hand_strokes | 3 | 3,726 | 0 | not recorded |  | MIT |
-| `organisers_fine_pherc0500p2_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 1,420 | 1,420 | inferred | organisers' validation part | CC BY-NC 4.0 |
+| `organisers_fine_pherc0500p2_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 1 | 1,413 | 1,413 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | `stos_pherc0500p2` | Vesuvius Challenge team (stos labels) | fine_scan_transfer | 1 | 25 | 25 | documented |  | MIT |
 
 † The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
@@ -122,12 +122,12 @@ Scan 20250804134230, 9.36 µm, 113 keV; 69 canvases, 41,578 rows, 40,701 allowed
 
 ### PHerc. 0841
 
-Scan 20250821151531, 9.37 µm, 113 keV; 75 canvases, 51,573 rows, 50,067 allowed for the 3D prize.
+Scan 20250821151531, 9.37 µm, 113 keV; 75 canvases, 51,563 rows, 50,057 allowed for the 3D prize.
 
 | Zone | Source | Categories | Canvases | Rows | Allowed for the 3D prize | Clean model chain | Held out by | Licence |
 | :--- | :--- | :--- | ---: | ---: | ---: | :--- | :--- | :--- |
 | `chen_pherc0841_hand` † | Jeff Chen, David Chen | hand_strokes | 2 | 1,506 | 0 | not recorded |  | MIT |
-| `organisers_fine_pherc0841_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 3 | 1,508 | 1,508 | inferred | organisers' validation part | CC BY-NC 4.0 |
+| `organisers_fine_pherc0841_validation` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_transfer | 3 | 1,498 | 1,498 | inferred | organisers' validation part | CC BY-NC 4.0 |
 | `studio_pherc0841` | Priyank Aranke (Studio training data) | model_assisted_strokes | 70 | 48,559 | 48,559 | inferred |  | CC BY-NC 4.0 |
 
 † The author advises against using this zone (see « Author's cautions »): it is not loaded unless asked.
@@ -184,7 +184,7 @@ Scan 20260411134726, 2.40 µm, 78 keV; 9 canvases, 35,402 rows, 35,402 allowed f
 | `organisers_2um_phercparis4` | Vesuvius Challenge annotation team (label set 20260918) | fine_scan_labels | 8 | 33,566 | 33,566 | inferred |  | CC BY-NC 4.0 |
 | `stos_2um_phercparis4` | Vesuvius Challenge team (stos labels) | fine_scan_labels | 1 | 1,836 | 1,836 | documented |  | MIT |
 
-**Prize scans (8.64 / 9.36 um): 255 canvases, 175,723 rows, 121,455 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows.**
+**Prize scans (8.64 / 9.36 um): 255 canvases, 175,697 rows, 121,429 allowed for the 3D prize. Other scans (2.40 / 7.91 um, separate shelves): 23 canvases, 68,279 rows.**
 <!-- /ZONES -->
 
 Published annotations not converted yet, with links:
@@ -267,7 +267,7 @@ Categories that hold rows in this release, with their labels (generated from the
 | `read_letters` | a reader's ink map kept only inside letters a person read and marked (traces or letter boxes) | 104 | ink 104 |
 | `raw_winner_map` | the winners' ink map over their whole surface, no reading applied | 1,127 | ink 1,127 |
 | `model_labels` | ink and blank placed in 3D by a program from a model's ink map, with no person drawing or approving them | 12,296 | no_ink 11,700, ink 596 |
-| `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration | 7,322 | no_ink 5,937, ink 1,385 |
+| `fine_scan_transfer` | labels drawn on a 2.2-2.4 um scan, carried to the 8.64 / 9.36 um scan of the same papyrus through the team's reviewed registration | 7,296 | no_ink 5,914, ink 1,382 |
 | `fine_scan_labels` | labels drawn on a 2.4 um scan, kept in that scan's level-0 voxels (no registration to another scan); on the separate 2.40um shelf, never mixed with the 9 um prize scans | 62,890 | no_ink 48,565, ink 7,660, verso 4,945, verso_fibre 1,534, air 186 |
 <!-- /CATEGORIES -->
 
@@ -476,16 +476,16 @@ the written face; behind the sheet: air or a neighbouring sheet behind it):
 <!-- GEOMETRY -->
 | Scroll | Ink points | Face measured | Air against the ink | Packed | Undecided | Air behind the sheet | Packed behind |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| PHerc. 0009B | 98,831 | 31 % | 16 % | 32 % | 52 % | 39 % | 55 % |
+| PHerc. 0009B | 98,834 | 31 % | 16 % | 32 % | 52 % | 39 % | 55 % |
 | PHerc. 0139 | 335,927 | 96 % | 74 % | 2 % | 24 % | 43 % | 23 % |
 | PHerc. 0172 | 11,595 | 44 % | 19 % | 29 % | 52 % | 52 % | 37 % |
 | PHerc. 0211 | 8,527 | 57 % | 33 % | 30 % | 36 % | 39 % | 54 % |
 | PHerc. 0306B | 14,367 | 37 % | 22 % | 16 % | 62 % | 55 % | 35 % |
 | PHerc. 0343 | 2,227 | 31 % | 18 % | 28 % | 53 % | 42 % | 50 % |
 | PHerc. 0358 | 6,426 | 76 % | 57 % | 13 % | 30 % | 57 % | 35 % |
-| PHerc. 0500P2 | 18,852 | 53 % | 19 % | 18 % | 63 % | 55 % | 11 % |
+| PHerc. 0500P2 | 18,860 | 53 % | 19 % | 17 % | 63 % | 54 % | 11 % |
 | PHerc. 0814 | 156,535 | 47 % | 21 % | 28 % | 51 % | 52 % | 43 % |
-| PHerc. 0841 | 158,472 | 36 % | 14 % | 27 % | 58 % | 55 % | 40 % |
+| PHerc. 0841 | 158,478 | 36 % | 14 % | 27 % | 58 % | 55 % | 40 % |
 | PHerc. 0846A | 65,993 | 4 % | 1 % | 78 % | 21 % | 8 % | 82 % |
 | PHerc. 0846B | 31,035 | 16 % | 4 % | 61 % | 34 % | 20 % | 73 % |
 | PHerc. 1447 | 7,048 | 19 % | 12 % | 27 % | 61 % | 59 % | 31 % |
