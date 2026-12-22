@@ -1,6 +1,6 @@
 # HercuLabels
 
-**Version 2026.12.22.1.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
+**Version 2026.12.22.2.** What changed, release by release: the [commit history](https://github.com/dreamskid/herculabels/commits/main); each annotation's own versions are in `versions.json` (see [Versions](#versions)).
 
 The published Herculaneum ink annotations, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. The sets not converted yet are listed below with their links.
 
@@ -631,13 +631,15 @@ four-model ensemble of Erwin Nieuwlaar's figure, recovered from its overlay; on 
 composite of four models, published on their sheet PRIZESHEET_11_16 and carried through 3D onto the labelled sheet
 PRIZESHEET_11_19.
 
-Where the label's author published no ink map, the viewer shows a preview, named as such above the picture and in its
-details: a Vesuvius Studio reading (`studio_softloss`, Priyank Aranke; weights and maps CC BY-NC 4.0) on 36 canvases
-of the 9 um scans, a Reader V4 reading (`domenicor046/reader-v4`, MIT) on the other 7. Every 9 um canvas outside the
-`studio_*` patches thus has a map: 10 by their authors, 43 previews. A preview is a picture only; no label is read from
-it. A reader takes the CT planes in one order or the other; the order shown is the one where the annotated strokes
-stand out most from the blank beside them (`reading_source`, `reading_order` and `reading_contrast` in the canvas's
-`canvas.json` under `pictures/`).
+Every canvas in the viewer carries an ink map (258 of 258), a picture only (no label is read from it): 29 published by
+the label's author (10 on the 9 um scans, plus 19 official 2.40 um canonical maps of PHerc. Paris 4 and PHerc. 1667
+from the Vesuvius Challenge open-data bucket), 2 Vesuvius Challenge team ink maps on PHerc. 0172
+(`timesformer_scroll5_november19`, CC BY-NC 4.0, published on the same segments), and 227 preview readings rendered for
+the viewer and named as such above the picture and in its details: a Vesuvius Studio reading (`studio_softloss`,
+Priyank Aranke; weights and maps CC BY-NC 4.0) on 36 canvases, and a Reader V4 reading (`domenicor046/reader-v4`, MIT)
+on 191 canvases (7 hand-labelled canvases plus all 184 `studio_*` patches). A reader takes the CT planes in one order or
+the other; the order shown is the one where the annotated strokes stand out most from the blank beside them
+(`reading_source`, `reading_order` and `reading_contrast` in the canvas's `canvas.json` under `pictures/`).
 
 ## Versions
 
