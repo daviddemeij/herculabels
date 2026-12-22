@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.22.4** · latest change: [91e187c](https://github.com/dreamskid/herculabels/commit/91e187c) Version 2026.12.22.4: fields to filter on (per zone licence_spdx and the models recorded behind its labels, per canvas has_vouched_blank); J. Chen's answer of 2026-12-22 on what his label sets were drawn from (three zones cleared for the 3D prize, two marked yes, the others restated); per model-map file, the files on the same sheet<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.22.5** · latest change: [d1c2780](https://github.com/dreamskid/herculabels/commit/d1c2780) Version 2026.12.22.5: the team's 2 um model maps of PHerc. 0139 (38 segments, 744,774 rows, loaded only when asked); surface_snapped per zone; the catalogue check asks for the licence identifier, the models and the surface<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
@@ -60,6 +60,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | PHerc. 0009B | 98,834 | 31 % | 16 % | 32 % | 52 % | 39 % | 55 % |
 | PHerc. 0139 | 335,927 | 96 % | 74 % | 2 % | 24 % | 43 % | 23 % |
+| PHerc. 0139, model maps | 1,165,916 | 61 % | 41 % | 11 % | 48 % | 55 % | 27 % |
 | PHerc. 0172 | 11,595 | 44 % | 19 % | 29 % | 52 % | 52 % | 37 % |
 | PHerc. 0211 | 8,527 | 57 % | 33 % | 30 % | 36 % | 39 % | 54 % |
 | PHerc. 0306B | 14,367 | 37 % | 22 % | 16 % | 62 % | 55 % | 35 % |
@@ -83,6 +84,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | :--- | :--- | :--- | ---: | ---: | ---: |
 | PHerc. 0009B | 20250521125136, 8.64 µm | Jeff Chen, David Chen; Priyank Aranke (Studio training data); Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 56 | 26,142 | 20,657 |
 | PHerc. 0139 | 20250728140407, 9.36 µm | Jeff Chen, David Chen; Vesuvius Challenge annotation team; Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 5,873 | 5,873 |
+| PHerc. 0139, model maps | 20250728140407, 9.36 µm | Vesuvius Challenge team (ink detection) | 38 | 744,774 | 744,774 |
 | PHerc. 0172 | 20261206143101, 7.91 µm | Jeff Chen, David Chen | 2 | 5,389 | 0 |
 | PHerc. 0211 | 20250821151803, 9.36 µm | Priyank Aranke | 1 | 298 | 298 |
 | PHerc. 0306B | 20250521133212, 8.64 µm | David de Meij, Nicolas Brown, Nataliia Bazaka; Jeff Chen, David Chen; Liam Warner, Nicola Bodill | 8 | 12,810 | 66 |
