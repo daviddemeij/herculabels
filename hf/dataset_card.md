@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.21.17** · latest change: [051174c](https://github.com/dreamskid/herculabels/commit/051174c) Version 2026.12.21.17: the organisers' fine-scan labels of PHerc. 0009B, 0500P2 and 0841 placed again on the canvas they were drawn on (six files, version 3: about 0.1 mm in the sheet's plane)<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.22.1** · latest change: [65e23e5](https://github.com/dreamskid/herculabels/commit/65e23e5) Version 2026.12.22.1: the team's model maps of PHerc. 1667 (19 segments, 653,853 rows, loaded only when asked, listed apart in the catalogue) with the map's score at every point; documented_only no longer raises across series<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
@@ -36,6 +36,9 @@ the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) s
   undecided where the measure does not hold); `<canvas>.packing.parquet` gives one class per row.
 - `2d/.../<canvas>/geometry/`: the same on the canvas lattice (`face_offset.tif`, `face_basis.png`, `packing.png`,
   faces, gaps and contrast as rasters).
+- `scores/<series>/<scroll>/<zone>/<canvas>.scores.parquet`: for the model maps only (zones `team_2um_map_*`, a
+  model's ink map turned into rows by a program, loaded only when asked: `query.load(root, include_model_maps=True)`),
+  the map's own 0-255 value at every point (`source_file`, `source_row`, `score`).
 - Lengths are in level-0 voxels of each scan; on the 2.40 µm scans the CT is measured at pyramid level 2 (9.6 µm)
   and the lengths written back in level-0 voxels.
 - `catalogue.json`: zones, scans, categories, files with sha256, row counts, overlaps between zones, 3D-prize evidence.
@@ -62,6 +65,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0846B | 31,035 | 16 % | 4 % | 61 % | 34 % | 20 % | 73 % |
 | PHerc. 1447 | 7,048 | 19 % | 12 % | 27 % | 61 % | 59 % | 31 % |
 | PHerc. 1667 | 2,470,396 | 100 % | 88 % | 1 % | 11 % | 37 % | 31 % |
+| PHerc. 1667, model maps | 889,569 | 64 % | 41 % | 10 % | 49 % | 38 % | 26 % |
 | PHerc. Paris 4 | 200,326 | 64 % | 37 % | 16 % | 48 % | 51 % | 36 % |
 <!-- /GEOMETRY -->
 
@@ -84,6 +88,7 @@ Against the ink: what lies against the written face. Behind the sheet: air or a 
 | PHerc. 0846B | 20250804142305, 9.36 µm | Brian Koenders; David de Meij; Jeff Chen, David Chen; VSkinox | 5 | 3,408 | 1,158 |
 | PHerc. 1447 | 20250521151220, 8.64 µm | Youssef Nader | 2 | 1,994 | 1,994 |
 | PHerc. 1667 | 20251217075048, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 12 | 27,488 | 27,488 |
+| PHerc. 1667, model maps | 20251217075048, 2.40 µm | Vesuvius Challenge team (ink detection) | 19 | 653,853 | 653,853 |
 | PHerc. Paris 4 | 20260411134726, 2.40 µm | Vesuvius Challenge annotation team (label set 20260918); Vesuvius Challenge team (stos labels) | 9 | 35,402 | 35,402 |
 <!-- /SCROLLS -->
 
@@ -97,7 +102,8 @@ Code, format, the rules behind `prize_3d`, and a usage example: https://github.c
 from huggingface_hub import snapshot_download
 root = snapshot_download("Dreamskid/herculabels", repo_type="dataset",
                          allow_patterns=["catalogue.json", "versions.json", "3d/9.36um/PHerc0814/**",
-                                         "geometry/3d/9.36um/PHerc0814/**"])
+                                         "geometry/3d/9.36um/PHerc0814/**"],
+                         ignore_patterns=["*team_2um_map_*"])   # the model maps: large, fetched only when wanted
 from herculabel import query
 rows = query.load(root, scroll="PHerc0814", prize_3d=True)
 ```
