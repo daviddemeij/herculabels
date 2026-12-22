@@ -13,7 +13,7 @@ size_categories:
 
 # HercuLabels
 
-<!-- RELEASE -->**Version 2026.12.21.15** · latest change: [cfc0cf7](https://github.com/dreamskid/herculabels/commit/cfc0cf7) Version 2026.12.21.15: tighten author_caution copy to one concise line; label rows unchanged<!-- /RELEASE -->
+<!-- RELEASE -->**Version 2026.12.21.16** · latest change: [ba91b1c](https://github.com/dreamskid/herculabels/commit/ba91b1c) Version 2026.12.21.16: translucent gold ink-map overlay over raw CT (black background transparent, zero CT darkening); label data unchanged<!-- /RELEASE -->
 
 Every published Herculaneum ink annotation, on the 8.64 / 9.36 µm prize scans, in 3D and 2D. Labels on other scans of
 the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) sit on shelves of their own,
