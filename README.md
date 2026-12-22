@@ -318,14 +318,22 @@ person drew or checked them.
 - **Where the map is wrong.** Over damaged papyrus the map spreads into square-edged patches (the model reads
   256-pixel tiles); nothing is filtered out. On the six PHerc. 1667 segments that also carry the organisers' labels,
   the map's ink against theirs inside the labelled area: precision 0.79, recall 0.73 (pixels of the 2.399 um canvas).
-- **Judged by a person's labels.** On those six segments every row of the map is put against the organisers'
-  labels in the scan's voxels (rule under « Trust modes »): of 653,853 rows, 15,276 are confirmed (`sure_model`:
-  1,283 ink, 13,993 blank) and 988 contradicted (`junk`: 862 ink, 126 blank); the others lie where the person
-  labelled nothing, or in the band around a stroke, and stay `not_sure`. The map's score does not tell the two
-  apart: of the judged ink strokes, 74 % of the length is confirmed at the map's cut of 128, 82 % at 224 (92 % of the
-  confirmed length kept) and 91 % at 240 (39 % kept).
+- **Judged by a person's labels.** On the segments that also carry the organisers' fine-scan labels, every row of
+  the map is put against those labels in the scan's voxels (rule under « Trust modes »). PHerc. 1667, six segments:
+  of 653,853 rows, 15,276 are confirmed (`sure_model`: 1,283 ink, 13,993 blank) and 988 contradicted (`junk`: 862
+  ink, 126 blank). PHerc. 0139, three segments (`20250108000005`, `20260112000000`, `20260126000000`): of 744,774
+  rows, 661 are confirmed (124 ink, 537 blank) and 66 contradicted (60 ink, 6 blank). The other rows lie where the
+  person labelled nothing, or in the band around a stroke, and stay `not_sure`. The map's score separates the two
+  only in part. Of the judged ink strokes of PHerc. 1667, 74 % of the length is confirmed at the map's cut of 128,
+  82 % at 224 (92 % of the confirmed length kept) and 91 % at 240 (39 % kept); of those of PHerc. 0139, 80 % at
+  128, 93 % at 224 (88 % kept) and all of it at 240, where 6 % is kept.
 - **Placement.** PHerc. 1667: lifted on each segment's own mesh on the 2.399 um scan and kept in that scan's level-0
-  voxels (shelf `3d/2.40um/`, `series="fine_2.4um"`). The written face is `face_offset`, measured as for every zone.
+  voxels (shelf `3d/2.40um/`, `series="fine_2.4um"`). PHerc. 0139: lifted on each segment's own mesh on the
+  2.399 um scan and carried to the 9.362 um prize scan by the team's registration
+  `20260102150214-to-20250728140407-r2`, the one that carries the scroll's fine-scan labels (shelf `3d/9.36um/`, the
+  default series). The written face is `face_offset`, measured as for every zone: the points of a PHerc. 0139 file
+  lie a median 1 to 2 voxels from it (9 to 21 µm), those of a PHerc. 1667 file 3 to 15 voxels of its finer scan
+  (7 to 37 µm).
 - **3D prize.** `reserved_model` is `no` on the word of the organisers (Paul Henderson, rules thread, 2026-12-21,
   asked about PHerc. 0139 and PHerc. 1667: « the released ink maps for those use the canonical 2um ink model which is
   fine for prize. and since they aren't reserved scrolls you can use their full height »).
@@ -341,7 +349,9 @@ person drew or checked them.
   under 2 % are not listed. A share of a few percent is not by itself a second trace: on PHerc. 1667 neighbouring
   segments lie a median 113 to 130 µm apart, and about a tenth of the footprint two of them have in common is closer
   than 28 µm. Nothing is removed, and `one_per_place` never removes rows of one zone: to keep one label per place,
-  leave out one file of a pair.
+  leave out one file of a pair. A person's labels judge a file, not its twin: on PHerc. 0139, `20260126000000` is
+  judged and `20260325000000`, on the same sheet for seven tenths of its points, is not, so the same ink can be
+  `sure_model` in the first and `not_sure` in the second.
 
 <!-- SAME_SHEET -->
 | Zone | Files | On one sheet for a fifth or more (share of each file) | Other files within 28 µm of a neighbour in places (largest share) |
@@ -427,6 +437,10 @@ not a ruling.
 - `has_vouched_blank` and `vouched_blank_px`, per file that has a 2D canvas: whether, and over how many canvas
   pixels, the annotator vouched for blank outside the paint (`vouched.png` and not `ink.png`). A canvas of ink alone
   gives no negative. <!-- NO_BLANK -->Of the 258 canvases of this release, 7 in 6 zones hold ink alone (`has_vouched_blank` false): `pherc0211_aranke`, `pherc0306b_demeij_w040`, `pherc0306b_warner_bodill`, `pherc0358_siteB_X5c`, `pherc0846b_koenders`, `pherc0846b_wsmv3_hand`.<!-- /NO_BLANK -->
+- `surface_snapped`, per zone: `yes` when the source says its surface was moved onto the written face (snapped)
+  before the labels were drawn, with the tool in `surface_snap_method`; `no` when it says the surface is as traced;
+  else `not recorded`. <!-- SNAPPED --><!-- /SNAPPED --> The library moves no surface; where
+  the written face lies from each surface is measured (`written_side`, `face_offset`, section « Sheet geometry »).
 
 ## Author's cautions
 
@@ -496,7 +510,8 @@ labels are lifted on the canvas's mesh, scribbles and labels published as points
 labels drawn on a fine scan are carried to the prize scan by the team's registration (`transform` per zone). No
 surface is moved toward a face of the sheet and no surface's normal is turned; the files that have no surface
 (scribbles drawn in a volume, labels published as points) carry normals measured on the CT and turned into the roll
-(`normals_source` per file). What a snap would compute is published instead:
+(`normals_source` per file). Whether the source itself snapped its surface is `surface_snapped` per zone, where the
+source says so. What a snap would compute is published instead:
 `written_side` is the sign that turns `normals_zyx` toward the written face (multiply by it; null where undecided),
 and the distance from the surface to the written face is measured on the CT, per point in `geometry/` and per line of
 cells in `geometry/face_offset.tif` on the 2D shelf (section « Sheet geometry »).

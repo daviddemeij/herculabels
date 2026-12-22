@@ -13,7 +13,7 @@ body:
     id: files
     attributes:
       label: Ink mask, vouched blank and surface
-      description: Links to the ink mask, the area you vouch for as blank (if any) and the surface the mask is drawn on (tifxyz or mesh).
+      description: Links to the ink mask, the area you vouch for as blank (if any) and the surface the mask is drawn on (tifxyz or mesh). Without a vouched blank the canvas gives ink only, and no "no ink" is made from it.
     validations:
       required: true
   - type: dropdown
@@ -27,11 +27,42 @@ body:
         - Not sure
     validations:
       required: true
-  - type: input
+  - type: textarea
     id: models
     attributes:
-      label: Models used, if any
-      description: Name the model and, if you know it, whether it was trained on a reserved part of a Grand Prize scroll.
+      label: Models behind the labels
+      description: One line per model, or "none". For each, its name, how you used it (its map IS the label / you drew while looking at its map / it extended your scribbles) and its weights (link, file name, commit or hash), or "not known".
+      placeholder: "reader-v3 | drew while looking at its map | https://huggingface.co/... @ commit"
+    validations:
+      required: true
+  - type: dropdown
+    id: reserved
+    attributes:
+      label: Was any of these models trained on a reserved part of a Grand Prize scroll?
+      description: The 3D Ink Detection Prize forbids labels made with such a model. "I don't know" is a fine answer; the library then writes "not recorded".
+      options:
+        - No model involved
+        - No (say how you know in the box above)
+        - "Yes"
+        - I don't know
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Was the surface moved onto the written face (snapped) before you drew on it?
+      description: The library moves no surface. Saying so here spares the next user from snapping a surface twice.
+      options:
+        - No, it is as traced
+        - Yes (name the tool below)
+        - I don't know
+    validations:
+      required: true
+  - type: input
+    id: snap_method
+    attributes:
+      label: Snapping tool, if any
+      placeholder: the tool and its link
   - type: input
     id: credit
     attributes:

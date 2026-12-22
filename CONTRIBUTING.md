@@ -39,7 +39,8 @@ canvas's ink and its size and depth are filled in. Put `my-letters.parquet` in t
 Ink or blank, drawn by hand or placed by a program, on any 8.64 / 9.36 µm scan of the catalogue.
 
 An ink mask and the blank you vouch for, drawn on the flattened image of a segment, with the segment's surface
-(tifxyz: `x.tif`, `y.tif`, `z.tif`, `meta.json`, in level-0 voxels of the catalogued scan of the scroll).
+(tifxyz: `x.tif`, `y.tif`, `z.tif`, `meta.json`, in level-0 voxels of the catalogued scan of the scroll). A canvas
+with no vouched blank gives ink only (`has_vouched_blank` false in the catalogue): no "no ink" row is made from it.
 
 ```bash
 pip install -e ".[tools]"
@@ -71,10 +72,21 @@ Write rows in the library format (see the README): `points_zyx` in level-0 voxel
 
 ### Then, for ink labels
 
-1. If the source is new, add its zone to `herculabel/catalogue.json`: scroll, authors (`winners`), categories, licence,
-   links, `held_out_by` if you keep it out of your own training, and `reserved_model` with its evidence (`no` when no
-   model you used is known to have been trained on a reserved third, else `not recorded`). Write `[inferred]` in the
-   evidence where a step is reasoned rather than documented.
+1. If the source is new, add its zone to `herculabel/catalogue.json`: scroll, authors (`winners`), categories, links,
+   `held_out_by` if you keep it out of your own training, and the facts a training pipeline filters on:
+   - `licence` in your own words and `licence_spdx`, the same as one identifier (`MIT`, `CC-BY-NC-4.0`, `CC-BY-4.0`;
+     `NOASSERTION` if you state none);
+   - `models`: one entry per model behind the labels, `{"name": ..., "used_as": ..., "weights": ...}`. `used_as` is
+     `map` (the labels are its ink map), `guide` (you drew while looking at its map) or `grow` (it extended your
+     scribbles); `weights` is the file, hash or commit, or `not recorded`. An empty list if no model was involved.
+     `models_complete` is true when these are all the models and each label's model is known. Labels made with a model
+     (`model_assisted_strokes`, `raw_winner_map`, `model_labels`) must name it;
+   - `reserved_model` with its evidence: `no` when no model you used is known to have been trained on a reserved
+     third, `yes` when one was, else `not recorded`. Write `[inferred]` in the evidence where a step is reasoned
+     rather than documented;
+   - `surface_snapped`: `no` if the surface is as you traced it, `yes` if you moved it onto the written face before
+     drawing (`surface_snap_method` then names the tool, with its link), else `not recorded`. The library moves no
+     surface, so this spares the next user from snapping one twice.
 2. Check: `python -m herculabel.contribute --check-catalogue`, then
    `python -m herculabel.contribute my-canvas.parquet --catalogue herculabel/catalogue.json --out contributed.parquet`
    (the library's checks and the 3D prize rule).

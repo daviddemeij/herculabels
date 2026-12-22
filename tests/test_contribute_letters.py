@@ -111,6 +111,26 @@ class Forms(unittest.TestCase):
             self.assertIn("name:", form)
             self.assertIn("required: true", form)
 
+    def test_the_labels_form_asks_what_a_training_pipeline_filters_on(self):
+        import re
+        form = (self.ROOT / ".github/ISSUE_TEMPLATE/add-labels.yml").read_text()
+        for field in ("models", "reserved", "surface", "licence"):
+            block = re.search(rf"id: {field}\n(.*?)(?=\n  - type:|\Z)", form, re.S)
+            self.assertIsNotNone(block, field)
+            self.assertIn("required: true", block.group(1), field)
+        guide = (self.ROOT / "CONTRIBUTING.md").read_text()
+        for word in ("`models`", "`models_complete`", "`licence_spdx`", "`surface_snapped`", "`yes`"):
+            self.assertIn(word, guide, word)
+
+    def test_no_form_text_breaks_the_yaml(self):
+        # an unquoted value holding ": " or " #" ends the value there, and GitHub then drops the whole form
+        import re
+        for f in sorted((self.ROOT / ".github/ISSUE_TEMPLATE").glob("*.yml")):
+            for line in f.read_text().splitlines():
+                m = re.match(r"\s*(?:- )?(?:label|description|placeholder|title|name|about): (.*)$", line)
+                if m and not m.group(1).startswith(('"', "'")):
+                    self.assertNotRegex(m.group(1), r": | #", (f.name, line.strip()[:60]))
+
     def test_letters_command_documented_for_agents(self):
         for f in ("CONTRIBUTING.md", "AGENTS.md"):
             self.assertIn("herculabel.contribute --letters", (self.ROOT / f).read_text())

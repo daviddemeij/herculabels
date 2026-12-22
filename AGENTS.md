@@ -49,9 +49,11 @@
   `reserved_model_evidence` (an empty list with `models_complete` false: no model recorded); the 3D-prize answer is
   `reserved_model`, not the list: `no` (cleared; `reserved_model_basis` says `documented` or `inferred`), `yes` (a
   model behind the labels was trained on a reserved third) or `not recorded`. Only `no` allows a row.
-- Surfaces are the sources' own: nothing is snapped to a face and no surface's normal is turned (files without a
-  surface carry normals measured on the CT and turned into the roll: `normals_source`). `written_side` is the sign
-  that turns `normals_zyx` toward the written face; the surface-to-face distance is `face_offset` (`geometry/`).
+- Surfaces are the sources' own: the library snaps nothing to a face (`surface_snapped` per zone says whether the
+  source did: `yes` with `surface_snap_method`, `no`, or `not recorded`) and no surface's normal is turned (files
+  without a surface carry normals measured on the CT and turned into the roll: `normals_source`). `written_side` is
+  the sign that turns `normals_zyx` toward the written face; the surface-to-face distance is `face_offset`
+  (`geometry/`).
 - Model maps: zones `team_2um_map_<scroll>` (kind `team_model_map`, category `model_labels`) are a model's ink map
   turned into rows by a program; no person drew or approved them (a person's labels judge the rows of the segments
   that person also labelled: trust modes, below). Never loaded by default: `include_model_maps=True`, the zone

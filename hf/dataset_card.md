@@ -45,10 +45,10 @@ the same papyri (PHercParis4 and PHerc1667 at 2.40 µm, PHerc0172 at 7.91 µm) s
 - Lengths are in level-0 voxels of each scan; on the 2.40 µm scans the CT is measured at pyramid level 2 (9.6 µm)
   and the lengths written back in level-0 voxels.
 - `catalogue.json`: zones, scans, categories, files with sha256, row counts, overlaps between zones, 3D-prize evidence.
-  Fields to filter on: per zone `licence_spdx` and `models` (the models recorded behind its labels, with
-  `models_complete`), per file that has a 2D canvas `has_vouched_blank`, per model-map file `same_sheet` (README,
-  « Facts for choosing training and evaluation data »). Per zone, `reserved_model` is `no`, `yes` or `not recorded`,
-  with its evidence; only `no` allows a row for the 3D prize.
+  Fields to filter on: per zone `licence_spdx`, `models` (the models recorded behind its labels, with
+  `models_complete`) and `surface_snapped`, per file that has a 2D canvas `has_vouched_blank`, per model-map file
+  `same_sheet` (README, « Facts for choosing training and evaluation data »). Per zone, `reserved_model` is `no`,
+  `yes` or `not recorded`, with its evidence; only `no` allows a row for the 3D prize.
 
 ## Sheet geometry by scroll
 
