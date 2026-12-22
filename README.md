@@ -377,6 +377,14 @@ A row is allowed (`prize_3d = true`) when both of these hold:
   of them (PS48, an organisers' prediction) are not published. `query.load(..., documented_only=True)` keeps only the
   documented zones.
 
+The two other values of `reserved_model` never allow a row. `not recorded`: which model the labels rest on, or what
+that model was trained on, is not established by what the source publishes. `yes`: a model behind the labels was
+trained on a reserved third, on its author's word or on its own record; in this release, the labels lifted from an
+ensemble map one of whose models was pretrained on surfaces of reserved regions. Where an author answered since a
+zone was first described, the evidence gives the dated answer and what the zone stood as before; the annotations of
+that zone get a new version (`provenance`, see [Versions](#versions)), and the rows written before stay under
+`versions/`.
+
 A row that is not allowed stays in the library, with the reason, and is public; `load(..., prize_3d=True)` never
 returns it. On PHerc. 0358, for example, the parts of three annotations that reach the reserved third stay readable
 but out of every 3D-prize selection. A row is one stroke: a stroke that crosses the guard is left out whole.

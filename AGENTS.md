@@ -47,7 +47,8 @@
   `possible guide` or `grow`, and `weights` or `not recorded`), with `models_complete`; per file that has a 2D canvas
   `has_vouched_blank` and `vouched_blank_px` (false and 0: ink alone, no negative on that canvas). `models` restates
   `reserved_model_evidence` (an empty list with `models_complete` false: no model recorded); the 3D-prize answer is
-  `reserved_model`, not the list.
+  `reserved_model`, not the list: `no` (cleared; `reserved_model_basis` says `documented` or `inferred`), `yes` (a
+  model behind the labels was trained on a reserved third) or `not recorded`. Only `no` allows a row.
 - Surfaces are the sources' own: nothing is snapped to a face and no surface's normal is turned (files without a
   surface carry normals measured on the CT and turned into the roll: `normals_source`). `written_side` is the sign
   that turns `normals_zyx` toward the written face; the surface-to-face distance is `face_offset` (`geometry/`).
